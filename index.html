@@ -545,6 +545,54 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 #ovx .hero.go:focus-visible,#ovx .tile:focus-visible{outline:2px solid #6FD8EC;outline-offset:3px}
 #ovx .hl{animation:ovxHl 1.6s ease-out}
 @keyframes ovxHl{0%,30%{box-shadow:0 0 0 2px rgba(111,216,236,.7),0 0 28px rgba(111,216,236,.25)}100%{box-shadow:0 0 0 2px rgba(111,216,236,0)}}
+#ovx .dtabs{display:flex;gap:4px;padding:4px;border-radius:12px;background:rgba(15,21,24,.45);border:1px solid #3A454B;flex:none}
+#ovx .dtabs button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;height:32px;border-radius:9px;font-size:13px;font-weight:500;color:#A9B3B8;transition:background .2s,color .2s}
+#ovx .dtabs button:hover{color:#F1F5F7}
+#ovx .dtabs button i{width:7px;height:7px;border-radius:50%;background:var(--d);opacity:.55}
+#ovx .dtabs button[aria-selected=true]{background:rgba(220,235,242,.09);color:#F1F5F7;box-shadow:inset 0 0 0 1px rgba(220,235,242,.12)}
+#ovx .dtabs button[aria-selected=true] i{opacity:1;box-shadow:0 0 8px var(--d)}
+#ovx .dbody{flex:1;min-height:0;display:flex;flex-direction:column;gap:16px;animation:ovxIn .35s cubic-bezier(.16,1,.3,1) both}
+#ovx .dh{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+#ovx .dh .big{text-align:right}
+#ovx .dh .big .num{display:block;font-size:30px;line-height:1}
+#ovx .dh .big small{display:block;margin-top:6px;font-size:12px;color:#A9B3B8}
+#ovx .dbody .ft{margin-top:auto}
+#ovx .mrows{position:relative;margin:4px 0 26px}
+#ovx .mgrid{position:absolute;left:150px;right:120px;top:0;bottom:0;pointer-events:none}
+#ovx .mgrid span{position:absolute;top:0;bottom:0;width:1px;background:rgba(220,235,242,.07)}
+#ovx .mgrid b{position:absolute;bottom:-22px;transform:translateX(-50%);font:500 11px Inter,sans-serif;color:#A9B3B8}
+#ovx .mrow{display:grid;grid-template-columns:150px 1fr 120px;align-items:center;height:62px}
+#ovx .mrow .n b{display:block;font-weight:500;font-size:14px}
+#ovx .mrow .n small{display:block;margin-top:3px;font-size:12px;color:#A9B3B8}
+#ovx .mrow .t{position:relative;height:22px}
+#ovx .mrow .t i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;transform-origin:left;animation:ovxGrow .9s cubic-bezier(.16,1,.3,1) both}
+#ovx .mrow .v{text-align:right;font:700 14px Manrope,Inter,sans-serif}
+#ovx .mrow .v small{display:block;font:400 11px Inter,sans-serif;color:#A9B3B8}
+#ovx .mrow .none{text-align:right;font-size:11px;color:#A9B3B8}
+#ovx .pls{display:flex;flex-direction:column;gap:6px}
+#ovx .pl2{display:grid;grid-template-columns:170px 1fr 70px;grid-template-rows:auto auto;column-gap:16px;row-gap:6px;align-items:center;padding:12px 0;border-bottom:1px solid rgba(220,235,242,.06)}
+#ovx .pl2 .gp{grid-row:1}
+#ovx .pl2 .ds{grid-row:2;grid-column:1;font-size:12px;color:#A9B3B8}
+#ovx .pl2 .tr{grid-row:1/3;grid-column:2;height:10px;border-radius:5px}
+#ovx .pl2 b{grid-row:1/3;grid-column:3;text-align:right;font:700 24px Manrope,Inter,sans-serif;line-height:1}
+#ovx .pl2 b small{display:block;margin-top:4px;font:400 11px Inter,sans-serif;color:#A9B3B8}
+#ovx .sg{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+#ovx .sg .eb{margin-bottom:4px}
+#ovx .rt{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#ovx .rb{padding:18px;border-radius:12px;background:rgba(15,21,24,.35);border:1px solid #3A454B;border-top:2px solid var(--d)}
+#ovx .rb .num{display:block;margin-top:10px;font-size:44px;line-height:1;color:var(--d)}
+#ovx .rb small{display:block;margin-top:8px;font-size:12px;color:#A9B3B8}
+#ovx .rgo{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:10px;border:1px solid rgba(240,131,78,.5);color:#F1F5F7;font-weight:500;background:rgba(240,131,78,.08)}
+#ovx .rgo:hover{background:rgba(240,131,78,.16)}
+#ovx .tile.on .tx span{color:#DCE3E6}
+#ovx .tile.on .tx .pill{opacity:1}
+#ovx .tile.on{border-color:#F2C94C;background:rgba(242,201,76,.09);box-shadow:0 0 0 1px rgba(242,201,76,.35),0 10px 28px rgba(0,0,0,.35)}
+#ovx .hero.on{border-color:rgba(220,235,242,.55);box-shadow:0 0 0 1px rgba(220,235,242,.25),0 10px 28px rgba(0,0,0,.35)}
+#ovx .wires path{transition:stroke-opacity .2s}
+#ovx .wires path.on{stroke-opacity:1;stroke-width:1.8;animation:ovxDash 1.2s linear infinite}
+@keyframes ovxDash{to{stroke-dashoffset:-12}}
+@media (prefers-reduced-motion:reduce){#ovx .wires path.on,#ovx .dbody{animation:none}}
+#ovx .dtabs button:focus-visible,#ovx .rgo:focus-visible{outline:2px solid #6FD8EC;outline-offset:2px}
 #ovx .h2{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:32px 0 14px}
 #ovx .h2 .ttl{font-size:18px}
 #ovx .kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -685,7 +733,7 @@ var FLEET=[
  ['AKB856','Gold',21,'Sell · G4','For sale · step 21 · Advertise',34,'#5EE6A0'],
  ['EGL275','Silver',14,'Prepare · G2','In prep · step 14 · G2 verdict due',34,'#6FD8EC']
 ];
-var S={tab:'fleet',flt:'all',q:''};
+var S={tab:'fleet',flt:'all',q:'',dt:'cap'};
 function mini(o){
  var W=300,H=120,mn=o.lo,mx=o.hi,y=function(v){return H-(v-mn)/(mx-mn)*H},d=o.pts.map(function(p,i){return (i?'L':'M')+(p[0]*W).toFixed(1)+','+y(p[1]).toFixed(1)}).join(' '),l=o.pts[o.pts.length-1],id='m'+o.k;
  return '<div class="mc"><div class="mh"><span class="lb"><i style="--d:'+o.c+'"></i>'+o.t+'</span><span class="mv"><span class="num">'+o.v+'</span><small>Mkr</small><span class="tg" style="--d:'+o.c+'">'+o.tag+'</span></span><span class="n">'+o.desc+'</span></div>'+
@@ -697,44 +745,60 @@ function cap(){
  return '<div class="ch2">'+mini({k:'c',t:'Capital tied up',v:'23,0',tag:'booked',c:'#F2C94C',desc:'purchase price excluding VAT of every bought bus not yet closed',lo:5.5,hi:25.3,ticks:['25,3 Mkr','18,7 Mkr','12,1 Mkr','5,5 Mkr'],pts:[[0,7.6],[.2,19.2],[.6,19.2],[.8,21.2],[1,23.0]]})+
  '<span class="vg"><span class="eb">Value gap</span><span class="num">6,2</span><small>Mkr</small><em>Pipeline is 27% above stock</em></span>'+
  mini({k:'p',t:'Pipeline value',v:'29,2',tag:'expected',c:'#5EE6A0',desc:'expected resale in flight',lo:6.9,hi:32.2,ticks:['32,2 Mkr','23,7 Mkr','15,3 Mkr','6,9 Mkr'],pts:[[0,9.7],[.2,24.4],[.6,24.4],[.8,26.9],[1,29.2]]})+'</div>'}
+
+var DT=[['cap','Capital','#6FD8EC'],['margin','Margin','#8FE6C3'],['stock','Plays','#DCE3E6'],['vel','Velocity','#F2C94C'],['ret','Returns','#F0834E']];
+function hd(t,st,r){return '<div class="dh"><div><div class="ttl">'+t+'</div><div class="stl">'+st+'</div></div>'+(r||'')+'</div>'}
+function dBody(k){
+ if(k==='margin')return hd('Margin by play','Value created per week of tied-up capital. The play with the highest number wins.')+
+  '<div class="mrows"><div class="mgrid">'+[0,16,32,48,64].map(function(v,i){return '<span style="left:'+(i*25)+'%"></span><b style="left:'+(i*25)+'%">'+v+'</b>'}).join('')+'</div>'+
+  [['Hold','11 buses',62.533,'62 533 kr','linear-gradient(90deg,rgba(242,201,76,.35),rgba(242,201,76,.75))'],['Upgrade one band','16 buses',35.529,'35 529 kr','linear-gradient(90deg,#F0834E,#F2C94C)'],['Upgrade two bands','0 buses',0,'','']].map(function(r,i){return '<div class="mrow"><span class="n"><b>'+r[0]+'</b><small>'+r[1]+'</small></span><span class="t">'+(r[2]?'<i style="width:'+(r[2]/64*100).toFixed(1)+'%;background:'+r[4]+';animation-delay:'+(i*.1)+'s"></i>':'')+'</span>'+(r[2]?'<span class="v">'+r[3]+'<small>per week</small></span>':'<span class="none">No bus on this play</span>')+'</div>'}).join('')+'</div>'+
+  '<div class="note">Thousands of kronor per week. North-star: an upgrade has to beat Hold to be worth taking.</div>';
+ if(k==='stock')return hd('Plays','What we do with each bus to create value')+
+  '<div class="pls">'+[['Hold','Sell as it is',11,'#DCE3E6',0],['Upgrade one band','Prepare to the next grade',16,'#F0834E',1],['Upgrade two bands','Prepare two grades up',0,'#F0834E',1]].map(function(x,i){return '<div class="pl2"><span class="gp" style="--d:'+x[3]+'">'+(x[4]?'↑ ':'')+x[0]+'</span><span class="ds">'+x[1]+'</span><span class="tr"><i style="width:'+(x[2]/27*100).toFixed(1)+'%;background:'+x[3]+';animation-delay:'+(i*.1)+'s"></i></span><b>'+x[2]+'<small>buses</small></b></div>'}).join('')+'</div>'+
+  '<div class="ft"><span>16 upgrades in flight</span><span>27 buses on a play, org-wide</span></div>';
+ if(k==='vel')return hd('Velocity','How long the 21 buses at the depot have been in stock')+
+  '<div class="vb" role="img" aria-label="Fresh 5, aging 16, stalled 0"><i style="width:'+(5/21*100).toFixed(1)+'%;background:#5EE6A0"></i><i style="flex:1;background:#F2C94C;animation-delay:.12s"></i></div>'+
+  '<div><div class="vr"><span class="dt" style="--d:#5EE6A0"></span><span>Fresh, under 30 days</span><span class="mk">3,3 Mkr</span><span class="v">5</span></div>'+
+  '<div class="vr"><span class="dt" style="--d:#F2C94C"></span><span>Aging, 30-90 days</span><span class="mk">13,9 Mkr</span><span class="v">16</span></div>'+
+  '<div class="vr" style="border-bottom:0"><span class="dt" style="--d:#FF3B3B"></span><span>Stalled, over 90 days</span><span class="mk">0 kr</span><span class="v">0</span></div></div>'+
+  '<div class="ft"><span>21 at depot</span><span>Stall threshold 90 days</span></div>';
+ if(k==='ret')return hd('Returns and exits','Buses coming back or leaving the fleet')+
+  '<div class="rt"><div class="rb" style="--d:#F0834E"><span class="eb">Open returns</span><span class="num">1</span><small>Needs action now</small></div><div class="rb" style="--d:#5EE6A0"><span class="eb">Open exits</span><span class="num">0</span><small>Nothing pending</small></div></div>'+
+  '<button type="button" class="rgo" data-ovx-soon="Damage and exits">Open damage and exits'+I.arr+'</button>';
+ return hd('Capital tied up · 6 weeks','Money in stock vs. pipeline value')+cap()}
+function detail(){return '<div class="dtabs" role="tablist" aria-label="Detail">'+DT.map(function(d){return '<button type="button" role="tab" data-ovx-dt="'+d[0]+'" aria-selected="'+(S.dt===d[0])+'"><i style="--d:'+d[2]+'"></i>'+d[1]+'</button>'}).join('')+'</div><div class="dbody" role="tabpanel">'+dBody(S.dt)+'</div>'}
+function setDt(k){S.dt=k;var d=document.getElementById('ovxD');if(!d)return;d.innerHTML=detail();
+ document.querySelectorAll('#ovx .fold [data-ovx-dt]').forEach(function(x){if(x.closest('#ovxD'))return;var on=x.getAttribute('data-ovx-dt')===k;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on))});
+ document.querySelectorAll('#ovx .wires [data-wk]').forEach(function(w){w.classList.toggle('on',w.getAttribute('data-wk')===k)})}
 function fold(){
  var tiles=[
-  {t:'Margin per week',go:'ovx-mpw',ic:I.target,chip:'North-star',cc:'#8FE6C3',sub:'SEK, avg',v:'49 825 kr',d:'#8FE6C3',p:'78%'},
-  {t:'Slow capital',go:'ovx-vel',ic:I.clock,chip:'Aging',cc:'#F2C94C',sub:'16 buses aging',v:'13,9 Mkr',d:'#F2C94C',p:'60%'},
-  {t:'Returns & exits',ic:I.exit,chip:'Act now',cc:'#F0834E',sub:'0 open exits',v:'1 return',d:'#F0834E',p:'100%'}];
+  {t:'Margin per week',k:'margin',ic:I.target,chip:'North-star',cc:'#8FE6C3',sub:'SEK, avg',v:'49 825 kr',d:'#8FE6C3',p:'78%'},
+  {t:'Slow capital',k:'vel',ic:I.clock,chip:'Aging',cc:'#F2C94C',sub:'16 buses aging',v:'13,9 Mkr',d:'#F2C94C',p:'60%'},
+  {t:'Returns & exits',k:'ret',ic:I.exit,chip:'Act now',cc:'#F0834E',sub:'0 open exits',v:'1 return',d:'#F0834E',p:'100%'}];
  return '<div class="fold">'+
  '<div class="lc"><div class="top">'+
-  '<section class="card hero in go" aria-label="In stock, open stock by grade" role="button" tabindex="0" data-ovx-go="ovx-inv"><div class="hd"><span class="ic">'+I.bus+'</span>In stock</div><div class="bn"><span class="num">21</span><div><small>buses</small><span class="pill">21 at depot</span></div></div>'+
+  '<section class="card hero in go" aria-label="In stock, show plays below" role="button" tabindex="0" aria-controls="ovxD" aria-pressed="false" data-ovx-dt="stock"><div class="hd"><span class="ic">'+I.bus+'</span>In stock</div><div class="bn"><span class="num">21</span><div><small>buses</small><span class="pill">21 at depot</span></div></div>'+
    '<div class="tiers"><div class="tier"><div>7<i style="--d:#F2C94C"></i></div><small>GOLD</small></div><div class="tier"><div>20<i style="--d:#F1F5F7"></i></div><small>SILVER</small></div></div></section>'+
-  '<svg class="wires" aria-hidden="true" viewBox="0 0 96 216" width="96" height="216" fill="none"><path d="M0,108 C48,108 48,32 96,32" stroke="#F2C94C" stroke-opacity=".7" stroke-dasharray="2 4"/><path d="M0,108 H96" stroke="#F2C94C" stroke-opacity=".7" stroke-dasharray="2 4"/><path d="M0,108 C48,108 48,184 96,184" stroke="#F2C94C" stroke-opacity=".7" stroke-dasharray="2 4"/><circle cx="2" cy="108" r="3" fill="#F2C94C"/></svg>'+
-  tiles.map(function(t,i){return '<button type="button" class="tile in" style="top:'+(i*76)+'px;animation-delay:'+(.2+i*.12)+'s" data-ovx-'+(t.go?'go="'+t.go:'soon="Damage and exits')+'" aria-label="'+t.t+', '+(t.go?'show details':'open damage and exits')+'"><span class="ic">'+t.ic+'</span><span class="tx"><b>'+t.t+'</b><span><span class="pill" style="background:color-mix(in srgb,'+t.cc+' 14%,transparent);color:'+t.cc+'">'+t.chip+'</span>'+t.sub+'</span></span><span class="badge" style="--d:'+t.d+'"><b><i></i>'+t.v+'</b><u style="--p:'+t.p+'"></u></span></button>'}).join('')+
+  '<svg class="wires" aria-hidden="true" viewBox="0 0 96 216" width="96" height="216" fill="none"><path data-wk="margin" d="M0,108 C48,108 48,32 96,32" stroke="#F2C94C" stroke-opacity=".7" stroke-dasharray="2 4"/><path data-wk="vel" d="M0,108 H96" stroke="#F2C94C" stroke-opacity=".7" stroke-dasharray="2 4"/><path data-wk="ret" d="M0,108 C48,108 48,184 96,184" stroke="#F2C94C" stroke-opacity=".7" stroke-dasharray="2 4"/><circle cx="2" cy="108" r="3" fill="#F2C94C"/></svg>'+
+  tiles.map(function(t,i){return '<button type="button" class="tile in" style="top:'+(i*76)+'px;animation-delay:'+(.2+i*.12)+'s" data-ovx-dt="'+t.k+'" aria-controls="ovxD" aria-pressed="false" aria-label="'+t.t+', show details below"><span class="ic">'+t.ic+'</span><span class="tx"><b>'+t.t+'</b><span><span class="pill" style="background:color-mix(in srgb,'+t.cc+' 14%,transparent);color:'+t.cc+'">'+t.chip+'</span>'+t.sub+'</span></span><span class="badge" style="--d:'+t.d+'"><b><i></i>'+t.v+'</b><u style="--p:'+t.p+'"></u></span></button>'}).join('')+
  '</div>'+
- '<section class="card cap in" style="animation-delay:.3s" aria-label="Capital tied up and pipeline value, 6 weeks"><div><div class="ttl">Capital tied up · 6 weeks</div><div class="stl">Money in stock vs. pipeline value</div></div>'+cap()+'</section></div>'+
+ '<section class="card cap in" id="ovxD" style="animation-delay:.3s" aria-label="Details">'+detail()+'</section></div>'+
  '<section class="card rp in" style="animation-delay:.15s" aria-label="Fleet"><div class="rph"><div class="row"><div><div class="ttl" id="ovxT">Fleet</div><div class="stl" id="ovxS"></div></div>'+
   '</div><div id="ovxBar"></div></div><div class="rpb" id="ovxB"></div></section>'+
  '</div>'}
+function money(){
+ return '<div class="h2" style="margin:0 0 14px"><span class="ttl">Revenue and money flow</span><span class="stl" style="margin:0">Trailing 6 months, excluding VAT</span></div>'+
+ '<section class="card in" id="ovx-mf" style="margin-bottom:24px"><div class="mf"><div><div class="bars" role="img" aria-label="Purchases and sales per month, July to December">'+[.25,.5,.75].map(function(f){return '<span class="g" style="bottom:'+(f*100)+'%"></span>'}).join('')+
+  [[0,0],[0,0],[0,0],[1,.42],[.84,.42],[.16,.05]].map(function(m,i){return '<div class="m"><i style="height:'+(m[0]*100)+'%;background:linear-gradient(180deg,#6FD8EC,rgba(111,216,236,.45));animation-delay:'+(i*.06).toFixed(2)+'s"></i><i style="height:'+(m[1]*100)+'%;background:linear-gradient(180deg,#5EE6A0,rgba(94,230,160,.45));animation-delay:'+(i*.06+.05).toFixed(2)+'s"></i></div>'}).join('')+
+  '</div><div class="mx"><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div></div>'+
+  '<div class="tot"><div><span class="lb"><i style="--d:#6FD8EC"></i>Purchases</span><span class="num">35,9 Mkr</span></div><div><span class="lb"><i style="--d:#5EE6A0"></i>Revenue (sales)</span><span class="num">16,4 Mkr</span></div><div class="net"><span class="eb">Net, 6 months</span><span class="num">−19,5 Mkr</span></div></div></div></section>'}
 function below(){
  return ''+
  '<div class="kp" style="margin-top:28px">'+[['In flight','bought, not yet sold',28,I.flight,'#6FD8EC'],['Bought, not received','on the way to the depot',7,I.box,'#F2C94C'],['Sold','closed deals',15,I.sold,'#5EE6A0']].map(function(k,i){return '<section class="card in" style="animation-delay:'+(i*.05)+'s"><span class="ic" style="color:'+k[4]+'">'+k[3]+'</span><span class="lb"><b>'+k[0]+'</b><small>'+k[1]+'</small></span><span class="num">'+k[2]+'</span></section>'}).join('')+'</div>'+
  '<div class="h2"><span class="ttl">The flow: buy, prepare, sell</span><span class="stl" style="margin:0">28 buses in flight</span></div>'+
  '<section class="card road in"><div class="rd">'+[['Buy',0,'G1','27/28',27/28,'#F0834E'],['Prepare',16,'G2','11/21',11/21,'#F0834E'],['Sell',12,'G4','10/12',10/12,'#5EE6A0']].map(function(s){return '<div class="ph"><div class="t"><span class="eb">'+s[0]+'</span><span class="dt" style="--d:'+s[5]+'"></span></div><span class="num">'+s[1]+'</span><span class="gate"><b>'+s[2]+'</b>'+s[3]+'<em><i style="width:'+(s[4]*100).toFixed(0)+'%;--d:'+s[5]+';background:'+s[5]+'"></i></em></span></div>'}).join('')+'</div>'+
   '<div class="bar" role="img" aria-label="Prepare 16 and sell 12 of 28 in flight"><i style="width:'+(16/28*100).toFixed(1)+'%;background:linear-gradient(90deg,#F0834E,#F2C94C)"></i><i style="width:'+(12/28*100).toFixed(1)+'%;background:linear-gradient(90deg,#5EE6A0,#8FE6C3);animation-delay:.15s"></i></div>'+
-  '<div class="lg"><span style="--d:#F0834E"><i></i>Buy 0</span><span style="--d:#F2C94C"><i></i>Prepare 16</span><span style="--d:#5EE6A0"><i></i>Sell 12</span></div></section>'+
- '<div class="h2"><span class="ttl">Margin per week</span><span class="stl" style="margin:0">Value-creation strategy per bus</span></div>'+
- '<section class="card in mpw" id="ovx-mpw" style="margin-bottom:16px" aria-label="Margin per week of tied-up capital"><div class="hd"><span class="eb">Margin per week of tied-up capital</span><span class="num">49 825 kr</span><span class="u">SEK / week, avg</span><p>The doctrine’s north-star: the play maximises margin per week of tied-up capital. Not top-line resale.</p></div><div class="pc"><div class="eb" style="margin-bottom:6px">Value created per week, by play</div><div class="rows"><div class="grid"><span style="left:0.0%"></span><b style="left:0.0%">0</b><span style="left:25.0%"></span><b style="left:25.0%">16</b><span style="left:50.0%"></span><b style="left:50.0%">32</b><span style="left:75.0%"></span><b style="left:75.0%">48</b><span style="left:100.0%"></span><b style="left:100.0%">64</b></div><div class="pr2"><span class="n"><b>Hold</b><small>11 buses</small></span><span class="t"><i style="width:'+(62.533/64*100).toFixed(1)+'%;background:linear-gradient(90deg,rgba(242,201,76,.35),rgba(242,201,76,.7));box-shadow:0 0 14px rgba(242,201,76,.18)"></i></span><span class="v">62 533 kr<small>per week</small></span></div><div class="pr2"><span class="n"><b>Upgrade one band</b><small>16 buses</small></span><span class="t"><i style="width:'+(35.529/64*100).toFixed(1)+'%;background:linear-gradient(90deg,#F0834E,#F2C94C);box-shadow:0 0 14px rgba(240,131,78,.25);animation-delay:.12s"></i></span><span class="v">35 529 kr<small>per week</small></span></div><div class="pr2"><span class="n"><b>Upgrade two bands</b><small>0 buses</small></span><span class="t"></span><span class="none">No bus on this play</span></div></div><div class="note" style="margin-top:0">Thousands of kronor per week. An upgrade has to beat Hold on this scale to be worth taking.</div></div></section>'+'<div class="h2"><span class="ttl">Inventory</span><span class="stl" style="margin:0">Grade, play and days in stock</span></div><div class="inv">'+
- '<section class="card in" id="ovx-inv"><div class="ttl" style="font-size:16px">Stock by grade</div><div class="stl">Org-wide, rolled up</div>'+[['Gold',7,'#F2C94C'],['Silver',20,'#DCE3E6']].map(function(g,i){return '<div class="gr"><span class="gp" style="--d:'+g[2]+'">'+g[0]+'</span><span class="tr"><i style="width:'+(g[1]/27*100).toFixed(1)+'%;background:'+g[2]+';animation-delay:'+(i*.1)+'s"></i></span><b>'+g[1]+'</b></div>'}).join('')+'<div class="eb" style="margin:16px 0 8px">By phase</div><div class="bp">'+[['Buy',0],['Prepare',16],['Sell',12]].map(function(x){return '<div><small>'+x[0]+'</small><b>'+x[1]+'</b></div>'}).join('')+'</div><div class="ft"><span>21 in stock at depot</span><span>27 buses org-wide</span></div></section>'+
- '<section class="card in" style="animation-delay:.05s"><div class="ttl" style="font-size:16px">Plays</div><div class="stl">Value-creation strategy per bus</div>'+[['Hold',11,'#DCE3E6',0],['Upgrade one band',16,'#F0834E',1],['Upgrade two bands',0,'#F0834E',1]].map(function(x,i){return '<div class="ply"><div class="ph2"><span class="gp" style="--d:'+x[2]+'">'+(x[3]?'↑ ':'')+x[0]+'</span><b>'+x[1]+'</b></div><span class="tr"><i style="width:'+(x[1]/27*100).toFixed(1)+'%;background:'+x[2]+';animation-delay:'+(i*.1)+'s"></i></span></div>'}).join('')+'<div class="ft"><span>16 upgrades in flight</span><span>27 buses on a play</span></div></section>'+
- '<section class="card in" id="ovx-vel" style="animation-delay:.1s"><div class="ttl" style="font-size:16px">Velocity</div><div class="stl">Days in stock, at-depot fleet</div>'+
-  '<div class="vb" role="img" aria-label="Fresh 5, aging 16, stalled 0" style="margin-top:16px"><i style="width:'+(5/21*100).toFixed(1)+'%;background:#5EE6A0"></i><i style="flex:1;background:#F2C94C;animation-delay:.12s"></i></div>'+
-  '<div class="vr"><span class="dt" style="--d:#5EE6A0"></span><span>Fresh, under 30 days</span><span class="mk">3,3 Mkr</span><span class="v">5</span></div>'+
-  '<div class="vr"><span class="dt" style="--d:#F2C94C"></span><span>Aging, 30-90 days</span><span class="mk">13,9 Mkr</span><span class="v">16</span></div>'+
-  '<div class="vr" style="border-bottom:0"><span class="dt" style="--d:#FF3B3B"></span><span>Stalled, over 90 days</span><span class="mk"></span><span class="v">0</span></div>'+
-  '<div class="ft"><span>21 at depot, stall threshold 90 days</span><span>Slow capital (30 days+) <b>13,9 Mkr</b></span></div></section>'+'</div>'+
- '<div class="h2"><span class="ttl">Money flow</span><span class="stl" style="margin:0">Trailing 6 months, purchases and sales both excluding VAT</span></div>'+
- '<section class="card in"><div class="mf"><div><div class="bars" role="img" aria-label="Purchases and sales per month, July to December">'+[.25,.5,.75].map(function(f){return '<span class="g" style="bottom:'+(f*100)+'%"></span>'}).join('')+
-  [[0,0],[0,0],[0,0],[1,.42],[.84,.42],[.16,.05]].map(function(m,i){return '<div class="m"><i style="height:'+(m[0]*100)+'%;background:linear-gradient(180deg,#6FD8EC,rgba(111,216,236,.45));animation-delay:'+(i*.06).toFixed(2)+'s"></i><i style="height:'+(m[1]*100)+'%;background:linear-gradient(180deg,#5EE6A0,rgba(94,230,160,.45));animation-delay:'+(i*.06+.05).toFixed(2)+'s"></i></div>'}).join('')+
-  '</div><div class="mx"><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div></div>'+
-  '<div class="tot"><div><span class="lb"><i style="--d:#6FD8EC"></i>Purchases</span><span class="num">35,9 Mkr</span></div><div><span class="lb"><i style="--d:#5EE6A0"></i>Sales</span><span class="num">16,4 Mkr</span></div><div class="net"><span class="eb">Net, 6 months</span><span class="num">−19,5 Mkr</span></div></div></div></section>'}
+  '<div class="lg"><span style="--d:#F0834E"><i></i>Buy 0</span><span style="--d:#F2C94C"><i></i>Prepare 16</span><span style="--d:#5EE6A0"><i></i>Sell 12</span></div></section>'}
 function needRows(){var r=NEED.filter(function(x){return S.flt==='all'||x.f.indexOf(S.flt)>-1});
  return r.map(function(x){return '<div class="nr'+(x.late?' late':'')+'"><div class="h"><span class="bi" style="--d:'+x.dot+'">'+I.bus+'<i></i></span><div style="flex:1;min-width:0"><div class="nm">'+(x.late?'<span class="od">Overdue · over 60 days</span>':'')+x.n+'</div><div class="mt"><span class="rg">'+x.reg+'</span>'+x.y+'<span class="av">'+x.av+'</span>'+x.own+'</div></div><span class="stt" style="--d:'+x.sc+'"><i></i>'+x.st+'</span></div>'+
  '<div class="b"><div class="pr"><div class="pt"><span><b>Step '+x.step+'<span style="color:#A9B3B8;font-weight:400">/25</span></b><span class="tag">'+x.where+'</span></span><span class="tag'+(x.late?' red':'')+'">'+I.clock+x.d+'</span></div><div class="trk"><em style="width:'+x.fill+'%"></em><s style="left:33%"></s><s style="left:46%"></s><s style="left:75%"></s><u style="left:'+x.fill+'%"></u></div><div class="tl"><span style="left:0">LEAD</span><span style="left:33%">BUY</span><span style="left:46%">PREPARE</span><span style="left:75%">SELL</span></div></div>'+
@@ -750,6 +814,7 @@ function panel(){var bar=document.getElementById('ovxBar'),b=document.getElement
   bar.innerHTML='<label class="srch">'+I.srch+'<input type="search" data-ovx-q placeholder="Search reg, model or owner" aria-label="Search reg, model or owner" value="'+S.q.replace(/"/g,'')+'"></label>';b.innerHTML=fleetRows()}}
 function bind(root){
  root.addEventListener('click',function(e){var t=e.target,x;
+  if(x=t.closest('[data-ovx-dt]')){var k=x.getAttribute('data-ovx-dt');setDt(S.dt===k&&!x.closest('#ovxD')?'cap':k);return}
   if(x=t.closest('[data-ovx-tab]')){S.tab=x.getAttribute('data-ovx-tab');root.querySelectorAll('[data-ovx-tab]').forEach(function(y){y.setAttribute('aria-selected',String(y===x))});panel();return}
   if(x=t.closest('[data-ovx-flt]')){S.flt=x.getAttribute('data-ovx-flt');panel();return}
   if(x=t.closest('[data-ovx-act]')){window.eqToast&&eqToast({type:'success',title:x.getAttribute('data-ovx-act')+' · '+x.getAttribute('data-reg'),msg:'Sample action in this prototype.'});return}
@@ -757,9 +822,9 @@ function bind(root){
   if(x=t.closest('[data-ovx-bus]')){soon(x.getAttribute('data-ovx-bus')+' detail');return}
   if(x=t.closest('[data-ovx-go]')){var g=document.getElementById(x.getAttribute('data-ovx-go'));if(g){g.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});g.classList.remove('hl');void g.offsetWidth;g.classList.add('hl')}return}
   if(x=t.closest('[data-ovx-soon]')){soon(x.getAttribute('data-ovx-soon')+' detail');return}});
- root.addEventListener('keydown',function(e){var r=e.target.closest&&e.target.closest('tr[data-ovx-bus],.hero[data-ovx-go]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();r.click()}});
+ root.addEventListener('keydown',function(e){var r=e.target.closest&&e.target.closest('tr[data-ovx-bus],.hero[data-ovx-dt]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();r.click()}});
  root.addEventListener('input',function(e){if(e.target.matches('[data-ovx-q]')){S.q=e.target.value;document.getElementById('ovxB').innerHTML=fleetRows()}});}
-window.__ovxFill=function(){var r=document.getElementById('ovx');if(!r||r.dataset.f)return;r.dataset.f='1';r.innerHTML=fold()+below();bind(r);panel()};
+window.__ovxFill=function(){var r=document.getElementById('ovx');if(!r||r.dataset.f)return;r.dataset.f='1';r.innerHTML=money()+fold()+below();bind(r);panel()};
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.ovx-multi'))soon('Multi dashboard')});
 })();
 </script>
