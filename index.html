@@ -706,6 +706,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 #ovx .tot .num{display:block;margin-top:6px;font-size:22px}
 #ovx .tot .net{margin-left:auto;padding-left:24px;border-left:1px solid #3A454B}
 #ovx .tot .net .num{font-size:24px;color:#F27459}
+#ovx .mfc{display:flex;flex-direction:column;min-height:0}
+#ovx .mfh{margin-bottom:20px}
+#ovx .mfc .mf{flex:1;min-height:0;display:flex;flex-direction:column;gap:24px;align-items:stretch}
+#ovx .mfc .mf>div:first-child{flex:1;min-height:0;display:flex;flex-direction:column}
+#ovx .mfc .bars{flex:1;height:auto;min-height:160px}
+#ovx .mfc .bars .m i{width:22px}
+#ovx .mfc .tot{padding:20px 0 0;border-left:0;border-top:1px solid #3A454B}
+#ovx #ovxF{margin-top:24px}
 #ovx .in{animation:ovxIn .6s cubic-bezier(.16,1,.3,1) both}
 #ovx .ch2{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) auto;gap:12px;margin-top:4px}
 #ovx .mc{display:flex;flex-direction:column;min-height:0;padding:14px 14px 10px;border-radius:12px;background:rgba(15,21,24,.35);border:1px solid #3A454B}
@@ -841,12 +849,12 @@ function fold(){
   tiles.map(function(t,i){return '<button type="button" class="tile in" style="top:'+(i*76)+'px;animation-delay:'+(.2+i*.12)+'s" data-ovx-dt="'+t.k+'" aria-controls="ovxD" aria-pressed="false" aria-label="'+t.t+', show details below"><span class="ic">'+t.ic+'</span><span class="tx"><b>'+t.t+'</b><span><span class="pill" style="background:color-mix(in srgb,'+t.cc+' 14%,transparent);color:'+t.cc+'">'+t.chip+'</span>'+t.sub+'</span></span><span class="badge" style="--d:'+t.d+'"><b><i></i>'+t.v+'</b><u style="--p:'+t.p+'"></u></span></button>'}).join('')+
  '</div>'+
  '<section class="card cap in" id="ovxD" style="animation-delay:.3s" aria-label="Details">'+detail()+'</section></div>'+
- '<section class="card rp in" style="animation-delay:.15s" aria-label="Fleet"><div class="rph"><div class="row"><div><div class="ttl" id="ovxT">Fleet</div><div class="stl" id="ovxS"></div></div>'+
-  '</div><div id="ovxBar"></div></div><div class="rpb" id="ovxB"></div></section>'+
+ money()+
  '</div>'}
+function fleet(){return '<section class="card rp in" id="ovxF" style="animation-delay:.15s" aria-label="Fleet"><div class="rph"><div class="row"><div><div class="ttl" id="ovxT">Fleet</div><div class="stl" id="ovxS"></div></div>'+
+  '</div><div id="ovxBar"></div></div><div class="rpb" id="ovxB"></div></section>'}
 function money(){
- return '<div class="h2" style="margin:0 0 14px"><span class="ttl">Revenue and money flow</span><span class="stl" style="margin:0">Trailing 6 months, excluding VAT</span></div>'+
- '<section class="card in" id="ovx-mf" style="margin-bottom:24px"><div class="mf"><div><div class="bars" role="img" aria-label="Purchases and sales per month, July to December">'+[.25,.5,.75].map(function(f){return '<span class="g" style="bottom:'+(f*100)+'%"></span>'}).join('')+
+ return '<section class="card in mfc" id="ovx-mf" style="animation-delay:.15s" aria-label="Revenue and money flow"><div class="mfh"><div class="ttl">Revenue and money flow</div><div class="stl">Trailing 6 months, excluding VAT</div></div><div class="mf"><div><div class="bars" role="img" aria-label="Purchases and sales per month, July to December">'+[.25,.5,.75].map(function(f){return '<span class="g" style="bottom:'+(f*100)+'%"></span>'}).join('')+
   [[0,0],[0,0],[0,0],[1,.42],[.84,.42],[.16,.05]].map(function(m,i){return '<div class="m"><i style="height:'+(m[0]*100)+'%;background:linear-gradient(180deg,#6FD8EC,rgba(111,216,236,.45));animation-delay:'+(i*.06).toFixed(2)+'s"></i><i style="height:'+(m[1]*100)+'%;background:linear-gradient(180deg,#5EE6A0,rgba(94,230,160,.45));animation-delay:'+(i*.06+.05).toFixed(2)+'s"></i></div>'}).join('')+
   '</div><div class="mx"><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div></div>'+
   '<div class="tot"><div><span class="lb"><i style="--d:#6FD8EC"></i>Purchases</span><span class="num">35,9 Mkr</span></div><div><span class="lb"><i style="--d:#5EE6A0"></i>Revenue (sales)</span><span class="num">16,4 Mkr</span></div><div class="net"><span class="eb">Net, 6 months</span><span class="num">−19,5 Mkr</span></div></div></div></section>'}
@@ -882,7 +890,7 @@ function bind(root){
   if(x=t.closest('[data-ovx-soon]')){soon(x.getAttribute('data-ovx-soon')+' detail');return}});
  root.addEventListener('keydown',function(e){var r=e.target.closest&&e.target.closest('tr[data-ovx-bus],.hero[data-ovx-dt]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();r.click()}});
  root.addEventListener('input',function(e){if(e.target.matches('[data-ovx-q]')){S.q=e.target.value;document.getElementById('ovxB').innerHTML=fleetRows()}});}
-window.__ovxFill=function(){var r=document.getElementById('ovx');if(!r||r.dataset.f)return;r.dataset.f='1';r.innerHTML=money()+fold()+below();bind(r);panel()};
+window.__ovxFill=function(){var r=document.getElementById('ovx');if(!r||r.dataset.f)return;r.dataset.f='1';r.innerHTML=fold()+fleet()+below();bind(r);panel()};
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.ovx-multi'))soon('Multi dashboard')});
 })();
 </script>
