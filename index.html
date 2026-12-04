@@ -706,6 +706,25 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 #ovx .tot .num{display:block;margin-top:6px;font-size:22px}
 #ovx .tot .net{margin-left:auto;padding-left:24px;border-left:1px solid #3A454B}
 #ovx .tot .net .num{font-size:24px;color:#F27459}
+#ovx .fl2{padding:0;overflow:hidden}
+#ovx .kq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid #3A454B}
+#ovx .kq .k{display:flex;align-items:center;gap:14px;padding:18px 24px}
+#ovx .kq .k+.k{border-left:1px solid #3A454B}
+#ovx .kq .ic{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:rgba(15,21,24,.45);border:1px solid #3A454B;flex:none}
+#ovx .kq small{display:block;font-size:13px;color:#A9B3B8}
+#ovx .kq .num{display:block;margin-top:4px;font-size:28px;line-height:1}
+#ovx .pp{display:grid;grid-template-columns:1fr 28px 1fr 28px 1fr;align-items:center;padding:20px 24px 24px}
+#ovx .pp .ar{display:grid;place-items:center;color:#6B777D}
+#ovx .sp{padding:16px 18px;border-radius:12px;background:linear-gradient(180deg,color-mix(in srgb,var(--d) 9%,transparent),rgba(15,21,24,.3));border:1px solid color-mix(in srgb,var(--d) 28%,#3A454B)}
+#ovx .sp .t{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#C3CBCF}
+#ovx .sp .t i{width:8px;height:8px;border-radius:50%;background:var(--d);box-shadow:0 0 6px var(--d)}
+#ovx .sp .num{display:block;margin-top:10px;font-size:40px;line-height:1}
+#ovx .sp .gt{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:12px;color:#C3CBCF;font-variant-numeric:tabular-nums}
+#ovx .sp .gt .g{padding:2px 7px;border-radius:6px;background:rgba(15,21,24,.6);border:1px solid #4A565C;font-weight:700;color:#F1F5F7}
+#ovx .sp .gt .r{flex:1;height:6px;border-radius:3px;background:rgba(15,21,24,.7);overflow:hidden}
+#ovx .sp .gt .r i{display:block;height:100%;border-radius:3px;background:var(--d)}
+#ovx .sp .gt b{font-weight:600;color:#F1F5F7}
+#ovx .fl2+#ovxF,#ovx #ovxF{margin-top:24px}
 #ovx .mfc{display:flex;flex-direction:column;min-height:0}
 #ovx .mfh{margin-bottom:20px}
 #ovx .mfc .mf{flex:1;min-height:0;display:flex;flex-direction:column;gap:24px;align-items:stretch}
@@ -859,12 +878,13 @@ function money(){
   '</div><div class="mx"><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div></div>'+
   '<div class="tot"><div><span class="lb"><i style="--d:#6FD8EC"></i>Purchases</span><span class="num">35,9 Mkr</span></div><div><span class="lb"><i style="--d:#5EE6A0"></i>Revenue (sales)</span><span class="num">16,4 Mkr</span></div><div class="net"><span class="eb">Net, 6 months</span><span class="num">−19,5 Mkr</span></div></div></div></section>'}
 function below(){
- return ''+
- '<div class="kp" style="margin-top:28px">'+[['In flight','',28,I.flight,'#6FD8EC'],['Bought, not received','',7,I.box,'#F2C94C'],['Sold','',15,I.sold,'#5EE6A0']].map(function(k,i){return '<section class="card in" style="animation-delay:'+(i*.05)+'s"><span class="ic" style="color:'+k[4]+'">'+k[3]+'</span><span class="lb"><b>'+k[0]+'</b><small>'+k[1]+'</small></span><span class="num">'+k[2]+'</span></section>'}).join('')+'</div>'+
- '<div class="h2"><span class="ttl">The flow: buy, prepare, sell</span></div>'+
- '<section class="card road in"><div class="rd">'+[['Buy',0,'G1','27/28',27/28,'#F0834E'],['Prepare',16,'G2','11/21',11/21,'#F0834E'],['Sell',12,'G4','10/12',10/12,'#5EE6A0']].map(function(s){return '<div class="ph"><div class="t"><span class="eb">'+s[0]+'</span><span class="dt" style="--d:'+s[5]+'"></span></div><span class="num">'+s[1]+'</span><span class="gate"><b>'+s[2]+'</b>'+s[3]+'<em><i style="width:'+(s[4]*100).toFixed(0)+'%;--d:'+s[5]+';background:'+s[5]+'"></i></em></span></div>'}).join('')+'</div>'+
-  '<div class="bar" role="img" aria-label="Prepare 16 and sell 12 of 28 in flight"><i style="width:'+(16/28*100).toFixed(1)+'%;background:linear-gradient(90deg,#F0834E,#F2C94C)"></i><i style="width:'+(12/28*100).toFixed(1)+'%;background:linear-gradient(90deg,#5EE6A0,#8FE6C3);animation-delay:.15s"></i></div>'+
-  '<div class="lg"><span style="--d:#F0834E"><i></i>Buy 0</span><span style="--d:#F2C94C"><i></i>Prepare 16</span><span style="--d:#5EE6A0"><i></i>Sell 12</span></div></section>'}
+ var st=[['Buy',0,'G1','27/28',27/28,'#F0834E'],['Prepare',16,'G2','11/21',11/21,'#F2C94C'],['Sell',12,'G4','10/12',10/12,'#5EE6A0']];
+ return '<div class="h2"><span class="ttl">The flow: buy, prepare, sell</span></div>'+
+ '<section class="card fl2 in">'+
+  '<div class="kq">'+[['In flight',28,I.flight,'#6FD8EC'],['Bought, not received',7,I.box,'#F2C94C'],['Sold',15,I.sold,'#5EE6A0']].map(function(k){return '<div class="k"><span class="ic" style="color:'+k[3]+'">'+k[2]+'</span><span><small>'+k[0]+'</small><b class="num">'+k[1]+'</b></span></div>'}).join('')+'</div>'+
+  '<div class="pp">'+st.map(function(x,i){return (i?'<span class="ar" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l5 5-5 5"/></svg></span>':'')+
+   '<div class="sp" style="--d:'+x[5]+'"><div class="t"><i></i>'+x[0]+'</div><span class="num">'+x[1]+'</span><div class="gt"><span class="g">'+x[2]+'</span><span class="r"><i style="width:'+(x[4]*100).toFixed(0)+'%"></i></span><b>'+x[3]+'</b></div></div>'}).join('')+'</div>'+
+ '</section>'}
 function needRows(){var r=NEED.filter(function(x){return S.flt==='all'||x.f.indexOf(S.flt)>-1});
  return r.map(function(x){return '<div class="nr'+(x.late?' late':'')+'"><div class="h"><span class="bi" style="--d:'+x.dot+'">'+I.bus+'<i></i></span><div style="flex:1;min-width:0"><div class="nm">'+(x.late?'<span class="od">Overdue · over 60 days</span>':'')+x.n+'</div><div class="mt"><span class="rg">'+x.reg+'</span>'+x.y+'<span class="av">'+x.av+'</span>'+x.own+'</div></div><span class="stt" style="--d:'+x.sc+'"><i></i>'+x.st+'</span></div>'+
  '<div class="b"><div class="pr"><div class="pt"><span><b>Step '+x.step+'<span style="color:#A9B3B8;font-weight:400">/25</span></b><span class="tag">'+x.where+'</span></span><span class="tag'+(x.late?' red':'')+'">'+I.clock+x.d+'</span></div><div class="trk"><em style="width:'+x.fill+'%"></em><s style="left:33%"></s><s style="left:46%"></s><s style="left:75%"></s><u style="left:'+x.fill+'%"></u></div><div class="tl"><span style="left:0">LEAD</span><span style="left:33%">BUY</span><span style="left:46%">PREPARE</span><span style="left:75%">SELL</span></div></div>'+
@@ -890,7 +910,7 @@ function bind(root){
   if(x=t.closest('[data-ovx-soon]')){soon(x.getAttribute('data-ovx-soon')+' detail');return}});
  root.addEventListener('keydown',function(e){var r=e.target.closest&&e.target.closest('tr[data-ovx-bus],.hero[data-ovx-dt]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();r.click()}});
  root.addEventListener('input',function(e){if(e.target.matches('[data-ovx-q]')){S.q=e.target.value;document.getElementById('ovxB').innerHTML=fleetRows()}});}
-window.__ovxFill=function(){var r=document.getElementById('ovx');if(!r||r.dataset.f)return;r.dataset.f='1';r.innerHTML=fold()+fleet()+below();bind(r);panel()};
+window.__ovxFill=function(){var r=document.getElementById('ovx');if(!r||r.dataset.f)return;r.dataset.f='1';r.innerHTML=fold()+below()+fleet();bind(r);panel()};
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.ovx-multi'))soon('Multi dashboard')});
 })();
 </script>
