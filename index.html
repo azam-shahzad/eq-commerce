@@ -820,7 +820,7 @@ var FLEET=[
  ['AKB856','Gold',21,'Sell · G4','For sale · step 21 · Advertise',34,'#5EE6A0'],
  ['EGL275','Silver',14,'Prepare · G2','In prep · step 14 · G2 verdict due',34,'#6FD8EC']
 ];
-var S={tab:'fleet',flt:'all',q:'',dt:'cap'};
+var S={tab:'fleet',flt:'all',q:'',dt:'margin'};
 function mini(o){
  var W=300,H=120,mn=o.lo,mx=o.hi,y=function(v){return H-(v-mn)/(mx-mn)*H},d=o.pts.map(function(p,i){return (i?'L':'M')+(p[0]*W).toFixed(1)+','+y(p[1]).toFixed(1)}).join(' '),l=o.pts[o.pts.length-1],id='m'+o.k;
  return '<div class="mc"><div class="mh"><span class="lb"><i style="--d:'+o.c+'"></i>'+o.t+'</span><span class="mv"><span class="num">'+o.v+'</span><small>Mkr</small><span class="tg" style="--d:'+o.c+'">'+o.tag+'</span></span><span class="n">'+o.desc+'</span></div>'+
@@ -910,7 +910,7 @@ function bind(root){
   if(x=t.closest('[data-ovx-soon]')){soon(x.getAttribute('data-ovx-soon')+' detail');return}});
  root.addEventListener('keydown',function(e){var r=e.target.closest&&e.target.closest('tr[data-ovx-bus],.hero[data-ovx-dt]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();r.click()}});
  root.addEventListener('input',function(e){if(e.target.matches('[data-ovx-q]')){S.q=e.target.value;document.getElementById('ovxB').innerHTML=fleetRows()}});}
-window.__ovxFill=function(){var r=document.getElementById('ovx');if(!r||r.dataset.f)return;r.dataset.f='1';r.innerHTML=fold()+below()+fleet();bind(r);panel()};
+window.__ovxFill=function(){var r=document.getElementById('ovx');if(!r||r.dataset.f)return;r.dataset.f='1';r.innerHTML=fold()+below()+fleet();bind(r);panel();setDt(S.dt)};
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.ovx-multi'))soon('Multi dashboard')});
 })();
 </script>
