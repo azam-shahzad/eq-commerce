@@ -546,7 +546,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 #ovx .hl{animation:ovxHl 1.6s ease-out}
 @keyframes ovxHl{0%,30%{box-shadow:0 0 0 2px rgba(111,216,236,.7),0 0 28px rgba(111,216,236,.25)}100%{box-shadow:0 0 0 2px rgba(111,216,236,0)}}
 #ovx .dtabs{display:flex;gap:4px;padding:4px;border-radius:12px;background:rgba(15,21,24,.45);border:1px solid #3A454B;flex:none}
-#ovx .dtabs button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;height:32px;border-radius:9px;font-size:13px;font-weight:500;color:#A9B3B8;transition:background .2s,color .2s}
+#ovx .dtabs button{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 8px;border-radius:9px;font-size:12.5px;white-space:nowrap;font-weight:500;color:#A9B3B8;transition:background .2s,color .2s}
 #ovx .dtabs button:hover{color:#F1F5F7}
 #ovx .dtabs button i{width:7px;height:7px;border-radius:50%;background:var(--d);opacity:.55}
 #ovx .dtabs button[aria-selected=true]{background:rgba(220,235,242,.09);color:#F1F5F7;box-shadow:inset 0 0 0 1px rgba(220,235,242,.12)}
@@ -557,6 +557,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 #ovx .dh .big .num{display:block;font-size:30px;line-height:1}
 #ovx .dh .big small{display:block;margin-top:6px;font-size:12px;color:#A9B3B8}
 #ovx .dbody .ft{margin-top:auto}
+#ovx .ft .sc{display:flex;align-items:center;gap:10px}
+#ovx .ft .sc .badge{background:rgba(15,21,24,.5);border:1px solid #3A454B}
 #ovx .mrows{position:relative;margin:4px 0 26px}
 #ovx .mgrid{position:absolute;left:150px;right:120px;top:0;bottom:0;pointer-events:none}
 #ovx .mgrid span{position:absolute;top:0;bottom:0;width:1px;background:rgba(220,235,242,.07)}
@@ -746,23 +748,23 @@ function cap(){
  '<span class="vg"><span class="eb">Value gap</span><span class="num">6,2</span><small>Mkr</small><em>Pipeline is 27% above stock</em></span>'+
  mini({k:'p',t:'Pipeline value',v:'29,2',tag:'expected',c:'#5EE6A0',desc:'expected resale in flight',lo:6.9,hi:32.2,ticks:['32,2 Mkr','23,7 Mkr','15,3 Mkr','6,9 Mkr'],pts:[[0,9.7],[.2,24.4],[.6,24.4],[.8,26.9],[1,29.2]]})+'</div>'}
 
-var DT=[['cap','Capital','#6FD8EC'],['margin','Margin','#8FE6C3'],['stock','Plays','#DCE3E6'],['vel','Velocity','#F2C94C'],['ret','Returns','#F0834E']];
+var DT=[['cap','Capital','#6FD8EC'],['stock','In stock','#DCE3E6'],['margin','Margin per week','#8FE6C3'],['vel','Slow capital','#F2C94C'],['ret','Returns & exits','#F0834E']];
 function hd(t,st,r){return '<div class="dh"><div><div class="ttl">'+t+'</div><div class="stl">'+st+'</div></div>'+(r||'')+'</div>'}
 function dBody(k){
- if(k==='margin')return hd('Margin by play','Value created per week of tied-up capital. The play with the highest number wins.')+
+ if(k==='margin')return hd('Margin per week, by play','Value created per week of tied-up capital. The play with the highest number wins.')+
   '<div class="mrows"><div class="mgrid">'+[0,16,32,48,64].map(function(v,i){return '<span style="left:'+(i*25)+'%"></span><b style="left:'+(i*25)+'%">'+v+'</b>'}).join('')+'</div>'+
   [['Hold','11 buses',62.533,'62 533 kr','linear-gradient(90deg,rgba(242,201,76,.35),rgba(242,201,76,.75))'],['Upgrade one band','16 buses',35.529,'35 529 kr','linear-gradient(90deg,#F0834E,#F2C94C)'],['Upgrade two bands','0 buses',0,'','']].map(function(r,i){return '<div class="mrow"><span class="n"><b>'+r[0]+'</b><small>'+r[1]+'</small></span><span class="t">'+(r[2]?'<i style="width:'+(r[2]/64*100).toFixed(1)+'%;background:'+r[4]+';animation-delay:'+(i*.1)+'s"></i>':'')+'</span>'+(r[2]?'<span class="v">'+r[3]+'<small>per week</small></span>':'<span class="none">No bus on this play</span>')+'</div>'}).join('')+'</div>'+
   '<div class="note">Thousands of kronor per week. North-star: an upgrade has to beat Hold to be worth taking.</div>';
- if(k==='stock')return hd('Plays','What we do with each bus to create value')+
+ if(k==='stock')return hd('In stock, by play','What we do with each bus to create value')+
   '<div class="pls">'+[['Hold','Sell as it is',11,'#DCE3E6',0],['Upgrade one band','Prepare to the next grade',16,'#F0834E',1],['Upgrade two bands','Prepare two grades up',0,'#F0834E',1]].map(function(x,i){return '<div class="pl2"><span class="gp" style="--d:'+x[3]+'">'+(x[4]?'↑ ':'')+x[0]+'</span><span class="ds">'+x[1]+'</span><span class="tr"><i style="width:'+(x[2]/27*100).toFixed(1)+'%;background:'+x[3]+';animation-delay:'+(i*.1)+'s"></i></span><b>'+x[2]+'<small>buses</small></b></div>'}).join('')+'</div>'+
   '<div class="ft"><span>16 upgrades in flight</span><span>27 buses on a play, org-wide</span></div>';
- if(k==='vel')return hd('Velocity','How long the 21 buses at the depot have been in stock')+
+ if(k==='vel')return hd('Slow capital','Days in stock for the 21 buses at the depot')+
   '<div class="vb" role="img" aria-label="Fresh 5, aging 16, stalled 0"><i style="width:'+(5/21*100).toFixed(1)+'%;background:#5EE6A0"></i><i style="flex:1;background:#F2C94C;animation-delay:.12s"></i></div>'+
   '<div><div class="vr"><span class="dt" style="--d:#5EE6A0"></span><span>Fresh, under 30 days</span><span class="mk">3,3 Mkr</span><span class="v">5</span></div>'+
   '<div class="vr"><span class="dt" style="--d:#F2C94C"></span><span>Aging, 30-90 days</span><span class="mk">13,9 Mkr</span><span class="v">16</span></div>'+
   '<div class="vr" style="border-bottom:0"><span class="dt" style="--d:#FF3B3B"></span><span>Stalled, over 90 days</span><span class="mk">0 kr</span><span class="v">0</span></div></div>'+
-  '<div class="ft"><span>21 at depot</span><span>Stall threshold 90 days</span></div>';
- if(k==='ret')return hd('Returns and exits','Buses coming back or leaving the fleet')+
+  '<div class="ft" style="align-items:center"><span>21 at depot, stall threshold 90 days</span><span class="sc">Slow capital (30 days+)<span class="badge" style="--d:#F2C94C"><b><i></i>13,9 Mkr</b><u style="--p:60%"></u></span></span></div>';
+ if(k==='ret')return hd('Returns & exits','Buses coming back or leaving the fleet')+
   '<div class="rt"><div class="rb" style="--d:#F0834E"><span class="eb">Open returns</span><span class="num">1</span><small>Needs action now</small></div><div class="rb" style="--d:#5EE6A0"><span class="eb">Open exits</span><span class="num">0</span><small>Nothing pending</small></div></div>'+
   '<button type="button" class="rgo" data-ovx-soon="Damage and exits">Open damage and exits'+I.arr+'</button>';
  return hd('Capital tied up · 6 weeks','Money in stock vs. pipeline value')+cap()}
