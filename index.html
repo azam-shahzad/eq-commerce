@@ -806,7 +806,7 @@ function cap(){
  
  mini({k:'p',t:'Pipeline value',v:'29,2',tag:'expected',c:'#5EE6A0',desc:'expected resale in flight',lo:6.9,hi:32.2,ticks:['32,2 Mkr','23,7 Mkr','15,3 Mkr','6,9 Mkr'],pts:[[0,9.7],[.2,24.4],[.6,24.4],[.8,26.9],[1,29.2]]})+'</div>'}
 
-var DT=[['cap','Capital','#6FD8EC'],['stock','In stock','#DCE3E6'],['margin','Margin per week','#8FE6C3'],['vel','Slow capital','#F2C94C'],['ret','Returns & exits','#F0834E']];
+var DT=[['cap','Capital','#6FD8EC'],['stock','In stock','#DCE3E6'],['margin','Margin per week','#8FE6C3'],['vel','Velocity','#F2C94C'],['ret','Returns & exits','#F0834E']];
 function hd(t,st,r){return '<div class="dh"><div><div class="ttl">'+t+'</div><div class="stl">'+st+'</div></div>'+(r||'')+'</div>'}
 function dBody(k){
  if(k==='margin')return '<div class="mh2"><span class="eb">Margin per week of tied-up capital</span><div class="mv2"><span class="num">49 513 kr</span><small>SEK / week, avg</small></div><p>The doctrine’s north-star: the play maximises margin per week of tied-up capital. Not top-line resale.</p></div>'+
@@ -817,7 +817,7 @@ function dBody(k){
   '<div class="sg2"><div class="sgc"><div class="sgh"><b>Stock by grade</b><small>Org-wide, rolled up</small></div>'+[['Gold',7,'#F2C94C'],['Silver',20,'#DCE3E6']].map(function(g,i){return '<div class="gr2"><span class="gp" style="--d:'+g[2]+'">'+g[0]+'</span><span class="tr"><i style="width:'+(g[1]/27*100).toFixed(1)+'%;background:'+g[2]+';animation-delay:'+(i*.1)+'s"></i></span><b>'+g[1]+'</b></div>'}).join('')+'</div>'+
   '<div class="sgc"><div class="sgh"><b>Plays</b><small>Value-creation strategy per bus</small></div>'+[['Hold',11,'#DCE3E6',0],['Upgrade one band',16,'#F0834E',1],['Upgrade two bands',0,'#F0834E',1]].map(function(x,i){return '<div class="gr2"><span class="gp" style="--d:'+x[2]+'">'+(x[3]?'↑ ':'')+x[0]+'</span><span class="tr"><i style="width:'+(x[1]/27*100).toFixed(1)+'%;background:'+x[2]+';animation-delay:'+(i*.1)+'s"></i></span><b>'+x[1]+'</b></div>'}).join('')+'</div></div>'+
   '<div class="slw" style="--c:#F0834E"><div class="tx"><span class="v">16 upgrades in flight</span></div></div>';
- if(k==='vel')return hd('Slow capital','Days in stock, at-depot fleet')+
+ if(k==='vel')return hd('Velocity','Days in stock, at-depot fleet')+
   '<div class="vcol" role="img" aria-label="Fresh, under 30 days: 5, 3,3 Mkr. Aging, 30-90 days: 16, 13,9 Mkr. Stalled, over 90 days: 0">'+[['Fresh','under 30 days',5,'3,3 Mkr','#5EE6A0'],['Aging','30-90 days',16,'13,9 Mkr','#F2C94C'],['Stalled','over 90 days',0,'','#FF5A4F']].map(function(c,i){return '<div class="vc" style="--d:'+c[4]+'"><div class="pl"><span class="n">'+c[2]+'</span><span class="col'+(c[2]?'':' z')+'" style="height:'+(c[2]?Math.max(c[2]/16*100,8):0)+'%;animation-delay:'+(i*.1)+'s"></span></div><div class="lb"><b><i></i>'+c[0]+'</b><small>'+c[1]+'</small>'+(c[3]?'<em>'+c[3]+'</em>':'')+'</div></div>'}).join('')+'</div>'+
   '<div class="slw" style="--c:#F2C94C"><div class="tx"><span class="eb">Slow capital (30 days+)</span><small>21 at depot, stall threshold 90 days</small></div><span class="v">13,9 Mkr</span></div>';
  if(k==='ret')return hd('Returns & exits','1 open return, 0 open exits')+
@@ -831,7 +831,7 @@ function setDt(k){S.dt=k;var d=document.getElementById('ovxD');if(!d)return;d.in
 function fold(){
  var tiles=[
   {t:'Margin per week',k:'margin',ic:I.target,chip:'North-star',cc:'#8FE6C3',sub:'SEK, avg',v:'49 513 kr',d:'#8FE6C3',p:'78%'},
-  {t:'Slow capital',k:'vel',ic:I.clock,chip:'Aging',cc:'#F2C94C',sub:'16 buses aging',v:'13,9 Mkr',d:'#F2C94C',p:'60%'},
+  {t:'Velocity',k:'vel',ic:I.clock,chip:'Aging',cc:'#F2C94C',sub:'16 buses aging',v:'13,9 Mkr',d:'#F2C94C',p:'60%'},
   {t:'Returns & exits',k:'ret',ic:I.exit,chip:'Act now',cc:'#F0834E',sub:'0 open exits',v:'1 return',d:'#F0834E',p:'100%'}];
  return '<div class="fold">'+
  '<div class="lc"><div class="top">'+
