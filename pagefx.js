@@ -51,11 +51,17 @@
     });
   }
   function hasBD(n){ for (var i = 0; i < BD.length; i++) if (n === BD[i] || n.contains(BD[i])) return true; return false; }
-  function blurIn(n, delay, dur, px, depth){
+  function swapIn(n, delay, depth){
     if (n.nodeType !== 1 || /^(SCRIPT|STYLE|svg)$/i.test(n.tagName) || n.matches('.eqg,.ptl')) return;
-    if (hasBD(n)) { if ((depth || 0) < 4) [].forEach.call(n.children, function(c){ blurIn(c, delay, dur, px, (depth || 0) + 1); }); return; }
-    n.animate([{ filter: 'blur(' + px + 'px)', opacity: .2 }, { filter: 'blur(0)', opacity: 1 }],
-      { duration: dur, delay: delay, easing: EASE, fill: 'backwards' });
+    if (hasBD(n)) { if (depth < 4) [].forEach.call(n.children, function(c){ swapIn(c, delay, depth + 1); }); return; }
+    n.animate([{ opacity: 0, scale: '1.08', filter: 'blur(6px)' }, { opacity: 1, scale: '1', filter: 'blur(0)' }],
+      { duration: 624, delay: delay, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
+  }
+  function blurIn(n, delay, dur, px, depth, op){
+    if (n.nodeType !== 1 || /^(SCRIPT|STYLE|svg)$/i.test(n.tagName) || n.matches('.eqg,.ptl')) return;
+    if (hasBD(n)) { if ((depth || 0) < 4) [].forEach.call(n.children, function(c){ blurIn(c, delay, dur, px, (depth || 0) + 1, op); }); return; }
+    n.animate([{ filter: 'blur(' + px + 'px)', opacity: op == null ? .2 : op }, { filter: 'blur(0)', opacity: 1 }],
+      { duration: dur, delay: delay, easing: op == null ? EASE : 'cubic-bezier(.25,.6,.3,1)', fill: 'backwards' });
   }
   function show(e, delay){
     e.animate([
@@ -127,7 +133,10 @@
     var tops = pend.filter(function(n){ return n.isConnected && !pend.some(function(p){ return p !== n && p.contains(n); }); });
     pend = [];
     tops.sort(function(a, b){ return a.getBoundingClientRect().top - b.getBoundingClientRect().top; });
-    tops.forEach(function(n, i){ blurIn(n, Math.min(i, 10) * 35, 460, 9, 0); });
+    /* reference (glassy-dashboard g-item-in): each new row comes in from
+       opacity 0, scale 1.08, blur 6px over 624ms, cubic-bezier(.16,1,.3,1),
+       45ms after the row before it */
+    tops.forEach(function(n, j){ swapIn(n, Math.min(j, 14) * 45, 0); });
   }
   function watch(){ new MutationObserver(function(ms){
     if (performance.now() - act > 800) return;
