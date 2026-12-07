@@ -947,6 +947,21 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .ld-ib{width:30px;height:30px;border:1px solid transparent}.ld-ib:hover{border-color:var(--line2)}
 .ld-two{gap:18px;margin-top:28px}.ld-col{gap:18px}
 .ld-kv.four dd small{display:block;margin-top:3px}
+.atdim{position:fixed;inset:0;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s linear .3s;z-index:50}
+.atopen .atdim{opacity:1;visibility:visible;transition:opacity .3s,visibility 0s}
+.atd{z-index:51}.atopen .atd{transform:none}.atd.wide{width:min(900px,calc(100vw - 32px))}
+.atd .dh>div:first-child{flex:1}.atd .ibs{display:flex;gap:8px}
+.atz{display:flex;flex-direction:column;align-items:center;gap:10px;padding:26px 20px;border-radius:12px;border:1px dashed var(--line);background:rgba(20,27,31,.45);color:var(--mut);cursor:pointer;transition:border-color .2s,background .2s}
+.atz:hover,.atz.on,.atz:focus-visible{border-color:var(--mint);background:rgba(143,230,195,.06);outline:0}
+.atc{height:38px;display:inline-flex;align-items:center;padding:0 16px;font:700 14px var(--body);color:var(--hi)}
+.atz small{font-size:12px;color:var(--faint)}
+.atl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.atl li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;border:1px solid var(--line2);background:rgba(36,45,50,.85);font-size:13px;color:var(--hi)}
+.atl li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.atl li small{color:var(--faint)}
+.atf{display:flex;justify-content:flex-end;align-items:center;gap:16px;padding:16px 24px;border-top:1px solid var(--line2)}
+.atx{font:700 14px var(--body);color:var(--hi);padding:8px 6px}
+.atu{height:40px;display:inline-flex;align-items:center;gap:8px;padding:0 16px;border-radius:9px;border:0;background:var(--mint);color:#0F1518;font:700 14px var(--body);cursor:pointer}
+.atu:disabled{opacity:.55;cursor:not-allowed}
 </style>
 
   <div id="listView">
@@ -977,6 +992,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div id="detailView" hidden></div>
 </div>
 
+<div class="atdim" id="atdim"></div>
+<div class="drw atd" id="atd" role="dialog" aria-modal="true" aria-labelledby="atT" inert>
+  <div class="dh"><div><h3 id="atT">Attach to Contacts</h3><p>Recorded against step 5, with your name and the time.</p></div>
+    <div class="ibs"><button class="ib" type="button" id="atWide" aria-label="Expand panel" title="Expand panel"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5L9 7M6.5 13.5h-4v-4M2.5 13.5L7 9"/></svg></button><button class="ib" type="button" data-atclose aria-label="Close" title="Close (Esc)">✕</button></div></div>
+  <div class="db"><label class="atz" id="atz"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.5 1.6A3.8 3.8 0 0 1 17.5 18M12 12v8M9 15l3-3 3 3"/></svg><span class="gh atc">Choose files</span><small>or drag them here</small><input type="file" id="atIn" multiple hidden></label><ul class="atl" id="atl"></ul></div>
+  <div class="atf"><button type="button" class="atx" data-atclose>Cancel</button><button type="button" class="mint atu" id="atUp" disabled><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.5 1.6A3.8 3.8 0 0 1 17.5 18M12 12v8M9 15l3-3 3 3"/></svg><span id="atN">Upload 0 files</span></button></div>
+</div>
 <div class="dim" id="dim"></div>
 <div class="drw" id="drw" role="dialog" aria-modal="true" aria-labelledby="dTitle">
   <div class="dh"><span class="gtag new">New</span><div><h3 id="dTitle">Log a lead</h3><p>A bus you found, or a brief a customer gave you</p></div>
@@ -1221,7 +1243,7 @@ let LDV='list';
 function ldRoad(){const G={4:'G1',14:'G2',15:'G3',19:'G4'};let h='';for(let i=1;i<=25;i++){const c=i<5?'done':i===5?'now':'';h+=`<span class="ld-seg ${c}">${G[i]?`<em>${G[i]}</em>`:''}</span>`}
  const L=[['Sales 1–6',1,6,1],['Finance 7–11',7,11],['Logistics',12,13],['Workshop 14–16',14,16],['Sales 19–23',19,23],['Finance',24,25]];
  return `<div class="ld-road">${h}</div><div class="ld-labs">${L.map(([t,a,b,on])=>`<span style="grid-column:${a}/${b+1}"${on?' class="on"':''}>${t}</span>`).join('')}</div>`}
-function ldCard(id,title,steps,extra,body,opt){opt=opt||{};return `<section class="glass ld-c" id="${id}"><div class="ld-ch"><h3>${title}</h3>${steps?`<span class="ld-st">${steps}</span>`:''}${extra||''}<span class="ld-ic">${opt.tags||''}${opt.np?'<span class="ld-np">No proof</span>':''}${opt.clip?`<button type="button" class="ld-ib" data-soon="Attach a file" aria-label="Attach a file" title="Attach a file">${LI.clip}</button>`:''}${opt.pen?`<button type="button" class="ld-ib" data-soon="Edit ${title}" aria-label="Edit ${title}" title="Edit">${LI.pen}</button>`:''}${opt.nochev?'':`<button type="button" class="ld-ib ld-tg" aria-expanded="true" aria-label="Collapse ${title}" title="Collapse">${LI.chev}</button>`}</span></div><div class="ld-cb">${body}</div></section>`}
+function ldCard(id,title,steps,extra,body,opt){opt=opt||{};return `<section class="glass ld-c" id="${id}"><div class="ld-ch"><h3>${title}</h3>${steps?`<span class="ld-st">${steps}</span>`:''}${extra||''}<span class="ld-ic">${opt.tags||''}${opt.np?'<span class="ld-np">No proof</span>':''}${opt.clip?`<button type="button" class="ld-ib" data-attach="${title}" aria-label="Attach a file to ${title}" title="Attach a file">${LI.clip}</button>`:''}${opt.pen?`<button type="button" class="ld-ib" data-soon="Edit ${title}" aria-label="Edit ${title}" title="Edit">${LI.pen}</button>`:''}${opt.nochev?'':`<button type="button" class="ld-ib ld-tg" aria-expanded="true" aria-label="Collapse ${title}" title="Collapse">${LI.chev}</button>`}</span></div><div class="ld-cb">${body}</div></section>`}
 const ldKV=(a,cls)=>`<dl class="ld-kv ${cls||''}">${a.map(([k,v,s])=>`<div><dt>${k}</dt><dd>${v}${s?` <small>${s}</small>`:''}</dd></div>`).join('')}</dl>`;
 function renderRich(x,d){
  const secs=d.secs.map(([t,st,g,v,s,sc,go])=>`<div class="ld-sr"><div class="ld-sn"><b>${t}</b><small>${st}${g?` <span class="ld-g">${g}</span>`:''}</small></div><div class="ld-sv">${v?`<b>${v}</b>`:''}${s?`<small class="${sc}">${s}</small>`:''}</div><button type="button" class="gh ld-op" ${go?`data-ldgo="${go}"`:`data-soon="${t}"`}>Open</button></div>`).join('');
@@ -1351,6 +1373,25 @@ document.addEventListener('click',e=>{const m=e.target.closest('[data-mode]'),t=
  if(m){const sell=m.dataset.mode==='sell';document.body.classList.toggle('vsell',sell);$('#sellV').hidden=!sell;document.querySelectorAll('[data-mode]').forEach(b=>{const on=b===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
  if(t){document.querySelectorAll('[data-srt]').forEach(b=>{const on=b===t;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}});
 function toast(t,k){eqtAdapt(t,k)}
+/* attach drawer */
+(function(){const A=$('#atd'),I=$('#atIn');let F=[],last=null;
+ const upd=()=>{$('#atl').innerHTML=F.map((f,i)=>`<li><span>${esc(f.name)}</span><small>${Math.max(1,Math.round(f.size/1024))} KB</small><button type="button" class="ld-ib" data-atrm="${i}" aria-label="Remove ${esc(f.name)}" title="Remove">✕</button></li>`).join('');$('#atN').textContent=`Upload ${F.length} file${F.length===1?'':'s'}`;$('#atUp').disabled=!F.length};
+ const open=t=>{last=document.activeElement;F=[];upd();$('#atT').textContent='Attach to '+t;document.body.classList.add('atopen');A.removeAttribute('inert');setTimeout(()=>$('#atz').focus(),300)};
+ const close=()=>{if(!document.body.classList.contains('atopen'))return;document.body.classList.remove('atopen');A.setAttribute('inert','');A.classList.remove('wide');last&&last.focus&&last.focus()};
+ document.addEventListener('click',e=>{const t=e.target.closest('[data-attach],[data-atclose],[data-atrm],#atWide,#atUp,#atdim');if(!t)return;
+  if(t.dataset.attach){e.preventDefault();open(t.dataset.attach);return}
+  if(t.id==='atdim'||t.hasAttribute('data-atclose')){close();return}
+  if(t.dataset.atrm!==undefined){F.splice(+t.dataset.atrm,1);upd();return}
+  if(t.id==='atWide'){A.classList.toggle('wide');return}
+  if(t.id==='atUp'&&F.length){const n=F.length,w=$('#atT').textContent.replace('Attach to ','');close();toast(`${n} file${n===1?'':'s'} attached to ${w} · step 5 · ${now()}`);}});
+ I.addEventListener('change',()=>{F=F.concat([...I.files]);I.value='';upd()});
+ const z=$('#atz');z.tabIndex=0;z.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();I.click()}});
+ ['dragenter','dragover'].forEach(k=>z.addEventListener(k,e=>{e.preventDefault();z.classList.add('on')}));
+ ['dragleave','drop'].forEach(k=>z.addEventListener(k,e=>{e.preventDefault();z.classList.remove('on')}));
+ z.addEventListener('drop',e=>{F=F.concat([...e.dataTransfer.files]);upd()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('atopen')){e.preventDefault();e.stopImmediatePropagation();close()}},true);
+})();
+
 syncKind();applyHash();
 })();
 </script>
