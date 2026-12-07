@@ -836,7 +836,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <label class="mw-sel"><span class="sr">Type</span><select aria-label="Type" id="ftype"><option value="">Everything</option><option value="overdue">Overdue</option><option value="today">Due today</option><option value="sched">Scheduled</option></select></label>
       <label class="mw-sel"><span class="sr">Phase</span><select aria-label="Phase" id="fphase"><option value="">All phases</option><option value="lead">Lead</option><option value="buy">Buy</option><option value="prepare">Prepare</option><option value="sell">Sell</option></select></label>
       <label class="mw-sel"><span class="sr">Sort</span><select aria-label="Sort" id="fsort"><option value="blocked">Blocked first</option><option value="due">Due first</option><option value="wait">Waiting longest</option><option value="step">By step</option></select></label>
-      <button type="button" class="gh mw-clr" id="fclr" hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Clear filters</button>
+      <button type="button" class="gh mw-clr" id="fclr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Clear filters</button>
     </div>
     <div class="mw-tw"><div id="all"></div>
       <div class="mw-tf"><span>Showing 1-10 of 70</span><span class="mw-pg"><button type="button" aria-label="Previous page" disabled><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>Page 1 of 7<button type="button" aria-label="Next page" data-soon="Next page"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></span></div></div>
@@ -991,6 +991,8 @@ a.cta,a.gh{text-decoration:none}
 .mw-na{font-style:normal;color:var(--faint)}
 .mw-tb .th,.mw-tb .trw{grid-template-columns:100px 96px minmax(240px,1fr) 110px 90px 90px}
 .mw-clr{height:40px;display:inline-flex;align-items:center;gap:8px;padding:0 14px;border-radius:9px;font-size:13px}.mw-clr[hidden]{display:none}
+.mw-tools{flex-wrap:nowrap}.mw-tools .mw-q{flex:1 1 auto;width:auto;min-width:150px}.mw-tools .mw-sel,.mw-tools .chips,.mw-clr{flex:none}.mw-clr{padding:0 12px}
+@media(max-width:1100px){.mw-tools{flex-wrap:wrap}.mw-tools .mw-q{flex-basis:100%}}
 </style>
 <script id="mywork-staging-js">
 (function(){
@@ -1031,7 +1033,6 @@ function all(){
     &&(!S.ph||(x.st&&PH(parseInt(x.st))===S.ph)));
   const dd=(a,b)=>(!a.due)-(!b.due)||(a.due&&b.due?Date.parse(a.due)-Date.parse(b.due):0);
   if(!S.sk){if(S.so==='blocked')L=L.slice().sort((a,b)=>(!a.b)-(!b.b)||dd(a,b));else if(S.so==='due'||S.so==='wait')L=L.slice().sort(dd);else if(S.so==='step')L=L.slice().sort((a,b)=>(!a.st)-(!b.st)||(parseInt(a.st)||0)-(parseInt(b.st)||0));}
-  $('#fclr').hidden=!(S.ff!=='all'||S.aq||S.ty||S.ph||S.so!=='blocked'||S.sk);
   if(S.sk)L=L.slice().sort((a,b)=>{const A=a[S.sk],B=b[S.sk];if(S.sk==='due'){if(!A||!B)return (!A)-(!B);return (Date.parse(A)-Date.parse(B))*S.sd}return A.localeCompare(B)*S.sd});
   const el=$('#all');
   if(!L.length){el.className='';el.innerHTML='<div class="empty2"><b>No steps match</b><p>Clear the search or pick another filter.</p></div>';return}
