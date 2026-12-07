@@ -1110,6 +1110,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    <div class="cpf"><label for="mdTm">Terms you agreed with the seller</label><textarea id="mdTm" rows="3"></textarea></div></div>
   <div class="atf"><button type="button" class="gh cpx" data-gclose>Cancel</button><button type="button" class="mint atu" id="mdGo">Mark deal agreed</button></div>
 </div>
+<div class="drw atd gd" id="rsd" role="dialog" aria-modal="true" aria-labelledby="rsT" inert>
+  <div class="dh"><div><h3 id="rsT">Reassign this step</h3><p>Hand responsibility for the current step to someone else. The step stays where it is, and this does not change who is ALLOWED to act on it: gate ownership is fixed.</p></div><div class="ibs"><button class="ib" type="button" data-gwide aria-label="Expand panel" title="Expand panel"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5L9 7M6.5 13.5h-4v-4M2.5 13.5L7 9"/></svg></button><button class="ib" type="button" data-gclose aria-label="Close" title="Close (Esc)">✕</button></div></div>
+  <div class="db cpb">
+   <div class="cpf"><label for="rsO">New owner <em>*</em></label><select id="rsO"><option value="">Choose a person</option><option>Tanveer Hussain</option><option>Ada Admin</option></select><small class="cperr" hidden>This field is required</small></div>
+   <div class="cpf"><label for="rsR">Reason <em>*</em></label><textarea id="rsR" rows="4"></textarea><small>Recorded on the timeline and read by whoever picks the work up.</small><small class="cperr" hidden>This field is required</small></div></div>
+  <div class="atf"><button type="button" class="gh cpx" data-gclose>Cancel</button><button type="button" class="mint atu" id="rsGo">Reassign</button></div>
+</div>
 <div class="atdim" id="atdim"></div><div class="atdim" id="cpdim"></div>
 <div class="drw atd cpd" id="cpd" role="dialog" aria-modal="true" aria-labelledby="cpT" inert>
   <div class="dh"><div><h3 id="cpT">Complete the counterparty</h3><p>Fill in the seller's details so the purchase agreement can be sent.</p></div>
@@ -1391,7 +1398,7 @@ function renderRich(x,d){
  <div class="ld-info">${d.info}</div>
  <div class="ld-cur"><section class="ld-warn"><div><b>${d.cp.t}</b><p>${d.cp.p}<br>${d.cp.p2}</p></div><button type="button" class="gh" data-cpopen>${LI.cp}Complete the counterparty</button></section>
  <section class="glass ld-step"><span class="ld-n">${d.step.n}</span><div><b>${d.step.t}</b><small>${d.step.p}</small></div><span class="ld-sa"><button type="button" class="gh" data-gopen="ntd">${LI.note}Add note / offer</button><button type="button" class="mint ld-mint" data-gopen="mdd">${LI.deal}Mark deal agreed</button></span></section></div>
- <div class="ld-re"><button type="button" class="gh" data-soon="Reassign">${LI.re}Reassign</button><p>Corrections are recorded, not hidden: both leave a reason on the timeline.</p></div>
+ <div class="ld-re"><button type="button" class="gh" data-gopen="rsd">${LI.re}Reassign</button><p>Corrections are recorded, not hidden: both leave a reason on the timeline.</p></div>
  <div class="ld-sh"><h2>Sections <small>8 of 9</small></h2><div class="seg ld-seg2" role="group" aria-label="Sections layout"><button type="button" data-ldv="list" class="${LDV==='list'?'on':''}" aria-pressed="${LDV==='list'}">${LI.list}List</button><button type="button" data-ldv="grid" class="${LDV==='grid'?'on':''}" aria-pressed="${LDV==='grid'}">${LI.grid}Grid</button></div></div>
  <section class="glass ld-secs ${LDV}">${secs}</section>
  <div class="ld-hid">${LI.lock}<span>${d.hidden}</span></div>
@@ -1527,15 +1534,17 @@ function audRender(){const L=AUD.filter(x=>(AT.tab==='all'||(AT.tab==='gate'?!!x
  $('#audL').innerHTML=h||'<p class="ld-mu" style="padding:20px 0">No entries.</p>';
  document.querySelectorAll('[data-aut]').forEach(b=>{const on=b.dataset.aut===AT.tab;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)})}
 (function(){let last=null,cur=null;
- const open=id=>{last=document.activeElement;cur=$('#'+id);if(id==='audd'){AT={tab:'all',st:'',g:''};$('#audStep').value='';$('#audGate').value='';audRender()}if(id==='wkd'){$('#wkR').value='';$('#wkE').hidden=true;$('#wkH').hidden=false}if(id==='mdd'){['#mdP','#mdL','#mdV','#mdTm'].forEach(q=>$(q).value='');$('#mdPre').value='0';cur.querySelectorAll('.cperr').forEach(e=>e.hidden=true);cur.querySelectorAll('.bad').forEach(e=>e.classList.remove('bad'))}if(id==='ntd'){['#ntN','#ntO','#ntD','#ntTm'].forEach(q=>$(q).value='');$('#ntE').hidden=true;$('#ntN').classList.remove('bad')}
-  document.body.classList.add('gopen');cur.classList.add('on');cur.removeAttribute('inert');setTimeout(()=>{(id==='wkd'?$('#wkR'):id==='ntd'?$('#ntN'):id==='mdd'?$('#mdP'):cur.querySelector('[data-aut].on')).focus()},300)};
+ const open=id=>{last=document.activeElement;cur=$('#'+id);if(id==='audd'){AT={tab:'all',st:'',g:''};$('#audStep').value='';$('#audGate').value='';audRender()}if(id==='wkd'){$('#wkR').value='';$('#wkE').hidden=true;$('#wkH').hidden=false}if(id==='rsd'){$('#rsO').value='';$('#rsR').value='';cur.querySelectorAll('.cperr').forEach(e=>e.hidden=true);cur.querySelectorAll('.bad').forEach(e=>e.classList.remove('bad'))}if(id==='mdd'){['#mdP','#mdL','#mdV','#mdTm'].forEach(q=>$(q).value='');$('#mdPre').value='0';cur.querySelectorAll('.cperr').forEach(e=>e.hidden=true);cur.querySelectorAll('.bad').forEach(e=>e.classList.remove('bad'))}if(id==='ntd'){['#ntN','#ntO','#ntD','#ntTm'].forEach(q=>$(q).value='');$('#ntE').hidden=true;$('#ntN').classList.remove('bad')}
+  document.body.classList.add('gopen');cur.classList.add('on');cur.removeAttribute('inert');setTimeout(()=>{(id==='wkd'?$('#wkR'):id==='ntd'?$('#ntN'):id==='mdd'?$('#mdP'):id==='rsd'?$('#rsO'):cur.querySelector('[data-aut].on')).focus()},300)};
  const close=()=>{if(!cur)return;document.body.classList.remove('gopen');cur.classList.remove('on','wide');cur.setAttribute('inert','');cur=null;last&&last.focus&&last.focus()};
- document.addEventListener('click',e=>{const t=e.target.closest('[data-gopen],[data-gclose],[data-gwide],[data-aut],.audx,#wkGo,#ntGo,#mdGo,#gdim,[data-ldfocus]');if(!t)return;
+ document.addEventListener('click',e=>{const t=e.target.closest('[data-gopen],[data-gclose],[data-gwide],[data-aut],.audx,#wkGo,#ntGo,#mdGo,#rsGo,#gdim,[data-ldfocus]');if(!t)return;
   if(t.dataset.gopen){e.preventDefault();open(t.dataset.gopen);return}
   if(t.id==='gdim'||t.hasAttribute('data-gclose')){close();return}
   if(t.hasAttribute('data-gwide')){cur&&cur.classList.toggle('wide');return}
   if(t.dataset.aut){AT.tab=t.dataset.aut;audRender();return}
   if(t.classList.contains('audx')){const d=t.closest('.audc').querySelector('.audd'),o=d.hidden;d.hidden=!o;t.setAttribute('aria-expanded',o);t.classList.toggle('up',o);return}
+  if(t.id==='rsGo'){let bad=null;['#rsO','#rsR'].forEach(q=>{const f=$(q),e=f.closest('.cpf').querySelector('.cperr'),no=f.value.trim()==='';f.classList.toggle('bad',no);e.hidden=!no;if(no&&!bad)bad=f});if(bad){bad.focus();return}
+   const w=$('#rsO').value;close();toast(`Step 5 on ${S.detail} reassigned to ${esc(w)} · ${now()}`);return}
   if(t.id==='mdGo'){let bad=null;['#mdP','#mdL','#mdPre','#mdV'].forEach(q=>{const f=$(q),e=f.closest('.cpf').querySelector('.cperr'),no=f.value.trim()==='';f.classList.toggle('bad',no);e.hidden=!no;if(no&&!bad)bad=f});if(bad){bad.focus();return}
    const fmt=v=>String(Math.round(+v)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' kr';close();toast(`Deal agreed on ${S.detail} · ${fmt($('#mdP').value)} · ${now()}`);return}
   if(t.id==='ntGo'){const n=$('#ntN').value.trim();if(!n){$('#ntE').hidden=false;$('#ntN').classList.add('bad');$('#ntN').focus();return}
@@ -1551,7 +1560,7 @@ function audRender(){const L=AUD.filter(x=>(AT.tab==='all'||(AT.tab==='gate'?!!x
    const c=document.querySelector('.ld-cur');c.classList.toggle('on',on);document.querySelectorAll('.ld-c').forEach(k=>{k.classList.toggle('shut',on);const b=k.querySelector('.ld-tg');b&&b.setAttribute('aria-expanded',!on)});
    if(on)c.scrollIntoView({behavior:'smooth',block:'center'});return}});
  $('#ntN').addEventListener('input',()=>{if($('#ntN').value.trim()){$('#ntE').hidden=true;$('#ntN').classList.remove('bad')}});
- ['#mdP','#mdL','#mdPre','#mdV'].forEach(q=>['input','change'].forEach(ev=>$(q).addEventListener(ev,()=>{const f=$(q);if(f.value.trim()!==''){f.classList.remove('bad');f.closest('.cpf').querySelector('.cperr').hidden=true}})));
+ ['#mdP','#mdL','#mdPre','#mdV','#rsO','#rsR'].forEach(q=>['input','change'].forEach(ev=>$(q).addEventListener(ev,()=>{const f=$(q);if(f.value.trim()!==''){f.classList.remove('bad');f.closest('.cpf').querySelector('.cperr').hidden=true}})));
  $('#wkR').addEventListener('input',()=>{if($('#wkR').value.trim()){$('#wkE').hidden=true;$('#wkH').hidden=false}});
  ['audStep','audGate'].forEach(i=>$('#'+i).addEventListener('change',()=>{AT.st=$('#audStep').value;AT.g=$('#audGate').value;audRender()}));
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur&&!document.body.classList.contains('atopen')){e.preventDefault();e.stopImmediatePropagation();close()}},true);
