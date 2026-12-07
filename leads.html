@@ -770,7 +770,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .lr .cta,.lr .gh,.lc .cta,.lc .gh{width:100%;justify-content:center}
 .lr .cta{justify-content:space-between}
 /* grid */
-.lrs.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:14px;align-items:start}
+.lrs.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:14px;align-items:stretch}
 .lc{display:flex;flex-direction:column;padding:16px 18px 18px;border-radius:12px;border:1px solid var(--line);background:rgba(36, 45, 50,.85);cursor:pointer;text-align:left;transition:border-color .2s}
 .lc:hover{border-color:#66737A}.lc.al{border-color:rgba(242, 116, 89,.5)}
 .lc .tp{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:26px}
@@ -830,6 +830,30 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .lsrch{display:flex;align-items:center;gap:8px;width:325px;max-width:100%;height:40px;margin-top:14px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:rgba(20,27,31,.6);color:var(--mut)}
 .lsrch input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--hi);font:400 13.5px var(--body)}
 .lsrch:focus-within{border-color:var(--line2)}
+.vsell #stats,.vsell .lp,.vsell #orbitV{display:none!important}
+#sellV{margin-top:24px}
+.srt{display:flex;gap:8px;margin-bottom:14px}
+.srt button{height:40px;padding:0 13px;border-radius:8px;border:1px solid var(--line);background:rgba(20,27,31,.6);color:var(--hi);font:600 14px var(--body)}
+.srt button.on{background:#8FE6C3;border-color:#8FE6C3;color:#0F1518}
+.srtb{padding:0;overflow:hidden}
+.srh{display:grid;grid-template-columns:1.1fr 1.7fr .8fr .8fr 1fr 1fr .9fr;gap:12px;align-items:center;height:48px;padding:0 17px;border-bottom:1px solid var(--line2);background:rgba(28,38,44,.45);font:700 11.5px var(--body);letter-spacing:.1em;color:var(--mut)}
+.srh span{display:inline-flex;align-items:center;gap:6px}
+.srh span:nth-child(3),.srh span:nth-child(4){justify-content:flex-end}.srh span:nth-child(5){padding-left:28px}
+.sre{padding:40px 20px;text-align:center;font-size:14px;color:var(--faint)}
+.th,.lr{grid-template-columns:minmax(0,2.2fr) 128px minmax(0,1.4fr) 104px 130px 92px 176px 52px 64px 20px;gap:14px}
+.lr.bus{border-left:3px solid var(--mint)}
+.typ.bus{background:rgba(242,116,89,.08);border-color:rgba(242,116,89,.75);color:var(--hi);font-weight:700}.typ.bus::before{background:var(--red)}
+.bh{display:flex;gap:12px;align-items:flex-start;min-width:0}.bh>div{min-width:0}
+.bi2{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:7px;background:rgba(255,255,255,.06);border:1px solid var(--line2);color:var(--mut)}
+.lr .bh .sb{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;letter-spacing:.01em}
+.pf{display:inline-flex;align-items:center;gap:4px;color:var(--gold);white-space:nowrap}.pf.n{color:var(--mut)}
+.gpl{display:inline-block;font:700 11.5px var(--body);letter-spacing:.06em;padding:3px 9px;border-radius:999px;background:#E9EEF0;color:#0F1518}
+.clm{margin-left:6px;font-size:11px;color:var(--faint)}
+.awt{font-size:13px;color:var(--mut)}
+.lr .c-grade{white-space:nowrap}
+.lr .ed{width:auto;height:34px;padding:0 10px;gap:6px;font-size:12.5px}
+.lr .ar{color:var(--faint);font-size:15px;text-align:right}
+.lr:hover .ar{color:var(--mint)}
 </style>
 
   <div id="listView">
@@ -837,7 +861,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div><h1>Leads <span class="live">LIVE</span></h1><p>Everything before we own it — a bus somebody found, or a brief somebody asked for.</p></div>
     <div class="tcol">
       <div class="upd"><span><i></i>Updated 14:48</span><div class="ivt" role="group" aria-label="View"><button type="button" data-iv="orbit" aria-pressed="false" aria-label="Orbit view" title="Orbit view"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="4.5" cy="9" r="2.6"></circle><path d="M7.1 9H13.6M6.8 7.8C9 6.6 10.6 4.9 12.6 4.1M6.8 10.2C9 11.4 10.6 13.1 12.6 13.9"></path><circle cx="14.6" cy="9" r="1.3" fill="currentColor" stroke="none"></circle><circle cx="13.8" cy="3.7" r="1.3" fill="currentColor" stroke="none"></circle><circle cx="13.8" cy="14.3" r="1.3" fill="currentColor" stroke="none"></circle></svg></button><button type="button" data-iv="grid" class="on" aria-pressed="true" aria-label="Grid view" title="Grid view"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></button></div></div>
-      <div class="tools"><div class="seg2" role="group" aria-label="Show"><button type="button" class="on" aria-pressed="true">Leads</button><button type="button" aria-pressed="false" data-soon="Sell requests">Sell requests</button></div><label class="pill"><span class="sr-only">Type</span><select id="typeSel" aria-label="Filter by type"><option value="">All types</option><option value="bus">Identified bus</option><option value="enq">Enquiry</option></select></label><button class="cta" id="logBtn" type="button"><span aria-hidden="true">+</span> Log a lead</button></div>
+      <div class="tools"><div class="seg2" role="group" aria-label="Show"><button type="button" class="on" aria-pressed="true" data-mode="leads">Leads</button><button type="button" aria-pressed="false" data-mode="sell">Sell requests</button></div><label class="pill"><span class="sr-only">Type</span><select id="typeSel" aria-label="Filter by type"><option value="">All types</option><option value="bus">Identified bus</option><option value="enq">Enquiry</option></select></label><button class="cta" id="logBtn" type="button"><span aria-hidden="true">+</span> Log a lead</button></div>
     </div>
   </section>
 
@@ -845,9 +869,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <section class="stats" aria-label="Summary" id="stats"></section>
 
+  <section id="sellV" aria-label="Sell requests" hidden>
+    <div class="srt" role="group" aria-label="Sell request status"><button type="button" class="on" aria-pressed="true" data-srt="new">New</button><button type="button" aria-pressed="false" data-srt="conv">Converted</button><button type="button" aria-pressed="false" data-srt="dec">Declined</button></div>
+    <div class="glass srtb"><div class="srh"><span>Registration <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/></svg></span><span>Make and model <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/></svg></span><span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/></svg> Year</span><span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/></svg> Mileage</span><span>Where it is <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/></svg></span><span>Received <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg></span><span>Status <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/></svg></span></div><div class="sre">No sell requests here.</div></div>
+  </section>
   <section class="glass lp" aria-label="Open leads">
     <div class="ph"><div><h2>Open leads</h2><label class="lsrch"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" id="lq" placeholder="Plate, company or brief" aria-label="Search leads by plate, company or brief"></label></div><div class="seg" role="group" aria-label="Layout"><button type="button" data-view="list" aria-pressed="false">List</button><button type="button" data-view="grid" class="on" aria-pressed="true">Grid</button></div></div>
-    <div class="th" id="th" aria-hidden="true"><span>BUS OR BRIEF</span><span>TYPE</span><span>FROM</span><span>FACTS</span><span>GRADE</span><span>STATUS</span><span>NEXT</span><span>AGE</span></div>
+    <div class="th" id="th" aria-hidden="true"><span>BUS OR BRIEF</span><span>TYPE</span><span>FROM</span><span>FACTS</span><span>GRADE</span><span>STATUS</span><span>NEXT</span><span>AGE</span><span></span><span></span></div>
     <div class="lrs" id="rows"></div>
     <div class="foot"><span id="footL"></span><span>A lead becomes a project at step 8, on counter-signature.</span></div>
   </section>
@@ -897,6 +925,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const SEED=[
+ {id:'AGG900',kind:'bus',reg:'AGG900',title:'MERCEDES-BENZ E 220 D',sub:'MERCEDES-BENZ E 220 D',proof:'',from:'Bilfirma Syd AB',facts:'Registry',grade:'SILVER',claimed:true,status:'G1 set',next:'Negotiate',age:68},
+ {id:'AJL551',kind:'bus',reg:'AJL551',title:'MERCEDES BENZ O 530 GCNG',sub:'MERCEDES BENZ O 530 GCNG',proof:'2',from:'Göteborgs Busscenter AB',facts:'Registry',grade:'BRONZE',claimed:true,status:'G1 set',next:'Chase the signature',age:67},
+ {id:'JTX18W',kind:'bus',reg:'JTX18W',title:'PORSCHE CAYENNE E-HYBRID',sub:'PORSCHE CAYENNE E-HYBRID',proof:'',from:'Vinga Bus Partner',facts:'Registry',grade:'',claimed:false,status:'Sourcing',next:'Call back, overdue',age:66},
+ {id:'WZE152',kind:'bus',reg:'WZE152',title:'SCANIA/VAN HOOL SCANK440 K440/TD929',sub:'SCANIA/VAN HOOL SCANK440 K440/TD929',proof:'',from:'Dalarna Linjebuss AB',facts:'Registry',grade:'SILVER',claimed:true,status:'G1 set',next:'Send to Scrive',age:61},
+ {id:'PJU942',kind:'bus',reg:'PJU942',title:'SETRA S 517 HD',sub:'SETRA S 517 HD',proof:'',from:'Truxco AB',facts:'Registry',grade:'',claimed:false,status:'Sourcing',next:'Set G1',age:55},
+ {id:'KLS887',kind:'bus',reg:'KLS887',title:'SETRA S 517 HD',sub:'SETRA S 517 HD',proof:'',from:'Granholm Buss & Turist AB',facts:'Registry',grade:'SILVER',claimed:true,status:'G1 set',next:'Send to Scrive',age:50},
+ {id:'ABC898',kind:'bus',reg:'ABC898',title:'SETRA S 517 HD',sub:'SETRA S 517 HD',proof:'',from:'Bledi Travel AB',facts:'Registry',grade:'SILVER',claimed:true,status:'G1 set',next:'Send to Scrive',age:47},
+ {id:'AGG901',kind:'bus',reg:'AGG901',title:'SETRA S 517 HD',sub:'SETRA S 517 HD',proof:'',from:'Bledi Travel AB',facts:'Registry',grade:'SILVER',claimed:true,status:'G1 set',next:'Negotiate',age:42},
+ {id:'DRG189',kind:'bus',reg:'DRG189',title:'SETRA S 517 HD',sub:'SETRA S 517 HD',proof:'',from:'Dalarna Linjebuss AB',facts:'Registry',grade:'SILVER',claimed:true,status:'G1 set',next:'Send to Scrive',age:40},
  {id:'MLN887',kind:'bus',reg:'MLN887',title:'Scania Interlink HD',sub:'Scania Interlink HD · 2016 · 51 seats',from:'Skånetrafiken Partner AB',facts:'Registry',grade:'',status:'Sourcing',next:'Set G1',age:61,
   detail:{line:'2016 · Sweden · 51 seats · registry record pulled',facts:[['Chassis','YS2K4X20001234561'],['First registration','2016-04-11'],['Mileage','612 400 km'],['Euro class','EURO 6']],brief:'Skånetrafiken Partner AB are replacing four intercity coaches. They want EURO 6, 50+ seats and under 500 000 km, delivered before March.'}},
  {id:'E60',kind:'enq',title:'EURO 6 coach, 50+ seats, under 500 000 km',sub:'Budget not stated',from:'',facts:'',grade:'',status:'New',next:'Find the bus',age:60},
@@ -907,11 +944,14 @@ const now=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':
 const D='<span class="dash">—</span>';
 const typ=x=>x.kind==='bus'?'<span class="typ bus">Identified bus</span>':'<span class="typ">Enquiry</span>';
 const facts=x=>x.facts?`<span class="ck">✓ ${esc(x.facts)}</span>`:D;
-const grade=x=>x.grade?`<span class="gold">${esc(x.grade)}</span>`:D;
-const stat=x=>`<span class="st ${x.status==='Sourcing'?'src':x.status==='G1 raised'?'g1':''}">${esc(x.status)}</span>`;
-const act=x=>x.next==='Set G1'?`<button class="cta" type="button" data-g1="${x.id}">Set G1 <span aria-hidden="true">→</span></button>`:x.next?`<button class="gh" type="button" data-open="${x.id}">${esc(x.next)}</button>`:`<span class="mut">Waiting on G1</span>`;
-const ageT=x=>`<span class="age${x.age>=61?' r':''}">${x.age} d</span>`;
-const head=x=>x.kind==='bus'?`<span class="reg">${esc(x.reg)}</span><div class="sb">${esc(x.sub)}</div>`:`<div class="ti">${esc(x.title)}</div><div class="sb">${esc(x.sub)}</div>`;
+const grade=x=>x.grade?(x.claimed?`<span class="gpl">${esc(x.grade)}</span><span class="clm">claimed</span>`:`<span class="gold">${esc(x.grade)}</span>`):x.kind==='bus'?'<span class="awt">Awaiting G1</span>':D;
+const hot=x=>x.next==='Set G1'||/overdue/.test(x.next||'');
+const PROOF='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 11.5l-8.2 8.2a5 5 0 0 1-7.1-7.1l8.6-8.6a3.4 3.4 0 0 1 4.8 4.8l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"/></svg>';
+const BUSI='<span class="bi2" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 3h10a2 2 0 0 1 2 2v7H2V5a2 2 0 0 1 2-2zM2 9h14M5.5 15v-3M12.5 15v-3"/></svg></span>';
+const stat=x=>`<span class="st ${x.status==='Sourcing'||x.status==='G1 set'?'src':x.status==='G1 raised'?'g1':''}">${esc(x.status)}</span>`;
+const act=x=>/overdue/.test(x.next||'')?`<button class="cta" type="button" data-open="${x.id}">${esc(x.next)} <span aria-hidden="true">→</span></button>`:x.next==='Set G1'?`<button class="cta" type="button" data-g1="${x.id}">Set G1 <span aria-hidden="true">→</span></button>`:x.next?`<button class="gh" type="button" data-open="${x.id}">${esc(x.next)}</button>`:`<span class="mut">Waiting on G1</span>`;
+const ageT=x=>`<span class="age${hot(x)?' r':''}">${x.age} d</span>`;
+const head=x=>x.kind==='bus'?`<div class="bh">${BUSI}<div><span class="reg">${esc(x.reg)}</span><div class="sb">${esc(x.proof!==undefined?x.title.toUpperCase():x.sub)}${x.proof!==undefined?(x.proof?`<span class="pf n">${PROOF}${esc(x.proof)}</span>`:`<span class="pf">${PROOF}No proof</span>`):''}</div></div></div>`:`<div class="ti">${esc(x.title)}</div><div class="sb">${esc(x.sub)}</div>`;
 function visible(){return S.leads.filter(x=>(!S.type||x.kind===S.type)&&(!S.q||[x.reg,x.title,x.sub,x.from].join(' ').toLowerCase().includes(S.q)))}
 function render(){
   const L=S.leads,bus=L.filter(x=>x.kind==='bus'),enq=L.filter(x=>x.kind==='enq'),old=L.slice().sort((a,b)=>b.age-a.age)[0];
@@ -919,18 +959,18 @@ function render(){
     ['','ALL','var(--hi)',L.length,'open leads'],
     ['bus','IDENTIFIED BUS','var(--or)',bus.length,'a plate to chase'],
     ['enq','ENQUIRY','var(--faint)',enq.length,'a brief to fill'],
-    ['old','OLDEST','var(--red)',old?old.age+' d':'—',old?`${esc(old.reg||old.title)}, ${esc(/^G\d/.test(old.status)?old.status:old.status.toLowerCase())}`:'']
+    ['old','OLDEST','var(--red)',old?old.age+' d':'—',old?`${esc(old.reg||old.title)}, ${esc(old.status.toLowerCase())}`:'']
   ].map(([k,l,c,n,t])=>`<button type="button" class="glass stat${k!=='old'&&S.type===k?' on':''}" data-stat="${k}" aria-pressed="${k!=='old'&&S.type===k}"><span class="k"><i style="--c:${c}"></i>${l}</span><span class="v"><b>${n}</b><span>${t}</span></span></button>`).join('');
   const V=visible(),rows=$('#rows'),g=S.view==='grid';
   rows.className='lrs'+(g?' grid':'');$('#th').hidden=g;
   rows.innerHTML=V.length?V.map(x=>g?
-   `<div class="lc${x.age>=61?' al':''}" data-id="${x.id}" role="button" tabindex="0" aria-label="Open ${esc(x.reg||x.title)}">
+   `<div class="lc${hot(x)?' al':''}" data-id="${x.id}" role="button" tabindex="0" aria-label="Open ${esc(x.reg||x.title)}">
      <div class="tp">${x.kind==='bus'?`<span class="reg">${esc(x.reg)}</span>`:'<span></span>'}${typ(x)}</div>
      ${x.kind==='bus'?`<div class="sb" style="margin-top:10px">${esc(x.sub)}</div>`:`<div class="ti">${esc(x.title)}</div><div class="sb">${esc(x.sub)}</div>`}
      <dl class="kv"><div><dt>FROM</dt><dd>${x.from?esc(x.from):D}</dd></div><div><dt>FACTS</dt><dd>${facts(x)}</dd></div><div><dt>GRADE</dt><dd>${grade(x)}</dd></div><div><dt>STATUS</dt><dd>${stat(x)}</dd></div><div><dt>AGE</dt><dd>${ageT(x)}</dd></div></dl>
      <div class="acts">${act(x)}</div></div>`:
-   `<div class="lr${x.age>=61?' al':''}" data-id="${x.id}" role="button" tabindex="0" aria-label="Open ${esc(x.reg||x.title)}">
-     <div class="ttl2">${head(x)}</div><div>${typ(x)}</div><div class="c-from mut" style="color:var(--text)">${x.from?esc(x.from):D}</div><div class="c-facts">${facts(x)}</div><div class="c-grade">${grade(x)}</div><div>${stat(x)}</div><div>${act(x)}</div>${ageT(x)}</div>`).join('')
+   `<div class="lr${hot(x)?' al':''}${x.kind==='bus'?' bus':''}" data-id="${x.id}" role="button" tabindex="0" aria-label="Open ${esc(x.reg||x.title)}">
+     <div class="ttl2">${head(x)}</div><div>${typ(x)}</div><div class="c-from mut" style="color:var(--text)">${x.from?esc(x.from):D}</div><div class="c-facts">${facts(x)}</div><div class="c-grade">${grade(x)}</div><div>${stat(x)}</div><div>${act(x)}</div>${ageT(x)}<button type="button" class="gh ed" data-soon="Edit lead"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Edit</button><span class="ar" aria-hidden="true">→</span></div>`).join('')
    :`<div class="empty"><b>No leads match</b><p>Try another type or clear the search.</p><button class="gh" type="button" id="clr">Show all leads</button></div>`;
   $('#footL').textContent=(S.type||S.q)?`Showing ${V.length} of ${L.length} · oldest ${old?old.age:0} days`:`${L.length} open · oldest ${old?old.age:0} days`;
   document.querySelectorAll('.seg button').forEach(b=>{const on=b.dataset.view===S.view;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
@@ -1053,6 +1093,8 @@ function renderDetail(x){
   let body='';
   if(x.kind==='bus'&&x.detail){body=`<div class="dgrid"><section class="glass dcard"><div class="ph"><h2>Registry facts</h2><span class="stp">Step 3</span></div><div class="facts">${x.detail.facts.map(([k,v])=>`<div class="fact"><small>${k}</small><b>${v}</b></div>`).join('')}</div></section>
     <section class="glass dcard"><div class="ph"><h2>The brief</h2><span class="stp">Step 2</span></div>${x.detail.brief?`<p class="brief">${esc(x.detail.brief)}</p>`:'<p class="brief" style="color:var(--mut)">No brief recorded yet.</p>'}</section></div>`}
+  else if(x.kind==='bus'){body=`<div class="dgrid"><section class="glass dcard"><div class="ph"><h2>Registry facts</h2><span class="stp">Step 3</span></div><div class="facts"><div class="fact"><small>Registration</small><b>${esc(x.reg)}</b></div><div class="fact"><small>Make and model</small><b>${esc(x.title)}</b></div><div class="fact"><small>From</small><b>${esc(x.from)}</b></div></div></section>
+    <section class="glass dcard"><div class="ph"><h2>The brief</h2><span class="stp">Step 2</span></div><p class="brief" style="color:var(--mut)">No brief recorded yet.</p></section></div>`}
   else{body=`<div class="dgrid"><section class="glass dcard"><div class="ph"><h2>The brief</h2><span class="stp">Step 2</span></div><p class="brief">${esc(x.title)}. ${esc(x.sub)}.</p></section>
     <section class="glass dcard"><div class="ph"><h2>Registry facts</h2><span class="stp">Step 3</span></div><div class="nobus"><b>No bus yet</b><p>Registry facts appear once a plate is matched to this brief.</p><button class="cta" type="button" data-log="1"><span aria-hidden="true">+</span> Log a lead</button></div></section></div>`}
   dv.innerHTML=hdr+banner+body;
@@ -1135,6 +1177,9 @@ document.addEventListener('keydown',e=>{
 $('#q').addEventListener('input',e=>{S.q=e.target.value.trim().toLowerCase();$('#lq').value=e.target.value;if(S.detail)setHash(baseHash());else render()});
 $('#lq').addEventListener('input',e=>{S.q=e.target.value.trim().toLowerCase();$('#q').value=e.target.value;render()});
 $('#typeSel').addEventListener('change',e=>{S.type=e.target.value;render()});
+document.addEventListener('click',e=>{const m=e.target.closest('[data-mode]'),t=e.target.closest('[data-srt]');
+ if(m){const sell=m.dataset.mode==='sell';document.body.classList.toggle('vsell',sell);$('#sellV').hidden=!sell;document.querySelectorAll('[data-mode]').forEach(b=>{const on=b===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+ if(t){document.querySelectorAll('[data-srt]').forEach(b=>{const on=b===t;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}});
 function toast(t,k){eqtAdapt(t,k)}
 syncKind();applyHash();
 })();
