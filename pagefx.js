@@ -1,6 +1,8 @@
 /* Page motion, shared by every page:
    - opening: page head rises in, then boxes appear one by one
    - scroll: boxes further down appear as they come into view
+   - box content sharpens from blur as it appears, and again whenever a filter,
+     tab, List/Grid or search changes it
    Hidden boxes use visibility (not opacity) so Safari does not paint their
    backdrop blur as a light empty box. */
 (function(){
@@ -38,12 +40,31 @@
   function head(){ return document.querySelector('.wrap>.hd, .wrap .hd'); }
 
   function hide(e){ e.style.visibility = 'hidden'; }
+  /* Blur is put on content only, never on a glass box itself (a filter on a box
+     with backdrop blur paints wrong, Safari worst of all). */
+  var BD = null;
+  function backdrops(){
+    BD = [];
+    document.querySelectorAll('body *').forEach(function(x){
+      var c = getComputedStyle(x);
+      if ((c.backdropFilter && c.backdropFilter !== 'none') || (c.webkitBackdropFilter && c.webkitBackdropFilter !== 'none')) BD.push(x);
+    });
+  }
+  function hasBD(n){ for (var i = 0; i < BD.length; i++) if (n === BD[i] || n.contains(BD[i])) return true; return false; }
+  function blurIn(n, delay, dur, px, depth){
+    if (n.nodeType !== 1 || /^(SCRIPT|STYLE|svg)$/i.test(n.tagName) || n.matches('.eqg,.ptl')) return;
+    if (hasBD(n)) { if ((depth || 0) < 4) [].forEach.call(n.children, function(c){ blurIn(c, delay, dur, px, (depth || 0) + 1); }); return; }
+    n.animate([{ filter: 'blur(' + px + 'px)', opacity: .2 }, { filter: 'blur(0)', opacity: 1 }],
+      { duration: dur, delay: delay, easing: EASE, fill: 'backwards' });
+  }
   function show(e, delay){
     e.animate([
       { opacity: 0, translate: '0 26px', scale: '.965' },
       { opacity: 1, translate: '0 0', scale: '1' }
     ], { duration: 850, delay: delay, easing: EASE, fill: 'backwards' });
     e.style.visibility = '';
+    if (!BD) backdrops();
+    [].forEach.call(e.children, function(c){ blurIn(c, delay + 60, 900, 12, 1); });
     setTimeout(function(){
       if (window.eqCountScan) window.eqCountScan(e);
       if (window.eqGlow) window.eqGlow(e);
@@ -95,5 +116,28 @@
     })();
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  var act = 0, pend = [], pt = 0;
+  var NO = 'header,.eqtb,.eqtb-drop,.drw,.dim,.eqt,.toast,.eqnp,.eqac,.eqac-dim,#oStage,.o-stage';
+  function mark(ev){ var t = ev.target; if (t && t.closest && !t.closest(NO)) act = performance.now(); }
+  document.addEventListener('click', mark, true);
+  document.addEventListener('input', mark, true);
+  document.addEventListener('keydown', function(ev){ if (ev.key === 'Enter' || ev.key === ' ') mark(ev); }, true);
+  function sweep(){
+    pt = 0; backdrops();
+    var tops = pend.filter(function(n){ return n.isConnected && !pend.some(function(p){ return p !== n && p.contains(n); }); });
+    pend = [];
+    tops.sort(function(a, b){ return a.getBoundingClientRect().top - b.getBoundingClientRect().top; });
+    tops.forEach(function(n, i){ blurIn(n, Math.min(i, 10) * 35, 460, 9, 0); });
+  }
+  function watch(){ new MutationObserver(function(ms){
+    if (performance.now() - act > 800) return;
+    ms.forEach(function(m){ m.addedNodes.forEach(function(n){
+      if (n.nodeType !== 1 || n.matches('.eqg,.ptl,style,script') || n.closest(NO)) return;
+      pend.push(n);
+    }); });
+    if (pend.length && !pt) pt = requestAnimationFrame(sweep);
+  }).observe(document.body, { childList: true, subtree: true }); }
+
+  function boot(){ start(); watch(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
