@@ -39,6 +39,7 @@
     while ((n = w.nextNode())) list.push(n);
     list.forEach(run);
   }
+  window.eqCountScan = scan;
   function start() {
     scan(document.body);
     new MutationObserver(function (ms) {

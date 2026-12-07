@@ -10,6 +10,19 @@
   '@keyframes eqg-run{0%{--eqg-a:0deg;opacity:0}8%{opacity:1}80%{opacity:1}100%{--eqg-a:360deg;opacity:0}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   var SEL = '.glass, #ovx .card, #ovx .tile';
+  function one(el, i){
+    if (el.dataset.eqg || el.closest('.drw')) return;
+    var r = el.getBoundingClientRect(); if (!r.width || !r.height) return;
+    el.dataset.eqg = '1';
+    if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+    ['eqg eqg-b','eqg'].forEach(function(c){
+      var s = document.createElement('span'); s.className = c; s.setAttribute('aria-hidden','true');
+      s.style.animationDelay = (i||0) + 's'; el.appendChild(s);
+      s.addEventListener('animationend', function(){ s.remove(); });
+    });
+  }
+  /* page motion (pagefx.js) calls this as each box appears */
+  window.eqGlow = function(el){ if (el.matches && el.matches(SEL)) one(el, 0); };
   function run(){
     document.querySelectorAll(SEL).forEach(function(el, i){
       if (el.dataset.eqg || el.closest('.drw')) return;
@@ -24,6 +37,6 @@
       });
     });
   }
-  function start(){ run(); setTimeout(run, 700); }
+  function start(){ if (window.EQFX) return; run(); setTimeout(run, 700); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
