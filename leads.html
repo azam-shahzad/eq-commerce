@@ -1005,6 +1005,18 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .ld-cur{display:flex;flex-direction:column;border-radius:14px;transition:box-shadow .3s,padding .3s,background .3s}
 .ld-cur.on{margin-top:14px;padding:0 4px 4px;box-shadow:0 0 0 2px rgba(111,216,236,.75),0 0 28px rgba(111,216,236,.35);background:rgba(111,216,236,.04)}
 .ld-fc.on{border-color:rgba(111,216,236,.8)!important;box-shadow:0 0 0 1px rgba(111,216,236,.5),0 0 14px rgba(111,216,236,.3);color:var(--hi)}
+.ntw{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:10px;border:1px solid rgba(143,230,195,.4);border-left:3px solid var(--mint);background:rgba(143,230,195,.07)}
+.ntw span{font:700 11.5px var(--body);letter-spacing:.06em;color:var(--mut)}.ntw b{font:700 17px var(--display);color:var(--hi)}
+.cpf textarea.bad{border-color:var(--red)}
+.ntdt{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ntdt input{color-scheme:dark}
+.ld-log{list-style:none;margin:8px 0 14px;padding:0;display:flex;flex-direction:column;gap:8px}
+.ld-log li{padding:10px 12px;border-radius:9px;border:1px solid var(--line2);background:rgba(36,45,50,.7)}
+.ld-log p{margin:0;font-size:13.5px;color:var(--hi)}.ld-log small{display:block;margin-top:4px;font-size:11.5px;color:var(--faint)}
+.ld-off{display:inline-block;margin-top:6px;font:700 12px var(--body);color:var(--mint)}.ld-off.over{color:var(--red)}
+.ld-need,.ld-warn,.ld-info,.ld-hid{-webkit-backdrop-filter:blur(10px) saturate(130%);backdrop-filter:blur(10px) saturate(130%)}
+.ld-need,.ld-warn{background:linear-gradient(90deg,rgba(242,201,76,.13),rgba(242,201,76,.04)),rgba(24,33,39,.30)}
+.ld-info{background:linear-gradient(90deg,rgba(143,230,195,.08),rgba(143,230,195,.03)),rgba(24,33,39,.30)}
+.ld-hid{background:rgba(24,33,39,.30)}
 </style>
 
   <div id="listView">
@@ -1047,6 +1059,18 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="db cpb"><p class="cpi">The bus leaves Leads and every open count. Its record stays as it is, with your reason, and the same registration number can be logged again later as a new lead.</p>
    <div class="cpf"><label for="wkR">Why are you walking away? <em>*</em></label><textarea id="wkR" rows="4"></textarea><small id="wkH">For example: the seller asks well above the G1 walk-away price. Kept with your name.</small><small class="cperr" id="wkE" hidden>Add a reason before you walk away.</small></div></div>
   <div class="atf"><button type="button" class="gh cpx" data-gclose>Cancel</button><button type="button" class="mint atu" id="wkGo">Walk away</button></div>
+</div>
+<div class="drw atd gd" id="ntd" role="dialog" aria-modal="true" aria-labelledby="ntT" inert>
+  <div class="dh"><div><h3 id="ntT">Log a negotiation note</h3><p>Record a seller offer or a note from the negotiation. The G1 walk-away is your anchor.</p></div><div class="ibs"><button class="ib" type="button" data-gwide aria-label="Expand panel" title="Expand panel"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5L9 7M6.5 13.5h-4v-4M2.5 13.5L7 9"/></svg></button><button class="ib" type="button" data-gclose aria-label="Close" title="Close (Esc)">✕</button></div></div>
+  <div class="db cpb"><p class="cpi">Log what was discussed or offered. Your G1 walk-away is the anchor: the most Truxco will pay.</p>
+   <div class="ntw"><span>MAX WALK-AWAY PRICE</span><b>1 294 000 kr</b></div>
+   <div class="cpf"><label for="ntN">Note <em>*</em></label><textarea id="ntN" rows="3"></textarea><small>What was discussed or offered.</small><small class="cperr" id="ntE" hidden>This field is required</small></div>
+   <div class="cpf"><label for="ntO">Seller offer (SEK)</label><input id="ntO" inputmode="numeric" autocomplete="off"><small>Optional: the seller&rsquo;s price on the table.</small></div>
+   <div class="cpf"><label for="ntD">Remind me</label><div class="ntdt"><input type="date" id="ntD" aria-label="Remind me on date"><input type="time" id="ntTm" aria-label="Remind me at time"></div><small>Optional. Puts a follow-up on your own Today at this time.</small></div>
+   <div class="cps"><b>Attachments (optional)</b></div>
+   <div class="cpat"><button type="button" class="gh" data-attach="the negotiation note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 11.5l-8.2 8.2a5 5 0 0 1-7.1-7.1l8.6-8.6a3.4 3.4 0 0 1 4.8 4.8l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"/></svg>Add attachment</button><span>No file attached</span></div>
+   <small class="cph">Anything that supports this step — a photo, an email, a PDF. Attached to the bus as soon as you pick it, even if you cancel this step; remove it from Attachments.</small></div>
+  <div class="atf"><button type="button" class="gh cpx" data-gclose>Cancel</button><button type="button" class="mint atu" id="ntGo">Log note</button></div>
 </div>
 <div class="atdim" id="atdim"></div><div class="atdim" id="cpdim"></div>
 <div class="drw atd cpd" id="cpd" role="dialog" aria-modal="true" aria-labelledby="cpT" inert>
@@ -1328,7 +1352,7 @@ function renderRich(x,d){
  <section class="glass ld-tl"><div class="ld-tlh"><b>${d.yours}</b><span class="ld-leg"><i class="d"></i>Done<i class="n"></i>Now<i class="a"></i>Ahead</span><button type="button" class="gh" data-gopen="wkd">${LI.walk}Walk away</button><button type="button" class="gh" data-gopen="audd">${LI.audit}Audit trail</button><button type="button" class="gh ld-fc" data-ldfocus aria-pressed="false">${LI.focus}<span>Focus current step</span></button></div>${ldRoad()}</section>
  <div class="ld-info">${d.info}</div>
  <div class="ld-cur"><section class="ld-warn"><div><b>${d.cp.t}</b><p>${d.cp.p}<br>${d.cp.p2}</p></div><button type="button" class="gh" data-cpopen>${LI.cp}Complete the counterparty</button></section>
- <section class="glass ld-step"><span class="ld-n">${d.step.n}</span><div><b>${d.step.t}</b><small>${d.step.p}</small></div><span class="ld-sa"><button type="button" class="gh" data-soon="Add note / offer">${LI.note}Add note / offer</button><button type="button" class="mint ld-mint" data-soon="Mark deal agreed">${LI.deal}Mark deal agreed</button></span></section></div>
+ <section class="glass ld-step"><span class="ld-n">${d.step.n}</span><div><b>${d.step.t}</b><small>${d.step.p}</small></div><span class="ld-sa"><button type="button" class="gh" data-gopen="ntd">${LI.note}Add note / offer</button><button type="button" class="mint ld-mint" data-soon="Mark deal agreed">${LI.deal}Mark deal agreed</button></span></section></div>
  <div class="ld-re"><button type="button" class="gh" data-soon="Reassign">${LI.re}Reassign</button><p>Corrections are recorded, not hidden: both leave a reason on the timeline.</p></div>
  <div class="ld-sh"><h2>Sections <small>8 of 9</small></h2><div class="seg ld-seg2" role="group" aria-label="Sections layout"><button type="button" data-ldv="list" class="${LDV==='list'?'on':''}" aria-pressed="${LDV==='list'}">${LI.list}List</button><button type="button" data-ldv="grid" class="${LDV==='grid'?'on':''}" aria-pressed="${LDV==='grid'}">${LI.grid}Grid</button></div></div>
  <section class="glass ld-secs ${LDV}">${secs}</section>
@@ -1338,7 +1362,7 @@ function renderRich(x,d){
   ${ldCard('ld-vid','Vehicle identity','','',ldKV(d.vid),{tags:'<span class="ld-ver">✓ BILVISION verified</span><span class="ld-vis">Visible to all roles</span>',np:1,clip:1,pen:1})}
   ${ldCard('ld-grade','Grade and play','Steps 4, 13–15, 19','<span class="ld-gs"><span class="ld-g">G1</span><span class="ld-g">G2</span><span class="ld-g">G3</span><span class="ld-g">G4</span></span>',ldKV([['CURRENT GRADE','<span class="ld-pill">SILVER</span>'],['TARGET GRADE','<span class="ld-pill">SILVER</span>'],['PLAY','<span class="ld-play">HOLD</span>']])+`<div class="ld-rs"><dt>G1 REASONING</dt><p>${d.reason}</p></div>`,{clip:1})}
   ${ldCard('ld-comm','Commercials','Steps 5–11','',ldKV(d.comm,'four'),{np:1,clip:1,pen:1})}
-  ${ldCard('ld-neg','Negotiation','Steps 5–6','',`<div class="ld-wa"><dt>MAX WALK-AWAY PRICE</dt><dd>1 294 000 kr <small>expected</small> <small class="v">excl. VAT</small></dd><p>The most we pay: set at G1.</p></div><b class="ld-dl">Deal log</b><p class="ld-mu">No notes or offers logged yet.</p><div class="ld-sa"><button type="button" class="gh" data-soon="Add note / offer">${LI.note}Add note / offer</button><button type="button" class="mint ld-mint" data-soon="Mark deal agreed">${LI.deal}Mark deal agreed</button></div>`,{np:1,clip:1,pen:1})}
+  ${ldCard('ld-neg','Negotiation','Steps 5–6','',`<div class="ld-wa"><dt>MAX WALK-AWAY PRICE</dt><dd>1 294 000 kr <small>expected</small> <small class="v">excl. VAT</small></dd><p>The most we pay: set at G1.</p></div><b class="ld-dl">Deal log</b>${(d.log&&d.log.length)?`<ul class="ld-log">${d.log.map(l=>`<li><p>${l.n}</p>${l.o?`<span class="ld-off${l.over?' over':''}">Seller offer ${l.o}${l.over?' · above walk-away':''}</span>`:''}<small>You · ${l.at}${l.rm?` · remind ${l.rm}`:''}</small></li>`).join('')}</ul>`:'<p class="ld-mu">No notes or offers logged yet.</p>'}<div class="ld-sa"><button type="button" class="gh" data-gopen="ntd">${LI.note}Add note / offer</button><button type="button" class="mint ld-mint" data-soon="Mark deal agreed">${LI.deal}Mark deal agreed</button></div>`,{np:1,clip:1,pen:1})}
  </div><div class="ld-col">
   ${ldCard('ld-cont','Contacts','Steps 5–13','',`<div class="ld-ct"><div class="ld-cth"><b>${d.contact.n}</b><span>${d.contact.role}</span></div>${ldKV(d.contact.f,'two')}</div><button type="button" class="gh ld-cpb" data-cpopen>${LI.cp}Complete the counterparty</button>`,{np:1,clip:1})}
  </div></div>
@@ -1465,21 +1489,28 @@ function audRender(){const L=AUD.filter(x=>(AT.tab==='all'||(AT.tab==='gate'?!!x
  $('#audL').innerHTML=h||'<p class="ld-mu" style="padding:20px 0">No entries.</p>';
  document.querySelectorAll('[data-aut]').forEach(b=>{const on=b.dataset.aut===AT.tab;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)})}
 (function(){let last=null,cur=null;
- const open=id=>{last=document.activeElement;cur=$('#'+id);if(id==='audd'){AT={tab:'all',st:'',g:''};$('#audStep').value='';$('#audGate').value='';audRender()}if(id==='wkd'){$('#wkR').value='';$('#wkE').hidden=true;$('#wkH').hidden=false}
-  document.body.classList.add('gopen');cur.classList.add('on');cur.removeAttribute('inert');setTimeout(()=>{(id==='wkd'?$('#wkR'):cur.querySelector('[data-aut].on')).focus()},300)};
+ const open=id=>{last=document.activeElement;cur=$('#'+id);if(id==='audd'){AT={tab:'all',st:'',g:''};$('#audStep').value='';$('#audGate').value='';audRender()}if(id==='wkd'){$('#wkR').value='';$('#wkE').hidden=true;$('#wkH').hidden=false}if(id==='ntd'){['#ntN','#ntO','#ntD','#ntTm'].forEach(q=>$(q).value='');$('#ntE').hidden=true;$('#ntN').classList.remove('bad')}
+  document.body.classList.add('gopen');cur.classList.add('on');cur.removeAttribute('inert');setTimeout(()=>{(id==='wkd'?$('#wkR'):id==='ntd'?$('#ntN'):cur.querySelector('[data-aut].on')).focus()},300)};
  const close=()=>{if(!cur)return;document.body.classList.remove('gopen');cur.classList.remove('on','wide');cur.setAttribute('inert','');cur=null;last&&last.focus&&last.focus()};
- document.addEventListener('click',e=>{const t=e.target.closest('[data-gopen],[data-gclose],[data-gwide],[data-aut],.audx,#wkGo,#gdim,[data-ldfocus]');if(!t)return;
+ document.addEventListener('click',e=>{const t=e.target.closest('[data-gopen],[data-gclose],[data-gwide],[data-aut],.audx,#wkGo,#ntGo,#gdim,[data-ldfocus]');if(!t)return;
   if(t.dataset.gopen){e.preventDefault();open(t.dataset.gopen);return}
   if(t.id==='gdim'||t.hasAttribute('data-gclose')){close();return}
   if(t.hasAttribute('data-gwide')){cur&&cur.classList.toggle('wide');return}
   if(t.dataset.aut){AT.tab=t.dataset.aut;audRender();return}
   if(t.classList.contains('audx')){const d=t.closest('.audc').querySelector('.audd'),o=d.hidden;d.hidden=!o;t.setAttribute('aria-expanded',o);t.classList.toggle('up',o);return}
+  if(t.id==='ntGo'){const n=$('#ntN').value.trim();if(!n){$('#ntE').hidden=false;$('#ntN').classList.add('bad');$('#ntN').focus();return}
+   const raw=$('#ntO').value.replace(/[^\d]/g,''),num=raw?+raw:0,d=LD[S.detail];
+   const fmt=v=>String(v).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' kr';
+   const rm=$('#ntD').value?new Date($('#ntD').value+'T'+($('#ntTm').value||'09:00')).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+   if(d){d.log=d.log||[];d.log.unshift({n:esc(n),o:num?fmt(num):'',over:num>1294000,at:now(),rm:rm})}
+   close();const y=scrollY;renderDetail(S.leads.find(l=>l.id===S.detail));scrollTo(0,y);toast(`Note logged on ${S.detail}${num?' · seller offer '+fmt(num):''} · ${now()}`);return}
   if(t.id==='wkGo'){const v=$('#wkR').value.trim();if(!v){$('#wkE').hidden=false;$('#wkH').hidden=true;$('#wkR').focus();return}
    const id=S.detail,x=S.leads.find(l=>l.id===id);close();S.leads=S.leads.filter(l=>l.id!==id);S.detail=null;setHash(S.view||'grid');toast(`Walked away from ${x?x.reg||x.title:id} · ${now()}`);return}
   if(t.hasAttribute('data-ldfocus')){const on=t.getAttribute('aria-pressed')!=='true';t.setAttribute('aria-pressed',on);t.classList.toggle('on',on);t.querySelector('span').textContent=on?'Expand all':'Focus current step';
    t.querySelector('svg').outerHTML=on?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></svg>':LI.focus;
    const c=document.querySelector('.ld-cur');c.classList.toggle('on',on);document.querySelectorAll('.ld-c').forEach(k=>{k.classList.toggle('shut',on);const b=k.querySelector('.ld-tg');b&&b.setAttribute('aria-expanded',!on)});
    if(on)c.scrollIntoView({behavior:'smooth',block:'center'});return}});
+ $('#ntN').addEventListener('input',()=>{if($('#ntN').value.trim()){$('#ntE').hidden=true;$('#ntN').classList.remove('bad')}});
  $('#wkR').addEventListener('input',()=>{if($('#wkR').value.trim()){$('#wkE').hidden=true;$('#wkH').hidden=false}});
  ['audStep','audGate'].forEach(i=>$('#'+i).addEventListener('change',()=>{AT.st=$('#audStep').value;AT.g=$('#audGate').value;audRender()}));
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur&&!document.body.classList.contains('atopen')){e.preventDefault();e.stopImmediatePropagation();close()}},true);
