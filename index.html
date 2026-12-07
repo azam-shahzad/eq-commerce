@@ -747,6 +747,27 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 #ovx .mg .hp:focus-visible .dt{box-shadow:0 0 0 2px #0F1518,0 0 0 4px var(--d)}
 #ovx .mg .hp.rt .tt,#ovx .mg .hp.rt:hover .tt,#ovx .mg .hp.rt:focus-visible .tt{transform:translate(-88%,0)}
 #ovx .mg .hp.lf .tt,#ovx .mg .hp.lf:hover .tt,#ovx .mg .hp.lf:focus-visible .tt{transform:translate(-12%,0)}
+#ovx .ca{flex:1;min-height:0;display:flex;flex-direction:column;margin-top:4px}
+#ovx .cst{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#ovx .cs{padding:14px;border-radius:12px;background:rgba(15,21,24,.35);border:1px solid #3A454B}
+#ovx .cs .lb{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500}
+#ovx .cs .lb i{width:14px;height:3px;border-radius:2px;background:var(--d)}
+#ovx .cs .tg{margin-left:4px;padding:2px 7px;border-radius:6px;font-size:11px;font-weight:600;color:var(--d);background:color-mix(in srgb,var(--d) 14%,transparent)}
+#ovx .cs .mv{margin-top:6px;display:flex;align-items:baseline;gap:5px}
+#ovx .cs .mv .num{font-size:30px;line-height:1}
+#ovx .cs .mv small{font-size:14px;color:#A9B3B8}
+#ovx .cs .n{margin-top:4px;font-size:12px;color:#A9B3B8}
+#ovx .mg.cag{flex:1 1 0;min-height:120px;max-height:none;margin-top:16px}
+#ovx .cag .pa svg{position:absolute;inset:0}
+#ovx .cag .hp.rt .tt,#ovx .cag .hp.rt:hover .tt,#ovx .cag .hp.rt:focus-visible .tt{transform:translate(calc(-100% + 8px),0)}
+#ovx .cag .yl{position:relative}
+#ovx .cax{margin:6px 0 0 58px}
+#ovx .cag .hp .dt{opacity:0}
+#ovx .cag .hp .tt{gap:4px}
+#ovx .cag .hp .tt small{font-size:11px;color:#A9B3B8}
+#ovx .cag .hp .tt .ttr{display:flex;align-items:center;gap:8px;font-size:12px;color:#C3CBCF}
+#ovx .cag .hp .tt .ttr i{width:10px;height:3px;border-radius:2px}
+#ovx .cag .hp .tt .ttr b{margin-left:auto;padding-left:10px}
 #ovx .mfc{display:flex;flex-direction:column;min-height:0}
 #ovx .mfh{margin-bottom:20px}
 #ovx .mfc .mf{flex:1;min-height:0;display:flex;flex-direction:column;gap:24px;align-items:stretch}
@@ -851,9 +872,19 @@ function mini(o){
  '<path d="'+d+' L'+W+','+H+' L0,'+H+' Z" fill="url(#'+id+')"/><path class="ln" d="'+d+'" stroke="'+o.c+'" stroke-width="2.2" fill="none" vector-effect="non-scaling-stroke" stroke-linejoin="round" filter="url(#'+id+'g)"/></svg>'+
  '<span class="pt" style="top:'+(y(l[1])/H*100).toFixed(1)+'%;--d:'+o.c+'"></span>'+(o.hv||[]).map(function(h){return '<span class="hp'+(h[0]>.7?' rt':h[0]<.1?' lf':'')+'" tabindex="0" style="left:'+(h[0]*100)+'%;--d:'+o.c+'" aria-label="'+o.t+', '+h[2]+', '+h[3]+'"><span class="vl"></span><span class="dt" style="top:'+(y(h[1])/H*100).toFixed(1)+'%"></span><span class="tt"><b>'+h[2]+'</b><small>'+h[3]+'</small></span></span>'}).join('')+'</div></div><div class="xl">'+(o.xd||['6 weeks ago','now']).map(function(t){return '<span>'+t+'</span>'}).join('')+'</div></div>'}
 function cap(){
- return '<div class="ch2">'+mini({k:'c',t:'Capital tied up',v:'23,0',tag:'booked',c:'#F2C94C',desc:'purchase price excluding VAT of every bought bus not yet closed',lo:11.9,hi:24.5,ticks:['24,5 Mkr','20,3 Mkr','16,1 Mkr','11,9 Mkr'],pts:[[0,13.355],[.2,18.605],[.4,18.605],[.6,18.605],[.8,20.82],[1,23.035]],xd:['2 Nov','9 Nov','16 Nov','23 Nov','30 Nov','7 Dec'],hv:[[0,13.355,'13 355 000 kr','2 Nov 2026'],[.2,18.605,'18 605 000 kr','9 Nov 2026'],[.4,18.605,'18 605 000 kr','16 Nov 2026'],[.6,18.605,'18 605 000 kr','23 Nov 2026'],[.8,20.82,'20 820 000 kr','30 Nov 2026'],[1,23.035,'23 035 000 kr','7 Dec 2026']]})+
- 
- mini({k:'p',t:'Pipeline value',v:'29,2',tag:'expected',c:'#5EE6A0',desc:'expected resale in flight',lo:15.1,hi:31.1,ticks:['31,1 Mkr','25,8 Mkr','20,4 Mkr','15,1 Mkr'],xd:['2 Nov','9 Nov','16 Nov','23 Nov','30 Nov','7 Dec'],pts:[[0,16.925],[.2,23.855],[.4,23.855],[.6,23.855],[.8,25.05],[1,26.245]],hv:[[0,16.925,'16 925 000 kr','2 Nov 2026'],[.2,23.855,'23 855 000 kr','9 Nov 2026'],[.4,23.855,'23 855 000 kr','16 Nov 2026'],[.6,23.855,'23 855 000 kr','23 Nov 2026'],[.8,25.05,'25 050 000 kr','30 Nov 2026'],[1,26.245,'26 245 000 kr','7 Dec 2026']]})+'</div>'}
+ var D=['2 Nov','9 Nov','16 Nov','23 Nov','30 Nov','7 Dec'],X=[0,.2,.4,.6,.8,1],lo=10,hi=30,W=600,H=200,
+ S2=[{t:'Capital tied up',v:'23,0',tag:'booked',c:'#F2C94C',desc:'purchase price excluding VAT of every bought bus not yet closed',d:[13.355,18.605,18.605,18.605,20.82,23.035],k:['13 355 000 kr','18 605 000 kr','18 605 000 kr','18 605 000 kr','20 820 000 kr','23 035 000 kr'],s:'Capital'},
+     {t:'Pipeline value',v:'29,2',tag:'expected',c:'#5EE6A0',desc:'expected resale in flight',d:[16.925,23.855,23.855,23.855,25.05,26.245],k:['16 925 000 kr','23 855 000 kr','23 855 000 kr','23 855 000 kr','25 050 000 kr','26 245 000 kr'],s:'Pipeline'}],
+ y=function(v){return H-(v-lo)/(hi-lo)*H},pc=function(v){return (y(v)/H*100).toFixed(1)+'%'};
+ var svg='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="Capital tied up and pipeline value, weekly, 2 Nov to 7 Dec 2026"><defs>'+S2.map(function(o,n){return '<linearGradient id="cag'+n+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+o.c+'" stop-opacity=".18"/><stop offset="1" stop-color="'+o.c+'" stop-opacity="0"/></linearGradient>'}).join('')+'</defs>'+
+  [0,.25,.5,.75,1].map(function(f){return '<path d="M0,'+(f*H)+' H'+W+'" stroke="#C3CBCF" stroke-opacity=".22" stroke-dasharray="3 5" vector-effect="non-scaling-stroke"/>'}).join('')+
+  S2.slice().reverse().map(function(o){var n=S2.indexOf(o),d=o.d.map(function(v,i){return (i?'L':'M')+(X[i]*W).toFixed(1)+','+y(v).toFixed(1)}).join(' ');return '<path d="'+d+' L'+W+','+H+' L0,'+H+' Z" fill="url(#cag'+n+')"/><path class="ln" d="'+d+'" stroke="'+o.c+'" stroke-width="2.4" fill="none" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>'}).join('')+'</svg>';
+ return '<div class="ca"><div class="cst">'+S2.map(function(o){return '<div class="cs"><div class="lb"><i style="--d:'+o.c+'"></i>'+o.t+'<span class="tg" style="--d:'+o.c+'">'+o.tag+'</span></div><div class="mv"><span class="num">'+o.v+'</span><small>Mkr</small></div><div class="n">'+o.desc+'</div></div>'}).join('')+'</div>'+
+  '<div class="mg cag"><div class="yl">'+['30,0 Mkr','25,0 Mkr','20,0 Mkr','15,0 Mkr','10,0 Mkr'].map(function(t,i){return '<span style="top:'+(i*25)+'%">'+t+'</span>'}).join('')+'</div><div class="pa">'+svg+
+  S2.map(function(o){return '<span class="pt" style="top:'+pc(o.d[5])+';--d:'+o.c+'"></span>'}).join('')+
+  X.map(function(x,i){return '<span class="hp'+(x>.7?' rt':x<.1?' lf':'')+'" tabindex="0" style="left:'+(x*100)+'%;--d:#C3CBCF" aria-label="'+D[i]+' 2026: '+S2[1].s+' '+S2[1].k[i]+', '+S2[0].s+' '+S2[0].k[i]+'"><span class="vl"></span>'+S2.map(function(o){return '<span class="dt" style="top:'+pc(o.d[i])+';border-color:'+o.c+'"></span>'}).join('')+
+   '<span class="tt"><small>'+D[i]+' 2026</small>'+S2.slice().reverse().map(function(o){return '<span class="ttr"><i style="background:'+o.c+'"></i>'+o.s+'<b>'+o.k[i]+'</b></span>'}).join('')+'</span></span>'}).join('')+
+  '</div></div><div class="xl cax">'+D.map(function(t){return '<span>'+t+'</span>'}).join('')+'</div></div>'}
 
 var DT=[['cap','Capital','#6FD8EC'],['stock','In stock','#DCE3E6'],['margin','Margin per week','#8FE6C3'],['vel','Velocity','#F2C94C'],['ret','Returns & exits','#F0834E']];
 function hd(t,st,r){return '<div class="dh"><div><div class="ttl">'+t+'</div><div class="stl">'+st+'</div></div>'+(r||'')+'</div>'}
