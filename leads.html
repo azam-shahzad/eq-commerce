@@ -926,6 +926,21 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .ld-vh{margin:28px 0 12px;font:700 17px var(--display);color:var(--hi)}
 .ld-ver2{padding:16px 20px;border-left:3px solid var(--mint)!important}
 .ld-vb{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-size:12.5px;color:var(--mut)}
+.vtl{position:relative;padding-left:26px}
+.vtl:before{content:'';position:absolute;left:5px;top:8px;bottom:8px;width:2px;border-radius:2px;background:var(--line2)}
+.vtn{position:absolute;left:0;top:22px;width:12px;height:12px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(143,230,195,.15)}
+.vgrid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0;align-items:stretch}
+.vgr{display:flex;align-items:center;gap:16px;padding-right:26px;margin-right:26px;border-right:1px solid var(--line2)}
+.vgd dt,.vmn dt{font:700 10.5px var(--body);letter-spacing:.08em;color:var(--faint);white-space:nowrap}
+.vgd dd,.vmn dd{margin:7px 0 0;font:700 14px var(--body);color:var(--hi);white-space:nowrap}
+.vga{color:var(--faint);font-size:16px;margin-top:18px}
+.vpl{margin-left:10px;padding-left:18px;border-left:1px solid var(--line2)}
+.vmn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0}
+.vmn>div{padding:10px 14px;border-radius:10px;background:rgba(20,27,31,.45);border:1px solid var(--line2);min-width:0}
+.vmn dd{font-size:15px}
+.vmn .vwa{border-color:rgba(143,230,195,.45);background:rgba(143,230,195,.08)}
+.vmn .vwa dt{color:var(--mint)}
+@media(max-width:1100px){.vgrid{grid-template-columns:1fr}.vgr{border-right:0;margin:0 0 16px;padding:0 0 16px;border-bottom:1px solid var(--line2)}.vmn{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1100px){.ld-two{grid-template-columns:1fr}.ld-secs.grid{grid-template-columns:1fr 1fr}.ld-kv.seven{grid-template-columns:repeat(4,1fr)}.ld-tlh{flex-wrap:wrap}}
 .ld-col:last-child{position:sticky;top:92px}
 .ld-c{padding:20px 22px}
@@ -1008,6 +1023,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .ntw{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:10px;border:1px solid rgba(143,230,195,.4);border-left:3px solid var(--mint);background:rgba(143,230,195,.07)}
 .ntw span{font:700 11.5px var(--body);letter-spacing:.06em;color:var(--mut)}.ntw b{font:700 17px var(--display);color:var(--hi)}
 .cpf textarea.bad{border-color:var(--red)}
+.cpf input.bad,.cpf select.bad{border-color:var(--red)}
+.cpf select{height:40px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:rgba(20,27,31,.6);color:var(--hi);font:400 14px var(--body);outline:0;width:100%}
+.cpf select:focus{border-color:var(--mint)}
+.cpf select option{background:#1b2429}
+.mdlk{align-self:flex-start;background:none;border:0;padding:0;color:var(--cyan,#5ad1e6);font:600 12px var(--body);cursor:pointer}
+.mdlk:hover{text-decoration:underline}
 .ntdt{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ntdt input{color-scheme:dark}
 .ld-log{list-style:none;margin:8px 0 14px;padding:0;display:flex;flex-direction:column;gap:8px}
 .ld-log li{padding:10px 12px;border-radius:9px;border:1px solid var(--line2);background:rgba(36,45,50,.7)}
@@ -1077,6 +1098,17 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    <div class="cpat"><button type="button" class="gh" data-attach="the negotiation note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 11.5l-8.2 8.2a5 5 0 0 1-7.1-7.1l8.6-8.6a3.4 3.4 0 0 1 4.8 4.8l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"/></svg>Add attachment</button><span>No file attached</span></div>
    <small class="cph">Anything that supports this step — a photo, an email, a PDF. Attached to the bus as soon as you pick it, even if you cancel this step; remove it from Attachments.</small></div>
   <div class="atf"><button type="button" class="gh cpx" data-gclose>Cancel</button><button type="button" class="mint atu" id="ntGo">Log note</button></div>
+</div>
+<div class="drw atd gd" id="mdd" role="dialog" aria-modal="true" aria-labelledby="mdT" inert>
+  <div class="dh"><div><h3 id="mdT">Mark deal agreed</h3><p>Capture the agreed purchase price. It unlocks the purchase agreement.</p></div><div class="ibs"><button class="ib" type="button" data-gwide aria-label="Expand panel" title="Expand panel"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5L9 7M6.5 13.5h-4v-4M2.5 13.5L7 9"/></svg></button><button class="ib" type="button" data-gclose aria-label="Close" title="Close (Esc)">✕</button></div></div>
+  <div class="db cpb"><p class="cpi">Capture the agreed purchase price. It is compared against the G1 max walk-away.</p>
+   <div class="ntw"><span>G1 MAX WALK-AWAY</span><b>1 294 000 kr</b></div>
+   <div class="cpf"><label for="mdP">Agreed price (SEK) <em>*</em></label><input type="number" id="mdP" min="0" autocomplete="off"><small>Excluding VAT. On the köpeavtal, 25% VAT is added on top of this figure.</small><small class="cperr" hidden>This field is required</small></div>
+   <div class="cpf"><label for="mdL">Delivery point <em>*</em></label><div class="cpin"><input id="mdL" autocomplete="off"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.3 7-11.5a7 7 0 0 0-14 0C5 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><small>Where the bus is delivered or parked. Obligatory on the köpeavtal: without it the agreement cannot be sent.</small><small class="cperr" hidden>This field is required</small><button type="button" class="mdlk" data-soon="Enter coordinates">No street address? Enter coordinates</button></div>
+   <div class="cpf"><label for="mdPre">Prepayment (SEK) <em>*</em></label><input type="number" id="mdPre" min="0" value="0" autocomplete="off"><small>The deposit agreed with the seller. Obligatory on the köpeavtal: enter 0 if there is none.</small><small class="cperr" hidden>This field is required</small></div>
+   <div class="cpf"><label for="mdV">Was the seller VAT-registered? <em>*</em></label><select id="mdV"><option value="">Choose Yes or No</option><option value="yes">Yes</option><option value="no">No</option></select><small>Decides how the sale is taxed. A private or non-VAT-registered seller means the bus is sold under the margin scheme (VMB); a VAT-registered business means full 25%.</small><small class="cperr" hidden>This field is required</small></div>
+   <div class="cpf"><label for="mdTm">Terms you agreed with the seller</label><textarea id="mdTm" rows="3"></textarea></div></div>
+  <div class="atf"><button type="button" class="gh cpx" data-gclose>Cancel</button><button type="button" class="mint atu" id="mdGo">Mark deal agreed</button></div>
 </div>
 <div class="atdim" id="atdim"></div><div class="atdim" id="cpdim"></div>
 <div class="drw atd cpd" id="cpd" role="dialog" aria-modal="true" aria-labelledby="cpT" inert>
@@ -1358,7 +1390,7 @@ function renderRich(x,d){
  <section class="glass ld-tl"><div class="ld-tlh"><b>${d.yours}</b><span class="ld-leg"><i class="d"></i>Done<i class="n"></i>Now<i class="a"></i>Ahead</span><button type="button" class="gh" data-gopen="wkd">${LI.walk}Walk away</button><button type="button" class="gh" data-gopen="audd">${LI.audit}Audit trail</button><button type="button" class="gh ld-fc" data-ldfocus aria-pressed="false">${LI.focus}<span>Focus current step</span></button></div>${ldRoad()}</section>
  <div class="ld-info">${d.info}</div>
  <div class="ld-cur"><section class="ld-warn"><div><b>${d.cp.t}</b><p>${d.cp.p}<br>${d.cp.p2}</p></div><button type="button" class="gh" data-cpopen>${LI.cp}Complete the counterparty</button></section>
- <section class="glass ld-step"><span class="ld-n">${d.step.n}</span><div><b>${d.step.t}</b><small>${d.step.p}</small></div><span class="ld-sa"><button type="button" class="gh" data-gopen="ntd">${LI.note}Add note / offer</button><button type="button" class="mint ld-mint" data-soon="Mark deal agreed">${LI.deal}Mark deal agreed</button></span></section></div>
+ <section class="glass ld-step"><span class="ld-n">${d.step.n}</span><div><b>${d.step.t}</b><small>${d.step.p}</small></div><span class="ld-sa"><button type="button" class="gh" data-gopen="ntd">${LI.note}Add note / offer</button><button type="button" class="mint ld-mint" data-gopen="mdd">${LI.deal}Mark deal agreed</button></span></section></div>
  <div class="ld-re"><button type="button" class="gh" data-soon="Reassign">${LI.re}Reassign</button><p>Corrections are recorded, not hidden: both leave a reason on the timeline.</p></div>
  <div class="ld-sh"><h2>Sections <small>8 of 9</small></h2><div class="seg ld-seg2" role="group" aria-label="Sections layout"><button type="button" data-ldv="list" class="${LDV==='list'?'on':''}" aria-pressed="${LDV==='list'}">${LI.list}List</button><button type="button" data-ldv="grid" class="${LDV==='grid'?'on':''}" aria-pressed="${LDV==='grid'}">${LI.grid}Grid</button></div></div>
  <section class="glass ld-secs ${LDV}">${secs}</section>
@@ -1368,13 +1400,13 @@ function renderRich(x,d){
   ${ldCard('ld-vid','Vehicle identity','','',ldKV(d.vid),{tags:'<span class="ld-ver">✓ BILVISION verified</span><span class="ld-vis">Visible to all roles</span>',np:1,clip:1,pen:1})}
   ${ldCard('ld-grade','Grade and play','Steps 4, 13–15, 19','<span class="ld-gs"><span class="ld-g">G1</span><span class="ld-g">G2</span><span class="ld-g">G3</span><span class="ld-g">G4</span></span>',ldKV([['CURRENT GRADE','<span class="ld-pill">SILVER</span>'],['TARGET GRADE','<span class="ld-pill">SILVER</span>'],['PLAY','<span class="ld-play">HOLD</span>']])+`<div class="ld-rs"><dt>G1 REASONING</dt><p>${d.reason}</p></div>`,{clip:1})}
   ${ldCard('ld-comm','Commercials','Steps 5–11','',ldKV(d.comm,'four'),{np:1,clip:1,pen:1})}
-  ${ldCard('ld-neg','Negotiation','Steps 5–6','',`<div class="ld-wa"><dt>MAX WALK-AWAY PRICE</dt><dd>1 294 000 kr <small>expected</small> <small class="v">excl. VAT</small></dd><p>The most we pay: set at G1.</p></div><b class="ld-dl">Deal log</b>${(d.log&&d.log.length)?`<ul class="ld-log">${d.log.map(l=>`<li><p>${l.n}</p>${l.o?`<span class="ld-off${l.over?' over':''}">Seller offer ${l.o}${l.over?' · above walk-away':''}</span>`:''}<small>You · ${l.at}${l.rm?` · remind ${l.rm}`:''}</small></li>`).join('')}</ul>`:'<p class="ld-mu">No notes or offers logged yet.</p>'}<div class="ld-sa"><button type="button" class="gh" data-gopen="ntd">${LI.note}Add note / offer</button><button type="button" class="mint ld-mint" data-soon="Mark deal agreed">${LI.deal}Mark deal agreed</button></div>`,{np:1,clip:1,pen:1})}
+  ${ldCard('ld-neg','Negotiation','Steps 5–6','',`<div class="ld-wa"><dt>MAX WALK-AWAY PRICE</dt><dd>1 294 000 kr <small>expected</small> <small class="v">excl. VAT</small></dd><p>The most we pay: set at G1.</p></div><b class="ld-dl">Deal log</b>${(d.log&&d.log.length)?`<ul class="ld-log">${d.log.map(l=>`<li><p>${l.n}</p>${l.o?`<span class="ld-off${l.over?' over':''}">Seller offer ${l.o}${l.over?' · above walk-away':''}</span>`:''}<small>You · ${l.at}${l.rm?` · remind ${l.rm}`:''}</small></li>`).join('')}</ul>`:'<p class="ld-mu">No notes or offers logged yet.</p>'}<div class="ld-sa"><button type="button" class="gh" data-gopen="ntd">${LI.note}Add note / offer</button><button type="button" class="mint ld-mint" data-gopen="mdd">${LI.deal}Mark deal agreed</button></div>`,{np:1,clip:1,pen:1})}
  </div><div class="ld-col">
   ${ldCard('ld-cont','Contacts','Steps 5–13','',`<div class="ld-ct"><div class="ld-cth"><b>${d.contact.n}</b><span>${d.contact.role}</span></div>${ldKV(d.contact.f,'two')}</div><button type="button" class="gh ld-cpb" data-cpopen>${LI.cp}Complete the counterparty</button>`,{np:1,clip:1})}
  </div></div>
  <section class="glass ld-att" id="ld-att"><h3>${LI.clip}Attachments</h3><div class="ld-ab"><button type="button" class="gh" data-attach="*">${LI.up}Add attachment</button><span>Files are recorded with your name, the time, and the step they belong to.</span></div>${(d.files&&d.files.length)?`<ul class="atl ld-files">${d.files.map(f=>`<li>${LI.clip}<span>${f.n}</span><small>Step ${f.st}${f.to?` · ${f.to}`:''} · You · ${f.at}</small><small>${f.kb} KB</small></li>`).join('')}</ul>`:'<p class="ld-mu">Nothing attached yet.</p>'}</section>
  <h2 class="ld-vh">Grading verdicts</h2>
- <section class="glass ld-ver2"><div class="ld-vb"><span class="ld-g on">G1</span><span>${d.verdict.by}</span></div>${ldKV(d.verdict.f,'seven')}</section>`;
+ <div class="vtl"><div class="vtn" aria-hidden="true"></div><section class="glass ld-ver2"><div class="ld-vb"><span class="ld-g on">G1</span><span>${d.verdict.by}</span></div>${(()=>{const f=d.verdict.f;return `<div class="vgrid"><div class="vgr"><div class="vgd"><dt>${f[0][0]}</dt><dd>${f[0][1]}</dd></div><span class="vga" aria-hidden="true">→</span><div class="vgd"><dt>${f[1][0]}</dt><dd>${f[1][1]}</dd></div><div class="vgd vpl"><dt>${f[2][0]}</dt><dd>${f[2][1]}</dd></div></div><dl class="vmn">${f.slice(3).map((x,i)=>`<div class="${i===3?'vwa':''}"><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl></div>`})()}</section></div>`;
 }
 document.addEventListener('click',e=>{const t=e.target.closest('[data-ldgo],[data-ldv],.ld-tg');if(!t)return;
  if(t.dataset.ldgo){const el=document.getElementById(t.dataset.ldgo);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});if(window.eqGlow)eqGlow(el)}return}
@@ -1495,15 +1527,17 @@ function audRender(){const L=AUD.filter(x=>(AT.tab==='all'||(AT.tab==='gate'?!!x
  $('#audL').innerHTML=h||'<p class="ld-mu" style="padding:20px 0">No entries.</p>';
  document.querySelectorAll('[data-aut]').forEach(b=>{const on=b.dataset.aut===AT.tab;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)})}
 (function(){let last=null,cur=null;
- const open=id=>{last=document.activeElement;cur=$('#'+id);if(id==='audd'){AT={tab:'all',st:'',g:''};$('#audStep').value='';$('#audGate').value='';audRender()}if(id==='wkd'){$('#wkR').value='';$('#wkE').hidden=true;$('#wkH').hidden=false}if(id==='ntd'){['#ntN','#ntO','#ntD','#ntTm'].forEach(q=>$(q).value='');$('#ntE').hidden=true;$('#ntN').classList.remove('bad')}
-  document.body.classList.add('gopen');cur.classList.add('on');cur.removeAttribute('inert');setTimeout(()=>{(id==='wkd'?$('#wkR'):id==='ntd'?$('#ntN'):cur.querySelector('[data-aut].on')).focus()},300)};
+ const open=id=>{last=document.activeElement;cur=$('#'+id);if(id==='audd'){AT={tab:'all',st:'',g:''};$('#audStep').value='';$('#audGate').value='';audRender()}if(id==='wkd'){$('#wkR').value='';$('#wkE').hidden=true;$('#wkH').hidden=false}if(id==='mdd'){['#mdP','#mdL','#mdV','#mdTm'].forEach(q=>$(q).value='');$('#mdPre').value='0';cur.querySelectorAll('.cperr').forEach(e=>e.hidden=true);cur.querySelectorAll('.bad').forEach(e=>e.classList.remove('bad'))}if(id==='ntd'){['#ntN','#ntO','#ntD','#ntTm'].forEach(q=>$(q).value='');$('#ntE').hidden=true;$('#ntN').classList.remove('bad')}
+  document.body.classList.add('gopen');cur.classList.add('on');cur.removeAttribute('inert');setTimeout(()=>{(id==='wkd'?$('#wkR'):id==='ntd'?$('#ntN'):id==='mdd'?$('#mdP'):cur.querySelector('[data-aut].on')).focus()},300)};
  const close=()=>{if(!cur)return;document.body.classList.remove('gopen');cur.classList.remove('on','wide');cur.setAttribute('inert','');cur=null;last&&last.focus&&last.focus()};
- document.addEventListener('click',e=>{const t=e.target.closest('[data-gopen],[data-gclose],[data-gwide],[data-aut],.audx,#wkGo,#ntGo,#gdim,[data-ldfocus]');if(!t)return;
+ document.addEventListener('click',e=>{const t=e.target.closest('[data-gopen],[data-gclose],[data-gwide],[data-aut],.audx,#wkGo,#ntGo,#mdGo,#gdim,[data-ldfocus]');if(!t)return;
   if(t.dataset.gopen){e.preventDefault();open(t.dataset.gopen);return}
   if(t.id==='gdim'||t.hasAttribute('data-gclose')){close();return}
   if(t.hasAttribute('data-gwide')){cur&&cur.classList.toggle('wide');return}
   if(t.dataset.aut){AT.tab=t.dataset.aut;audRender();return}
   if(t.classList.contains('audx')){const d=t.closest('.audc').querySelector('.audd'),o=d.hidden;d.hidden=!o;t.setAttribute('aria-expanded',o);t.classList.toggle('up',o);return}
+  if(t.id==='mdGo'){let bad=null;['#mdP','#mdL','#mdPre','#mdV'].forEach(q=>{const f=$(q),e=f.closest('.cpf').querySelector('.cperr'),no=f.value.trim()==='';f.classList.toggle('bad',no);e.hidden=!no;if(no&&!bad)bad=f});if(bad){bad.focus();return}
+   const fmt=v=>String(Math.round(+v)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' kr';close();toast(`Deal agreed on ${S.detail} · ${fmt($('#mdP').value)} · ${now()}`);return}
   if(t.id==='ntGo'){const n=$('#ntN').value.trim();if(!n){$('#ntE').hidden=false;$('#ntN').classList.add('bad');$('#ntN').focus();return}
    const raw=$('#ntO').value.replace(/[^\d]/g,''),num=raw?+raw:0,d=LD[S.detail];
    const fmt=v=>String(v).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' kr';
@@ -1517,6 +1551,7 @@ function audRender(){const L=AUD.filter(x=>(AT.tab==='all'||(AT.tab==='gate'?!!x
    const c=document.querySelector('.ld-cur');c.classList.toggle('on',on);document.querySelectorAll('.ld-c').forEach(k=>{k.classList.toggle('shut',on);const b=k.querySelector('.ld-tg');b&&b.setAttribute('aria-expanded',!on)});
    if(on)c.scrollIntoView({behavior:'smooth',block:'center'});return}});
  $('#ntN').addEventListener('input',()=>{if($('#ntN').value.trim()){$('#ntE').hidden=true;$('#ntN').classList.remove('bad')}});
+ ['#mdP','#mdL','#mdPre','#mdV'].forEach(q=>['input','change'].forEach(ev=>$(q).addEventListener(ev,()=>{const f=$(q);if(f.value.trim()!==''){f.classList.remove('bad');f.closest('.cpf').querySelector('.cperr').hidden=true}})));
  $('#wkR').addEventListener('input',()=>{if($('#wkR').value.trim()){$('#wkE').hidden=true;$('#wkH').hidden=false}});
  ['audStep','audGate'].forEach(i=>$('#'+i).addEventListener('change',()=>{AT.st=$('#audStep').value;AT.g=$('#audGate').value;audRender()}));
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur&&!document.body.classList.contains('atopen')){e.preventDefault();e.stopImmediatePropagation();close()}},true);
