@@ -985,6 +985,10 @@ a.cta,a.gh{text-decoration:none}
 .mwB-side .mw-empty{padding:22px}
 .mw-tb .th,.mw-tb .trw{grid-template-columns:100px 96px minmax(240px,1fr) 48px 90px 90px;gap:12px}
 @media(max-width:1100px){.mwB-grid{grid-template-columns:1fr}}
+.mw-tb .w .tag.blk{margin:0 2px 0 0}.mwc .mwt .mw-st{margin-left:auto}
+.mw-st{font-size:12.5px;color:var(--mut);white-space:nowrap}.mw-st b{color:var(--hi);font-weight:700}
+.mw-na{font-style:normal;color:var(--faint)}
+.mw-tb .th,.mw-tb .trw{grid-template-columns:100px 96px minmax(240px,1fr) 110px 90px 90px}
 </style>
 <script id="mywork-staging-js">
 (function(){
@@ -1000,7 +1004,11 @@ const ALL=[
  {due:'7 Oct 2026',reg:'KLS885',w:'Confirm at the vehicle registry that KLS885 is now registered to us'},
  {due:'7 Oct 2026',reg:'KLS885',w:'Confirm at the vehicle registry that KLS885 is no longer registered to us'},
  {due:'9 Oct 2026',reg:'CPX106',w:'Confirm at the vehicle registry that CPX106 is now registered to us'},
- {due:'9 Oct 2026',reg:'CPX106',w:'Confirm at the vehicle registry that CPX106 is now registered to us'}];
+ {due:'9 Oct 2026',reg:'CPX106',w:'Confirm at the vehicle registry that CPX106 is now registered to us'}].map(x=>(x.b=1,x)).concat([
+ {due:'',reg:'',w:'Commit the purchase: the purchase agreement (köpeavtal) is signed',st:'8/25',ph:'Finance'},
+ {due:'',reg:'',w:'Advertise across the channels',st:'21/25',ph:'Sales'},
+ {due:'',reg:'',w:'Negotiate the seller ticket against the walk-away',st:'5/25',ph:'Sales'},
+ {due:'',reg:'',w:'Plan the pickup and assign a driver',st:'12/25',ph:'Logistics'}]);
 let NOTES=[
  {reg:'GRH482',t:'GRH482: an approval is waiting for you',p:'You are the second approver on GRH482. Open Approvals to approve or decline it. · 7 Dec 2026, 15:14 GMT+5'},
  {reg:'EXO783',t:'EXO783: an approval is waiting for you',p:'You are the second approver on EXO783. Open Approvals to approve or decline it. · 7 Dec 2026, 15:10 GMT+5'}];
@@ -1014,15 +1022,15 @@ function notes(){
 }
 function all(){
   const q=S.aq.toLowerCase();
-  let L=S.ff==='others'?[]:ALL.filter(x=>!q||(x.reg+' '+x.w).toLowerCase().includes(q));
-  if(S.sk)L=L.slice().sort((a,b)=>{const A=a[S.sk],B=b[S.sk];return (S.sk==='due'?(Date.parse(A)-Date.parse(B)):A.localeCompare(B))*S.sd});
+  let L=ALL.filter(x=>(S.ff==='all'||(S.ff==='blocked')===!!x.b)&&(!q||(x.reg+' '+x.w+' '+(x.ph||'')).toLowerCase().includes(q)));
+  if(S.sk)L=L.slice().sort((a,b)=>{const A=a[S.sk],B=b[S.sk];if(S.sk==='due'){if(!A||!B)return (!A)-(!B);return (Date.parse(A)-Date.parse(B))*S.sd}return A.localeCompare(B)*S.sd});
   const el=$('#all');
   if(!L.length){el.className='';el.innerHTML='<div class="empty2"><b>No steps match</b><p>Clear the search or pick another filter.</p></div>';return}
-  if(S.av==='grid'){el.className='mw-grid';el.innerHTML=L.map(x=>`<div class="mwc"><div class="mwt"><span class="reg">${x.reg}</span><span class="tag blk">Blocking</span><span class="tag blk" style="margin-left:0">Overdue</span></div><h3>${x.w}</h3><div class="m">Due ${x.due}</div><div class="d"><a class="mint" href="journey.html" style="height:36px;flex:1">Open</a></div></div>`).join('');return}
+  if(S.av==='grid'){el.className='mw-grid';el.innerHTML=L.map(x=>`<div class="mwc"><div class="mwt">${x.reg?`<span class="reg">${x.reg}</span>`:''}${x.b?`<span class="tag blk">Blocking</span><span class="tag blk" style="margin-left:0">Overdue</span>`:`<span class="mw-st"><b>${x.st}</b> ${x.ph}</span>`}</div><h3>${x.w}</h3>${x.due?`<div class="m">Due ${x.due}</div>`:''}<div class="d"><a class="mint" href="journey.html" style="height:36px;flex:1">Open</a></div></div>`).join('');return}
   const h=(k,l)=>k?`<span><button type="button" data-sort="${k}">${l} ${SORT}</button></span>`:`<span>${l} ${SORT}</span>`;
   el.className='mw-tb';
   el.innerHTML=`<div class="th">${h('due','Due')}${h('reg','Reg')}${h('w','What you owe')}${h('','Step')}${h('','Tone')}<span></span></div>`+
-   L.map(x=>`<div class="trw"><span>${x.due}</span><span><span class="reg">${x.reg}</span></span><span class="w">${x.w}<span class="tag blk">Blocking</span></span><span></span><span><span class="tag blk">Overdue</span></span><span class="oc"><a class="mint" href="journey.html">Open</a></span></div>`).join('');
+   L.map(x=>`<div class="trw"><span>${x.due||'<i class="mw-na">—</i>'}</span><span>${x.reg?`<span class="reg">${x.reg}</span>`:'<i class="mw-na">—</i>'}</span><span class="w">${x.b?'<span class="tag blk">Blocking</span>':''}${x.w}</span><span>${x.st?`<span class="mw-st"><b>${x.st}</b> ${x.ph}</span>`:''}</span><span>${x.b?'<span class="tag blk">Overdue</span>':''}</span><span class="oc"><a class="mint" href="journey.html">Open</a></span></div>`).join('');
 }
 function seg(sel,v){document.querySelectorAll(sel).forEach(b=>{const on=Object.values(b.dataset)[0]===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
 function render(){notes();all();seg('[data-ff]',S.ff);seg('[data-av]',S.av)}
