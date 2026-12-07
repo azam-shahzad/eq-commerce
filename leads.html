@@ -948,8 +948,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .ld-two{gap:18px;margin-top:28px}.ld-col{gap:18px}
 .ld-kv.four dd small{display:block;margin-top:3px}
 .atdim{position:fixed;inset:0;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s linear .3s;z-index:50}
-.atopen .atdim{opacity:1;visibility:visible;transition:opacity .3s,visibility 0s}
-.atd{z-index:51}.atopen .atd{transform:none}.atd.wide{width:min(900px,calc(100vw - 32px))}
+.atopen #atdim{opacity:1;visibility:visible;transition:opacity .3s,visibility 0s}
+.atd{z-index:51}.atopen #atd{transform:none}.atd.wide{width:min(900px,calc(100vw - 32px))}
 .atd .dh>div:first-child{flex:1}.atd .ibs{display:flex;gap:8px}
 .atz{display:flex;flex-direction:column;align-items:center;gap:10px;padding:26px 20px;border-radius:12px;border:1px dashed var(--line);background:rgba(20,27,31,.45);color:var(--mut);cursor:pointer;transition:border-color .2s,background .2s}
 .atz:hover,.atz.on,.atz:focus-visible{border-color:var(--mint);background:rgba(143,230,195,.06);outline:0}
@@ -964,7 +964,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .atu:disabled{opacity:.55;cursor:not-allowed}
 .cpopen #cpdim{opacity:1;visibility:visible;transition:opacity .3s,visibility 0s}
 .cpopen .cpd{transform:none}.cpd{width:min(640px,calc(100vw - 32px))}
-.atopen .atd{z-index:53}#atdim{z-index:52}
+.atopen #atd{z-index:53}#atdim{z-index:52}
 .cpb{gap:14px}
 .cpi{margin:0;font-size:13.5px;line-height:1.55;color:var(--text)}
 .cps{margin-top:6px}.cps b{display:block;font-size:14px;color:var(--hi)}.cps small{display:block;margin-top:3px;font-size:12px;color:var(--faint)}
@@ -1017,6 +1017,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .ld-need,.ld-warn{background:linear-gradient(90deg,rgba(242,201,76,.14),rgba(242,201,76,.05)),rgba(24,33,39,.42)!important}
 .ld-info{background:linear-gradient(90deg,rgba(143,230,195,.08),rgba(143,230,195,.03)),rgba(24,33,39,.30)}
 .ld-hid{background:rgba(24,33,39,.30)}
+.atst{display:flex;align-items:center;gap:10px;font:700 13px var(--body);color:var(--hi)}
+.atst select{height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:rgba(20,27,31,.6);color:var(--hi);font:600 13.5px var(--body)}
+.atst select:focus{outline:0;border-color:var(--cyan);box-shadow:0 0 0 2px rgba(111,216,236,.25)}
+.atord{display:flex;gap:2px}.atord .ld-ib{width:26px;height:26px;font-size:13px}.atord .ld-ib:disabled{opacity:.3;cursor:default}
+.ld-files{margin-top:14px}.ld-files li svg{color:var(--mut);flex:none}.ld-files li small{flex:none}
+.atl li .atord{flex:none}.atl li>span:not(.atord){text-align:left}
 </style>
 
   <div id="listView">
@@ -1093,9 +1099,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </div>
 
 <div class="drw atd" id="atd" role="dialog" aria-modal="true" aria-labelledby="atT" inert>
-  <div class="dh"><div><h3 id="atT">Attach to Contacts</h3><p>Recorded against step 5, with your name and the time.</p></div>
+  <div class="dh"><div><h3 id="atT">Attach to Contacts</h3><p id="atP">Recorded against step 5, with your name and the time.</p></div>
     <div class="ibs"><button class="ib" type="button" id="atWide" aria-label="Expand panel" title="Expand panel"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5L9 7M6.5 13.5h-4v-4M2.5 13.5L7 9"/></svg></button><button class="ib" type="button" data-atclose aria-label="Close" title="Close (Esc)">✕</button></div></div>
-  <div class="db"><label class="atz" id="atz"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.5 1.6A3.8 3.8 0 0 1 17.5 18M12 12v8M9 15l3-3 3 3"/></svg><span class="gh atc">Choose files</span><small>or drag them here</small><input type="file" id="atIn" multiple hidden></label><ul class="atl" id="atl"></ul></div>
+  <div class="db"><label class="atst" id="atStepRow" hidden><span>Step</span><select id="atStep"><option value="1">Step 1</option><option value="2">Step 2</option><option value="3">Step 3</option><option value="4">Step 4</option><option value="5" selected>Step 5</option><option value="6">Step 6</option><option value="7">Step 7</option><option value="8">Step 8</option><option value="9">Step 9</option><option value="10">Step 10</option><option value="11">Step 11</option><option value="12">Step 12</option><option value="13">Step 13</option><option value="14">Step 14</option><option value="15">Step 15</option><option value="16">Step 16</option><option value="17">Step 17</option><option value="18">Step 18</option><option value="19">Step 19</option><option value="20">Step 20</option><option value="21">Step 21</option><option value="22">Step 22</option><option value="23">Step 23</option><option value="24">Step 24</option><option value="25">Step 25</option></select></label><label class="atz" id="atz"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.5 1.6A3.8 3.8 0 0 1 17.5 18M12 12v8M9 15l3-3 3 3"/></svg><span class="gh atc">Choose files</span><small>or drag them here</small><input type="file" id="atIn" multiple hidden></label><ul class="atl" id="atl"></ul></div>
   <div class="atf"><button type="button" class="atx" data-atclose>Cancel</button><button type="button" class="mint atu" id="atUp" disabled><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.5 1.6A3.8 3.8 0 0 1 17.5 18M12 12v8M9 15l3-3 3 3"/></svg><span id="atN">Upload 0 files</span></button></div>
 </div>
 <div class="dim" id="dim"></div>
@@ -1345,7 +1351,7 @@ function ldRoad(){const G={4:'G1',14:'G2',15:'G3',19:'G4'};let h='';for(let i=1;
 function ldCard(id,title,steps,extra,body,opt){opt=opt||{};return `<section class="glass ld-c" id="${id}"><div class="ld-ch"><h3>${title}</h3>${steps?`<span class="ld-st">${steps}</span>`:''}${extra||''}<span class="ld-ic">${opt.tags||''}${opt.np?'<span class="ld-np">No proof</span>':''}${opt.clip?`<button type="button" class="ld-ib" data-attach="${title}" aria-label="Attach a file to ${title}" title="Attach a file">${LI.clip}</button>`:''}${opt.pen?`<button type="button" class="ld-ib" data-soon="Edit ${title}" aria-label="Edit ${title}" title="Edit">${LI.pen}</button>`:''}${opt.nochev?'':`<button type="button" class="ld-ib ld-tg" aria-expanded="true" aria-label="Collapse ${title}" title="Collapse">${LI.chev}</button>`}</span></div><div class="ld-cb">${body}</div></section>`}
 const ldKV=(a,cls)=>`<dl class="ld-kv ${cls||''}">${a.map(([k,v,s])=>`<div><dt>${k}</dt><dd>${v}${s?` <small>${s}</small>`:''}</dd></div>`).join('')}</dl>`;
 function renderRich(x,d){
- const secs=d.secs.map(([t,st,g,v,s,sc,go])=>`<div class="ld-sr"><div class="ld-sn"><b>${t}</b><small>${st}${g?` <span class="ld-g">${g}</span>`:''}</small></div><div class="ld-sv">${v?`<b>${v}</b>`:''}${s?`<small class="${sc}">${s}</small>`:''}</div><button type="button" class="gh ld-op" ${go?`data-ldgo="${go}"`:`data-soon="${t}"`}>Open</button></div>`).join('');
+ const nf=(d.files||[]).length;const secs=d.secs.map(([t,st,g,v,s,sc,go])=>(t==='Attachments'&&(st=nf+(nf===1?' file':' files')),`<div class="ld-sr"><div class="ld-sn"><b>${t}</b><small>${st}${g?` <span class="ld-g">${g}</span>`:''}</small></div><div class="ld-sv">${v?`<b>${v}</b>`:''}${s?`<small class="${sc}">${s}</small>`:''}</div><button type="button" class="gh ld-op" ${go?`data-ldgo="${go}"`:`data-soon="${t}"`}>Open</button></div>`)).join('');
  return `<section class="hd dhd ld-hd"><div><h1><span class="reg">${esc(x.reg)}</span>${esc(x.title)}</h1><p>${d.sub}</p></div>
   <div class="tcol"><span class="ld-cand">CANDIDATE</span><div class="ld-gr"><span class="ld-pill">SILVER</span><span aria-hidden="true">→</span><span class="ld-pill">SILVER</span><span class="ld-play">HOLD</span><span class="ld-wh">${d.where}</span></div></div></section>
  <div class="ld-row1"><div class="banner" role="note" style="margin-top:0;flex:1"><span class="bi" aria-hidden="true">i</span><div><b>Not a project yet</b><span>A candidate becomes a project at step 8, when the köpeavtal is counter-signed.</span></div></div><a class="gh ld-back" href="#${baseHash()}"><span aria-hidden="true">←</span> All leads</a></div>
@@ -1366,7 +1372,7 @@ function renderRich(x,d){
  </div><div class="ld-col">
   ${ldCard('ld-cont','Contacts','Steps 5–13','',`<div class="ld-ct"><div class="ld-cth"><b>${d.contact.n}</b><span>${d.contact.role}</span></div>${ldKV(d.contact.f,'two')}</div><button type="button" class="gh ld-cpb" data-cpopen>${LI.cp}Complete the counterparty</button>`,{np:1,clip:1})}
  </div></div>
- <section class="glass ld-att" id="ld-att"><h3>${LI.clip}Attachments</h3><div class="ld-ab"><button type="button" class="gh" data-soon="Add attachment">${LI.up}Add attachment</button><span>Files are recorded with your name, the time, and the step they belong to.</span></div><p class="ld-mu">Nothing attached yet.</p></section>
+ <section class="glass ld-att" id="ld-att"><h3>${LI.clip}Attachments</h3><div class="ld-ab"><button type="button" class="gh" data-attach="*">${LI.up}Add attachment</button><span>Files are recorded with your name, the time, and the step they belong to.</span></div>${(d.files&&d.files.length)?`<ul class="atl ld-files">${d.files.map(f=>`<li>${LI.clip}<span>${f.n}</span><small>Step ${f.st}${f.to?` · ${f.to}`:''} · You · ${f.at}</small><small>${f.kb} KB</small></li>`).join('')}</ul>`:'<p class="ld-mu">Nothing attached yet.</p>'}</section>
  <h2 class="ld-vh">Grading verdicts</h2>
  <section class="glass ld-ver2"><div class="ld-vb"><span class="ld-g on">G1</span><span>${d.verdict.by}</span></div>${ldKV(d.verdict.f,'seven')}</section>`;
 }
@@ -1535,15 +1541,18 @@ function audRender(){const L=AUD.filter(x=>(AT.tab==='all'||(AT.tab==='gate'?!!x
 
 /* attach drawer (cont) */
 (function(){const A=$('#atd'),I=$('#atIn');let F=[],last=null;
- const upd=()=>{$('#atl').innerHTML=F.map((f,i)=>`<li><span>${esc(f.name)}</span><small>${Math.max(1,Math.round(f.size/1024))} KB</small><button type="button" class="ld-ib" data-atrm="${i}" aria-label="Remove ${esc(f.name)}" title="Remove">✕</button></li>`).join('');$('#atN').textContent=`Upload ${F.length} file${F.length===1?'':'s'}`;$('#atUp').disabled=!F.length};
- const open=t=>{last=document.activeElement;F=[];upd();$('#atT').textContent='Attach to '+t;document.body.classList.add('atopen');A.removeAttribute('inert');setTimeout(()=>$('#atz').focus(),300)};
+ let M='card';const upd=()=>{$('#atl').innerHTML=F.map((f,i)=>`<li>${M==='all'?`<span class="atord"><button type="button" class="ld-ib" data-atmv="${i},-1" aria-label="Move ${esc(f.name)} up" title="Move up"${i?'':' disabled'}>↑</button><button type="button" class="ld-ib" data-atmv="${i},1" aria-label="Move ${esc(f.name)} down" title="Move down"${i<F.length-1?'':' disabled'}>↓</button></span>`:''}<span>${esc(f.name)}</span><small>${Math.max(1,Math.round(f.size/1024))} KB</small><button type="button" class="ld-ib" data-atrm="${i}" aria-label="Remove ${esc(f.name)}" title="Remove">✕</button></li>`).join('');$('#atN').textContent=`Upload ${F.length} file${F.length===1?'':'s'}`;$('#atUp').disabled=!F.length};
+ const open=t=>{last=document.activeElement;F=[];M=t==='*'?'all':'card';upd();$('#atT').textContent=M==='all'?'Add attachments':'Attach to '+t;$('#atP').textContent=M==='all'?'Pick your files, check them, put them in order, then upload.':'Recorded against step 5, with your name and the time.';$('#atStepRow').hidden=M!=='all';$('#atStep').value='5';A.dataset.to=t;document.body.classList.add('atopen');A.removeAttribute('inert');setTimeout(()=>$('#atz').focus(),300)};
  const close=()=>{if(!document.body.classList.contains('atopen'))return;document.body.classList.remove('atopen');A.setAttribute('inert','');A.classList.remove('wide');last&&last.focus&&last.focus()};
- document.addEventListener('click',e=>{const t=e.target.closest('[data-attach],[data-atclose],[data-atrm],#atWide,#atUp,#atdim');if(!t)return;
+ document.addEventListener('click',e=>{const t=e.target.closest('[data-attach],[data-atclose],[data-atrm],[data-atmv],#atWide,#atUp,#atdim');if(!t)return;
   if(t.dataset.attach){e.preventDefault();open(t.dataset.attach);return}
   if(t.id==='atdim'||t.hasAttribute('data-atclose')){close();return}
   if(t.dataset.atrm!==undefined){F.splice(+t.dataset.atrm,1);upd();return}
+  if(t.dataset.atmv){const [i,d]=t.dataset.atmv.split(',').map(Number),j=i+d;if(j<0||j>=F.length)return;[F[i],F[j]]=[F[j],F[i]];upd();const b=document.querySelector(`[data-atmv="${j},${d}"]`);b&&!b.disabled&&b.focus();return}
   if(t.id==='atWide'){A.classList.toggle('wide');return}
-  if(t.id==='atUp'&&F.length){const n=F.length,w=$('#atT').textContent.replace('Attach to ','');close();toast(`${n} file${n===1?'':'s'} attached to ${w} · step 5 · ${now()}`);}});
+  if(t.id==='atUp'&&F.length){const n=F.length,to=A.dataset.to,st=M==='all'?+$('#atStep').value:5,w=M==='all'?'the bus':to,d=LD[S.detail];
+   if(d){d.files=d.files||[];F.forEach(f=>d.files.push({n:esc(f.name),kb:Math.max(1,Math.round(f.size/1024)),st:st,at:now(),to:M==='all'?'':esc(to)}))}
+   close();if(d&&!document.body.classList.contains('cpopen')&&!document.body.classList.contains('gopen')){const y=scrollY;renderDetail(S.leads.find(l=>l.id===S.detail));scrollTo(0,y)}toast(`${n} file${n===1?'':'s'} attached to ${w} · step ${st} · ${now()}`);}});
  I.addEventListener('change',()=>{F=F.concat([...I.files]);I.value='';upd()});
  const z=$('#atz');z.tabIndex=0;z.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();I.click()}});
  ['dragenter','dragover'].forEach(k=>z.addEventListener(k,e=>{e.preventDefault();z.classList.add('on')}));
