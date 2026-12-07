@@ -829,6 +829,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 /* boxes see-through: depot background shows through frosted glass */
 #ovx .card{background:rgba(24,33,39,.30);-webkit-backdrop-filter:blur(10px) saturate(130%);backdrop-filter:blur(10px) saturate(130%)}
 #ovx .tile{background:rgba(24,33,39,.34);-webkit-backdrop-filter:blur(10px) saturate(130%);backdrop-filter:blur(10px) saturate(130%)}
+
+/* Home pill: glass instead of flat grey over the depot photo */
+.eqan-ind,.eqtb-tab[data-on]{background:rgba(220,235,242,.10) !important;box-shadow:inset 0 0 0 1px rgba(220,235,242,.14),inset 0 1px 0 rgba(255,255,255,.10)}
+.eqan-on .eqtb-tab[data-on]{background:transparent !important;box-shadow:none}
 </style>
 <script id="ovx-js">
 (function(){
