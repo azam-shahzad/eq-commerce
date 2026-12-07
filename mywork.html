@@ -833,9 +833,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="mw-tools">
       <label class="mw-srch mw-q"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" id="aq" placeholder="Search your queue" aria-label="Search your queue"></label>
       <div class="chips" role="group" aria-label="Filter your steps"><button type="button" data-ff="all" class="on" aria-pressed="true">All 70</button><button type="button" data-ff="blocked" aria-pressed="false">Blocked 16</button><button type="button" data-ff="others" aria-pressed="false">Others 54</button></div>
-      <label class="mw-sel"><span class="sr">Type</span><select aria-label="Type"><option>Everything</option></select></label>
-      <label class="mw-sel"><span class="sr">Phase</span><select aria-label="Phase"><option>All phases</option></select></label>
-      <label class="mw-sel"><span class="sr">Sort</span><select aria-label="Sort"><option>Blocked first</option></select></label>
+      <label class="mw-sel"><span class="sr">Type</span><select aria-label="Type" id="ftype"><option value="">Everything</option><option value="overdue">Overdue</option><option value="today">Due today</option><option value="sched">Scheduled</option></select></label>
+      <label class="mw-sel"><span class="sr">Phase</span><select aria-label="Phase" id="fphase"><option value="">All phases</option><option value="lead">Lead</option><option value="buy">Buy</option><option value="prepare">Prepare</option><option value="sell">Sell</option></select></label>
+      <label class="mw-sel"><span class="sr">Sort</span><select aria-label="Sort" id="fsort"><option value="blocked">Blocked first</option><option value="due">Due first</option><option value="wait">Waiting longest</option><option value="step">By step</option></select></label>
+      <button type="button" class="gh mw-clr" id="fclr" hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Clear filters</button>
     </div>
     <div class="mw-tw"><div id="all"></div>
       <div class="mw-tf"><span>Showing 1-10 of 70</span><span class="mw-pg"><button type="button" aria-label="Previous page" disabled><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>Page 1 of 7<button type="button" aria-label="Next page" data-soon="Next page"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></span></div></div>
@@ -989,6 +990,7 @@ a.cta,a.gh{text-decoration:none}
 .mw-st{font-size:12.5px;color:var(--mut);white-space:nowrap}.mw-st b{color:var(--hi);font-weight:700}
 .mw-na{font-style:normal;color:var(--faint)}
 .mw-tb .th,.mw-tb .trw{grid-template-columns:100px 96px minmax(240px,1fr) 110px 90px 90px}
+.mw-clr{height:40px;display:inline-flex;align-items:center;gap:8px;padding:0 14px;border-radius:9px;font-size:13px}.mw-clr[hidden]{display:none}
 </style>
 <script id="mywork-staging-js">
 (function(){
@@ -1012,7 +1014,9 @@ const ALL=[
 let NOTES=[
  {reg:'GRH482',t:'GRH482: an approval is waiting for you',p:'You are the second approver on GRH482. Open Approvals to approve or decline it. · 7 Dec 2026, 15:14 GMT+5'},
  {reg:'EXO783',t:'EXO783: an approval is waiting for you',p:'You are the second approver on EXO783. Open Approvals to approve or decline it. · 7 Dec 2026, 15:10 GMT+5'}];
-let S={ff:'all',av:'list',aq:'',sk:'',sd:1,unread:446};
+let S={ff:'all',av:'list',aq:'',sk:'',sd:1,unread:446,ty:'',ph:'',so:'blocked'};
+const PH=n=>n<=8?'lead':n<=11?'buy':n<=18?'prepare':'sell';
+const TODAY=Date.parse('7 Dec 2026');
 function notes(){
   $('#ncnt').textContent=S.unread;
   $('#notes').innerHTML=NOTES.length?NOTES.map((n,i)=>`<div class="nt"><div style="min-width:0"><div class="r1"><i aria-hidden="true"></i><span class="reg">${n.reg}</span><h3>${n.t}</h3></div><p>${n.p}</p></div>
@@ -1022,7 +1026,12 @@ function notes(){
 }
 function all(){
   const q=S.aq.toLowerCase();
-  let L=ALL.filter(x=>(S.ff==='all'||(S.ff==='blocked')===!!x.b)&&(!q||(x.reg+' '+x.w+' '+(x.ph||'')).toLowerCase().includes(q)));
+  let L=ALL.filter(x=>(S.ff==='all'||(S.ff==='blocked')===!!x.b)&&(!q||(x.reg+' '+x.w+' '+(x.ph||'')).toLowerCase().includes(q))
+    &&(!S.ty||(S.ty==='overdue'?!!x.b:S.ty==='today'?(x.due&&Date.parse(x.due)===TODAY):(x.due&&!x.b&&Date.parse(x.due)>TODAY)))
+    &&(!S.ph||(x.st&&PH(parseInt(x.st))===S.ph)));
+  const dd=(a,b)=>(!a.due)-(!b.due)||(a.due&&b.due?Date.parse(a.due)-Date.parse(b.due):0);
+  if(!S.sk){if(S.so==='blocked')L=L.slice().sort((a,b)=>(!a.b)-(!b.b)||dd(a,b));else if(S.so==='due'||S.so==='wait')L=L.slice().sort(dd);else if(S.so==='step')L=L.slice().sort((a,b)=>(!a.st)-(!b.st)||(parseInt(a.st)||0)-(parseInt(b.st)||0));}
+  $('#fclr').hidden=!(S.ff!=='all'||S.aq||S.ty||S.ph||S.so!=='blocked'||S.sk);
   if(S.sk)L=L.slice().sort((a,b)=>{const A=a[S.sk],B=b[S.sk];if(S.sk==='due'){if(!A||!B)return (!A)-(!B);return (Date.parse(A)-Date.parse(B))*S.sd}return A.localeCompare(B)*S.sd});
   const el=$('#all');
   if(!L.length){el.className='';el.innerHTML='<div class="empty2"><b>No steps match</b><p>Clear the search or pick another filter.</p></div>';return}
@@ -1042,6 +1051,10 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
   if(t.hasAttribute('data-seenall')){S.unread-=NOTES.length;NOTES=[];notes();return}
 });
 $('#aq').addEventListener('input',e=>{S.aq=e.target.value.trim();all()});
+$('#ftype').addEventListener('change',e=>{S.ty=e.target.value;all()});
+$('#fphase').addEventListener('change',e=>{S.ph=e.target.value;all()});
+$('#fsort').addEventListener('change',e=>{S.so=e.target.value;S.sk='';all()});
+$('#fclr').addEventListener('click',()=>{Object.assign(S,{ff:'all',aq:'',ty:'',ph:'',so:'blocked',sk:'',sd:1});$('#aq').value='';$('#ftype').value='';$('#fphase').value='';$('#fsort').value='blocked';render()});
 render();
 })();
 </script><script>
