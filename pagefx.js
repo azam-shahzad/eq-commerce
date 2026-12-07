@@ -1,9 +1,14 @@
 /* Page motion, shared by every page:
    - opening: page head rises in, then boxes appear one by one
    - scroll: boxes further down appear as they come into view
-   - leaving: content fades away before the next page opens */
+   Hidden boxes use visibility (not opacity) so Safari does not paint their
+   backdrop blur as a light empty box. */
 (function(){
   if (window.EQFX) return;
+  /* Safari still paints backdrop blur on a closed overlay at opacity 0 */
+  var fix = document.createElement('style');
+  fix.textContent = '.dim{visibility:hidden;transition:opacity .3s,visibility 0s linear .3s}.open .dim{visibility:visible;transition:opacity .3s,visibility 0s}';
+  document.head.appendChild(fix);
   var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (RM) return;
   window.EQFX = 1;
@@ -11,8 +16,7 @@
   var root = document.documentElement;
   root.classList.add('eqfx-boot');
   var st = document.createElement('style');
-  st.textContent = '.eqfx-boot .wrap>:not(header),.eqfx-boot #ovx{opacity:0}' +
-    '.eqfx-leave .eqtb-drop{display:none!important}';
+  st.textContent = '.eqfx-boot .wrap>:not(header),.eqfx-boot #ovx{visibility:hidden}';
   document.head.appendChild(st);
   setTimeout(function(){ root.classList.remove('eqfx-boot'); }, 2500);
 
@@ -33,13 +37,13 @@
   function content(){ return document.querySelector('#ovx') || document.querySelector('.wrap') || document.body; }
   function head(){ return document.querySelector('.wrap>.hd, .wrap .hd'); }
 
-  function hide(e){ e.style.opacity = '0'; }
+  function hide(e){ e.style.visibility = 'hidden'; }
   function show(e, delay){
     e.animate([
-      { opacity: 0, translate: '0 26px', scale: '.965', filter: 'blur(8px)' },
-      { opacity: 1, translate: '0 0', scale: '1', filter: 'blur(0)' }
+      { opacity: 0, translate: '0 26px', scale: '.965' },
+      { opacity: 1, translate: '0 0', scale: '1' }
     ], { duration: 850, delay: delay, easing: EASE, fill: 'backwards' });
-    e.style.opacity = '';
+    e.style.visibility = '';
     setTimeout(function(){
       if (window.eqCountScan) window.eqCountScan(e);
       if (window.eqGlow) window.eqGlow(e);
@@ -84,44 +88,12 @@
       { duration: 900, easing: EASE, fill: 'backwards' });
     var tries = 0;
     (function boot(){
+      root.classList.remove('eqfx-boot');   /* same frame as collect, so nothing flashes */
       var n = collect();
-      if ((!n && tries++ < 20)) return setTimeout(boot, 60);
-      root.classList.remove('eqfx-boot');
+      if (!n && tries++ < 20) { root.classList.add('eqfx-boot'); return setTimeout(boot, 60); }
       setTimeout(collect, 700);   /* content that renders a little later */
     })();
   }
-
-  /* leaving: fade the page content, then go */
-  function leave(href){
-    if (root.classList.contains('eqfx-leave')) return;
-    root.classList.add('eqfx-leave');
-    var items = [], c = content(), h = head() || document.querySelector('.intro');
-    if (h) items.push(h);
-    c.querySelectorAll('*').forEach(function(e){ if (seen.has(e)) {
-      var r = e.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) items.push(e); } });
-    items = items.filter(function(e){ return !items.some(function(p){ return p !== e && p.contains(e); }); });
-    items.forEach(function(e, i){
-      e.animate([{ opacity: 1, translate: '0 0', filter: 'blur(0)' },
-                 { opacity: 0, translate: '0 -14px', filter: 'blur(6px)' }],
-        { duration: 260, delay: Math.min(i, 8) * 22, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' });
-    });
-    setTimeout(function(){ location.href = href; }, 300 + Math.min(items.length, 8) * 22);
-  }
-  document.addEventListener('click', function(ev){
-    if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
-    var a = ev.target.closest && ev.target.closest('a[href]');
-    if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
-    var u = new URL(a.href, location.href);
-    if (u.origin !== location.origin || !/\.html$|\/$/.test(u.pathname)) return;
-    if (u.pathname === location.pathname && u.hash) return;
-    ev.preventDefault(); leave(u.href);
-  });
-  /* coming back with the browser Back button: show the page again */
-  addEventListener('pageshow', function(e){
-    if (!e.persisted) return;
-    root.classList.remove('eqfx-leave');
-    document.getAnimations && document.getAnimations().forEach(function(a){ if (a.effect && a.effect.getComputedTiming().fill === 'forwards') a.cancel(); });
-  });
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
