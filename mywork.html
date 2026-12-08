@@ -1051,12 +1051,33 @@ a.cta,a.gh{text-decoration:none}
 .mw-tli{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:8px;border:1px solid var(--line);color:var(--gold);flex:none}
 .mw-tli:hover{border-color:var(--gold);background:rgba(242,201,76,.08)}
 .mw-tb .trw:hover .mw-open{border-color:#8FE6C3;color:#8FE6C3}
+/* All work UX pass 2 */
+.mw-allw .mw-tools .mw-q{max-width:420px}
+.mw-tb .th,.mw-tb .trw{grid-template-columns:110px 100px minmax(280px,2.2fr) minmax(190px,1fr) 120px 118px;gap:16px}
+.mw-tb .trw{cursor:pointer;min-height:56px}
+.mw-tb .trw:hover{background:rgba(220,235,242,.045)}
+.mw-tb .trw.blkrow:hover{background:rgba(242,116,89,.09)}
+.mw-due{font-variant-numeric:tabular-nums;color:var(--hi)}
+.mw-tb .mw-na{color:#4A565C}
+.mw-tb .w .wt{font-weight:500}
+.mw-st2{display:flex;align-items:center;gap:10px;white-space:nowrap;font-size:13px}
+.mw-st2 b{color:var(--hi);font-weight:700;font-variant-numeric:tabular-nums;min-width:38px}
+.mw-st2 .stph{display:inline-flex;align-items:center;gap:6px;color:var(--mut)}
+.mw-st2 .stph i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.mw-st2 .stph-buy i{background:#F0834E}.mw-st2 .stph-prepare i{background:#F2C94C}.mw-st2 .stph-sell i{background:#5EE6A0}
+.mw-st2 .gt{font:700 11px var(--body);letter-spacing:.04em;padding:2px 6px;border-radius:5px;border:1px solid var(--line);color:#C3CBCF}
+.tone{display:inline-flex;align-items:center;gap:6px;background:rgba(111,216,236,.08);border-color:rgba(111,216,236,.35);color:#9FE3F0}
+.mw-tb .oc .mw-open{color:var(--hi);border:1px solid var(--line);background:rgba(20,27,31,.5)}
+.mw-tli{color:#C3CBCF}
+.mw-tli:hover{color:var(--gold)}
 </style>
 <script id="mywork-staging-js">
 (function(){
 const $=s=>document.querySelector(s);
 const SORT='<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/></svg>';
 const TL='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="12" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8.5 6H14a4 4 0 0 1 0 8H8.5M8.5 18H14"/></svg>';
+const CAL='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>';
+const HIS='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>';
 const OK='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>';
 /* exactly the rows the reference screenshot shows (page 1 of 2) */
 const ALL=[
@@ -1107,12 +1128,12 @@ function all(){
   const h=(k,l)=>`<span><button type="button" data-sort="${k}">${l} ${SORT}</button></span>`;
   el.className='mw-tb';
   el.innerHTML=`<div class="th">${h('due','DUE')}${h('reg','REG')}${h('w','WHAT YOU OWE')}${h('st','STEP')}${h('tone','TONE')}<span></span></div>`+
-   L.map(x=>`<div class="trw${x.b?' blkrow':''}"><span>${x.due||'<i class="mw-na">—</i>'}</span><span><span class="reg">${x.reg}</span></span><span class="w"><span class="wt" title="${x.w}">${x.w}</span>${x.b?'<span class="tag blk">Blocking</span>':''}</span><span class="mw-st"><b>${x.st}</b> ${x.ph}<i>·</i><b>${x.g}</b></span><span>${x.tone?`<span class="tone">${x.tone}</span>`:''}</span><span class="oc"><a class="${x.b?'mint':'gh mw-open'}" href="journey.html">Open</a><a class="mw-tli" href="journey.html" title="Timeline" aria-label="Timeline for ${x.reg}">${TL}</a></span></div>`).join('');
+   L.map(x=>`<div class="trw${x.b?' blkrow':''}" data-go="journey.html"><span class="mw-due">${x.due||'<i class="mw-na">—</i>'}</span><span><span class="reg">${x.reg}</span></span><span class="w">${x.b?'<span class="tag blk">Blocking</span>':''}<span class="wt" title="${x.w}">${x.w}</span></span><span class="mw-st2"><span class="gt">${x.g}</span><b>${x.st}</b><span class="stph stph-${x.ph.toLowerCase()}"><i></i>${x.ph}</span></span><span>${x.tone?`<span class="tone">${CAL}${x.tone}</span>`:''}</span><span class="oc"><a class="${x.b?'mint':'gh mw-open'}" href="journey.html">Open</a><a class="mw-tli" href="journey.html" title="Timeline" aria-label="Timeline for ${x.reg}">${HIS}</a></span></div>`).join('');
 }
 function seg(sel,v){document.querySelectorAll(sel).forEach(b=>{const on=Object.values(b.dataset)[0]===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
 function render(){focus();notes();all();seg('[data-ff]',S.ff);seg('[data-fv]',S.fv);seg('[data-av]',S.av)}
 document.addEventListener('click',e=>{
-  const c=e.target.closest('.mwc[data-go]');if(c&&!e.target.closest('a')){location.href=c.dataset.go;return}
+  const c=e.target.closest('.mwc[data-go],.trw[data-go]');if(c&&!e.target.closest('a,button')){location.href=c.dataset.go;return}
   const t=e.target.closest('button,a');if(!t)return;
   if(t.dataset.ff){S.ff=t.dataset.ff;focus();seg('[data-ff]',S.ff);return}
   if(t.dataset.fv){S.fv=t.dataset.fv;focus();seg('[data-fv]',S.fv);return}
