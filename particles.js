@@ -13,7 +13,7 @@
     '@keyframes ptRt{0%{transform:translate(0,0);opacity:0}12%{opacity:var(--o)}80%{opacity:var(--o)}100%{transform:translate(var(--d),var(--x));opacity:0}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
-  var SEL = [['#ovx .m > i','v'],['#ovx .pl > .col','v'],['#ovx .t > i','h']];
+  var SEL = [['#ovx .m > i','v'],['#ovx .pl > .col','v'],['.orb-vc > .col','v'],['#ovx .t > i','h']];
   function tone(el){
     var m = (getComputedStyle(el).backgroundImage.match(/rgba?\([^)]*\)|color\(srgb[^)]*\)/) || [])[0];
     if (!m) return '#8FE6C3';
