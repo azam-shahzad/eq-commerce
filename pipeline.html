@@ -1160,7 +1160,7 @@ document.addEventListener('keydown',function(e){var r=e.target.closest&&e.target
 $('#slQ').addEventListener('input',function(){S.q=this.value;render();orbit()});
 $('#plPh').addEventListener('change',function(){S.ph=this.value;render();orbit()});
 /* ---------- Orbit view: the same phases and statuses ---------- */
-var OI={lead:'M9 2.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM9 6v3l2 1.5',buy:'M3 4h2l1.6 7.5h7.4L15.5 6H6',prep:'M11 3.5a3.5 3.5 0 0 0-4.6 4.4L2.5 11.8a1.6 1.6 0 0 0 2.3 2.3l3.9-3.9A3.5 3.5 0 0 0 13 5.6l-2 2-1.6-.4-.4-1.6z',sell:'M3 9.5 9.5 3H15v5.5L8.5 15zM12 6h.01',st:'M9 2.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM9 7v4'};
+var OI={lead:'M9 2.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM9 6v3l2 1.5',buy:'M3 4h2l1.6 7.5h7.4L15.5 6H6',prep:'M11 3.5a3.5 3.5 0 0 0-4.6 4.4L2.5 11.8a1.6 1.6 0 0 0 2.3 2.3l3.9-3.9A3.5 3.5 0 0 0 13 5.6l-2 2-1.6-.4-.4-1.6z',sell:'M3 9.5 9.5 3H15v5.5L8.5 15zM12 6h.01',s0:'M8 3a5 5 0 1 0 0 10A5 5 0 0 0 8 3zM11.6 11.6 15 15',s1:'M4.5 2.5h9v13l-2.2-1.4-2.3 1.4-2.3-1.4-2.2 1.4zM7 6.5h4M7 9.5h4'};
 var OCOL={PHASES:'#8FE6C3',STATUS:'#6FD8EC'};
 var STS=['Sourcing','Purchased','In prep','Listed'];
 var O={k:'prep',key:'',sel:'',rev:0,nodes:[],ids:[]};
@@ -1169,11 +1169,11 @@ function inPh(k){return BOARD.filter(function(b){return phase(b)===k})}
 function inSt(s){return LIST.filter(function(b){return b.st===s})}
 function m2(b){var q=S.q.trim().toLowerCase();return!q||(b.reg+' '+b.veh).toLowerCase().indexOf(q)>-1}
 function nodes(){var ns=PH.map(function(p){var L=inPh(p.k);return{k:p.k,grp:'PHASES',tag:'PHASE · '+p.r,title:p.t,mini:String(L.length),icon:OI[p.k],dim:!L.filter(m2).length,label:p.t+': '+L.length}})
- .concat(STS.map(function(s,i){var L=inSt(s);return{k:'s'+i,grp:'STATUS',tag:'STATUS',title:s,mini:String(L.length),icon:OI.st,dim:!L.filter(m2).length,label:s+': '+L.length}}));O.ids=ns.map(function(n){return n.k});return ns}
+ .concat(STS.map(function(s,i){var L=inSt(s);return{k:'s'+i,grp:'STATUS',tag:'STATUS',title:s,mini:String(L.length),icon:[OI.s0,OI.s1,OI.prep,OI.sell][i],dim:!L.filter(m2).length,label:s+': '+L.length}}));O.ids=ns.map(function(n){return n.k});return ns}
 function geo(){var v=$('#orbitV'),T=v.offsetTop,zh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--zh'))||innerHeight;
  var H=Math.max(600,Math.floor(zh-T-24));v.style.height=H+'px';return{T:T,H:H,cx:-150,cy:Math.round(T+H/2)}}
 function build(ns,G){
- var T=G.T,H=G.H,cx=G.cx,cy=G.cy,R=452,r0=332,step=14,gap=14,st=$('#oStage');st.style.top=-T+'px';st.style.height=(T+H+24)+'px';
+ var T=G.T,H=G.H,cx=G.cx,cy=G.cy,R=452,r0=332,step=11.5,gap=17,st=$('#oStage');st.style.top=-T+'px';st.style.height=(T+H+24)+'px';
  var pos=[],a=0;ns.forEach(function(n,i){if(i){a+=step;if(n.grp!==ns[i-1].grp)a+=gap-step}pos.push(a)});var mid=a/2;
  function P(r,deg){var t=deg*Math.PI/180;return[cx+r*Math.cos(t),cy+r*Math.sin(t)]}
  function arcD(r,d0,d1){var p0=P(r,d0),p1=P(r,d1);return'M'+f1(p0[0])+','+f1(p0[1])+' A'+r+','+r+' 0 0 1 '+f1(p1[0])+','+f1(p1[1])}
