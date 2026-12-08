@@ -857,6 +857,7 @@ a.lt-chip:hover{border-color:rgba(143,230,195,.5);color:#8FE6C3}
 /* grid + card (same card in grid, drawer and Orbit) */
 .lt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
 .lt-cd{display:flex;flex-direction:column;gap:16px;padding:22px 22px 20px;border-radius:14px}
+.lt-oy{font-weight:400;color:var(--mut)}.lt-opl{display:flex;gap:8px;align-items:center;white-space:nowrap}
 .lt-cd.flat{padding:0;border:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 .lt-top{display:flex;align-items:center;gap:8px}
 .lt-top .reg{font:800 14px var(--display);letter-spacing:.08em;padding:5px 9px;margin:0}
@@ -1060,8 +1061,8 @@ function card(l,mode){
  var foot=l.life==='DRAFT'?'<div class="lt-ft"><div><button type="button" class="mint" disabled>'+I.send+'Publish</button><p>Opens after G4. A bus is advertised only once the verdict is recorded.</p></div><a class="lt-op" href="journey.html">Open project <span aria-hidden="true">→</span></a></div>'
   :'<div class="lt-ft"><span></span><a class="lt-op" href="journey.html">Open project <span aria-hidden="true">→</span></a></div>';
  return'<article class="'+(mode==='orbit'?'lt-cd flat':'glass lt-cd')+'"'+(mode==='grid'?' data-ltcard="'+l.reg+'"':'')+'>'
-  +'<div class="lt-top"><span class="reg">'+l.reg+'</span>'+gPill(l.grade)+stPill(l)+'</div>'
-  +'<div class="lt-h"><b>'+esc(l.mm)+'</b><span data-yr="'+l.year+'"></span><p>'+esc(l.desc)+'</p></div>'
+  +(mode==='orbit'?'':'<div class="lt-top"><span class="reg">'+l.reg+'</span>'+gPill(l.grade)+stPill(l)+'</div>'
+  +'<div class="lt-h"><b>'+esc(l.mm)+'</b><span data-yr="'+l.year+'"></span><p>'+esc(l.desc)+'</p></div>')
   +'<div class="lt-kv"><div><small>Target price</small><b class="num">'+kr(l.price)+' kr</b><p>Asking. Not agreed, and not what a buyer has paid.</p></div><div><small>Photos</small><b class="'+(l.noPhoto?'ph':'')+'">'+esc(l.photos)+'</b></div></div>'
   +(l.lock?'<div class="lt-warn">'+I.lock+'<span>'+LOCKMSG+'</span></div>':'')+(l.warn?'<div class="lt-warn">'+I.lock+'<span>'+esc(l.warn)+'</span></div>':'')
   +'<div class="lt-cap">Channels<span>'+l.of+' published</span></div>'+ch+pub+foot+'</article>'}
@@ -1203,7 +1204,7 @@ function oRow(l,small,right){return'<div class="lt-or" data-ltor="'+l.reg+'" rol
 function card2(k){
  var ft='<span>'+$('#ltSum').textContent+'</span><a class="lt-op" href="#new">Create listing <span aria-hidden="true">→</span></a>';
  if(k.indexOf('l-')===0){var l=find(k.slice(2));
-  return'<div class="o-ch"><div style="min-width:0">'+rs(0,'LISTING · '+LIFE[l.life].toUpperCase(),'div','o-k')+rs(1,l.reg+' · '+esc(l.mm),'h2')+rs(2,'What is advertised, where, and at what price.','p','ps')+'</div>'+rs(2,'<small>CHANNELS</small><p>'+l.of+'</p>','div','o-ins')+'</div>'
+  return'<div class="o-ch"><div style="min-width:0">'+rs(0,'LISTING · '+LIFE[l.life].toUpperCase(),'div','o-k')+rs(1,l.reg+' · '+esc(l.mm)+' <span class="lt-oy" data-yr="'+l.year+'"></span>','h2')+rs(2,esc(l.desc),'p','ps')+'</div>'+rs(2,'<div class="lt-opl">'+gPill(l.grade)+stPill(l)+'</div>','div','o-ins')+'</div>'
   +'<div class="o-sec lt-scroll">'+rs(3,card(l,'orbit'))+'</div>'+rs(6,ft,'div','o-ft')}
  if(k==='store'){var R=STORE.map(find);
   return'<div class="o-ch"><div style="min-width:0">'+rs(0,'STOREFRONT','div','o-k')+rs(1,'truxco.se','h2')+rs(2,'Which buses are on the website, what each still needs, and what a buyer sees.','p','ps')+'</div>'+rs(2,'<small>SHOWING</small><p>'+R.length+' of '+R.length+'</p>','div','o-ins')+'</div>'
@@ -1256,13 +1257,13 @@ function orbit(){
  O.nodes.forEach(function(m,j){var on=j===i,b=document.querySelector('.o-node[data-lton="'+m.k+'"]');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);document.querySelector('[data-sod="'+j+'"]').classList.toggle('on',on);document.querySelector('[data-soc="'+j+'"]').style.strokeOpacity=on?0:.2});
  $('#oFlow').setAttribute('d',n.fwd);document.querySelectorAll('.o-mote').forEach(function(m){m.style.offsetPath="path('"+n.fwd+"')"});
  var rd=readout(k),changed=O.sel!==k,sw=changed?(O.rev++%2?'o-swb':'o-swa'):(($('#oRead').className.match(/o-sw[ab]/)||['o-swa'])[0]);
- $('#oRead').className='o-read '+sw;$('#oRead').innerHTML='<div class="o-rs tg">'+esc(rd.tg)+'</div><div class="o-rs tt" style="animation-delay:.05s">'+esc(rd.tt)+'</div><div class="vl">'+esc(rd.vl)+'</div><div class="o-rs sb" style="animation-delay:.1s">'+esc(rd.sb)+'</div>';
+ $('#oRead').className='o-read '+sw;$('#oRead').innerHTML='<div class="o-rs tg">'+esc(rd.tg)+'</div><div class="o-rs tt" style="animation-delay:.05s">'+esc(rd.tt)+'</div><div class="vl"'+(String(k).indexOf('l-')===0?' style="font-size:32px"':'')+'>'+esc(rd.vl)+'</div><div class="o-rs sb" style="animation-delay:.1s">'+esc(rd.sb)+'</div>';
  requestAnimationFrame(function(){var g=$('#oGauge');g&&(g.style.strokeDasharray=f1(Math.max(.06,Math.min(1,rd.pct))*621.3)+' 1000')});
  if(changed&&O.sel){var z=$('#oZap');z.style.offsetPath="path('"+n.rev+"')";z.className='o-zap '+(O.rev%2?'za':'zb');$('#oRip').className='o-rip '+(O.rev%2?'ra':'rb')}
  var c=$('#oCard');c.className='glass o-card '+sw;c.setAttribute('aria-label',rd.tt);c.innerHTML=card2(k);if(changed)c.scrollTop=0;
  O.sel=k;history.replaceState(null,'','#orbit-'+k);
 }
-var orbit0=orbit;orbit=function(){orbit0();var v=document.querySelector('#oRead .vl');if(v)v.style.fontSize=/\d{3} \d{3}/.test(v.textContent)||String(v.textContent).length>7?'34px':''};
+
 addEventListener('resize',function(){if(document.body.classList.contains('vorb')){O.key='';orbit()}});
 applyHash();
 })();
