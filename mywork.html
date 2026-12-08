@@ -846,7 +846,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </aside>
   </div>
   <section class="glass mcard mw-allw" aria-label="All work">
-    <div class="ph"><h2>All work</h2><span class="mw-items">19 items</span><div class="seg" role="group" aria-label="View"><button type="button" data-av="list" class="on" aria-pressed="true">List</button><button type="button" data-av="grid" aria-pressed="false">Grid</button></div></div>
+    <div class="ph"><h2>All work</h2></div>
     <div class="mw-tools">
       <label class="mw-srch mw-q"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" id="aq" placeholder="Search your queue" aria-label="Search your queue"></label>
       <label class="mw-sel"><span class="sr">Type</span><select aria-label="Type" id="ftype"><option value="">Everything</option><option value="blocking">Blocking</option><option value="sched">Scheduled</option></select></label>
@@ -854,6 +854,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <label class="mw-sel"><span class="sr">Phase</span><select aria-label="Phase" id="fphase"><option value="">All phases</option><option value="buy">Buy</option><option value="prepare">Prepare</option><option value="sell">Sell</option></select></label>
       <label class="mw-sel"><span class="sr">Sort</span><select aria-label="Sort" id="fsort"><option value="blocked">Blocked first</option><option value="due">Due first</option><option value="step">By step</option></select></label>
       <button type="button" class="gh mw-clr" id="fclr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Clear filters</button>
+      <span class="mw-items">19 items</span><div class="seg" role="group" aria-label="View"><button type="button" data-av="list" class="on" aria-pressed="true">List</button><button type="button" data-av="grid" aria-pressed="false">Grid</button></div>
     </div>
     <div class="mw-tw"><div id="all"></div>
       <div class="mw-tf"><span>Showing 1-10 of 19</span><span class="mw-pg"><button type="button" aria-label="Previous page" disabled><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>Page 1 of 2<button type="button" aria-label="Next page" data-soon="Next page"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></span></div></div>
@@ -1041,7 +1042,9 @@ a.cta,a.gh{text-decoration:none}
 .mwc .d .lnk2{margin-left:auto}
 .mwc:focus-visible{outline:2px solid #6FD8EC;outline-offset:2px}
 .mw-allw .ph{justify-content:flex-start}
-.mw-allw .mw-items{margin-left:auto}
+.mw-allw .mw-items{margin-left:auto;flex:none;font-size:12.5px;color:var(--faint);white-space:nowrap}
+.mw-allw .mw-tools .seg{flex:none;margin:0}
+.mw-allw .mw-tools .mw-q{flex:1 1 220px;max-width:380px;min-width:180px}
 .mw-allw .ph .seg{margin:0}
 .mw-tb .th,.mw-tb .trw{grid-template-columns:100px 96px minmax(240px,1fr) 170px 100px 120px}
 .mw-tb .trw{min-height:58px}
