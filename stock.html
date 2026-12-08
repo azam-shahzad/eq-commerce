@@ -1176,21 +1176,21 @@ function nodes(){function mk(k,grp,tag,t,icon){var L=setOf(k);return{k:k,grp:grp
 function geo(){var v=$('#orbitV'),T=v.offsetTop,zh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--zh'))||innerHeight;
  var H=Math.max(600,Math.floor(zh-T-24));v.style.height=H+'px';return{T:T,H:H,cx:-150,cy:Math.round(T+H/2)}}
 function build(ns,G){
- var T=G.T,H=G.H,cx=G.cx,cy=G.cy,R=452,r0=332,step=10.5,gap=16,st=$('#oStage');st.style.top=-T+'px';st.style.height=(T+H+24)+'px';
+ var T=G.T,H=G.H,cx=G.cx,cy=G.cy,R=452,r0=332,step=10.5,gap=14,st=$('#oStage');st.style.top=-T+'px';st.style.height=(T+H+24)+'px';
  var pos=[],a=0;ns.forEach(function(n,i){if(i){a+=step;if(n.grp!==ns[i-1].grp)a+=gap-step}pos.push(a)});var mid=a/2;
  function P(r,deg){var t=deg*Math.PI/180;return[cx+r*Math.cos(t),cy+r*Math.sin(t)]}
  function arcD(r,d0,d1){var p0=P(r,d0),p1=P(r,d1);return'M'+f1(p0[0])+','+f1(p0[1])+' A'+r+','+r+' 0 0 1 '+f1(p1[0])+','+f1(p1[1])}
  O.nodes=ns.map(function(n,i){var deg=pos[i]-mid,t=deg*Math.PI/180,p=P(R,deg),o=P(r0,deg),px=p[0],py=p[1],ox=o[0],oy=o[1];
   var c1x=ox+70*Math.cos(t),c1y=oy+70*Math.sin(t),c2x=px-60,c2y=py;
   return Object.assign({},n,{deg:deg,px:px,py:py,fwd:'M'+f1(ox)+','+f1(oy)+' C'+f1(c1x)+','+f1(c1y)+' '+f1(c2x)+','+f1(c2y)+' '+f1(px)+','+f1(py),rev:'M'+f1(px)+','+f1(py)+' C'+f1(c2x)+','+f1(c2y)+' '+f1(c1x)+','+f1(c1y)+' '+f1(ox)+','+f1(oy)})});
- var grps=[];O.nodes.forEach(function(n){var g=grps.filter(function(x){return x.name===n.grp})[0];if(!g)grps.push(g={name:n.grp,d0:n.deg,d1:n.deg});g.d1=n.deg});
+ var grps=[];O.nodes.forEach(function(n){var g=grps.filter(function(x){return x.name===n.grp})[0];if(!g)grps.push(g={name:n.grp,d0:n.deg,d1:n.deg,n:0});g.d1=n.deg;g.n++});
  var g0=P(356,-50),g1=P(356,50),gd='M'+f1(g0[0])+','+f1(g0[1])+' A356,356 0 0 1 '+f1(g1[0])+','+f1(g1[1]);
  var W=548,SH=T+H+24,o='style="transform-origin:'+cx+'px '+cy+'px"';
  st.innerHTML='<svg class="o-svg" width="'+W+'" height="'+SH+'" viewBox="0 0 '+W+' '+SH+'" fill="none" aria-hidden="true">'
  +'<defs><radialGradient id="oHalo" cx="0.5" cy="0.5" r="0.5"><stop offset="0.62" stop-color="#6FD8EC" stop-opacity="0"/><stop offset="0.7" stop-color="#6FD8EC" stop-opacity="0.16"/><stop offset="1" stop-color="#6FD8EC" stop-opacity="0"/></radialGradient>'
  +'<linearGradient id="oGaugeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FE6C3"/><stop offset="1" stop-color="#6FD8EC"/></linearGradient>'
  +'<filter id="oGlow" filterUnits="userSpaceOnUse" x="-200" y="0" width="1000" height="'+SH+'"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
- +grps.map(function(g,i){return'<path id="oGp'+i+'" d="'+arcD(392,g.d0-6,g.d1+6)+'"/>'}).join('')+'</defs>'
+ +grps.map(function(g,i){return'<path id="oGp'+i+'" d="'+(function(h){return arcD(392,g.d0-6+h,g.d1+6+h)})(g.n%2?step/2:0)+'"/>'}).join('')+'</defs>'
  +'<circle cx="'+cx+'" cy="'+cy+'" r="470" fill="url(#oHalo)"/>'
  +'<g class="o-slow" '+o+'><circle cx="'+cx+'" cy="'+cy+'" r="343" stroke="#C3CBCF" stroke-opacity="0.35" stroke-width="7" stroke-dasharray="1.2 16.76"/></g>'
  +'<path d="'+gd+'" stroke="#C3CBCF" stroke-opacity="0.12" stroke-width="4" stroke-linecap="round"/>'
