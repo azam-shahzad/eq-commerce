@@ -902,12 +902,18 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .f.bad textarea{border-color:var(--red)}
 .f textarea{height:auto;min-height:88px;padding:10px 14px;resize:vertical}
 body.vorb #slMain,body.vorb .sl-seg-h{display:none!important}
-#oStage .o-node .tg{display:block;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sl-or{display:grid;grid-template-columns:90px minmax(0,1fr) auto 110px;gap:12px;align-items:center;padding:11px 14px;border-radius:10px;background:rgba(20,27,31,.45);border:1px solid var(--line);cursor:pointer;transition:border-color .2s}
+#oStage .o-node{width:228px}
+#oStage .o-node .tg{display:block;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sl-g,.sl-pl{white-space:nowrap;flex:none}
+.sl-or .gs{flex-wrap:nowrap}
+.o-card:has(.sl-ol){overflow:hidden}
+.o-card .o-sec:has(.sl-ol){flex:1 1 auto;min-height:0;overflow:auto;scrollbar-width:thin;margin-right:-10px;padding-right:10px}
+.sl-or{display:grid;grid-template-columns:90px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:11px 14px;border-radius:10px;background:rgba(20,27,31,.45);border:1px solid var(--line);cursor:pointer;transition:border-color .2s}
 .sl-or:hover{border-color:rgba(143,230,195,.45)}
 .sl-or .reg{margin:0;justify-self:start}
 .sl-or .gs{display:flex;align-items:center;gap:5px}
 .sl-ol{display:flex;flex-direction:column;gap:8px}
+[data-yr]::after{content:attr(data-yr)}
 .sl-kv3{grid-template-columns:1.4fr 1fr 1fr;gap:10px 14px}.sl-kv3 dd{font-size:13.5px}
 @media (max-width:1100px){.sl-tw{overflow-x:auto}.sl-th,.sl-tr{min-width:900px}.sl-grid{grid-template-columns:1fr 1fr}.sl-kpis{grid-template-columns:1fr 1fr}}
 @media (max-width:700px){.tcol{margin-left:0!important;align-items:flex-start!important}.sl-grid,.sl-kpis,.sl-kv{grid-template-columns:1fr}.sl-srch{margin-left:0}}
@@ -1004,7 +1010,7 @@ function hb(sec,k,label,cls){var o=S.sort[sec.k]||{k:'reg',d:-1},on=o.k===k;retu
 function row(b,sec){return'<div class="sl-tr" role="button" tabindex="0" data-slrow="'+b.reg+'" data-slsec="'+sec.k+'" aria-label="Open '+b.reg+'"><span class="reg">'+b.reg+'</span><span class="sl-v">'+esc(b.list)+'</span>'+(b.cp?'<span class="sl-v">'+esc(b.cp)+'</span>':DASH)+(b.agreed!=null?'<span class="sl-v" style="text-align:right;font-variant-numeric:tabular-nums">'+kr(b.agreed)+' kr</span>':'<span class="sl-d r">—</span>')+(b.walk!=null?'<span class="sl-v" style="text-align:right;color:var(--mut);font-variant-numeric:tabular-nums">'+kr(b.walk)+' kr</span>':'<span class="sl-d r">—</span>')+(b.stage?'<span>'+stPill(b)+'</span>':DASH)+'<span class="sl-go" aria-hidden="true">'+I.arr+'</span></div>'}
 function card(b,sec){return'<div class="glass sl-cd" role="button" tabindex="0" data-slrow="'+b.reg+'" data-slsec="'+sec.k+'" aria-label="Open '+b.reg+'"><span class="chev">'+I.chev+'</span><div class="top"><span class="reg">'+b.reg+'</span>'+grades(b)+stPill(b)+(b.play==='HOLD'?play(b):'')+(b.days!=null&&b.play==='HOLD'?'<span class="sl-days">'+b.days+' days in stock</span>':'')+'</div>'
  +(b.play&&b.play!=='HOLD'?'<div class="top">'+play(b)+'<span class="sl-days">'+b.days+' days in stock</span></div>':'')
- +'<div class="stg">'+b.st+'</div><div class="veh">'+esc(b.veh)+'<span>'+b.yr+'</span></div>'+(b.cp?'<dl class="sl-kv sl-kv3"><div><dt>Counterparty</dt><dd>'+esc(b.cp)+'</dd></div><div><dt>Agreed</dt><dd>'+(b.agreed!=null?kr(b.agreed)+' kr':'—')+'</dd></div><div><dt>Walk-away</dt><dd>'+(b.walk!=null?kr(b.walk)+' kr':'—')+'</dd></div></dl>':'')+(b.tags.length?'<div class="tags">'+tags(b)+'</div>':'')+'</div>'}
+ +'<div class="stg">'+b.st+'</div><div class="veh">'+esc(b.veh)+'<span data-yr="'+b.yr+'"></span></div>'+(b.cp?'<dl class="sl-kv sl-kv3"><div><dt>Counterparty</dt><dd>'+esc(b.cp)+'</dd></div><div><dt>Agreed</dt><dd>'+(b.agreed!=null?kr(b.agreed)+' kr':'—')+'</dd></div><div><dt>Walk-away</dt><dd>'+(b.walk!=null?kr(b.walk)+' kr':'—')+'</dd></div></dl>':'')+(b.tags.length?'<div class="tags">'+tags(b)+'</div>':'')+'</div>'}
 function secHtml(sec){var L=sorted(sec),n=L.length,g=S.view[sec.k]==='grid',pg=sec.k==='pipe'?S.page.pipe:0,per=10,pages=Math.max(1,Math.ceil(n/per));if(pg>=pages)pg=S.page.pipe=0;
  var seg='<div class="seg" role="group" aria-label="'+sec.t+' layout"><button type="button" data-slsv="'+sec.k+':list" class="'+(g?'':'on')+'" aria-pressed="'+!g+'">'+I.list+'List</button><button type="button" data-slsv="'+sec.k+':grid" class="'+(g?'on':'')+'" aria-pressed="'+g+'">'+I.grid+'Grid</button></div>';
  var body;
@@ -1076,8 +1082,8 @@ var O={k:'pipe',key:'',sel:'',rev:0,nodes:[],ids:[]};
 function f1(v){return v.toFixed(1)}
 function cnt(rows){return rows.filter(match).length}
 function nodes(){var ns=[
- {k:'deals',grp:'QUEUES',tag:'QUEUE · DEALS',title:'Deals',mini:String(DEALS.length),icon:OI.deal,dim:!cnt(DEALS),label:'Deals: '+DEALS.length},
- {k:'g1',grp:'QUEUES',tag:'QUEUE · GRADE CALL DUE',title:'G1 backlog',mini:String(G1.length),icon:OI.due,dim:!cnt(G1),label:'G1 backlog: '+G1.length},
+ {k:'deals',grp:'QUEUES',tag:'QUEUE',title:'Deals',mini:String(DEALS.length),icon:OI.deal,dim:!cnt(DEALS),label:'Deals: '+DEALS.length},
+ {k:'g1',grp:'QUEUES',tag:'QUEUE',title:'G1 backlog',mini:String(G1.length),icon:OI.due,dim:!cnt(G1),label:'G1 backlog: '+G1.length},
  {k:'live',grp:'QUEUES',tag:'QUEUE',title:'Listings live',mini:String(LIVE.length),icon:OI.live,dim:!cnt(LIVE),label:'Listings live: '+LIVE.length},
  {k:'pipe',grp:'QUEUES',tag:'QUEUE',title:'Pipeline',mini:String(PIPE.length),icon:OI.pipe,dim:!cnt(PIPE),label:'Pipeline: '+PIPE.length},
  {k:'leads',grp:'QUEUES',tag:'PRE-ASSET FUNNEL',title:'Leads',mini:String(LEADS.length),icon:OI.lead,label:'Leads: '+LEADS.length},
@@ -1120,7 +1126,7 @@ function build(ns,G){
 }
 function rs(i,html,tag,cls){tag=tag||'div';return'<'+tag+' class="o-rs '+(cls||'')+'" style="--d:'+(i*0.05).toFixed(2)+'s">'+html+'</'+tag+'>'}
 function readout(k){var ag=DEALS.filter(function(d){return d.stage==='agreed'}).length;return{deals:{tg:'QUEUE · DEALS',tt:'Deals',vl:DEALS.length,sb:ag+' agreed',pct:DEALS.length/18},g1:{tg:'QUEUE · GRADE CALL DUE',tt:'G1 backlog',vl:G1.length,sb:'grade call due',pct:G1.length/18},live:{tg:'QUEUE · LISTINGS LIVE',tt:'Listings live',vl:LIVE.length,sb:'live with G4 verified',pct:LIVE.length/18},pipe:{tg:'QUEUE · PIPELINE',tt:'Pipeline',vl:PIPE.length,sb:'bought, in prep or listed',pct:PIPE.length/18},leads:{tg:'PRE-ASSET FUNNEL',tt:'Leads',vl:LEADS.length,sb:'new, before we own it',pct:LEADS.length/18},mine:{tg:'FIGURE · MY PIPELINE',tt:'My pipeline',vl:18,sb:'1 G1 backlog + 17 pipeline',pct:1},acc:{tg:'FIGURE · GRADE CALLS',tt:'Grade-call accuracy',vl:'92 %',sb:'approximate',pct:.92}}[k]}
-function oRow(b,sk){return'<div class="sl-or" data-slrow="'+b.reg+'" data-slsec="'+sk+'" role="button" tabindex="0" aria-label="Open '+b.reg+'"><span class="reg">'+b.reg+'</span><span class="sl-v" style="font-size:14px">'+esc(b.veh)+' <span class="sl-d">'+b.yr+'</span><small style="display:block;font-size:12.5px;color:var(--mut)">'+(b.cp?esc(b.cp)+' · ':'')+b.st+(b.days!=null?' · '+b.days+' days in stock':'')+(b.agreed!=null?' · agreed '+kr(b.agreed)+' kr':'')+'</small></span><span class="gs">'+grades(b)+'</span><span class="gs" style="justify-content:flex-end">'+(b.tags.length?tags(b):b.play?play(b):stPill(b))+'</span></div>'}
+function oRow(b,sk){return'<div class="sl-or" data-slrow="'+b.reg+'" data-slsec="'+sk+'" role="button" tabindex="0" aria-label="Open '+b.reg+'"><span class="reg">'+b.reg+'</span><span class="sl-v" style="font-size:14px">'+esc(b.veh)+' <span class="sl-d" data-yr="'+b.yr+'"></span><small style="display:block;font-size:12.5px;color:var(--mut)">'+(b.cp?esc(b.cp)+' · ':'')+b.st+(b.days!=null?' · '+b.days+' days in stock':'')+(b.agreed!=null?' · agreed '+kr(b.agreed)+' kr':'')+'</small></span><span class="gs">'+grades(b)+'</span><span class="gs" style="justify-content:flex-end">'+(b.tags.length?tags(b):b.play?play(b):stPill(b))+'</span></div>'}
 function card2(k){
  var ft='<span>Sales owns the grade, the play and the walk-away price, and records G1 and G4. Sales cannot overrule a workshop verdict at G2 or G3.</span>';
  if(k==='deals'||k==='g1'||k==='live'||k==='pipe'){var sec=SECS.filter(function(s){return s.k===k})[0],L=sec.rows.filter(match);
