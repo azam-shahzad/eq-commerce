@@ -808,7 +808,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .sl-kpi b{display:block;margin-top:4px;font:700 26px var(--display);color:var(--hi);font-variant-numeric:tabular-nums}
 .sl-kpi b.r{color:#F27459}.sl-kpi b.m{color:#8FE6C3}
 .sl-kpi sup{font-size:13px;color:var(--mut);margin-left:3px}
-.sl-bar{display:flex;align-items:center;gap:8px;margin-top:20px;flex-wrap:wrap}
+.sl-panel{margin-top:20px;padding:0 20px 22px;border-radius:14px}
+.sl-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 -20px;padding:14px 20px;border-bottom:1px solid rgba(220,235,242,.1)}
+.sl-panel .sl-sec{margin-top:22px}
+.sl-panel .sl-tabs{background:rgba(15,21,24,.45)}
 .sl-tabs{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;padding:4px;border-radius:10px}
 .sl-tab{height:33px;padding:0 14px;border-radius:7px;border:1px solid rgba(220,235,242,.08);background:rgba(15,21,24,.35);font:600 13.5px var(--body);color:var(--mut);cursor:pointer;white-space:nowrap;transition:color .2s,background .2s,border-color .2s}
 .sl-tab:hover{color:var(--hi);background:rgba(255,255,255,.05);border-color:rgba(220,235,242,.16)}
@@ -927,9 +930,11 @@ body.vorb #slMain,body.vorb .sl-seg-h{display:none!important}
     <div class="glass sl-kpi"><small>Listings live</small><b class="m">2</b></div>
     <div class="glass sl-kpi"><small>Grade-call accuracy</small><b class="m">92 %<sup>~</sup></b></div>
   </section>
+  <div class="glass sl-panel">
   <div class="sl-bar"><div role="group" aria-label="Show section" id="slTabs" class="glass sl-tabs"></div><label class="sl-srch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" id="slQ" placeholder="Search by reg or model" aria-label="Search by reg or model"></label></div>
   <div id="slSecs"></div>
   <section class="sl-sec" id="slLeads"><div class="sl-sh"><h2>Leads</h2><span class="muted">pre-asset funnel</span></div><div class="sl-leads" id="slLd"></div><a class="sl-ml" href="leads.html#grid">Manage leads <span aria-hidden="true">→</span></a></section>
+  </div>
   <div class="glass sl-own"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Sales owns the grade, the play and the walk-away price, and records G1 and G4. Sales cannot overrule a workshop verdict at G2 or G3.</div>
   </div>
 </div>
