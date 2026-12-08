@@ -791,26 +791,144 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 <script src="pagefx.js"></script><script src="countup.js" defer></script><script src="glow.js" defer></script>
+<style id="sales-staging">
+/* Sales, matched to the pre-Orbit reference (KPIs, section tabs, three queues, Leads panel, row panel, New offer) in Figma v4 colours */
+.hd{align-items:flex-start!important}
+.sl-ht{flex:1;min-width:320px;max-width:860px}
+.tcol{margin-left:auto!important;align-items:flex-end!important}
+.sl-tools{display:flex;align-items:center;gap:10px}
+.seg button{display:inline-flex;align-items:center;gap:7px}
+.seg button.on{background:rgba(255,255,255,.08);color:var(--hi)}
+.mint{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:39px;padding:0 14px;border-radius:7.5px;background:rgba(143,230,195,.12);color:#8FE6C3;font:700 13.5px var(--body);text-decoration:none;border:1px solid rgba(143,230,195,.6);cursor:pointer;transition:background .2s}
+.mint:hover{background:rgba(143,230,195,.18)}
+.mint:disabled{opacity:.45;cursor:not-allowed}
+.sl-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.sl-kpi{padding:14px 16px}
+.sl-kpi small{display:block;font-size:12.5px;color:var(--mut)}
+.sl-kpi b{display:block;margin-top:4px;font:700 26px var(--display);color:var(--hi);font-variant-numeric:tabular-nums}
+.sl-kpi b.r{color:#F27459}.sl-kpi b.m{color:#8FE6C3}
+.sl-kpi sup{font-size:13px;color:var(--mut);margin-left:3px}
+.sl-bar{display:flex;align-items:center;gap:8px;margin-top:20px;flex-wrap:wrap}
+.sl-tab{height:39px;padding:0 14px;border-radius:7.5px;border:1px solid var(--line);background:rgba(20,27,31,.6);font:600 14px var(--body);color:var(--hi);cursor:pointer}
+.sl-tab:hover{border-color:#66737A}
+.sl-tab.on{background:rgba(143,230,195,.12);border-color:rgba(143,230,195,.6);color:#8FE6C3}
+.sl-srch{margin-left:auto;display:flex;align-items:center;gap:10px;width:min(320px,100%);height:39px;padding:0 13px;border-radius:8.5px;background:rgba(15,21,24,.7);border:1px solid var(--line);color:var(--mut)}
+.sl-srch input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--hi);font:14px var(--body)}
+.sl-srch input::placeholder{color:var(--mut)}
+.sl-srch:focus-within{border-color:rgba(143,230,195,.6)}
+.sl-sec{margin-top:26px}
+.sl-sh{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.sl-sh h2{margin:0;font:700 17px var(--display);color:var(--hi)}
+.sl-sh .n{margin-left:auto;display:inline-grid;place-items:center;min-width:26px;height:24px;padding:0 8px;border-radius:999px;background:#1C262C;border:1px solid var(--line);font:700 12px var(--body);color:var(--hi)}
+.sl-sh .muted{margin-left:auto;font-size:12.5px;color:var(--mut)}
+.sl-tw{padding:0;overflow:hidden}
+.sl-th,.sl-tr{display:grid;grid-template-columns:120px minmax(220px,1.6fr) minmax(160px,1fr) 120px 130px 120px 50px;gap:14px;align-items:center;padding:0 18px}
+.sl-th{height:48px;background:rgba(28,38,44,.6);border-bottom:1px solid var(--line)}
+.sl-th button,.sl-th span{font:700 11px var(--body);letter-spacing:.1em;color:var(--mut);display:inline-flex;align-items:center;gap:5px;background:none;border:0;padding:0;cursor:pointer;text-transform:uppercase;white-space:nowrap}
+.sl-th button:hover,.sl-th button[aria-sort]{color:var(--hi)}
+.sl-th .r{justify-content:flex-end}
+.sl-tr{min-height:56px;border-bottom:1px solid rgba(74,86,92,.55);cursor:pointer;transition:background .2s}
+.sl-tr:last-child{border-bottom:0}
+.sl-tr:hover{background:rgba(255,255,255,.025)}
+.sl-tr:focus-visible,.sl-cd:focus-visible,.sl-ld:focus-visible{outline:2px solid rgba(143,230,195,.6);outline-offset:-2px}
+.sl-tr .reg{justify-self:start;margin:0}
+.sl-v{font-size:14.5px;color:var(--hi)}
+.sl-d{color:var(--mut)}
+.sl-d.r{text-align:right}
+.sl-go{justify-self:end;display:grid;place-items:center;width:30px;height:30px;color:var(--mut)}
+.sl-tr:hover .sl-go{color:var(--hi)}
+.sl-tf{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 18px;font-size:13px;color:var(--mut);background:rgba(28,38,44,.4);border-top:1px solid var(--line2)}
+.sl-pg{display:flex;align-items:center;gap:8px}
+.sl-pg button{width:28px;height:28px;display:grid;place-items:center;border-radius:6px;color:var(--hi)}
+.sl-pg button:disabled{color:var(--faint);cursor:default}
+.sl-pg button:not(:disabled):hover{background:rgba(255,255,255,.06)}
+.sl-empty{padding:28px 18px;text-align:center;color:var(--mut);font-size:14px}
+.sl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sl-cd{position:relative;display:flex;flex-direction:column;gap:9px;padding:14px 16px;border-radius:12px;cursor:pointer;transition:border-color .2s}
+.sl-cd:hover{border-color:rgba(143,230,195,.45)!important}
+.sl-cd .top{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding-right:22px}
+.sl-cd .top .reg{margin:0}
+.sl-cd .chev{position:absolute;right:14px;top:16px;color:var(--mut)}
+.sl-cd .stg{font:600 14.5px var(--body);color:var(--hi)}
+.sl-cd .veh{font:600 14.5px var(--body);color:var(--hi)}
+.sl-cd .veh span{font-weight:400;color:var(--mut);margin-left:6px}
+.sl-cd .tags{display:flex;gap:6px;flex-wrap:wrap}
+.sl-days{font-size:12.5px;color:var(--mut)}
+.sl-g{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;border:1px solid;font:700 10.5px var(--body);letter-spacing:.08em}
+.sl-g.GOLD{border-color:rgba(242,201,76,.5);background:rgba(242,201,76,.08);color:#F2C94C}
+.sl-g.SILVER{border-color:#66737A;background:rgba(220,235,242,.05);color:#DCEBF2}
+.sl-g.BRONZE{border-color:rgba(240,131,78,.5);background:rgba(240,131,78,.07);color:#F0834E}
+.sl-ar{color:var(--mut);font-size:12px}
+.sl-pl{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 9px;border-radius:999px;border:1px solid var(--line);background:rgba(20,27,31,.5);font:700 10.5px var(--body);letter-spacing:.08em;color:var(--hi)}
+.sl-pl.up{border-color:rgba(240,131,78,.65);background:rgba(240,131,78,.14);color:#F0834E}
+.sl-tg{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:5.5px;border:1px solid;font:700 11.5px var(--body);white-space:nowrap}
+.sl-tg.live{border-color:rgba(143,230,195,.4);background:rgba(143,230,195,.07);color:#8FE6C3}
+.sl-tg.g4{border-color:rgba(111,216,236,.4);background:rgba(111,216,236,.07);color:#6FD8EC}
+.sl-tg.due{border-color:#F27459;background:#F27459;color:#0F1518}
+.sl-leads{display:flex;flex-direction:column;gap:10px}
+.sl-ld{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;cursor:pointer;text-decoration:none;transition:border-color .2s}
+.sl-ld:hover{border-color:rgba(143,230,195,.45)!important}
+.sl-ld b{display:block;font:600 14.5px var(--body);color:var(--hi)}
+.sl-ld small{display:block;margin-top:4px;font-size:12.5px;color:var(--mut)}
+.sl-ld .sl-st{margin-left:auto}
+.sl-st{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:5.5px;border:1px solid rgba(242,201,76,.45);background:rgba(242,201,76,.08);font:700 11px var(--body);color:var(--gold)}
+.sl-ml{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font:700 14px var(--body);color:#8FE6C3;text-decoration:none}
+.sl-ml:hover{text-decoration:underline}
+.sl-own{display:flex;align-items:center;gap:10px;margin-top:22px;padding:12px 16px;font-size:12.5px;color:var(--mut)}
+.sl-own svg{flex:none}
+/* panels */
+.sl-ph{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sl-ph .reg{font:800 16px var(--display);letter-spacing:.06em;padding:5px 10px;margin:0}
+.sl-sub{margin:8px 0 0;font-size:14px;color:var(--mut)}
+.sl-cap{display:flex;align-items:center;gap:12px;font:700 11px var(--body);letter-spacing:.14em;color:var(--mut);text-transform:uppercase}
+.sl-cap::after{content:"";flex:1;height:1px;background:var(--line2)}
+.sl-kv{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;margin:0}
+.sl-kv dt{font-size:12px;color:var(--mut)}
+.sl-kv dd{margin:5px 0 0;font:500 14.5px var(--body);color:var(--hi)}
+.sl-wa{display:flex;gap:12px;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:rgba(28,38,44,.6)}
+.sl-wa i{flex:none;width:8px;height:8px;margin-top:6px;border-radius:50%;background:#A9B3B8}
+.sl-wa b{display:block;font:700 14px var(--body);color:var(--hi)}
+.sl-wa small{display:block;margin-top:4px;font-size:12.5px;color:var(--mut)}
+.sl-n5{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:8px;background:#1C262C;border:1px solid var(--line);font:600 12px 'JetBrains Mono',ui-monospace,monospace;color:var(--mut);flex:none}
+.f .hint2{display:block;margin-top:6px;font-size:12px;color:var(--faint)}
+.f .err2{display:block;margin-top:6px;font-size:12px;color:var(--red)}
+.f.bad textarea{border-color:var(--red)}
+.f textarea{height:auto;min-height:88px;padding:10px 14px;resize:vertical}
+body.vorb #slMain,body.vorb .sl-seg-h{display:none!important}
+#oStage .o-node .tg{display:block;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sl-or{display:grid;grid-template-columns:90px minmax(0,1fr) auto 110px;gap:12px;align-items:center;padding:11px 14px;border-radius:10px;background:rgba(20,27,31,.45);border:1px solid var(--line);cursor:pointer;transition:border-color .2s}
+.sl-or:hover{border-color:rgba(143,230,195,.45)}
+.sl-or .reg{margin:0;justify-self:start}
+.sl-or .gs{display:flex;align-items:center;gap:5px}
+.sl-ol{display:flex;flex-direction:column;gap:8px}
+@media (max-width:1100px){.sl-tw{overflow-x:auto}.sl-th,.sl-tr{min-width:900px}.sl-grid{grid-template-columns:1fr 1fr}.sl-kpis{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.tcol{margin-left:0!important;align-items:flex-start!important}.sl-grid,.sl-kpis,.sl-kv{grid-template-columns:1fr}.sl-srch{margin-left:0}}
+</style>
 </head><body><div id="app">
 <div class="wrap">
   <header class="eqtb" role="banner"><div class="eqtb-l"><div class="eqtb-dd"><button type="button" class="eqtb-brand" data-eqmenu="co" aria-haspopup="menu" aria-expanded="false" aria-label="Company: Truxco AB. Change company"><svg class="eqtb-logo" viewBox="-26 -29 116 116" fill="none" aria-hidden="true"><rect x="-26" y="-29" width="116" height="116" rx="26" fill="#FF9800"/><path d="M25.6 0C11.451 1.94296 0 14.0895 0 28.9C0 43.7105 11.451 55.857 25.6 57.8V50.1626C15.8215 48.4151 8.25255 40.5944 7.92294 32.6637H25.6V25.4051H7.92294C9.07048 16.509 16.029 9.51928 25.6 7.67408V0Z" fill="#0F1518"/><path d="M32.8003 0C46.9276 1.94296 58.3612 14.0895 58.3612 28.9C58.3612 34.6922 56.7888 40.0079 53.8755 44.3459L63.2003 51.7512L58.6415 57.3479L49.3289 49.9304C44.8555 54.1951 39.1143 56.9324 32.8003 57.8V50.1626C43.1002 48.183 50.6332 39.5069 50.6332 28.9C50.6332 18.2932 43.1002 9.61704 32.8003 7.67408V0Z" fill="#0F1518"/></svg><span class="eqtb-bt"><b>Commerce</b><small><span data-eqco-label>Truxco AB</span><svg class="eqtb-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></small></span></button><div class="eqtb-drop" role="menu" hidden><div class="eqtb-dh">Switch company</div><button type="button" role="menuitemradio" aria-checked="true" data-eqco="Truxco AB"><span>Truxco AB</span><small>✓</small></button><button type="button" role="menuitemradio" aria-checked="false" data-eqco="Truxco Norge AS"><span>Truxco Norge AS</span><small></small></button><button type="button" role="menuitemradio" aria-checked="false" data-eqco="Truxco Danmark ApS"><span>Truxco Danmark ApS</span><small></small></button></div></div><a class="eqtb-chip eqtb-wheel" id="aiBtn" href="assistant.html" title="eQ Orbit opens the AI Assistant"><svg class="eqtb-ic" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="9.5" ry="4.6" transform="rotate(-28 12 12)"/><ellipse cx="12" cy="12" rx="4.6" ry="2.4" transform="rotate(-28 12 12)"/></svg>eQ Orbit</a><nav class="eqtb-crumb" aria-label="Breadcrumb"><a href="index.html">eQ Commerce</a><i aria-hidden="true">/</i><b id="crumbCur" aria-current="page">Sales</b></nav></div><nav class="eqtb-nav" aria-label="Main"><div class="eqtb-dd"><button type="button" class="eqtb-tab" data-eqmenu="home" aria-haspopup="menu" aria-expanded="false"><i class="eqtb-dot" aria-hidden="true"></i>Home<svg class="eqtb-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="eqtb-drop" role="menu" hidden><div class="eqtb-dh">Home</div><a role="menuitem" href="index.html"><span>Overview</span><small></small></a><a role="menuitem" href="approvals.html"><span>Approvals</span><small>4</small></a><a role="menuitem" href="mywork.html"><span>My Work</span><small>17</small></a></div></div><div class="eqtb-dd"><button type="button" class="eqtb-tab" data-eqmenu="ops" aria-haspopup="menu" aria-expanded="false" data-on="1"><i class="eqtb-dot" aria-hidden="true"></i>Operate<svg class="eqtb-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="eqtb-drop" role="menu" hidden><div class="eqtb-dh">Operate</div><a role="menuitem" href="leads.html"><span>Leads</span><small>4</small></a><a role="menuitem" href="sales.html" aria-current="page"><span>Sales</span><small>4</small></a><a role="menuitem" href="listings.html"><span>Listings</span><small>3</small></a><a role="menuitem" href="finance.html"><span>Finance</span><small>1</small></a><a role="menuitem" href="logistics.html"><span>Logistics</span><small>3</small></a><a role="menuitem" href="depot.html"><span>Depot Manager</span><small>1</small></a><a role="menuitem" href="prep.html"><span>Prep</span><small>4</small></a><a role="menuitem" href="pipeline.html"><span>Pipeline</span><small></small></a><a role="menuitem" href="stock.html"><span>Stock</span><small></small></a><a role="menuitem" href="projects.html"><span>Projects</span><small></small></a><a role="menuitem" href="#" data-soon="Damage and exits"><span>Damage and exits</span><small></small></a></div></div><div class="eqtb-dd"><button type="button" class="eqtb-tab" data-eqmenu="manage" aria-haspopup="menu" aria-expanded="false"><i class="eqtb-dot" aria-hidden="true"></i>Manage<svg class="eqtb-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="eqtb-drop" role="menu" hidden><div class="eqtb-dh">Manage</div><a role="menuitem" href="stakeholders.html"><span>Stakeholders</span><small></small></a><a role="menuitem" href="decisions.html"><span>Decision Log</span><small></small></a><a role="menuitem" href="admin.html"><span>Administration</span><small></small></a></div></div></nav><div class="eqtb-r"><div class="eqtb-dd eqtb-view"><span class="eqtb-vl">View as</span><button type="button" class="eqtb-sel" data-eqmenu="role" aria-haspopup="menu" aria-expanded="false"><b data-eqrole-label>Admin</b><svg class="eqtb-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="eqtb-drop eqtb-dr" role="menu" hidden><div class="eqtb-dh">See the app as</div><button type="button" role="menuitemradio" aria-checked="true" data-eqrole="Admin"><span>Admin</span><small>✓</small></button><button type="button" role="menuitemradio" aria-checked="false" data-eqrole="Yard manager"><span>Yard manager</span><small></small></button><button type="button" role="menuitemradio" aria-checked="false" data-eqrole="Sales"><span>Sales</span><small></small></button><button type="button" role="menuitemradio" aria-checked="false" data-eqrole="Finance"><span>Finance</span><small></small></button><button type="button" role="menuitemradio" aria-checked="false" data-eqrole="Workshop"><span>Workshop</span><small></small></button></div></div><label class="eqtb-chip eqtb-search"><svg class="eqtb-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input class="eqtb-q" type="search" id="q" placeholder="Search deals" aria-label="Search deals"></label><button type="button" class="eqtb-chip eqtb-sq" data-soon="Preferences" aria-label="Preferences"><svg class="eqtb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button><button type="button" class="eqtb-chip eqtb-sq" data-soon="Notifications" aria-label="Notifications, 4 unread"><svg class="eqtb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg><span class="eqtb-badge">4</span></button><button type="button" class="eqtb-chip eqtb-sq eqtb-av" data-soon="Account" aria-label="Account">AA</button></div></header>
   <section class="hd">
-    <div><h1>Sales <span class="live" id="livePill">4 DEALS LIVE</span></h1><p id="sub">The buy side — what we offered, and what we agreed.</p></div>
+    <div class="sl-ht"><h1>Sales</h1><p id="sub">The buy side — what we offered, and what we agreed.</p></div>
     <div class="tcol">
       <div class="upd"><span><i></i>Updated 14:48</span><div class="ivt" role="group" aria-label="View"><button type="button" data-iv="orbit" aria-pressed="false" aria-label="Orbit view" title="Orbit view"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="4.5" cy="9" r="2.6"></circle><path d="M7.1 9H13.6M6.8 7.8C9 6.6 10.6 4.9 12.6 4.1M6.8 10.2C9 11.4 10.6 13.1 12.6 13.9"></path><circle cx="14.6" cy="9" r="1.3" fill="currentColor" stroke="none"></circle><circle cx="13.8" cy="3.7" r="1.3" fill="currentColor" stroke="none"></circle><circle cx="13.8" cy="14.3" r="1.3" fill="currentColor" stroke="none"></circle></svg></button><button type="button" data-iv="grid" class="on" aria-pressed="true" aria-label="Grid view" title="Grid view"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></button></div></div>
-      <div class="tools"><label class="pill"><span style="position:absolute;width:1px;height:1px;overflow:hidden">Stage</span><select id="stageSel" aria-label="Filter by stage"><option value="all">All stages</option><option value="neg">Negotiating</option><option value="sent">Offer sent</option><option value="agreed">Agreed</option></select></label><button class="cta" id="newBtn"><span aria-hidden="true">+</span> New offer</button></div>
+      <div class="sl-tools"><div class="seg sl-seg-h" role="group" aria-label="Sales layout"><button type="button" data-slv="list" class="on" aria-pressed="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>List</button><button type="button" data-slv="grid" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg>Grid</button></div><button type="button" class="mint" id="newBtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New offer</button></div>
     </div>
   </section>
 
   <section id="orbitV" aria-label="Orbit view"><div class="o-stage" id="oStage"></div><div class="glass o-card" id="oCard" aria-live="polite"></div></section>
 
-  <section class="kpis" id="kpis" aria-label="Deals by stage"></section>
-
-  <section class="glass tbl" aria-label="Deals">
-    <div class="ph"><div><h2>Deals</h2></div><div class="seg" role="group" aria-label="Layout"><button type="button" data-view="list" aria-pressed="false">List</button><button type="button" data-view="grid" class="on" aria-pressed="true">Grid</button></div></div>
-    <div id="list"></div>
+  <div id="slMain">
+  <section class="sl-kpis" aria-label="Sales figures">
+    <div class="glass sl-kpi"><small>My pipeline</small><b>18</b></div>
+    <div class="glass sl-kpi"><small>G1 backlog</small><b class="r">1</b></div>
+    <div class="glass sl-kpi"><small>Listings live</small><b class="m">2</b></div>
+    <div class="glass sl-kpi"><small>Grade-call accuracy</small><b class="m">92 %<sup>~</sup></b></div>
   </section>
-  <div class="foot"><span id="showing">4 live · 2 agreed</span><span>Every offer is checked against the G1 walk-away.</span></div>
+  <div class="sl-bar"><div role="group" aria-label="Show section" id="slTabs" style="display:flex;gap:8px;flex-wrap:wrap"></div><label class="sl-srch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" id="slQ" placeholder="Search by reg or model" aria-label="Search by reg or model"></label></div>
+  <div id="slSecs"></div>
+  <section class="sl-sec" id="slLeads"><div class="sl-sh"><h2>Leads</h2><span class="muted">pre-asset funnel</span></div><div class="sl-leads" id="slLd"></div><a class="sl-ml" href="leads.html#grid">Manage leads <span aria-hidden="true">→</span></a></section>
+  <div class="glass sl-own"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Sales owns the grade, the play and the walk-away price, and records G1 and G4. Sales cannot overrule a workshop verdict at G2 or G3.</div>
+  </div>
 </div>
 
 <div class="dim" id="dim"></div>
@@ -818,226 +936,201 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div class="toast" id="toast" role="status"></div>
 </div>
 
-<script>
+<script id="sales-staging-js">
 (function(){
-const $=s=>document.querySelector(s);
-const $$=s=>Array.from(document.querySelectorAll(s));
-const now=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
-const kr=n=>n==null?'':String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
-const parseKr=s=>{const v=String(s||'').replace(/[^\d]/g,'');return v?+v:null};
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function toast(t,k){eqtAdapt(t,k)}
-function setHash(h){try{history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}catch(e){}}
-let VIEW='grid',PAGE='page',OK='all',lastFocus=null,drawerOpen=false;
-function baseHash(){return PAGE==='orbit'?orbitHash():VIEW}
-function setView(v,keepHash){VIEW=v;$$('.seg button').forEach(b=>{const on=b.dataset.view===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});if(typeof render==='function')render();if(!keepHash&&!drawerOpen)setHash(baseHash())}
-const dHead=(tag,title,sub)=>`<div class="dh">${tag?`<span class="${/^G\d/.test(tag)?'gtag':'dtag'}">${tag}</span>`:''}<div><h3 id="dTitle">${title}</h3><p>${sub}</p></div><div class="hb"><button class="ib" data-expand aria-label="Expand panel" title="Expand"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5L9 7M6.5 13.5h-4v-4M2.5 13.5L7 9"/></svg></button><button class="ib" data-close aria-label="Close" title="Close (Esc)">✕</button></div></div>`;
-const dFoot=(note,btn)=>`<div class="df"><span>${note}</span><button class="gh" data-close>Cancel</button>${btn}</div>`;
-function openDrawer(html,hash){
-  if(!drawerOpen)lastFocus=document.activeElement;
-  const d=$('#drw');d.classList.remove('wide');d.innerHTML=html;$('#app').classList.add('open');drawerOpen=true;setHash(hash);
-  setTimeout(()=>{const f=d.querySelector('.db input:not([readonly]),.db select,.db textarea');(f||d.querySelector('[data-close]')).focus({preventScroll:true})},drawerOpen?60:0);
-}
-function closeDrawer(){if(!drawerOpen)return;$('#app').classList.remove('open');drawerOpen=false;setHash(baseHash());lastFocus&&lastFocus.focus&&document.contains(lastFocus)&&lastFocus.focus()}
-$('#dim').onclick=closeDrawer;
-$('#drw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.hasAttribute('data-close')){closeDrawer();return}
-  if(b.hasAttribute('data-expand')){const w=$('#drw').classList.toggle('wide');b.setAttribute('aria-label',w?'Shrink panel':'Expand panel');return}});
-document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'&&drawerOpen){e.preventDefault();closeDrawer();return}
-  const p=e.target.closest&&e.target.closest('[data-pick]');if(p&&e.target===p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();oPick('deal:'+p.dataset.pick);return}
-  if(e.key==='Tab'&&drawerOpen){const f=$$('#drw button,#drw input:not([readonly]),#drw select,#drw textarea').filter(x=>!x.disabled&&x.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1];
-    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}else if(!$('#drw').contains(document.activeElement)){e.preventDefault();a.focus()}}
-});
-$$('.seg button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
-$$('.ivt [data-iv]').forEach(b=>b.addEventListener('click',()=>{PAGE=b.dataset.iv==='orbit'?'orbit':'page';render();if(!drawerOpen)setHash(baseHash())}));
-$('#aiBtn')&&$('#aiBtn').addEventListener('click',()=>{location.href='assistant.html'});
-function requireField(id){const el=$('#'+id),f=el.closest('.f');if(String(el.value).trim())return true;f.classList.add('bad');el.focus();el.addEventListener('input',()=>f.classList.remove('bad'),{once:true});return false}
-
-const D=[
- {id:'NOT119',veh:'Volvo 9700 HD',cp:'Nettbuss Sør AS',agreed:1200000,walk:1230000,stage:'agreed',step:5,log:{offer:1180000,counter:1250000,when:'29 Aug 2026',ch:'Phone'}},
- {id:'MLN887',veh:'Scania Interlink HD',cp:'Skånetrafiken Partner',agreed:null,walk:null,stage:'neg',step:5},
- {id:'TRN067',veh:'MAN Lion’s Coach',cp:'Vy Buss AB',agreed:980000,walk:1010000,stage:'agreed',step:5},
- {id:'LDK715',veh:'Setra S 515 HD',cp:'Bergkvarabuss',agreed:null,walk:1150000,stage:'sent',step:5}];
-const ST={neg:['wa','Negotiating'],sent:['ne','Offer sent'],agreed:['ok','Agreed']};
-const KP=[['all','ALL LIVE','var(--hi)','deals open'],['neg','NEGOTIATING','var(--gold)','talking now'],['sent','OFFER SENT','var(--faint)','waiting on them'],['agreed','AGREED','var(--mint)','under walk-away']];
-const COLS='120px minmax(0,1.15fr) minmax(0,1.15fr) 210px 130px 150px 100px';
-let F='all',Q='';
-const stagePill=s=>`<span class="st ${ST[s][0]}">${ST[s][1]}</span>`;
-const under=d=>d.agreed!=null&&d.walk!=null&&d.walk-d.agreed>0?`${kr(d.walk-d.agreed)} kr under walk-away`:'';
-const openBtn=d=>`<button class="${d.stage==='neg'?'cta':'gh'}" data-open="${d.id}" aria-label="Open ${d.id}">Open</button>`;
-function visible(){return D.filter(d=>(F==='all'||d.stage===F)&&(!Q||(d.id+' '+d.veh+' '+d.cp).toLowerCase().includes(Q)))}
+var $=function(s){return document.querySelector(s)};
+var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+function now(){var d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function toast(t,k){if(window.eqtAdapt)eqtAdapt(t,k);else if(window.eqToast)eqToast({type:k||'success',title:t})}
+/* ---------- data: buildModule('sales', admin) as the reference shows it ---------- */
+function B(reg,list,veh,yr,g,t,play,days,st,tags){return{reg:reg,list:list,veh:veh,yr:yr,g:g,t:t,play:play,days:days,st:st,tags:tags||[]}}
+var G1=[B('MLN887','Scania Interlink','Scania Interlink',2017,'','','',null,'Sourcing · step 4',['due'])];
+/* grid order as the reference draws the Pipeline cards */
+var PIPE=[
+ B('YDD729','Setra S418 LE Business','Setra S418 LE Business',2016,'SILVER','','HOLD',14,'In prep · step 14'),
+ B('PKW653','MAN Lion’s Regio','MAN Lion’s Regio',2011,'BRONZE','','HOLD',34,'In prep · step 14'),
+ B('RMD742','Volvo 8900 LE','Volvo 8900 LE',2016,'BRONZE','SILVER','UPGRADE ONE BAND',12,'In prep · step 15'),
+ B('EKR041','Volvo 9700','Volvo 9700',2018,'GOLD','','HOLD',0,'Purchased · step 10'),
+ B('TRP512',"MAN Lion's Coach","MAN Lion's Coach",2016,'SILVER','','HOLD',33,'In prep · step 16'),
+ B('KXB118','Iveco Crossway LE','Iveco Crossway LE',2014,'BRONZE','SILVER','UPGRADE ONE BAND',18,'In prep · step 16'),
+ B('GBX330','Setra S516 HD','Setra S516 HD',2019,'GOLD','','HOLD',40,'Listed · step 21',['live','g4']),
+ B('HNS204','Volvo 9900','Volvo 9900',2017,'SILVER','','HOLD',52,'Listed · step 24',['g4']),
+ B('DLM405','Setra S515 HD','Setra S515 HD',2018,'GOLD','','HOLD',46,'Listed · step 22',['live','g4']),
+ B('RSN918','Scania Interlink HD','Scania Interlink HD',2018,'SILVER','','HOLD',30,'In prep · step 19'),
+ B('PVK742','Setra S515 HD','Setra S515 HD',2018,'SILVER','','HOLD',40,'Listed · step 23',['g4']),
+ B('NRT218','Volvo 8900 LE','Volvo 8900 LE',2015,'BRONZE','SILVER','UPGRADE ONE BAND',9,'In prep · step 14'),
+ B('HXF530','Mercedes-Benz Tourismo RHD','Mercedes-Benz Tourismo RHD',2018,'SILVER','GOLD','UPGRADE ONE BAND',5,'In prep · step 14'),
+ B('TQB914','Scania Interlink LD','Scania Interlink LD',2019,'GOLD','','HOLD',3,'In prep · step 14'),
+ B('JKD662','Scania OmniExpress 320','Scania OmniExpress 320',2013,'BRONZE','SILVER','UPGRADE ONE BAND',21,'In prep · step 14'),
+ B('VPS307','Mercedes-Benz Intouro M','Mercedes-Benz Intouro M',2020,'SILVER','GOLD','UPGRADE ONE BAND',7,'In prep · step 14'),
+ B('LWC481','Volvo 9700 HD','Volvo 9700 HD',2014,'BRONZE','GOLD','UPGRADE TWO BANDS',16,'In prep · step 14')];
+var LIVE=PIPE.filter(function(b){return b.tags.indexOf('live')>-1});
+var LEADS=[{t:'Scania / Setra intercity, retail-ready Gold candidate',s:'Blocket',id:'retail'},{t:'Low-floor city bus for a regional operator',s:'Dealer network',id:'network'},{t:'EURO 6 coach, 50+ seats, < 500k km',s:'Dealer network',id:'euro6'}];
+var SECS=[{k:'g1',t:'G1 backlog: grade call due',rows:G1},{k:'live',t:'Listings live',rows:LIVE},{k:'pipe',t:'Pipeline',rows:PIPE}];
+var S={tab:'all',q:'',view:{g1:'list',live:'list',pipe:'list'},sort:{},page:{pipe:0},cur:null};
+var I={arr:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+ chev:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
+ sort:'<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/></svg>',
+ down:'<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg>',
+ up:'<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 20V4M6 10l6-6 6 6"/></svg>',
+ list:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>',
+ grid:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg>',
+ upa:'<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',
+ x:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
+var DASH='<span class="sl-d">—</span>';
+function match(b){var q=S.q.trim().toLowerCase();return!q||(b.reg+' '+b.veh).toLowerCase().indexOf(q)>-1}
+function grades(b){return b.g?'<span class="sl-g '+b.g+'">'+b.g+'</span>'+(b.t?'<span class="sl-ar" aria-label="to">→</span><span class="sl-g '+b.t+'">'+b.t+'</span>':''):''}
+function play(b){return b.play?'<span class="sl-pl'+(b.play==='HOLD'?'':' up')+'">'+(b.play==='HOLD'?'':I.upa)+b.play+'</span>':''}
+function tags(b){return b.tags.map(function(t){return'<span class="sl-tg '+t+'">'+{live:'Live',g4:'G4 verified',due:'G1 due'}[t]+'</span>'}).join('')}
+function sorted(sec){var o=S.sort[sec.k]||{k:'reg',d:-1};var L=sec.rows.filter(match).slice();L.sort(function(a,b){var va=o.k==='veh'?a.list:a.reg,vb=o.k==='veh'?b.list:b.reg;return(va<vb?-1:va>vb?1:0)*o.d});return L}
+function hb(sec,k,label,cls){var o=S.sort[sec.k]||{k:'reg',d:-1},on=o.k===k;return'<button type="button" class="'+(cls||'')+'" data-sls="'+sec.k+':'+k+'"'+(on?' aria-sort="'+(o.d>0?'ascending':'descending')+'"':'')+'>'+label+' '+(on?(o.d>0?I.up:I.down):I.sort)+'</button>'}
+function row(b,sec){return'<div class="sl-tr" role="button" tabindex="0" data-slrow="'+b.reg+'" data-slsec="'+sec.k+'" aria-label="Open '+b.reg+'"><span class="reg">'+b.reg+'</span><span class="sl-v">'+esc(b.list)+'</span>'+DASH+'<span class="sl-d r">—</span><span class="sl-d r">—</span>'+DASH+'<span class="sl-go" aria-hidden="true">'+I.arr+'</span></div>'}
+function card(b,sec){return'<div class="glass sl-cd" role="button" tabindex="0" data-slrow="'+b.reg+'" data-slsec="'+sec.k+'" aria-label="Open '+b.reg+'"><span class="chev">'+I.chev+'</span><div class="top"><span class="reg">'+b.reg+'</span>'+grades(b)+(b.play==='HOLD'?play(b):'')+(b.days!=null&&b.play==='HOLD'?'<span class="sl-days">'+b.days+' days in stock</span>':'')+'</div>'
+ +(b.play&&b.play!=='HOLD'?'<div class="top">'+play(b)+'<span class="sl-days">'+b.days+' days in stock</span></div>':'')
+ +'<div class="stg">'+b.st+'</div><div class="veh">'+esc(b.veh)+'<span>'+b.yr+'</span></div>'+(b.tags.length?'<div class="tags">'+tags(b)+'</div>':'')+'</div>'}
+function secHtml(sec){var L=sorted(sec),n=L.length,g=S.view[sec.k]==='grid',pg=sec.k==='pipe'?S.page.pipe:0,per=10,pages=Math.max(1,Math.ceil(n/per));if(pg>=pages)pg=S.page.pipe=0;
+ var seg='<div class="seg" role="group" aria-label="'+sec.t+' layout"><button type="button" data-slsv="'+sec.k+':list" class="'+(g?'':'on')+'" aria-pressed="'+!g+'">'+I.list+'List</button><button type="button" data-slsv="'+sec.k+':grid" class="'+(g?'on':'')+'" aria-pressed="'+g+'">'+I.grid+'Grid</button></div>';
+ var body;
+ if(!n)body='<div class="glass sl-tw"><div class="sl-empty">No buses match “'+esc(S.q)+'”.</div></div>';
+ else if(g)body='<div class="sl-grid">'+(sec.k==='pipe'?sec.rows.filter(match):L).map(function(b){return card(b,sec)}).join('')+'</div>';
+ else{var P=L.slice(pg*per,pg*per+per);body='<div class="glass sl-tw"><div class="sl-th">'+hb(sec,'reg','Reg')+hb(sec,'veh','Vehicle')+'<span>Counterparty '+I.sort+'</span><span class="r">'+I.sort+' Agreed</span><span class="r">'+I.sort+' Walk-away</span><span>Stage '+I.sort+'</span><span></span></div>'+P.map(function(b){return row(b,sec)}).join('')
+  +'<div class="sl-tf"><span>Showing '+(pg*per+1)+'-'+(pg*per+P.length)+' of '+n+'</span>'+(pages>1?'<span class="sl-pg"><button type="button" data-slpg="-1" aria-label="Previous page"'+(pg?'':' disabled')+'><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>Page '+(pg+1)+' of '+pages+'<button type="button" data-slpg="1" aria-label="Next page"'+(pg<pages-1?'':' disabled')+'>'+I.chev+'</button></span>':'')+'</div></div>'}
+ return'<section class="sl-sec" id="sec-'+sec.k+'"><div class="sl-sh"><h2>'+sec.t+'</h2><span class="n">'+sec.rows.length+'</span>'+seg+'</div>'+body+'</section>'}
 function render(){
-  const n=k=>k==='all'?D.length:D.filter(d=>d.stage===k).length;
-  $('#kpis').innerHTML=KP.map(([k,l,c,t])=>`<button class="glass kpi${F===k?' on':''}" data-f="${k}" aria-pressed="${F===k}"><span class="kl"><i style="--c:${c}"></i>${l}</span><span class="kv"><b>${n(k)}</b><small>${t}</small></span></button>`).join('');
-  $('#livePill').textContent=`${D.length} DEALS LIVE`;
-  $('#stageSel').value=F;
-  const V=visible();
-  let h='';
-  if(!V.length)h=`<div class="empty" style="margin:12px 0"><b>No deals match</b><p>Try another stage or clear the search.</p><button class="gh" id="clr">Show all deals</button></div>`;
-  else if(VIEW==='list')h=`<div class="th" style="grid-template-columns:${COLS}"><span>REG</span><span>VEHICLE</span><span>COUNTERPARTY</span><span class="num">AGREED</span><span class="num">WALK-AWAY</span><span>STAGE</span><span></span></div>`+
-    V.map(d=>`<div class="tr2${d.stage==='neg'?' hl':''}" style="grid-template-columns:${COLS}"><span><span class="reg">${d.id}</span></span><span class="nm">${d.veh}</span><span>${d.cp}</span>
-    <span class="num">${d.agreed!=null?`<b>${kr(d.agreed)} kr</b>${under(d)?`<small>${under(d)}</small>`:''}`:'<span class="dash">—</span>'}</span>
-    <span class="num" style="color:var(--mut)">${d.walk!=null?kr(d.walk)+' kr':'<span class="dash">—</span>'}</span><span>${stagePill(d.stage)}</span><span class="act2">${openBtn(d)}</span></div>`).join('');
-  else h=`<div class="cards">${V.map(d=>`<article class="card${d.stage==='neg'?' hl':''}"><div class="ct"><span class="reg">${d.id}</span>${stagePill(d.stage)}</div><h3>${d.veh}</h3>
-    <dl><dt>COUNTERPARTY</dt><dd>${d.cp}</dd><dt>AGREED</dt><dd>${d.agreed!=null?`<b>${kr(d.agreed)} kr</b>${under(d)?`<small>${under(d)}</small>`:''}`:'<span class="dash">—</span>'}</dd><dt>WALK-AWAY</dt><dd>${d.walk!=null?kr(d.walk)+' kr':'<span class="dash">—</span>'}</dd></dl>${openBtn(d)}</article>`).join('')}</div>`;
-  $('#list').innerHTML=h;
-  const ag=n('agreed');
-  $('#showing').textContent=(F!=='all'||Q)?`Showing ${V.length} of ${D.length} · ${D.length} live · ${ag} agreed`:`${D.length} live · ${ag} agreed`;
-  $$('.ivt [data-iv]').forEach(b=>{const on=b.dataset.iv===(PAGE==='orbit'?'orbit':'grid');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
-  document.body.classList.toggle('vorb',PAGE==='orbit');
-  if(PAGE==='orbit')renderOrbit();
+ var T=[['all','All'],['g1','G1 backlog: grade call due'],['live','Listings live'],['pipe','Pipeline'],['leads','Leads']];
+ $('#slTabs').innerHTML=T.map(function(t){var on=S.tab===t[0];return'<button type="button" class="sl-tab'+(on?' on':'')+'" data-slt="'+t[0]+'" aria-pressed="'+on+'">'+t[1]+'</button>'}).join('');
+ $('#slSecs').innerHTML=SECS.filter(function(s){return S.tab==='all'||S.tab===s.k}).map(secHtml).join('');
+ $('#slLeads').hidden=!(S.tab==='all'||S.tab==='leads');
+ $('#slLd').innerHTML=LEADS.map(function(l){return'<a class="glass sl-ld" href="leads.html#grid" data-slld="'+l.id+'"><div><b>'+esc(l.t)+'</b><small>'+l.s+'</small></div><span class="sl-st">New</span></a>'}).join('');
+ var all=S.view.g1==='grid'&&S.view.live==='grid'&&S.view.pipe==='grid',none=S.view.g1==='list'&&S.view.live==='list'&&S.view.pipe==='list';
+ document.querySelectorAll('[data-slv]').forEach(function(b){var on=b.dataset.slv==='grid'?all:none;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
 }
-// orbit view
-const OI={bus:'M4 3h10a2 2 0 0 1 2 2v7H2V5a2 2 0 0 1 2-2zM2 9h14M5.5 15v-3M12.5 15v-3',all:'M2.5 10.5h3.5l1 2h4l1-2h3.5M2.5 10.5L4.5 4h9l2 6.5v4h-13z',neg:'M3 4h12v7H8l-3 3v-3H3z',sent:'M2.5 8.5L15.5 3l-4 12-3-5zM8.5 10l7-7',agreed:'M9 2l5.5 2v4.5c0 3.5-2.4 6-5.5 7.5-3.1-1.5-5.5-4-5.5-7.5V4zM6.5 9l2 2 3.5-4'};
-const OCOL={DEALS:'#8FE6C3',SUMMARY:'#6FD8EC'},ONAV='Deals and summary';
-let OG={key:'',sel:'',rev:0,nodes:[]};
-const oMatch=d=>(F==='all'||d.stage===F)&&(!Q||(d.id+' '+d.veh+' '+d.cp).toLowerCase().includes(Q));
-const kk=n=>n==null?'—':kr(Math.round(n/1000))+'k';
-function oKey(){if(OK.startsWith('deal:')&&D.some(d=>d.id===OK.slice(5)))return OK;if(ST[OK])return OK;return'all'}
-function orbitHash(){const k=oKey();return k==='all'?'orbit':'orbit-'+(k.startsWith('deal:')?k.slice(5):k)}
-function oParse(h){const r=h.slice(6);if(ST[r.toLowerCase()])return r.toLowerCase();const d=D.find(x=>x.id.toLowerCase()===r.toLowerCase());return d?'deal:'+d.id:'all'}
-function oPick(k){OK=k;render();setHash(orbitHash())}
-function oNodes(){const n=k=>D.filter(d=>d.stage===k).length;
-  const ns=D.map(d=>({k:'deal:'+d.id,grp:'DEALS',tag:ST[d.stage][1].toUpperCase(),title:d.id,mini:kk(d.agreed),icon:OI.bus,dim:!oMatch(d),label:`${d.id}, ${d.veh}, ${ST[d.stage][1]}${d.agreed!=null?', agreed '+kr(d.agreed)+' kr':''}`}));
-  ns.push({k:'all',grp:'SUMMARY',tag:'SUMMARY · ALL',title:'All live',mini:String(D.length),icon:OI.all,label:`All live: ${D.length} deals`},
-    {k:'neg',grp:'SUMMARY',tag:'SUMMARY · STAGE',title:'Negotiating',mini:String(n('neg')),icon:OI.neg,label:`Negotiating: ${n('neg')}`},
-    {k:'sent',grp:'SUMMARY',tag:'SUMMARY · STAGE',title:'Offer sent',mini:String(n('sent')),icon:OI.sent,label:`Offer sent: ${n('sent')}`},
-    {k:'agreed',grp:'SUMMARY',tag:'SUMMARY · STAGE',title:'Agreed',mini:String(n('agreed')),icon:OI.agreed,label:`Agreed: ${n('agreed')}`});
-  return ns}
-function oGeo(){const v=$('#orbitV'),T=v.offsetTop,zh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--zh'))||innerHeight;
-  const H=Math.max(600,Math.floor(zh-T-24));v.style.height=H+'px';return{T,H,cx:-150,cy:Math.round(T+H/2)}}
-const f1=v=>v.toFixed(1);
-function oBuild(ns,G){
-  const {T,H,cx,cy}=G,R=452,r0=332,step=ns.length>8?Math.max(7,80/(ns.length-1)):11.5,gap=15,st=$('#oStage');st.style.top=-T+'px';st.style.height=(T+H+24)+'px';
-  let pos=[],a=0;ns.forEach((n,i)=>{if(i){a+=step;if(n.grp!==ns[i-1].grp)a+=gap-step}pos.push(a)});const mid=a/2;
-  const P=(r,deg)=>{const t=deg*Math.PI/180;return[cx+r*Math.cos(t),cy+r*Math.sin(t)]};
-  const arcD=(r,d0,d1)=>{const p0=P(r,d0),p1=P(r,d1);return`M${f1(p0[0])},${f1(p0[1])} A${r},${r} 0 0 1 ${f1(p1[0])},${f1(p1[1])}`};
-  OG.nodes=ns.map((n,i)=>{const deg=pos[i]-mid,t=deg*Math.PI/180,[px,py]=P(R,deg),[ox,oy]=P(r0,deg);
-    const c1x=ox+70*Math.cos(t),c1y=oy+70*Math.sin(t),c2x=px-60,c2y=py;
-    return{...n,deg,px,py,fwd:`M${f1(ox)},${f1(oy)} C${f1(c1x)},${f1(c1y)} ${f1(c2x)},${f1(c2y)} ${f1(px)},${f1(py)}`,rev:`M${f1(px)},${f1(py)} C${f1(c2x)},${f1(c2y)} ${f1(c1x)},${f1(c1y)} ${f1(ox)},${f1(oy)}`}});
-  const grps=[];OG.nodes.forEach(n=>{let g=grps.find(x=>x.name===n.grp);if(!g)grps.push(g={name:n.grp,d0:n.deg,d1:n.deg});g.d1=n.deg});
-  const g0=P(356,-50),g1=P(356,50);OG.gaugeD=`M${f1(g0[0])},${f1(g0[1])} A356,356 0 0 1 ${f1(g1[0])},${f1(g1[1])}`;
-  const W=548,SH=T+H+24,o=`style="transform-origin:${cx}px ${cy}px"`;
-  st.innerHTML=`<svg class="o-svg" width="${W}" height="${SH}" viewBox="0 0 ${W} ${SH}" fill="none" aria-hidden="true">
-  <defs><radialGradient id="oHalo" cx="0.5" cy="0.5" r="0.5"><stop offset="0.62" stop-color="#6FD8EC" stop-opacity="0"/><stop offset="0.7" stop-color="#6FD8EC" stop-opacity="0.16"/><stop offset="1" stop-color="#6FD8EC" stop-opacity="0"/></radialGradient>
-  <linearGradient id="oGaugeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FE6C3"/><stop offset="1" stop-color="#6FD8EC"/></linearGradient>
-  <filter id="oGlow" filterUnits="userSpaceOnUse" x="-200" y="0" width="1000" height="${SH}"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-  ${grps.map((g,i)=>`<path id="oGp${i}" d="${arcD(392,g.d0-6,g.d1+6)}"/>`).join('')}</defs>
-  <circle cx="${cx}" cy="${cy}" r="470" fill="url(#oHalo)"/>
-  <g class="o-slow" ${o}><circle cx="${cx}" cy="${cy}" r="343" stroke="#C3CBCF" stroke-opacity="0.35" stroke-width="7" stroke-dasharray="1.2 16.76"/></g>
-  <path d="${OG.gaugeD}" stroke="#C3CBCF" stroke-opacity="0.12" stroke-width="4" stroke-linecap="round"/>
-  <path id="oGauge" d="${OG.gaugeD}" stroke="url(#oGaugeG)" stroke-width="4" stroke-linecap="round" filter="url(#oGlow)" style="stroke-dasharray:0 1000;transition:stroke-dasharray 1.2s cubic-bezier(.16,1,.3,1)"/>
-  ${grps.map((g,i)=>`<path class="o-arc" d="${arcD(380,g.d0-5,g.d1+5)}" stroke="${OCOL[g.name]}" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/><text class="o-arc" font-size="9" font-weight="700" letter-spacing="3" fill="${OCOL[g.name]}" fill-opacity="0.8"><textPath href="#oGp${i}" startOffset="50%" text-anchor="middle">${g.name}</textPath></text>`).join('')}
-  <g class="o-rev" ${o}><circle cx="${cx}" cy="${cy}" r="425" stroke="#C3CBCF" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="2 9"/><circle cx="${cx+425}" cy="${cy}" r="2.5" fill="#8FE6C3"/><circle cx="${cx}" cy="${cy-425}" r="2" fill="#6FD8EC"/></g>
-  <g class="o-mid" ${o}><circle cx="${cx}" cy="${cy}" r="362" stroke="#8FE6C3" stroke-opacity="0.08" stroke-width="1"/><circle cx="${cx+362}" cy="${cy}" r="3" fill="#8FE6C3" filter="url(#oGlow)"/></g>
-  ${OG.nodes.map((n,i)=>`<path data-oc="${i}" d="${n.fwd}" stroke="#C3CBCF" stroke-opacity="0.2" stroke-width="1" style="transition:stroke-opacity .3s"/>`).join('')}
-  <path id="oFlow" class="o-flow" d="" stroke="#8FE6C3" stroke-width="1.6" filter="url(#oGlow)"/></svg>
-  <div class="o-fx"><i class="o-mote" style="width:5px;height:5px"></i><i class="o-mote" style="width:4px;height:4px;animation-delay:.8s"></i><i class="o-mote" style="width:3px;height:3px;animation-delay:1.6s"></i><i class="o-zap" id="oZap"></i></div>
-  <div class="o-orb" style="left:${cx-330}px;top:${cy-330}px"><i class="o-grid"></i><i class="o-radar"></i></div>
-  <div class="o-wave" style="left:${cx-330}px;top:${cy-330}px"></div><div class="o-wave w2" style="left:${cx-330}px;top:${cy-330}px"></div><div class="o-rip" id="oRip" style="left:${cx-330}px;top:${cy-330}px"></div>
-  <div class="o-read" id="oRead" role="status" aria-live="polite" style="top:${cy-102}px"></div>
-  <nav aria-label="${ONAV}">${OG.nodes.map((n,i)=>`<span class="o-dot" data-od="${i}" style="--gc:${OCOL[n.grp]};left:${Math.round(n.px)}px;top:${Math.round(n.py)}px"></span><button class="o-node fly" data-onode="${n.k}" aria-label="${n.label}" style="--gc:${OCOL[n.grp]};left:${Math.round(n.px+12)}px;top:${Math.round(n.py-25)}px;animation-delay:${(0.3+i*0.08).toFixed(2)}s"><span class="ch"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${n.icon}"/></svg></span><span class="tx"><span class="tg">${n.tag}</span><span class="tt">${n.title}</span></span><span class="mn">${n.mini}</span></button>`).join('')}</nav>`;
-  st.querySelectorAll('.o-node.fly').forEach(b=>b.addEventListener('animationend',e=>{if(e.target===b)b.classList.remove('fly')}));
-  OG.sel='';
+/* ---------- panels ---------- */
+var D={open:false,last:null};
+function dOpen(html){if(!D.open)D.last=document.activeElement;var d=$('#drw');d.classList.remove('wide');d.innerHTML=html;$('#app').classList.add('open');D.open=true;setTimeout(function(){var f=d.querySelector('.db select,.db input,.db textarea')||d.querySelector('.df .mint,[data-close]');f&&f.focus({preventScroll:true})},60)}
+function dClose(){if(!D.open)return;$('#app').classList.remove('open');D.open=false;D.last&&D.last.focus&&D.last.focus()}
+function find(reg){var all=G1.concat(PIPE);return all.filter(function(b){return b.reg===reg})[0]}
+var XB='<button class="ib" type="button" data-close aria-label="Close" title="Close (Esc)">'+I.x+'</button>';
+function rowPanel(reg,sk){var b=find(reg);if(!b)return;var sec=SECS.filter(function(s){return s.k===sk})[0]||SECS[2];
+ var kv=[['Vehicle',esc(b.veh)+' '+b.yr],['Status',b.st]];if(b.days!=null)kv.push(['Days',b.days+' days in stock']);
+ dOpen('<div class="dh"><div style="flex:1"><div class="sl-ph"><span class="reg">'+b.reg+'</span>'+grades(b)+play(b)+'</div><p class="sl-sub" id="dTitle">'+sec.t.replace(': grade call due','')+'</p></div><div class="hb">'+XB+'</div></div>'
+ +'<div class="db"><div class="sl-cap">The bus</div><dl class="sl-kv">'+kv.map(function(k){return'<div><dt>'+k[0]+'</dt><dd>'+k[1]+'</dd></div>'}).join('')+'</dl>'+(b.tags.length?'<div class="sl-cd" style="padding:0;cursor:default;border:0;background:none"><div class="tags">'+tags(b)+'</div></div>':'')+'</div>'
+ +'<div class="df" style="justify-content:flex-end"><a class="mint" href="'+(b.reg==='MLN887'?'leads.html#lead-MLN887':'journey.html')+'">Open the bus <span aria-hidden="true">→</span></a></div>')}
+function newOffer(){
+ dOpen('<div class="dh"><span class="sl-n5" aria-hidden="true">05</span><div style="flex:1"><h3 id="dTitle">Negotiate the seller ticket</h3><p>Sales owns this step</p></div><div class="hb">'+XB+'</div></div>'
+ +'<div class="db"><div class="f"><label for="noBus">Which bus?</label><select id="noBus"><option value="">Choose a bus</option><option value="EKR041" selected>EKR041</option></select></div>'
+ +'<div class="sl-wa"><i></i><div><b>Walk-away 1 710 000 kr</b><small>Going over it is allowed, but the reason is recorded.</small></div></div>'
+ +'<div class="sl-cap">This exchange</div><div class="f" style="max-width:330px"><label for="noOffer">Our offer</label><input id="noOffer" inputmode="numeric" autocomplete="off"></div>'
+ +'<div class="sl-cap">What was said</div><div class="f" id="noSubF"><label for="noSub">The substance<em>*</em></label><textarea id="noSub" rows="3"></textarea><span class="hint2">Not the pleasantries.</span><span class="err2" hidden id="noErr">Write down what was said.</span></div></div>'
+ +'<div class="df" style="justify-content:flex-end"><button class="gh" type="button" data-close>Cancel</button><button class="mint" type="button" id="noGo" disabled>Log the exchange</button></div>');
+ var sync=function(){$('#noGo').disabled=!$('#noSub').value.trim()||!$('#noBus').value};
+ $('#noSub').addEventListener('input',function(){sync();if(this.value.trim()){$('#noErr').hidden=true;$('#noSubF').classList.remove('bad')}});$('#noBus').addEventListener('change',sync);
+ $('#noOffer').addEventListener('input',function(){var v=this.value.replace(/[^\d]/g,'');this.value=v?v.replace(/\B(?=(\d{3})+(?!\d))/g,' '):''});
 }
-
-const SP={sent:.4,neg:.7,agreed:1};
-function oReadout(k){const n=s=>D.filter(d=>d.stage===s).length;
-  if(k.startsWith('deal:')){const d=D.find(x=>x.id===k.slice(5));return{tg:`STEP ${d.step} · ${ST[d.stage][1].toUpperCase()}`,tt:`${d.id} · ${esc(d.veh)}`,vl:kk(d.agreed),sb:d.agreed!=null?(under(d)?'agreed · '+under(d):'agreed'):d.walk!=null?`no price agreed · walk-away ${kr(d.walk)} kr`:'no price agreed yet',pct:SP[d.stage]}}
-  const K=KP.find(x=>x[0]===k);
-  if(k!=='all')return{tg:'DEALS · '+K[1],tt:ST[k][1],vl:n(k),sb:K[3],pct:D.length?n(k)/D.length:0}
-  return{tg:'DEALS · LIVE',tt:'All live',vl:D.length,sb:`${n('agreed')} agreed`,pct:D.length?1:0}}
-const oRs=(i,html,tag='div',cls='')=>`<${tag} class="o-rs ${cls}" style="--d:${(i*0.05).toFixed(2)}s">${html}</${tag}>`;
-function oDealCard(d){
-  const order=['sent','neg','agreed'],at=order.indexOf(d.stage),pos=[0,50,100];
-  const road=`<div class="o-road"><div class="ln"><i style="width:${pos[at]}%"></i></div>${order.map((s,i)=>`<div class="o-st${i<at?' done':i===at?' here':''}" style="left:${pos[i]}%"><span class="nd"></span><b>${ST[s][1]}</b><small>STEP ${d.step}</small></div>`).join('')}</div>`;
-  const hd=d.agreed!=null&&d.walk!=null?d.walk-d.agreed:null;
-  const tiles=`<div class="tiles"><div class="tile"><small>Agreed</small><b>${d.agreed!=null?kr(d.agreed)+' kr':'—'}</b><i style="--g:var(--gm);width:${d.agreed!=null&&d.walk?Math.min(100,d.agreed/d.walk*100):8}%;opacity:${d.agreed!=null?1:.35}"></i></div><div class="tile"><small>Walk-away</small><b>${d.walk!=null?kr(d.walk)+' kr':'—'}</b><i style="--g:var(--gm);width:${d.walk!=null?100:8}%;opacity:.35"></i></div><div class="tile"><small>Under walk-away</small><b>${hd!=null?kr(hd)+' kr':'—'}</b><i style="--g:var(--gm);width:${hd!=null?Math.max(8,Math.min(100,hd/d.walk*1000)):8}%;opacity:${hd!=null?1:.35}"></i></div></div>`;
-  const L=d.log;
-  const lg=L?`<div class="o-sec">${oRs(5,`<div class="sec">LAST EXCHANGE</div><div class="tiles"><div class="tile"><small>Our offer</small><b>${kr(L.offer)} kr</b></div><div class="tile"><small>Their counter</small><b>${kr(L.counter)} kr</b></div><div class="tile"><small>When</small><b>${esc(L.when)} · ${esc(L.ch)}</b></div></div>`)}</div>`:'';
-  return `<div class="o-ch"><div style="min-width:0">${oRs(0,`STEP ${d.step} · ${ST[d.stage][1].toUpperCase()}`,'div','o-k')}${oRs(1,`<span class="reg">${d.id}</span>${esc(d.veh)}`,'h2')}
-    ${oRs(2,`${stagePill(d.stage)}<span>${esc(d.cp)}</span>`,'div','ml')}</div>
-    ${oRs(2,`<small>THE RULE</small><p>Checked against the G1 walk-away</p>`,'div','o-ins')}</div>
-   <div class="o-sec">${oRs(3,`<div class="sec">THE STAGE</div>${road}`)}</div>
-   <div class="o-sec">${oRs(4,`<div class="sec">THE PRICE</div>${tiles}`)}</div>
-   <div class="o-sec">${oRs(4,walkBox(d))}</div>${lg}
-   ${oRs(6,`<span>Logged against you, with the time.</span><button class="gh" data-new="${d.id}">New offer</button><button class="${d.stage==='neg'?'cta':'gh'}" data-open="${d.id}" aria-label="Open ${d.id}">Open <span aria-hidden="true">→</span></button>`,'div','o-ft')}`}
-const OCOLS='110px minmax(0,1fr) 170px 130px 96px';
-function oListCard(k){const V0=k==='all'?D:D.filter(d=>d.stage===k),V=V0.filter(oMatch),hidden=V0.length-V.length;
-  const T=k==='all'?['ALL LIVE','All live','The buy side — what we offered, and what we agreed.']:['STAGE · '+ST[k][1].toUpperCase(),ST[k][1],KP.find(x=>x[0]===k)[3].replace(/^./,c=>c.toUpperCase())+'.'];
-  const rows=V.length?`<div class="o-rows">${V.map(d=>`<div class="tr2 o-tr" style="grid-template-columns:${OCOLS}" data-pick="${d.id}" role="button" tabindex="0" aria-label="Show ${d.id}"><span><span class="reg">${d.id}</span></span><span class="nm">${esc(d.veh)}<small>${esc(d.cp)}</small></span>
-    <span class="num">${d.agreed!=null?`<b>${kr(d.agreed)} kr</b>${under(d)?`<small>${under(d)}</small>`:''}`:'<span class="dash">—</span>'}</span><span>${stagePill(d.stage)}</span><span class="act2">${openBtn(d)}</span></div>`).join('')}</div>`
-    :`<div class="empty"><b>No deals match</b><p>Try another stage or clear the search.</p><button class="gh" id="clr">Show all deals</button></div>`;
-  return `<div class="o-ch"><div style="min-width:0">${oRs(0,'SUMMARY · '+T[0],'div','o-k')}${oRs(1,T[1],'h2')}${oRs(2,T[2]+(k!=='all'?'<button class="fl" data-onode="all">Show all</button>':''),'p','ps')}</div>
-    ${oRs(2,`<small>SHOWING</small><p>${V.length} of ${D.length} deal${D.length===1?'':'s'}${hidden?` · ${hidden} filtered out`:''}</p>`,'div','o-ins')}</div>
-   <div class="o-sec">${oRs(3,rows)}</div>
-   ${oRs(6,`<span>Every offer is checked against the G1 walk-away.</span><button class="cta" data-new=""><span aria-hidden="true">+</span> New offer</button>`,'div','o-ft')}`}
-function renderOrbit(){
-  const ns=oNodes(),G=oGeo(),key=ns.map(n=>n.k).join()+'|'+G.T+'|'+G.H;
-  if(key!==OG.key){oBuild(ns,G);OG.key=key}
-  OG.nodes.forEach((n,i)=>{const m=ns[i];const b=document.querySelector(`.o-node[data-onode="${m.k}"]`);b.querySelector('.mn').textContent=m.mini;b.querySelector('.tg').textContent=m.tag;b.classList.toggle('bad',!!m.bad);b.classList.toggle('dim',!!m.dim);document.querySelector(`[data-od="${i}"]`).classList.toggle('dim',!!m.dim);b.setAttribute('aria-label',m.label)});
-  const k=oKey(),i=OG.nodes.findIndex(n=>n.k===k),n=OG.nodes[i];
-  OG.nodes.forEach((m,j)=>{const on=j===i,b=document.querySelector(`.o-node[data-onode="${m.k}"]`);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);document.querySelector(`[data-od="${j}"]`).classList.toggle('on',on);document.querySelector(`[data-oc="${j}"]`).style.strokeOpacity=on?0:.2});
-  $('#oFlow').setAttribute('d',n.fwd);document.querySelectorAll('.o-mote').forEach(m=>m.style.offsetPath=`path('${n.fwd}')`);
-  const rd=oReadout(k),changed=OG.sel!==k,sw=changed?(OG.rev++%2?'o-swb':'o-swa'):($('#oRead').className.match(/o-sw[ab]/)||['o-swa'])[0];
-  $('#oRead').className='o-read '+sw;$('#oRead').innerHTML=`<div class="o-rs tg">${rd.tg}</div><div class="o-rs tt" style="animation-delay:.05s">${rd.tt}</div><div class="vl">${rd.vl}</div><div class="o-rs sb" style="animation-delay:.1s">${rd.sb}</div>`;
-  requestAnimationFrame(()=>{const g=$('#oGauge');g&&(g.style.strokeDasharray=`${f1(Math.max(.06,Math.min(1,rd.pct))*621.3)} 1000`)});
-  if(changed&&OG.sel){const z=$('#oZap');z.style.offsetPath=`path('${n.rev}')`;z.className='o-zap '+(OG.rev%2?'za':'zb');$('#oRip').className='o-rip '+(OG.rev%2?'ra':'rb')}
-  const c=$('#oCard');c.className='glass o-card '+sw;c.setAttribute('aria-label',rd.tt.replace(/<[^>]+>/g,''));
-  c.innerHTML=k.startsWith('deal:')?oDealCard(D.find(x=>x.id===k.slice(5))):oListCard(k);
-  if(changed)c.scrollTop=0;
-  OG.sel=k;
+/* ---------- routing ---------- */
+function setPage(v){document.body.classList.toggle('vorb',v==='orbit');document.querySelectorAll('.ivt [data-iv]').forEach(function(b){var on=b.dataset.iv===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+function applyHash(){var h=decodeURIComponent(location.hash.slice(1));if(h==='orbit'||h.indexOf('orbit-')===0){setPage('orbit');nodes();var k=h.slice(6);if(k&&O.ids.indexOf(k)>-1)O.k=k}else setPage('grid');render();orbit()}
+addEventListener('hashchange',applyHash);
+document.addEventListener('click',function(e){var t=e.target.closest('button,a,[data-slrow],[data-slon]');if(!t)return;var ds=t.dataset;
+ if(t.hasAttribute('data-close')||t.id==='dim'){dClose();return}
+ if(ds.iv){var h=ds.iv==='orbit'?'orbit':'grid';if(location.hash.slice(1)===h)applyHash();else location.hash=h;return}
+ if(ds.slv){['g1','live','pipe'].forEach(function(k){S.view[k]=ds.slv});render();return}
+ if(ds.slsv){var p=ds.slsv.split(':');S.view[p[0]]=p[1];render();return}
+ if(ds.slt){S.tab=ds.slt;render();return}
+ if(ds.sls){var q=ds.sls.split(':'),o=S.sort[q[0]]||{k:'reg',d:-1};S.sort[q[0]]=o.k===q[1]?{k:q[1],d:-o.d}:{k:q[1],d:q[1]==='reg'?-1:1};S.page.pipe=0;render();return}
+ if(ds.slpg){S.page.pipe+=+ds.slpg;render();var s=$('#sec-pipe');s&&s.scrollIntoView({block:'start'});return}
+ if(t.id==='newBtn'){newOffer();return}
+ if(t.id==='noGo'){var sub=$('#noSub').value.trim();if(!sub){$('#noErr').hidden=false;$('#noSubF').classList.add('bad');return}var off=$('#noOffer').value.trim(),bus=$('#noBus').value;dClose();toast('Exchange logged on '+bus+(off?' · our offer '+off+' kr':'')+' · '+now());return}
+ if(ds.slrow&&!e.target.closest('.o-card button')){rowPanel(ds.slrow,ds.slsec);return}
+});
+$('#dim').addEventListener('click',dClose);
+document.addEventListener('keydown',function(e){
+ if(e.key==='Escape'&&D.open){e.preventDefault();dClose();return}
+ var r=e.target.closest&&e.target.closest('[data-slrow],.sl-or');if(r&&e.target===r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();r.click()}
+ if(e.key==='Tab'&&D.open){var box=$('#drw'),f=[].slice.call(box.querySelectorAll('button,input,select,textarea,a[href]')).filter(function(el){return!el.disabled&&el.offsetParent!==null});if(!f.length)return;var a=f[0],z=f[f.length-1];
+  if(!box.contains(document.activeElement)){e.preventDefault();a.focus()}else if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
+});
+$('#slQ').addEventListener('input',function(){S.q=this.value;S.page.pipe=0;render();orbit()});
+/* ---------- Orbit view: the same queues and figures ---------- */
+var OI={pipe:'M2 9h3l2-4 4 8 2-4h3',due:'M9 2l7 13H2zM9 7v4M9 13v.5',live:'M3 4h12v8H3zM6 15h6M9 12v3',all:'M2.5 10.5h3.5l1 2h4l1-2h3.5M2.5 10.5L4.5 4h9l2 6.5v4h-13z',lead:'M3 5h12v9H3zM3 6l6 4 6-4',acc:'M3 14l4-4 3 3 5-6M11 7h4v4'};
+var OCOL={QUEUES:'#8FE6C3',FIGURES:'#6FD8EC'};
+var O={k:'pipe',key:'',sel:'',rev:0,nodes:[],ids:[]};
+function f1(v){return v.toFixed(1)}
+function cnt(rows){return rows.filter(match).length}
+function nodes(){var ns=[
+ {k:'g1',grp:'QUEUES',tag:'QUEUE · GRADE CALL DUE',title:'G1 backlog',mini:String(G1.length),icon:OI.due,dim:!cnt(G1),label:'G1 backlog: '+G1.length},
+ {k:'live',grp:'QUEUES',tag:'QUEUE',title:'Listings live',mini:String(LIVE.length),icon:OI.live,dim:!cnt(LIVE),label:'Listings live: '+LIVE.length},
+ {k:'pipe',grp:'QUEUES',tag:'QUEUE',title:'Pipeline',mini:String(PIPE.length),icon:OI.pipe,dim:!cnt(PIPE),label:'Pipeline: '+PIPE.length},
+ {k:'leads',grp:'QUEUES',tag:'PRE-ASSET FUNNEL',title:'Leads',mini:String(LEADS.length),icon:OI.lead,label:'Leads: '+LEADS.length},
+ {k:'mine',grp:'FIGURES',tag:'FIGURE',title:'My pipeline',mini:'18',icon:OI.all,label:'My pipeline: 18'},
+ {k:'acc',grp:'FIGURES',tag:'FIGURE',title:'Grade-call accuracy',mini:'92 %',icon:OI.acc,label:'Grade-call accuracy: 92 %'}];O.ids=ns.map(function(n){return n.k});return ns}
+function geo(){var v=$('#orbitV'),T=v.offsetTop,zh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--zh'))||innerHeight;
+ var H=Math.max(600,Math.floor(zh-T-24));v.style.height=H+'px';return{T:T,H:H,cx:-150,cy:Math.round(T+H/2)}}
+function build(ns,G){
+ var T=G.T,H=G.H,cx=G.cx,cy=G.cy,R=452,r0=332,step=13,gap=17,st=$('#oStage');st.style.top=-T+'px';st.style.height=(T+H+24)+'px';
+ var pos=[],a=0;ns.forEach(function(n,i){if(i){a+=step;if(n.grp!==ns[i-1].grp)a+=gap-step}pos.push(a)});var mid=a/2;
+ function P(r,deg){var t=deg*Math.PI/180;return[cx+r*Math.cos(t),cy+r*Math.sin(t)]}
+ function arcD(r,d0,d1){var p0=P(r,d0),p1=P(r,d1);return'M'+f1(p0[0])+','+f1(p0[1])+' A'+r+','+r+' 0 0 1 '+f1(p1[0])+','+f1(p1[1])}
+ O.nodes=ns.map(function(n,i){var deg=pos[i]-mid,t=deg*Math.PI/180,p=P(R,deg),o=P(r0,deg),px=p[0],py=p[1],ox=o[0],oy=o[1];
+  var c1x=ox+70*Math.cos(t),c1y=oy+70*Math.sin(t),c2x=px-60,c2y=py;
+  return Object.assign({},n,{deg:deg,px:px,py:py,fwd:'M'+f1(ox)+','+f1(oy)+' C'+f1(c1x)+','+f1(c1y)+' '+f1(c2x)+','+f1(c2y)+' '+f1(px)+','+f1(py),rev:'M'+f1(px)+','+f1(py)+' C'+f1(c2x)+','+f1(c2y)+' '+f1(c1x)+','+f1(c1y)+' '+f1(ox)+','+f1(oy)})});
+ var grps=[];O.nodes.forEach(function(n){var g=grps.filter(function(x){return x.name===n.grp})[0];if(!g)grps.push(g={name:n.grp,d0:n.deg,d1:n.deg});g.d1=n.deg});
+ var g0=P(356,-50),g1=P(356,50),gd='M'+f1(g0[0])+','+f1(g0[1])+' A356,356 0 0 1 '+f1(g1[0])+','+f1(g1[1]);
+ var W=548,SH=T+H+24,o='style="transform-origin:'+cx+'px '+cy+'px"';
+ st.innerHTML='<svg class="o-svg" width="'+W+'" height="'+SH+'" viewBox="0 0 '+W+' '+SH+'" fill="none" aria-hidden="true">'
+ +'<defs><radialGradient id="oHalo" cx="0.5" cy="0.5" r="0.5"><stop offset="0.62" stop-color="#6FD8EC" stop-opacity="0"/><stop offset="0.7" stop-color="#6FD8EC" stop-opacity="0.16"/><stop offset="1" stop-color="#6FD8EC" stop-opacity="0"/></radialGradient>'
+ +'<linearGradient id="oGaugeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FE6C3"/><stop offset="1" stop-color="#6FD8EC"/></linearGradient>'
+ +'<filter id="oGlow" filterUnits="userSpaceOnUse" x="-200" y="0" width="1000" height="'+SH+'"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
+ +grps.map(function(g,i){return'<path id="oGp'+i+'" d="'+arcD(392,g.d0-6,g.d1+6)+'"/>'}).join('')+'</defs>'
+ +'<circle cx="'+cx+'" cy="'+cy+'" r="470" fill="url(#oHalo)"/>'
+ +'<g class="o-slow" '+o+'><circle cx="'+cx+'" cy="'+cy+'" r="343" stroke="#C3CBCF" stroke-opacity="0.35" stroke-width="7" stroke-dasharray="1.2 16.76"/></g>'
+ +'<path d="'+gd+'" stroke="#C3CBCF" stroke-opacity="0.12" stroke-width="4" stroke-linecap="round"/>'
+ +'<path id="oGauge" d="'+gd+'" stroke="url(#oGaugeG)" stroke-width="4" stroke-linecap="round" filter="url(#oGlow)" style="stroke-dasharray:0 1000;transition:stroke-dasharray 1.2s cubic-bezier(.16,1,.3,1)"/>'
+ +grps.map(function(g,i){return'<path class="o-arc" d="'+arcD(380,g.d0-5,g.d1+5)+'" stroke="'+OCOL[g.name]+'" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/><text class="o-arc" font-size="9" font-weight="700" letter-spacing="3" fill="'+OCOL[g.name]+'" fill-opacity="0.8"><textPath href="#oGp'+i+'" startOffset="50%" text-anchor="middle">'+g.name+'</textPath></text>'}).join('')
+ +'<g class="o-rev" '+o+'><circle cx="'+cx+'" cy="'+cy+'" r="425" stroke="#C3CBCF" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="2 9"/><circle cx="'+(cx+425)+'" cy="'+cy+'" r="2.5" fill="#8FE6C3"/><circle cx="'+cx+'" cy="'+(cy-425)+'" r="2" fill="#6FD8EC"/></g>'
+ +'<g class="o-mid" '+o+'><circle cx="'+cx+'" cy="'+cy+'" r="362" stroke="#8FE6C3" stroke-opacity="0.08" stroke-width="1"/><circle cx="'+(cx+362)+'" cy="'+cy+'" r="3" fill="#8FE6C3" filter="url(#oGlow)"/></g>'
+ +O.nodes.map(function(n,i){return'<path data-soc="'+i+'" d="'+n.fwd+'" stroke="#C3CBCF" stroke-opacity="0.2" stroke-width="1" style="transition:stroke-opacity .3s"/>'}).join('')
+ +'<path id="oFlow" class="o-flow" d="" stroke="#8FE6C3" stroke-width="1.6" filter="url(#oGlow)"/></svg>'
+ +'<div class="o-fx"><i class="o-mote" style="width:5px;height:5px"></i><i class="o-mote" style="width:4px;height:4px;animation-delay:.8s"></i><i class="o-mote" style="width:3px;height:3px;animation-delay:1.6s"></i><i class="o-zap" id="oZap"></i></div>'
+ +'<div class="o-orb" style="left:'+(cx-330)+'px;top:'+(cy-330)+'px"><i class="o-grid"></i><i class="o-radar"></i></div>'
+ +'<div class="o-wave" style="left:'+(cx-330)+'px;top:'+(cy-330)+'px"></div><div class="o-wave w2" style="left:'+(cx-330)+'px;top:'+(cy-330)+'px"></div><div class="o-rip" id="oRip" style="left:'+(cx-330)+'px;top:'+(cy-330)+'px"></div>'
+ +'<div class="o-read" id="oRead" role="status" aria-live="polite" style="top:'+(cy-102)+'px"></div>'
+ +'<nav aria-label="Sales queues and figures">'+O.nodes.map(function(n,i){return'<span class="o-dot" data-sod="'+i+'" style="--gc:'+OCOL[n.grp]+';left:'+Math.round(n.px)+'px;top:'+Math.round(n.py)+'px"></span><button type="button" class="o-node fly" data-slon="'+n.k+'" aria-label="'+esc(n.label)+'" style="--gc:'+OCOL[n.grp]+';left:'+Math.round(n.px+12)+'px;top:'+Math.round(n.py-25)+'px;animation-delay:'+(0.3+i*0.08).toFixed(2)+'s"><span class="ch"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="'+n.icon+'"/></svg></span><span class="tx"><span class="tg">'+esc(n.tag)+'</span><span class="tt">'+esc(n.title)+'</span></span><span class="mn">'+esc(n.mini)+'</span></button>'}).join('')+'</nav>';
+ st.querySelectorAll('.o-node.fly').forEach(function(b){b.addEventListener('animationend',function(e){if(e.target===b)b.classList.remove('fly')})});
+ O.sel='';
 }
-addEventListener('resize',()=>{if(PAGE==='orbit')renderOrbit()});
-
-function walkBox(d){return d.walk!=null?`<div class="it" id="walkBox"><span class="okc">✓</span><div><b>Walk-away ${kr(d.walk)} kr</b><small>Set at G1. Going over it needs a reason recorded here.</small></div></div>`
-  :`<div class="warn" id="walkBox"><span style="color:var(--gold)">!</span><div><b>No walk-away on record</b>Set at G1 before a price is agreed.</div></div>`}
-const kf=(id,label,val,req)=>`<div class="f"><label for="${id}">${label}${req?'<em>required</em>':''}</label><div class="kr"><input id="${id}" inputmode="numeric" value="${val!=null?kr(val):''}" autocomplete="off"><span>kr</span></div><div class="err">Add the amount in kr.</div></div>`;
-const chSel=v=>`<div class="f"><label for="fCh">Channel</label><select id="fCh">${['Phone','Email','In person'].map(o=>`<option${o===v?' selected':''}>${o}</option>`).join('')}</select></div>`;
-function exchange(d,whenV,req){const L=d.log||{};return `<div class="sec">THIS EXCHANGE</div><div class="fg">${kf('fOffer','Our offer',L.offer)}${kf('fCounter','Their counter',L.counter)}
-  <div class="f"><label for="fWhen">When</label><input id="fWhen" value="${L.when||whenV}"></div>${chSel(L.ch||'Phone')}</div>
-  <div class="sec">WHAT WAS SAID</div><div class="f" id="fSay"><label for="fSub">The substance<em id="subReq"${req?'':' hidden'}>required</em></label><textarea id="fSub"></textarea><div class="hint">Not the pleasantries.</div><div class="err">Say what was said — it is recorded against the deal.</div></div>
-  <div class="it out" id="overBox" hidden><span class="okc">!</span><div><b id="overT"></b><small>Allowed, but say why — it is recorded against the deal.</small></div></div>`}
-let CUR=null,MODE=null;
-function check(){const d=CUR;if(!d)return;const c=parseKr($('#fCounter').value),o=parseKr($('#fOffer').value);
-  const over=d.walk!=null?Math.max((c||0)-d.walk,(o||0)-d.walk):0;const b=$('#overBox');b.hidden=!(over>0);
-  if(over>0)$('#overT').textContent=`${(c||0)-d.walk>=(o||0)-d.walk?'Their counter':'Our offer'} is ${kr(over)} kr over the walk-away`;
-  $('#subReq').hidden=!(MODE==='log'||over>0)}
-function openLog(id){const d=D.find(x=>x.id===id);if(!d)return false;CUR=d;MODE='log';
-  openDrawer(dHead(`Step ${d.step}`,'Log a negotiation step',`${d.id} · ${d.veh} · Sales owns this`)+`<div class="db">${walkBox(d)}${exchange(d,'5 Nov 2026',true)}</div>`+dFoot('Logged against you, with the time.','<button class="cta" data-save>Log the exchange <span aria-hidden="true">→</span></button>'),'log-'+d.id);check();return true}
-function openNew(id){const d=D.find(x=>x.id===id)||D[0];CUR=d;MODE='new';
-  openDrawer(dHead('Step 5','New offer','Pick the bus, then log what we offered')+`<div class="db"><div class="f"><label for="fBus">Bus<em>required</em></label><select id="fBus">${D.map(x=>`<option value="${x.id}"${x.id===d.id?' selected':''}>${x.id} · ${x.veh}</option>`).join('')}</select></div><div id="wb">${walkBox(d)}</div>
-  ${exchange({...d,log:{offer:d.log?d.log.offer:null}},'5 Nov 2026',false)}</div>`+dFoot('Logged against you, with the time.','<button class="cta" data-save>Send the offer <span aria-hidden="true">→</span></button>'),'new'+(id?'-'+d.id:''));
-  $('#fBus').onchange=e=>{CUR=D.find(x=>x.id===e.target.value);$('#wb').innerHTML=walkBox(CUR);check();setHash('new-'+CUR.id)};check();}
-$('#drw').addEventListener('input',e=>{if(e.target.id==='fOffer'||e.target.id==='fCounter'){const p=parseKr(e.target.value),s=e.target.selectionEnd===e.target.value.length;if(p!=null&&s)e.target.value=kr(p);check()}});
-$('#drw').addEventListener('click',e=>{const b=e.target.closest('[data-save]');if(!b)return;const d=CUR;
-  if(MODE==='new'&&!requireField('fOffer'))return;
-  if(!$('#subReq').hidden&&!requireField('fSub'))return;
-  const o=parseKr($('#fOffer').value);
-  if(MODE==='new'){if(d.stage!=='agreed')d.stage='sent';closeDrawer();render();toast(`${d.id} · offer of ${kr(o)} kr sent · recorded against Ada Admin, ${now()}`)}
-  else{if(d.stage==='sent')d.stage='neg';closeDrawer();render();toast(`${d.id} · exchange logged · recorded against Ada Admin, ${now()}`)}});
-document.addEventListener('click',e=>{const t=e.target.closest('button,[data-pick]');if(!t)return;
-  if(t.dataset.onode){oPick(t.dataset.onode);return}
-  if(t.dataset.pick){oPick('deal:'+t.dataset.pick);return}
-  if(t.dataset.new!==undefined){openNew(t.dataset.new||undefined);return}
-  if(t.dataset.f){F=t.dataset.f;render();return}
-  if(t.dataset.open){openLog(t.dataset.open);return}
-  if(t.id==='newBtn'){openNew();return}
-  if(t.id==='clr'){F='all';Q='';$('#q').value='';render();return}});
-$('#stageSel').addEventListener('change',e=>{F=e.target.value;render()});
-$('#q').addEventListener('input',e=>{Q=e.target.value.trim().toLowerCase();render()});
-function route(){const h=decodeURIComponent(location.hash.slice(1));
-  if(h==='grid'||h==='list'){PAGE='page';if(drawerOpen)closeDrawer();setView(h,true);return}
-  if(h==='orbit'||h.startsWith('orbit-')){PAGE='orbit';OK=oParse(h);if(drawerOpen)closeDrawer();render();setHash(orbitHash());return}
-  let m;
-  if(h==='new'){openNew();return}
-  if((m=h.match(/^new-(\w+)$/))){openNew(m[1].toUpperCase());return}
-  if((m=h.match(/^(?:log|deal|sale)-(\w+)$/))&&openLog(m[1].toUpperCase()))return;
-  if(drawerOpen)closeDrawer();}
-addEventListener('hashchange',route);
-render();route();
-
+function rs(i,html,tag,cls){tag=tag||'div';return'<'+tag+' class="o-rs '+(cls||'')+'" style="--d:'+(i*0.05).toFixed(2)+'s">'+html+'</'+tag+'>'}
+function readout(k){return{g1:{tg:'QUEUE · GRADE CALL DUE',tt:'G1 backlog',vl:G1.length,sb:'grade call due',pct:G1.length/18},live:{tg:'QUEUE · LISTINGS LIVE',tt:'Listings live',vl:LIVE.length,sb:'live with G4 verified',pct:LIVE.length/18},pipe:{tg:'QUEUE · PIPELINE',tt:'Pipeline',vl:PIPE.length,sb:'bought, in prep or listed',pct:PIPE.length/18},leads:{tg:'PRE-ASSET FUNNEL',tt:'Leads',vl:LEADS.length,sb:'new, before we own it',pct:LEADS.length/18},mine:{tg:'FIGURE · MY PIPELINE',tt:'My pipeline',vl:18,sb:'1 G1 backlog + 17 pipeline',pct:1},acc:{tg:'FIGURE · GRADE CALLS',tt:'Grade-call accuracy',vl:'92 %',sb:'approximate',pct:.92}}[k]}
+function oRow(b,sk){return'<div class="sl-or" data-slrow="'+b.reg+'" data-slsec="'+sk+'" role="button" tabindex="0" aria-label="Open '+b.reg+'"><span class="reg">'+b.reg+'</span><span class="sl-v" style="font-size:14px">'+esc(b.veh)+' <span class="sl-d">'+b.yr+'</span><small style="display:block;font-size:12.5px;color:var(--mut)">'+b.st+(b.days!=null?' · '+b.days+' days in stock':'')+'</small></span><span class="gs">'+grades(b)+'</span><span class="gs" style="justify-content:flex-end">'+(b.tags.length?tags(b):play(b))+'</span></div>'}
+function card2(k){
+ var ft='<span>Sales owns the grade, the play and the walk-away price, and records G1 and G4. Sales cannot overrule a workshop verdict at G2 or G3.</span>';
+ if(k==='g1'||k==='live'||k==='pipe'){var sec=SECS.filter(function(s){return s.k===k})[0],L=sec.rows.filter(match);
+  return'<div class="o-ch"><div style="min-width:0">'+rs(0,'QUEUE · '+sec.t.toUpperCase(),'div','o-k')+rs(1,sec.t,'h2')+rs(2,{g1:'Buses waiting on a grade call before they can be bought.',live:'Listed, live and G4 verified.',pipe:'Everything we own on the way to a sale.'}[k],'p','ps')+'</div>'+rs(2,'<small>SHOWING</small><p>'+L.length+' of '+sec.rows.length+'</p>','div','o-ins')+'</div>'
+  +'<div class="o-sec">'+rs(3,L.length?'<div class="sl-ol">'+L.map(function(b){return oRow(b,k)}).join('')+'</div>':'<div class="sl-empty">No buses match “'+esc(S.q)+'”.</div>')+'</div>'+rs(6,ft,'div','o-ft')}
+ if(k==='leads')return'<div class="o-ch"><div style="min-width:0">'+rs(0,'PRE-ASSET FUNNEL','div','o-k')+rs(1,'Leads','h2')+rs(2,'Newest first, at most five.','p','ps')+'</div>'+rs(2,'<small>NEW</small><p>'+LEADS.length+'</p>','div','o-ins')+'</div>'
+  +'<div class="o-sec">'+rs(3,'<div class="sl-leads">'+LEADS.map(function(l){return'<a class="glass sl-ld" href="leads.html#grid"><div><b>'+esc(l.t)+'</b><small>'+l.s+'</small></div><span class="sl-st">New</span></a>'}).join('')+'</div>')+'</div>'+rs(6,'<span>Leads live on their own page.</span><a class="sl-ml" style="margin:0" href="leads.html#grid">Manage leads <span aria-hidden="true">→</span></a>','div','o-ft');
+ var tiles=k==='mine'?'<div class="tiles"><div class="tile"><small>G1 backlog</small><b>1</b><i style="--g:var(--gm);width:6%"></i></div><div class="tile"><small>Pipeline</small><b>17</b><i style="--g:var(--gm);width:94%"></i></div><div class="tile"><small>Listings live</small><b>2</b><i style="--g:var(--gm);width:11%"></i></div></div>'
+  :'<div class="tiles"><div class="tile"><small>Grade-call accuracy</small><b>92 %</b><i style="--g:var(--gm);width:92%"></i></div></div>';
+ return'<div class="o-ch"><div style="min-width:0">'+rs(0,'FIGURE','div','o-k')+rs(1,k==='mine'?'My pipeline':'Grade-call accuracy','h2')+rs(2,k==='mine'?'The buses on the Sales side right now.':'How often the G1 grade call held. The figure is approximate (~).','p','ps')+'</div>'+rs(2,'<small>NOW</small><p>'+(k==='mine'?'18':'92 %')+'</p>','div','o-ins')+'</div>'
+  +'<div class="o-sec">'+rs(4,tiles)+'</div>'+rs(6,ft,'div','o-ft')}
+function orbit(){
+ if(!document.body.classList.contains('vorb'))return;
+ var ns=nodes(),G=geo(),key=ns.map(function(n){return n.k}).join()+'|'+G.T+'|'+G.H;
+ if(key!==O.key){build(ns,G);O.key=key}
+ O.nodes.forEach(function(n,i){var m=ns[i],b=document.querySelector('.o-node[data-slon="'+m.k+'"]');b.querySelector('.mn').textContent=m.mini;b.classList.toggle('dim',!!m.dim);document.querySelector('[data-sod="'+i+'"]').classList.toggle('dim',!!m.dim)});
+ var k=O.k,i=0;O.nodes.forEach(function(n,j){if(n.k===k)i=j});var n=O.nodes[i];
+ O.nodes.forEach(function(m,j){var on=j===i,b=document.querySelector('.o-node[data-slon="'+m.k+'"]');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);document.querySelector('[data-sod="'+j+'"]').classList.toggle('on',on);document.querySelector('[data-soc="'+j+'"]').style.strokeOpacity=on?0:.2});
+ $('#oFlow').setAttribute('d',n.fwd);document.querySelectorAll('.o-mote').forEach(function(m){m.style.offsetPath="path('"+n.fwd+"')"});
+ var rd=readout(k),changed=O.sel!==k,sw=changed?(O.rev++%2?'o-swb':'o-swa'):(($('#oRead').className.match(/o-sw[ab]/)||['o-swa'])[0]);
+ $('#oRead').className='o-read '+sw;$('#oRead').innerHTML='<div class="o-rs tg">'+esc(rd.tg)+'</div><div class="o-rs tt" style="animation-delay:.05s">'+esc(rd.tt)+'</div><div class="vl">'+esc(rd.vl)+'</div><div class="o-rs sb" style="animation-delay:.1s">'+esc(rd.sb)+'</div>';
+ requestAnimationFrame(function(){var g=$('#oGauge');g&&(g.style.strokeDasharray=f1(Math.max(.06,Math.min(1,rd.pct))*621.3)+' 1000')});
+ if(changed&&O.sel){var z=$('#oZap');z.style.offsetPath="path('"+n.rev+"')";z.className='o-zap '+(O.rev%2?'za':'zb');$('#oRip').className='o-rip '+(O.rev%2?'ra':'rb')}
+ var c=$('#oCard');c.className='glass o-card '+sw;c.setAttribute('aria-label',rd.tt);c.innerHTML=card2(k);if(changed)c.scrollTop=0;
+ O.sel=k;history.replaceState(null,'','#orbit-'+k);
+}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-slon]');if(!b)return;O.k=b.dataset.slon;orbit()});
+addEventListener('resize',function(){if(document.body.classList.contains('vorb')){O.key='';orbit()}});
+applyHash();
 })();
 </script>
 <script>
