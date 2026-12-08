@@ -819,6 +819,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div><h1>My Work</h1><p>The steps you own, ready to clear. Gates raised by someone else are in Approvals.</p></div>
     <div class="tcol"><div class="upd"><span><i></i>Updated 19:58 GMT+5</span><div class="ivt" role="group" aria-label="View"><span data-iv="orbit" role="button" tabindex="0" title="Orbit view" aria-label="Orbit view"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="4.5" cy="9" r="2.6"></circle><path d="M7.1 9H13.6M6.8 7.8C9 6.6 10.6 4.9 12.6 4.1M6.8 10.2C9 11.4 10.6 13.1 12.6 13.9"></path><circle cx="14.6" cy="9" r="1.3" fill="currentColor" stroke="none"></circle><circle cx="13.8" cy="3.7" r="1.3" fill="currentColor" stroke="none"></circle><circle cx="13.8" cy="14.3" r="1.3" fill="currentColor" stroke="none"></circle></svg></span><span data-iv="grid" role="button" tabindex="0" title="Grid view" aria-label="Grid view" class="on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></span></div></div></div>
   </section>
+  <section id="orbitV" aria-label="Orbit view"><div class="o-stage" id="oStage"></div><div class="glass o-card" id="oCard" aria-live="polite"></div></section>
   <section class="mw-kpis mw-k4" aria-label="Your queue in numbers">
     <div class="glass kp"><div class="kl">TODAY ITEMS</div><div class="kv"><b>19</b></div></div>
     <div class="glass kp"><div class="kl">OPEN ITEMS</div><div class="kv"><b>17</b></div></div>
@@ -862,6 +863,26 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </div>
 <div class="toast" id="toast" role="status"></div>
 </div><style id="mywork-staging">
+/* My Work orbit view */
+body.vorb .mw-kpis,body.vorb .mwB-grid,body.vorb .mw-allw{display:none!important}
+#oStage .o-node .tt{white-space:nowrap}
+.mwo-l{display:flex;flex-direction:column;gap:8px}
+.mwo-r{display:grid;grid-template-columns:84px minmax(0,1fr) 170px 104px 72px;gap:12px;align-items:center;padding:12px 14px;border-radius:10px;background:rgba(20,27,31,.45);border:1px solid var(--line);cursor:pointer;transition:border-color .2s,background .2s}
+.mwo-r:hover{border-color:rgba(143,230,195,.45);background:rgba(20,27,31,.6)}
+.mwo-r.blk{box-shadow:inset 3px 0 0 #F27459}
+.mwo-r .reg{margin:0;justify-self:start}
+.mwo-w{min-width:0}
+.mwo-w .t{display:flex;align-items:center;gap:8px;min-width:0;color:var(--hi);font-size:14px}
+.mwo-w .t span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mwo-w .t .tag{flex:none}
+.mwo-w small{display:block;margin-top:4px;font-size:12.5px;color:var(--mut)}
+.mwo-r .mint,.mwo-r .mw-open{height:35px;padding:0 14px;font-size:13px;display:inline-flex;align-items:center;justify-content:center;border-radius:7.5px}
+.mwo-tiles{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.mwo-tiles .tile.on{border-color:rgba(143,230,195,.6)}
+.mwo-n{display:flex;flex-direction:column;gap:10px}
+#oCard .o-ft a.gh{height:35px;gap:6px;color:var(--hi);text-decoration:none}
+@media (max-width:1100px){.mwo-r{grid-template-columns:84px minmax(0,1fr) 72px}.mwo-r .mw-st2,.mwo-r .mwo-tn{display:none}}
+
 .mcard{margin-top:16px;padding:20px}
 .ph{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
 .ph h2{margin:0;font:700 19px var(--display);color:var(--hi)}
@@ -1145,8 +1166,8 @@ document.addEventListener('click',e=>{
   if(t.dataset.fv){S.fv=t.dataset.fv;focus();seg('[data-fv]',S.fv);return}
   if(t.dataset.av){S.av=t.dataset.av;all();seg('[data-av]',S.av);return}
   if(t.dataset.sort){const k=t.dataset.sort;S.sd=S.sk===k?-S.sd:1;S.sk=k;all();return}
-  if(t.dataset.seen!==undefined){NOTES.splice(+t.dataset.seen,1);S.unread--;notes();return}
-  if(t.hasAttribute('data-seenall')){S.unread-=NOTES.length;NOTES=[];notes();return}
+  if(t.dataset.seen!==undefined){NOTES.splice(+t.dataset.seen,1);S.unread--;notes();orbit();return}
+  if(t.hasAttribute('data-seenall')){S.unread-=NOTES.length;NOTES=[];notes();orbit();return}
 });
 document.addEventListener('keydown',e=>{const c=e.target.closest&&e.target.closest('.mwc[data-go]');if(c&&e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();location.href=c.dataset.go}});
 $('#fq').addEventListener('input',e=>{S.fq=e.target.value.trim();focus()});
@@ -1156,7 +1177,109 @@ $('#fown').addEventListener('change',e=>{S.own=e.target.value;all()});
 $('#fphase').addEventListener('change',e=>{S.ph=e.target.value;all()});
 $('#fsort').addEventListener('change',e=>{S.so=e.target.value;S.sk='';all()});
 $('#fclr').addEventListener('click',()=>{Object.assign(S,{aq:'',ty:'',own:'',ph:'',so:'blocked',sk:'',sd:1});$('#aq').value='';$('#ftype').value='';$('#fown').value='';$('#fphase').value='';$('#fsort').value='blocked';all()});
+/* ---------- Orbit view: same data as the grid, Overview-style orbit ---------- */
+const KPI=[['today','Today items',19],['open','Open items',17],['pay','Awaiting payment',1],['blk','Blocked on parts',1]];
+const OI={q:'M3 4h12v10H3zM3 8h12M7 4v10',focus:'M9 2.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM9 6a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',bell:'M5 13V8.5a4 4 0 0 1 8 0V13l1.5 1.5h-11zM7.5 16h3',list:'M6 4.5h9M6 9h9M6 13.5h9M3 4.5h.01M3 9h.01M3 13.5h.01',fu:'M3.5 4.5h11v10h-11zM3.5 8h11M6.5 2.5v3M11.5 2.5v3'};
+const OCOL={'YOUR QUEUE':'#6FD8EC','MY WORK':'#8FE6C3'};
+const O={k:'focus',key:'',sel:'',rev:0,nodes:[]};
+const f1=v=>v.toFixed(1);
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function oNodes(){
+  const ns=KPI.map(([k,t,v])=>({k,grp:'YOUR QUEUE',tag:'YOUR QUEUE',title:t,mini:String(v),icon:OI.q,bad:k==='blk',label:t+': '+v}));
+  ns.push({k:'focus',grp:'MY WORK',tag:'MY WORK',title:'Today’s focus',mini:'19',icon:OI.focus,label:'Today’s focus: 19'},
+   {k:'notes',grp:'MY WORK',tag:'MY WORK',title:'Notifications',mini:String(S.unread),icon:OI.bell,label:'Notifications: '+S.unread},
+   {k:'all',grp:'MY WORK',tag:'MY WORK',title:'All work',mini:'19',icon:OI.list,label:'All work: 19 items'},
+   {k:'fu',grp:'MY WORK',tag:'MY WORK',title:'Follow-ups',mini:'0',icon:OI.fu,label:'Follow-ups: 0'});
+  return ns}
+function oGeo(){const v=$('#orbitV'),T=v.offsetTop,zh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--zh'))||innerHeight;
+  const H=Math.max(600,Math.floor(zh-T-24));v.style.height=H+'px';return{T,H,cx:-150,cy:Math.round(T+H/2)}}
+function oBuild(ns,G){
+  const {T,H,cx,cy}=G,R=452,r0=332,step=11.5,gap=15,st=$('#oStage');st.style.top=-T+'px';st.style.height=(T+H+24)+'px';
+  let pos=[],a=0;ns.forEach((n,i)=>{if(i){a+=step;if(n.grp!==ns[i-1].grp)a+=gap-step}pos.push(a)});const mid=a/2;
+  const P=(r,deg)=>{const t=deg*Math.PI/180;return[cx+r*Math.cos(t),cy+r*Math.sin(t)]};
+  const arcD=(r,d0,d1)=>{const p0=P(r,d0),p1=P(r,d1);return`M${f1(p0[0])},${f1(p0[1])} A${r},${r} 0 0 1 ${f1(p1[0])},${f1(p1[1])}`};
+  O.nodes=ns.map((n,i)=>{const deg=pos[i]-mid,t=deg*Math.PI/180,[px,py]=P(R,deg),[ox,oy]=P(r0,deg);
+    const c1x=ox+70*Math.cos(t),c1y=oy+70*Math.sin(t),c2x=px-60,c2y=py;
+    return{...n,deg,px,py,fwd:`M${f1(ox)},${f1(oy)} C${f1(c1x)},${f1(c1y)} ${f1(c2x)},${f1(c2y)} ${f1(px)},${f1(py)}`,rev:`M${f1(px)},${f1(py)} C${f1(c2x)},${f1(c2y)} ${f1(c1x)},${f1(c1y)} ${f1(ox)},${f1(oy)}`}});
+  const grps=[];O.nodes.forEach(n=>{let g=grps.find(x=>x.name===n.grp);if(!g)grps.push(g={name:n.grp,d0:n.deg,d1:n.deg});g.d1=n.deg});
+  const g0=P(356,-50),g1=P(356,50),gd=`M${f1(g0[0])},${f1(g0[1])} A356,356 0 0 1 ${f1(g1[0])},${f1(g1[1])}`;
+  const W=548,SH=T+H+24,o=`style="transform-origin:${cx}px ${cy}px"`;
+  st.innerHTML=`<svg class="o-svg" width="${W}" height="${SH}" viewBox="0 0 ${W} ${SH}" fill="none" aria-hidden="true">
+  <defs><radialGradient id="oHalo" cx="0.5" cy="0.5" r="0.5"><stop offset="0.62" stop-color="#6FD8EC" stop-opacity="0"/><stop offset="0.7" stop-color="#6FD8EC" stop-opacity="0.16"/><stop offset="1" stop-color="#6FD8EC" stop-opacity="0"/></radialGradient>
+  <linearGradient id="oGaugeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FE6C3"/><stop offset="1" stop-color="#6FD8EC"/></linearGradient>
+  <filter id="oGlow" filterUnits="userSpaceOnUse" x="-200" y="0" width="1000" height="${SH}"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  ${grps.map((g,i)=>`<path id="oGp${i}" d="${arcD(392,g.d0-6,g.d1+6)}"/>`).join('')}</defs>
+  <circle cx="${cx}" cy="${cy}" r="470" fill="url(#oHalo)"/>
+  <g class="o-slow" ${o}><circle cx="${cx}" cy="${cy}" r="343" stroke="#C3CBCF" stroke-opacity="0.35" stroke-width="7" stroke-dasharray="1.2 16.76"/></g>
+  <path d="${gd}" stroke="#C3CBCF" stroke-opacity="0.12" stroke-width="4" stroke-linecap="round"/>
+  <path id="oGauge" d="${gd}" stroke="url(#oGaugeG)" stroke-width="4" stroke-linecap="round" filter="url(#oGlow)" style="stroke-dasharray:0 1000;transition:stroke-dasharray 1.2s cubic-bezier(.16,1,.3,1)"/>
+  ${grps.map((g,i)=>`<path class="o-arc" d="${arcD(380,g.d0-5,g.d1+5)}" stroke="${OCOL[g.name]}" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/><text class="o-arc" font-size="9" font-weight="700" letter-spacing="3" fill="${OCOL[g.name]}" fill-opacity="0.8"><textPath href="#oGp${i}" startOffset="50%" text-anchor="middle">${g.name}</textPath></text>`).join('')}
+  <g class="o-rev" ${o}><circle cx="${cx}" cy="${cy}" r="425" stroke="#C3CBCF" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="2 9"/><circle cx="${cx+425}" cy="${cy}" r="2.5" fill="#8FE6C3"/><circle cx="${cx}" cy="${cy-425}" r="2" fill="#6FD8EC"/></g>
+  <g class="o-mid" ${o}><circle cx="${cx}" cy="${cy}" r="362" stroke="#8FE6C3" stroke-opacity="0.08" stroke-width="1"/><circle cx="${cx+362}" cy="${cy}" r="3" fill="#8FE6C3" filter="url(#oGlow)"/></g>
+  ${O.nodes.map((n,i)=>`<path data-moc="${i}" d="${n.fwd}" stroke="#C3CBCF" stroke-opacity="0.2" stroke-width="1" style="transition:stroke-opacity .3s"/>`).join('')}
+  <path id="oFlow" class="o-flow" d="" stroke="#8FE6C3" stroke-width="1.6" filter="url(#oGlow)"/></svg>
+  <div class="o-fx"><i class="o-mote" style="width:5px;height:5px"></i><i class="o-mote" style="width:4px;height:4px;animation-delay:.8s"></i><i class="o-mote" style="width:3px;height:3px;animation-delay:1.6s"></i><i class="o-zap" id="oZap"></i></div>
+  <div class="o-orb" style="left:${cx-330}px;top:${cy-330}px"><i class="o-grid"></i><i class="o-radar"></i></div>
+  <div class="o-wave" style="left:${cx-330}px;top:${cy-330}px"></div><div class="o-wave w2" style="left:${cx-330}px;top:${cy-330}px"></div><div class="o-rip" id="oRip" style="left:${cx-330}px;top:${cy-330}px"></div>
+  <div class="o-read" id="oRead" role="status" aria-live="polite" style="top:${cy-102}px"></div>
+  <nav aria-label="Your queue and work">${O.nodes.map((n,i)=>`<span class="o-dot" data-mod="${i}" style="--gc:${OCOL[n.grp]};left:${Math.round(n.px)}px;top:${Math.round(n.py)}px"></span><button type="button" class="o-node fly" data-mon="${n.k}" aria-label="${esc(n.label)}" style="--gc:${OCOL[n.grp]};left:${Math.round(n.px+12)}px;top:${Math.round(n.py-25)}px;animation-delay:${(0.3+i*0.08).toFixed(2)}s"><span class="ch"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${n.icon}"/></svg></span><span class="tx"><span class="tg">${n.tag}</span><span class="tt">${n.title}</span></span><span class="mn">${n.mini}</span></button>`).join('')}</nav>`;
+  st.querySelectorAll('.o-node.fly').forEach(b=>b.addEventListener('animationend',e=>{if(e.target===b)b.classList.remove('fly')}));
+  O.sel='';
+}
+const rs=(i,html,tag='div',cls='')=>`<${tag} class="o-rs ${cls}" style="--d:${(i*0.05).toFixed(2)}s">${html}</${tag}>`;
+function readout(k){
+  const kp=KPI.find(x=>x[0]===k);
+  if(kp)return{tg:'MY WORK · YOUR QUEUE',tt:kp[1],vl:kp[2],sb:'in your queue',pct:kp[2]/19};
+  if(k==='notes')return{tg:'MY WORK · NOTIFICATIONS',tt:'Notifications',vl:S.unread,sb:'unread',pct:S.unread/6};
+  if(k==='all')return{tg:'MY WORK · ALL WORK',tt:'All work',vl:19,sb:'items',pct:1};
+  if(k==='fu')return{tg:'MY WORK · FOLLOW-UPS',tt:'Follow-ups',vl:0,sb:'due today',pct:0};
+  return{tg:'MY WORK · TODAY',tt:'Today’s focus',vl:19,sb:'1 blocked · 18 others',pct:1}}
+const oRow=x=>`<div class="mwo-r${x.b?' blk':''}" data-mgo="journey.html" role="link" tabindex="0"><span class="reg">${x.reg}</span><div class="mwo-w"><div class="t">${x.b?'<span class="tag blk">Blocking</span>':''}<span title="${esc(x.w)}">${x.w}</span></div><small>${x.due?`${x.asg?x.asg+' · ':''}Due ${x.due}`:'No due date'}</small></div><span class="mw-st2"><span class="gt">${x.g}</span><b>${x.st}</b><span class="stph stph-${x.ph.toLowerCase()}"><i></i>${x.ph}</span></span><span class="mwo-tn">${x.tone?`<span class="tone">${CAL}${x.tone}</span>`:''}</span><a class="${x.b?'mint':'gh mw-open'}" href="journey.html">Open</a></div>`;
+function head(k,t,p,ins){return `<div class="o-ch"><div style="min-width:0">${rs(0,k,'div','o-k')}${rs(1,t,'h2')}${p?rs(2,p,'p','ps'):''}</div>${ins?rs(2,ins,'div','o-ins'):''}</div>`}
+function kpiCard(k){
+  const tiles=`<div class="tiles mwo-tiles">${KPI.map(([kk,t,v])=>`<div class="tile${kk===k?' on':''}"><small>${t}</small><b>${v}</b><i style="--g:${kk==='blk'?'var(--gr)':'var(--gm)'};width:${Math.max(8,v/19*100)}%"></i></div>`).join('')}</div>`;
+  const kp=KPI.find(x=>x[0]===k);
+  const extra=k==='blk'?`<div class="o-sec">${rs(4,`<div class="sec">BLOCKED</div><div class="mwo-l">${ALL.filter(x=>x.b).map(oRow).join('')}</div>`)}</div>`:'';
+  return head('YOUR QUEUE · '+kp[1].toUpperCase(),'Your queue in numbers','The steps you own, ready to clear.',`<small>${kp[1].toUpperCase()}</small><p>${kp[2]}</p>`)
+   +`<div class="o-sec">${rs(3,tiles)}</div>`+extra+rs(6,'<span>Gates raised by someone else are in Approvals.</span><a class="gh" href="approvals.html">Approvals <span aria-hidden="true">→</span></a>','div','o-ft')}
+function focusCard(){const L=ALL.slice().sort((a,b)=>(!a.b)-(!b.b)||dd(a,b));
+  return head('MY WORK · TODAY','Today’s focus','',`<small>SHOWING</small><p>All 19 · Blocked 1 · Others 18</p>`)+`<div class="o-sec">${rs(3,`<div class="mwo-l">${L.map(oRow).join('')}</div>`)}</div>`+rs(6,'<span>Showing 1-10 of 19</span><a class="gh" href="#grid" data-mgrid>Open in Grid <span aria-hidden="true">→</span></a>','div','o-ft')}
+function allCard(){let L=ALL.slice().sort((a,b)=>(!a.b)-(!b.b));
+  return head('MY WORK · ALL WORK','All work','',`<small>ITEMS</small><p>19 items</p>`)+`<div class="o-sec">${rs(3,`<div class="mwo-l">${L.map(oRow).join('')}</div>`)}</div>`+rs(6,'<span>Showing 1-10 of 19 · Page 1 of 2</span><a class="gh" href="#grid" data-mgrid>Open in Grid <span aria-hidden="true">→</span></a>','div','o-ft')}
+function notesCard(){
+  const L=NOTES.length?`<div class="mwo-n">${NOTES.map((n,i)=>`<div class="nt"><div style="min-width:0"><div class="r1"><i aria-hidden="true"></i><span class="reg">${n.reg}</span><h3>${n.t}</h3></div><p>${n.p}</p></div><div class="acts"><button type="button" class="gh" data-seen="${i}">Mark seen</button>${n.h?`<a class="mint" href="${n.h}">Open</a>`:''}</div></div>`).join('')}</div>`:'<div class="empty2"><b>Nothing new here</b></div>';
+  return head('MY WORK · NOTIFICATIONS','Notifications','',`<small>UNREAD</small><p>${S.unread}</p>`)+`<div class="o-sec">${rs(3,L)}</div>`+rs(6,NOTES.length?`<span>All notifications</span><button type="button" class="gh" data-seenall>Mark these ${NOTES.length} as seen</button>`:'<span>All notifications</span>','div','o-ft')}
+function fuCard(){return head('MY WORK · FOLLOW-UPS','Follow-ups','',`<small>DUE TODAY</small><p>0</p>`)+`<div class="o-sec">${rs(3,'<div class="empty mw-empty"><b>No follow-ups due today.</b></div>')}</div>`}
+function orbit(){
+  if(!document.body.classList.contains('vorb'))return;
+  const ns=oNodes(),G=oGeo(),key=ns.map(n=>n.k).join()+'|'+G.T+'|'+G.H;
+  if(key!==O.key){oBuild(ns,G);O.key=key}
+  O.nodes.forEach((n,i)=>{const m=ns[i],b=document.querySelector(`.o-node[data-mon="${m.k}"]`);b.querySelector('.mn').textContent=m.mini;b.classList.toggle('bad',!!m.bad)});
+  const k=O.k,i=Math.max(0,O.nodes.findIndex(n=>n.k===k)),n=O.nodes[i];
+  O.nodes.forEach((m,j)=>{const on=j===i,b=document.querySelector(`.o-node[data-mon="${m.k}"]`);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);document.querySelector(`[data-mod="${j}"]`).classList.toggle('on',on);document.querySelector(`[data-moc="${j}"]`).style.strokeOpacity=on?0:.2});
+  $('#oFlow').setAttribute('d',n.fwd);document.querySelectorAll('.o-mote').forEach(m=>m.style.offsetPath=`path('${n.fwd}')`);
+  const rd=readout(k),changed=O.sel!==k,sw=changed?(O.rev++%2?'o-swb':'o-swa'):(($('#oRead').className.match(/o-sw[ab]/)||['o-swa'])[0]);
+  $('#oRead').className='o-read '+sw;$('#oRead').innerHTML=`<div class="o-rs tg">${rd.tg}</div><div class="o-rs tt" style="animation-delay:.05s">${rd.tt}</div><div class="vl">${rd.vl}</div><div class="o-rs sb" style="animation-delay:.1s">${rd.sb}</div>`;
+  requestAnimationFrame(()=>{const g=$('#oGauge');g&&(g.style.strokeDasharray=`${f1(Math.max(.06,Math.min(1,rd.pct))*621.3)} 1000`)});
+  if(changed&&O.sel){const z=$('#oZap');z.style.offsetPath=`path('${n.rev}')`;z.className='o-zap '+(O.rev%2?'za':'zb');$('#oRip').className='o-rip '+(O.rev%2?'ra':'rb')}
+  const c=$('#oCard');c.className='glass o-card '+sw;c.setAttribute('aria-label',rd.tt);
+  c.innerHTML=KPI.some(x=>x[0]===k)?kpiCard(k):k==='notes'?notesCard():k==='all'?allCard():k==='fu'?fuCard():focusCard();
+  if(changed)c.scrollTop=0;
+  O.sel=k;
+}
+function setPage(v){const orb=v==='orbit';document.body.classList.toggle('vorb',orb);document.querySelectorAll('.ivt [data-iv]').forEach(b=>{const on=b.dataset.iv===(orb?'orbit':'grid');b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
+  if(location.hash.slice(1)!==(orb?'orbit':'grid'))history.replaceState(null,'','#'+(orb?'orbit':'grid'));if(orb){O.key='';orbit()}else render()}
+document.querySelectorAll('.ivt [data-iv]').forEach(b=>{const go=()=>setPage(b.dataset.iv);b.addEventListener('click',go);b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='orbit'||h==='grid')setPage(h)});
+addEventListener('resize',()=>{if(document.body.classList.contains('vorb'))orbit()});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-mon]');if(b){O.k=b.dataset.mon;orbit();return}
+  if(e.target.closest('[data-mgrid]')){e.preventDefault();setPage('grid');return}
+  const r=e.target.closest('.mwo-r[data-mgo]');if(r&&!e.target.closest('a,button'))location.href=r.dataset.mgo;
+});
+document.addEventListener('keydown',e=>{const r=e.target.closest&&e.target.closest('.mwo-r[data-mgo]');if(r&&e.target===r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();location.href=r.dataset.mgo}});
 render();
+if(location.hash==='#orbit')setPage('orbit');
 })();
 </script>
 <script>
