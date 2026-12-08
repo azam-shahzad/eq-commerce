@@ -948,6 +948,10 @@ body.vorb #slMain,body.vorb .sl-seg-h{display:none!important}
 .fn-p.ok{border-color:rgba(143,230,195,.4);background:rgba(143,230,195,.07);color:#8FE6C3}
 #drw .fn-pay{margin-top:2px}
 .sl-cd .top{min-height:0}
+.o-card:has(.fn-osl){overflow:hidden}
+.o-card .o-sec.fn-osl{flex:1 1 auto;min-height:0;overflow:auto;scrollbar-width:thin;margin-right:-10px;padding-right:10px}
+.fn-oh{margin:2px 0 10px;font:700 11px var(--body);letter-spacing:.14em;color:var(--mut);text-transform:uppercase}
+.fn-oc .sl-cd{cursor:pointer}
 .sl-cd .sl-g+.sl-pl,.sl-ph .sl-g+.sl-pl{margin-left:0}
 @media (max-width:1100px){.fn-tot{grid-template-columns:repeat(3,minmax(0,1fr))}.sl-th,.sl-tr{min-width:1000px}}
 @media (max-width:700px){.fn-tot,.fn-rg{grid-template-columns:1fr 1fr}.fn-rh{flex-direction:column;align-items:flex-start}.fn-run{margin-left:0}}
@@ -1127,11 +1131,12 @@ document.addEventListener('keydown',function(e){
 $('#slQ').addEventListener('input',function(){S.q=this.value;S.page.pnl=0;render();orbit()});
 /* ---------- Orbit view: the same sections and figures ---------- */
 var OI={inv:'M5 2h6l3 3v11H5zM11 2v3h3M7.5 9h4M7.5 12h4',pay:'M2 5h14v9H2zM2 8h14M5 11.5h3',pro:'M3 3h12v12H3zM6 7h6M6 10h6M6 13h3',pnl:'M3 14l4-4 3 3 5-6M11 7h4v4',cap:'M9 2v14M12.5 5H7.2a2.2 2.2 0 0 0 0 4.4h3.6a2.2 2.2 0 0 1 0 4.4H5',mg:'M4 14L14 4M5.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM12.5 11a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z',rec:'M3 9.5l4 4 8-9'};
+var NT={inv:'Awaiting invoice',pay:'Awaiting payment',pro:'Proforma due',pnl:'Per-bus P&L'},ND={inv:'Bought, supplier invoice not booked yet.',pay:'Supplier invoice booked, the buyer has not paid.',pro:'Listed, the proforma has not been sent.',pnl:'Every bus we hold, with its purchase, prep and expected margin.'};
 var OCOL={QUEUES:'#8FE6C3',FIGURES:'#6FD8EC'};
 var O={k:'pnl',key:'',sel:'',rev:0,nodes:[],ids:[]};
 function f1(v){return v.toFixed(1)}
 function cnt(rows){return rows.filter(match).length}
-function nodes(){var NT={inv:'Awaiting invoice',pay:'Awaiting payment',pro:'Proforma due',pnl:'Per-bus P&L'};var ns=SECS.map(function(s){return{k:s.k,grp:'QUEUES',tag:s.k==='inv'||s.k==='pay'?'QUEUE · BUY SIDE':'QUEUE',title:NT[s.k],mini:String(s.rows.length),icon:OI[s.k],dim:!cnt(s.rows),label:s.t+': '+s.rows.length}}).concat([
+function nodes(){var ns=SECS.map(function(s){return{k:s.k,grp:'QUEUES',tag:s.k==='inv'||s.k==='pay'?'QUEUE · BUY SIDE':'QUEUE',title:NT[s.k],mini:String(s.rows.length),icon:OI[s.k],dim:!cnt(s.rows),label:s.t+': '+s.rows.length}}).concat([
  {k:'cap',grp:'FIGURES',tag:'TOTAL',title:'Capital tied up',mini:'20,3 Mkr',icon:OI.cap,label:'Capital tied up: 20,3 Mkr'},
  {k:'mg',grp:'FIGURES',tag:'TOTAL',title:'Expected margin',mini:'3,8 Mkr',icon:OI.mg,label:'Expected margin: 3,8 Mkr'},
  {k:'rec',grp:'FIGURES',tag:'FORTNOX',title:'Daily reconciliation',mini:'16',icon:OI.rec,label:'Daily reconciliation: 16 matched'}]);O.ids=ns.map(function(n){return n.k});return ns}
@@ -1172,20 +1177,21 @@ function build(ns,G){
 }
 function rs(i,html,tag,cls){tag=tag||'div';return'<'+tag+' class="o-rs '+(cls||'')+'" style="--d:'+(i*0.05).toFixed(2)+'s">'+html+'</'+tag+'>'}
 function readout(k){var sec=SECS.filter(function(s){return s.k===k})[0];
- if(sec)return{tg:'QUEUE · '+sec.t.toUpperCase(),tt:sec.t,vl:sec.rows.length,sb:{inv:'bought, supplier invoice not booked',pay:'invoice booked, buyer not paid',pro:'proforma not sent yet',pnl:'buses with a P&L'}[k],pct:sec.rows.length/17};
- return{cap:{tg:'TOTAL · BOOKED',tt:'Capital tied up',vl:'20,3 Mkr',sb:'booked · incl. VAT',pct:1},mg:{tg:'TOTAL · EXPECTED',tt:'Expected margin',vl:'3,8 Mkr',sb:'expected · excl. VAT',pct:3.8/20.3},rec:{tg:'FORTNOX · RECONCILIATION',tt:'Daily reconciliation',vl:16,sb:'matched · 0 awaiting · 0 discrepancies',pct:1}}[k]}
-function oRow(b,sk){return'<div class="sl-or" data-slrow="'+b.reg+'" data-slsec="'+sk+'" role="button" tabindex="0" aria-label="Open '+b.reg+'"><span class="reg">'+b.reg+'</span><span class="sl-v" style="font-size:14px">'+esc(b.veh)+' <span class="sl-d" data-yr="'+b.yr+'"></span><small style="display:block;font-size:12.5px;color:var(--mut)">'+b.st+' · '+b.days+' days in stock'+(b.pu!=null?' · '+kr(b.pu)+' kr '+b.src:'')+'</small></span><span class="gs">'+grades(b)+'</span><span class="gs" style="justify-content:flex-end;font:600 13px var(--body);color:var(--hi);white-space:nowrap">'+(b.mg!=null?mgTxt(b):'<span class="sl-d">—</span>')+'</span></div>'}
+ if(sec)return{tg:k==='inv'||k==='pay'?'QUEUE · BUY SIDE':'QUEUE',tt:NT[k],vl:sec.rows.length,sb:{inv:'bought, supplier invoice not booked',pay:'invoice booked, buyer not paid',pro:'proforma not sent yet',pnl:'buses with a P&L'}[k],pct:sec.rows.length/17};
+ return{cap:{tg:'TOTAL · BOOKED',tt:'Capital tied up',vl:'20,3 Mkr',sb:'booked · incl. VAT',pct:1},mg:{tg:'TOTAL · EXPECTED',tt:'Expected margin',vl:'3,8 Mkr',sb:'expected · excl. VAT',pct:3.8/20.3},rec:{tg:'FORTNOX',tt:'Reconciliation',vl:16,sb:'matched · last run 22 Jul',pct:1}}[k]}
+function oRow(b,sk,rt){return'<div class="sl-or" data-slrow="'+b.reg+'" data-slsec="'+sk+'" role="button" tabindex="0" aria-label="Open '+b.reg+'"><span class="reg">'+b.reg+'</span><span class="sl-v" style="font-size:14px">'+esc(b.veh)+' <span class="sl-d" data-yr="'+b.yr+'"></span><small style="display:block;font-size:12.5px;color:var(--mut)">'+b.st+' · '+b.days+' days in stock'+(b.pu!=null?' · '+kr(b.pu)+' kr '+b.src:'')+'</small></span><span class="gs">'+grades(b)+'</span><span class="gs" style="justify-content:flex-end;font:600 13px var(--body);color:var(--hi);white-space:nowrap">'+(rt==='pu'?kr(b.pu)+' kr':b.mg!=null?mgTxt(b):'<span class="sl-d">—</span>')+'</span></div>'}
 function card2(k){
  var ft='<span>Finance owns booking, payment and reconciliation. Every amount names its source.</span><button type="button" class="mint" data-fnbook>Book an invoice</button>';
  var sec=SECS.filter(function(s){return s.k===k})[0];
  if(sec){var L=sorted(sec);
-  return'<div class="o-ch"><div style="min-width:0">'+rs(0,'QUEUE · '+sec.t.toUpperCase(),'div','o-k')+rs(1,sec.t,'h2')+rs(2,'Every amount carries its source, and the two are allowed to disagree.','p','ps')+'</div>'+rs(2,'<small>SHOWING</small><p>'+L.length+' of '+sec.rows.length+'</p>','div','o-ins')+'</div>'
-  +'<div class="o-sec">'+rs(3,L.length?'<div class="sl-ol">'+L.map(function(b){return oRow(b,k)}).join('')+'</div>':'<div class="sl-empty">No buses match “'+esc(S.q)+'”.</div>')+'</div>'+rs(6,ft,'div','o-ft')}
+  return'<div class="o-ch"><div style="min-width:0">'+rs(0,'QUEUE · '+sec.t.toUpperCase(),'div','o-k')+rs(1,sec.t,'h2')+rs(2,ND[k],'p','ps')+'</div>'+rs(2,'<small>SHOWING</small><p>'+L.length+' of '+sec.rows.length+'</p>','div','o-ins')+'</div>'
+  +'<div class="o-sec">'+rs(3,L.length?(sec.rows.length<4?'<div class="sl-ol fn-oc">'+L.map(function(b){return card(b,sec)}).join('')+'</div>':'<div class="sl-ol">'+L.map(function(b){return oRow(b,k)}).join('')+'</div>'):'<div class="sl-empty">No buses match “'+esc(S.q)+'”.</div>')+'</div>'+rs(6,ft,'div','o-ft')}
  if(k==='rec')return'<div class="o-ch"><div style="min-width:0">'+rs(0,'FORTNOX','div','o-k')+rs(1,'Daily reconciliation','h2')+rs(2,'last run 22 Jul 2026, 08:00','p','ps')+'</div>'+rs(2,'<small>MATCHED</small><p>16</p>','div','o-ins')+'</div>'
   +'<div class="o-sec">'+rs(4,'<div class="tiles"><div class="tile"><small>Matched</small><b>16</b><i style="--g:var(--gm);width:100%"></i></div><div class="tile"><small>Awaiting</small><b>0</b><i style="--g:var(--gm);width:3%"></i></div><div class="tile"><small>Discrepancies</small><b>0</b><i style="--g:var(--gm);width:3%"></i></div></div>')+'</div>'+rs(6,ft,'div','o-ft');
  var cap=k==='cap';
- return'<div class="o-ch"><div style="min-width:0">'+rs(0,'TOTAL','div','o-k')+rs(1,cap?'Capital tied up':'Expected margin','h2')+rs(2,cap?'booked · incl. VAT':'expected · excl. VAT. An expected figure is an estimate and says so.','p','ps')+'</div>'+rs(2,'<small>NOW</small><p>'+(cap?'20,3 Mkr':'3,8 Mkr')+'</p>','div','o-ins')+'</div>'
-  +'<div class="o-sec">'+rs(4,'<div class="tiles"><div class="tile"><small>Buses bought, not closed</small><b>17</b><i style="--g:var(--gm);width:100%"></i></div><div class="tile"><small>In stock</small><b>16</b><i style="--g:var(--gm);width:94%"></i></div><div class="tile"><small>Bought, not received</small><b>1</b><i style="--g:var(--gm);width:6%"></i></div></div>')+'</div>'+rs(6,ft,'div','o-ft')}
+ return'<div class="o-ch"><div style="min-width:0">'+rs(0,'TOTAL','div','o-k')+rs(1,cap?'Capital tied up':'Expected margin','h2')+rs(2,cap?'Booked, incl. VAT.':'Expected, excl. VAT. An expected figure is an estimate and says so.','p','ps')+'</div>'+rs(2,'<small>NOW</small><p>'+(cap?'20,3 Mkr':'3,8 Mkr')+'</p>','div','o-ins')+'</div>'
+  +(cap?'<div class="o-sec">'+rs(3,'<div class="tiles"><div class="tile"><small>Buses bought, not closed</small><b>17</b><i style="--g:var(--gm);width:100%"></i></div><div class="tile"><small>In stock</small><b>16</b><i style="--g:var(--gm);width:94%"></i></div><div class="tile"><small>Bought, not received</small><b>1</b><i style="--g:var(--gm);width:6%"></i></div></div>')+'</div>':'')
+  +'<div class="o-sec fn-osl">'+rs(4,'<div class="fn-oh">'+(cap?'Purchase per bus, highest first':'Expected margin per bus, highest first')+'</div><div class="sl-ol">'+PNL.filter(match).slice().sort(function(a,b){return cap?b.pu-a.pu:b.mg-a.mg}).map(function(b){return oRow(b,'pnl',cap?'pu':'')}).join('')+'</div>')+'</div>'+rs(6,ft,'div','o-ft')}
 function orbit(){
  if(!document.body.classList.contains('vorb'))return;
  var ns=nodes(),G=geo(),key=ns.map(function(n){return n.k}).join()+'|'+G.T+'|'+G.H;
