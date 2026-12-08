@@ -985,7 +985,7 @@ body.vorb #slMain,body.vorb .sl-seg-h{display:none!important}
 .pr-fl{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 #drw .pr-dfl{margin:-2px 0 4px;flex-direction:row;flex-wrap:wrap}
 #drw .pr-dfl .pr-row{display:contents}
-.pr-or{grid-template-columns:90px minmax(0,1fr) auto}
+.pr-or{grid-template-columns:90px minmax(0,1fr) auto 172px}
 .pr-or .gs{display:flex;align-items:center;gap:6px}
 </style>
 </head><body><div id="app">
@@ -1154,7 +1154,7 @@ function nodes(){var ns=SECS.map(function(s){return{k:s.k,grp:'QUEUES',tag:'QUEU
 function geo(){var v=$('#orbitV'),T=v.offsetTop,zh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--zh'))||innerHeight;
  var H=Math.max(600,Math.floor(zh-T-24));v.style.height=H+'px';return{T:T,H:H,cx:-150,cy:Math.round(T+H/2)}}
 function build(ns,G){
- var T=G.T,H=G.H,cx=G.cx,cy=G.cy,R=452,r0=332,step=13,gap=17,st=$('#oStage');st.style.top=-T+'px';st.style.height=(T+H+24)+'px';
+ var T=G.T,H=G.H,cx=G.cx,cy=G.cy,R=452,r0=332,step=14,gap=14,st=$('#oStage');st.style.top=-T+'px';st.style.height=(T+H+24)+'px';
  var pos=[],a=0;ns.forEach(function(n,i){if(i){a+=step;if(n.grp!==ns[i-1].grp)a+=gap-step}pos.push(a)});var mid=a/2;
  function P(r,deg){var t=deg*Math.PI/180;return[cx+r*Math.cos(t),cy+r*Math.sin(t)]}
  function arcD(r,d0,d1){var p0=P(r,d0),p1=P(r,d1);return'M'+f1(p0[0])+','+f1(p0[1])+' A'+r+','+r+' 0 0 1 '+f1(p1[0])+','+f1(p1[1])}
@@ -1191,7 +1191,7 @@ function readout(k){var sec=SECS.filter(function(s){return s.k===k})[0];
  if(sec)return{tg:'QUEUE',tt:{g2:'G2 queue',rep:'In repair',ph:'Photos'}[k],vl:sec.rows.length,sb:{g2:'awaiting G2',rep:'jobs in repair',ph:'pending for G4'}[k],pct:sec.rows.length/11};
  if(k==='blk')return{tg:'FIGURE',tt:'Blocked',vl:1,sb:'on parts',pct:1/11};
  var p=PL.filter(function(x){return x[0]===k})[0],n=byPlay(p[1]).length;return{tg:'PLAY',tt:{hold:'Hold',up1:'One band',up2:'Two bands'}[k],vl:n,sb:n===1?'bus':'buses',pct:n/11}}
-function oRow(b,sk){return'<div class="sl-or pr-or" data-slrow="'+b.reg+'" data-slsec="'+sk+'" role="button" tabindex="0" aria-label="Open '+b.reg+'"><span class="reg">'+b.reg+'</span><span class="sl-v" style="font-size:14px">'+esc(b.veh)+' <span class="sl-d" data-yr="'+b.yr+'"></span><small style="display:block;font-size:12.5px;color:var(--mut)">'+b.st+' · Tasks '+b.tk+' · '+b.days+' days in stock</small></span><span class="gs">'+grades(b)+'</span></div>'}
+function oRow(b,sk){return'<div class="sl-or pr-or" data-slrow="'+b.reg+'" data-slsec="'+sk+'" role="button" tabindex="0" aria-label="Open '+b.reg+'"><span class="reg">'+b.reg+'</span><span class="sl-v" style="font-size:14px">'+esc(b.veh)+' <span class="sl-d" data-yr="'+b.yr+'"></span><small style="display:block;font-size:12.5px;color:var(--mut)">'+b.st+' · Tasks '+b.tk+' · Photos '+b.pb+' / '+b.pa+' · '+b.days+' days in stock</small>'+(b.blk?'<span class="pr-row" style="margin-top:6px"><span class="pr-bl">Blocking, Snoozed</span><span class="pr-ok">'+I.okc+'On track. Due 25 Jul 2026</span></span>':'')+'</span><span class="gs">'+grades(b)+'</span><span class="gs" style="justify-content:flex-end">'+play(b)+'</span></div>'}
 function list(L,sk){return L.length<4?'<div class="sl-ol fn-oc">'+L.map(function(b){return card(b,{k:sk})}).join('')+'</div>':'<div class="sl-ol">'+L.map(function(b){return oRow(b,sk)}).join('')+'</div>'}
 function head(tg,tt,ps,lab,val){return'<div class="o-ch"><div style="min-width:0">'+rs(0,tg,'div','o-k')+rs(1,tt,'h2')+rs(2,ps,'p','ps')+'</div>'+rs(2,'<small>'+lab+'</small><p>'+val+'</p>','div','o-ins')+'</div>'}
 function card2(k){
