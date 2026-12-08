@@ -47,3 +47,8 @@ These colours and component styles are final. Do not add colours outside this li
 ## Type
 - Display: Manrope Bold (12–64)
 - Body: Inter Regular / Bold (8–17)
+
+## Applied site-wide (all pages except Overview / index.html)
+- `.glass` = Surface/Glass #1E262B @55%, blur 18, border Line/Glass #DCEBF2 @14%
+- `--faint` = Text/Faint #66737A
+- Buttons: Ghost/Primary 39px r7.5 · small 35px r7.5 · Dropdown 39px r8.5
