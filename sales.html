@@ -901,6 +901,7 @@ body.vorb #slMain,body.vorb .sl-seg-h{display:none!important}
 .sl-or .reg{margin:0;justify-self:start}
 .sl-or .gs{display:flex;align-items:center;gap:5px}
 .sl-ol{display:flex;flex-direction:column;gap:8px}
+.sl-kv3{grid-template-columns:1.4fr 1fr 1fr;gap:10px 14px}.sl-kv3 dd{font-size:13.5px}
 @media (max-width:1100px){.sl-tw{overflow-x:auto}.sl-th,.sl-tr{min-width:900px}.sl-grid{grid-template-columns:1fr 1fr}.sl-kpis{grid-template-columns:1fr 1fr}}
 @media (max-width:700px){.tcol{margin-left:0!important;align-items:flex-start!important}.sl-grid,.sl-kpis,.sl-kv{grid-template-columns:1fr}.sl-srch{margin-left:0}}
 </style>
@@ -965,9 +966,14 @@ var PIPE=[
  B('VPS307','Mercedes-Benz Intouro M','Mercedes-Benz Intouro M',2020,'SILVER','GOLD','UPGRADE ONE BAND',7,'In prep · step 14'),
  B('LWC481','Volvo 9700 HD','Volvo 9700 HD',2014,'BRONZE','GOLD','UPGRADE TWO BANDS',16,'In prep · step 14')];
 var LIVE=PIPE.filter(function(b){return b.tags.indexOf('live')>-1});
+/* the deals the Sales page already carried: counterparty, agreed, walk-away and stage */
+var STL={neg:['wa','Negotiating'],sent:['ne','Offer sent'],agreed:['ok','Agreed']};
+function Dl(reg,veh,cp,agreed,walk,stage){return{reg:reg,list:veh,veh:veh,yr:'',g:'',t:'',play:'',days:null,st:STL[stage][1]+' · step 5',tags:[],cp:cp,agreed:agreed,walk:walk,stage:stage}}
+var DEALS=[Dl('NOT119','Volvo 9700 HD','Nettbuss Sør AS',1200000,1230000,'agreed'),Dl('MLN887','Scania Interlink HD','Skånetrafiken Partner',null,null,'neg'),Dl('TRN067','MAN Lion’s Coach','Vy Buss AB',980000,1010000,'agreed'),Dl('LDK715','Setra S 515 HD','Bergkvarabuss',null,1150000,'sent')];
+G1[0].cp='Skånetrafiken Partner';G1[0].stage='neg';
 var LEADS=[{t:'Scania / Setra intercity, retail-ready Gold candidate',s:'Blocket',id:'retail'},{t:'Low-floor city bus for a regional operator',s:'Dealer network',id:'network'},{t:'EURO 6 coach, 50+ seats, < 500k km',s:'Dealer network',id:'euro6'}];
-var SECS=[{k:'g1',t:'G1 backlog: grade call due',rows:G1},{k:'live',t:'Listings live',rows:LIVE},{k:'pipe',t:'Pipeline',rows:PIPE}];
-var S={tab:'all',q:'',view:{g1:'list',live:'list',pipe:'list'},sort:{},page:{pipe:0},cur:null};
+var SECS=[{k:'deals',t:'Deals',rows:DEALS},{k:'g1',t:'G1 backlog: grade call due',rows:G1},{k:'live',t:'Listings live',rows:LIVE},{k:'pipe',t:'Pipeline',rows:PIPE}];
+var S={tab:'all',q:'',view:{deals:'list',g1:'list',live:'list',pipe:'list'},sort:{},page:{pipe:0},cur:null};
 var I={arr:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
  chev:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
  sort:'<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/></svg>',
@@ -978,16 +984,18 @@ var I={arr:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="
  upa:'<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',
  x:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
 var DASH='<span class="sl-d">—</span>';
-function match(b){var q=S.q.trim().toLowerCase();return!q||(b.reg+' '+b.veh).toLowerCase().indexOf(q)>-1}
+function match(b){var q=S.q.trim().toLowerCase();return!q||(b.reg+' '+b.veh+' '+(b.cp||'')).toLowerCase().indexOf(q)>-1}
+function kr(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
+function stPill(b){return b.stage?'<span class="st '+STL[b.stage][0]+'">'+STL[b.stage][1]+'</span>':''}
 function grades(b){return b.g?'<span class="sl-g '+b.g+'">'+b.g+'</span>'+(b.t?'<span class="sl-ar" aria-label="to">→</span><span class="sl-g '+b.t+'">'+b.t+'</span>':''):''}
 function play(b){return b.play?'<span class="sl-pl'+(b.play==='HOLD'?'':' up')+'">'+(b.play==='HOLD'?'':I.upa)+b.play+'</span>':''}
 function tags(b){return b.tags.map(function(t){return'<span class="sl-tg '+t+'">'+{live:'Live',g4:'G4 verified',due:'G1 due'}[t]+'</span>'}).join('')}
 function sorted(sec){var o=S.sort[sec.k]||{k:'reg',d:-1};var L=sec.rows.filter(match).slice();L.sort(function(a,b){var va=o.k==='veh'?a.list:a.reg,vb=o.k==='veh'?b.list:b.reg;return(va<vb?-1:va>vb?1:0)*o.d});return L}
 function hb(sec,k,label,cls){var o=S.sort[sec.k]||{k:'reg',d:-1},on=o.k===k;return'<button type="button" class="'+(cls||'')+'" data-sls="'+sec.k+':'+k+'"'+(on?' aria-sort="'+(o.d>0?'ascending':'descending')+'"':'')+'>'+label+' '+(on?(o.d>0?I.up:I.down):I.sort)+'</button>'}
-function row(b,sec){return'<div class="sl-tr" role="button" tabindex="0" data-slrow="'+b.reg+'" data-slsec="'+sec.k+'" aria-label="Open '+b.reg+'"><span class="reg">'+b.reg+'</span><span class="sl-v">'+esc(b.list)+'</span>'+DASH+'<span class="sl-d r">—</span><span class="sl-d r">—</span>'+DASH+'<span class="sl-go" aria-hidden="true">'+I.arr+'</span></div>'}
-function card(b,sec){return'<div class="glass sl-cd" role="button" tabindex="0" data-slrow="'+b.reg+'" data-slsec="'+sec.k+'" aria-label="Open '+b.reg+'"><span class="chev">'+I.chev+'</span><div class="top"><span class="reg">'+b.reg+'</span>'+grades(b)+(b.play==='HOLD'?play(b):'')+(b.days!=null&&b.play==='HOLD'?'<span class="sl-days">'+b.days+' days in stock</span>':'')+'</div>'
+function row(b,sec){return'<div class="sl-tr" role="button" tabindex="0" data-slrow="'+b.reg+'" data-slsec="'+sec.k+'" aria-label="Open '+b.reg+'"><span class="reg">'+b.reg+'</span><span class="sl-v">'+esc(b.list)+'</span>'+(b.cp?'<span class="sl-v">'+esc(b.cp)+'</span>':DASH)+(b.agreed!=null?'<span class="sl-v" style="text-align:right;font-variant-numeric:tabular-nums">'+kr(b.agreed)+' kr</span>':'<span class="sl-d r">—</span>')+(b.walk!=null?'<span class="sl-v" style="text-align:right;color:var(--mut);font-variant-numeric:tabular-nums">'+kr(b.walk)+' kr</span>':'<span class="sl-d r">—</span>')+(b.stage?'<span>'+stPill(b)+'</span>':DASH)+'<span class="sl-go" aria-hidden="true">'+I.arr+'</span></div>'}
+function card(b,sec){return'<div class="glass sl-cd" role="button" tabindex="0" data-slrow="'+b.reg+'" data-slsec="'+sec.k+'" aria-label="Open '+b.reg+'"><span class="chev">'+I.chev+'</span><div class="top"><span class="reg">'+b.reg+'</span>'+grades(b)+stPill(b)+(b.play==='HOLD'?play(b):'')+(b.days!=null&&b.play==='HOLD'?'<span class="sl-days">'+b.days+' days in stock</span>':'')+'</div>'
  +(b.play&&b.play!=='HOLD'?'<div class="top">'+play(b)+'<span class="sl-days">'+b.days+' days in stock</span></div>':'')
- +'<div class="stg">'+b.st+'</div><div class="veh">'+esc(b.veh)+'<span>'+b.yr+'</span></div>'+(b.tags.length?'<div class="tags">'+tags(b)+'</div>':'')+'</div>'}
+ +'<div class="stg">'+b.st+'</div><div class="veh">'+esc(b.veh)+'<span>'+b.yr+'</span></div>'+(b.cp?'<dl class="sl-kv sl-kv3"><div><dt>Counterparty</dt><dd>'+esc(b.cp)+'</dd></div><div><dt>Agreed</dt><dd>'+(b.agreed!=null?kr(b.agreed)+' kr':'—')+'</dd></div><div><dt>Walk-away</dt><dd>'+(b.walk!=null?kr(b.walk)+' kr':'—')+'</dd></div></dl>':'')+(b.tags.length?'<div class="tags">'+tags(b)+'</div>':'')+'</div>'}
 function secHtml(sec){var L=sorted(sec),n=L.length,g=S.view[sec.k]==='grid',pg=sec.k==='pipe'?S.page.pipe:0,per=10,pages=Math.max(1,Math.ceil(n/per));if(pg>=pages)pg=S.page.pipe=0;
  var seg='<div class="seg" role="group" aria-label="'+sec.t+' layout"><button type="button" data-slsv="'+sec.k+':list" class="'+(g?'':'on')+'" aria-pressed="'+!g+'">'+I.list+'List</button><button type="button" data-slsv="'+sec.k+':grid" class="'+(g?'on':'')+'" aria-pressed="'+g+'">'+I.grid+'Grid</button></div>';
  var body;
@@ -997,24 +1005,25 @@ function secHtml(sec){var L=sorted(sec),n=L.length,g=S.view[sec.k]==='grid',pg=s
   +'<div class="sl-tf"><span>Showing '+(pg*per+1)+'-'+(pg*per+P.length)+' of '+n+'</span>'+(pages>1?'<span class="sl-pg"><button type="button" data-slpg="-1" aria-label="Previous page"'+(pg?'':' disabled')+'><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>Page '+(pg+1)+' of '+pages+'<button type="button" data-slpg="1" aria-label="Next page"'+(pg<pages-1?'':' disabled')+'>'+I.chev+'</button></span>':'')+'</div></div>'}
  return'<section class="sl-sec" id="sec-'+sec.k+'"><div class="sl-sh"><h2>'+sec.t+'</h2><span class="n">'+sec.rows.length+'</span>'+seg+'</div>'+body+'</section>'}
 function render(){
- var T=[['all','All'],['g1','G1 backlog: grade call due'],['live','Listings live'],['pipe','Pipeline'],['leads','Leads']];
+ var T=[['all','All'],['deals','Deals'],['g1','G1 backlog: grade call due'],['live','Listings live'],['pipe','Pipeline'],['leads','Leads']];
  $('#slTabs').innerHTML=T.map(function(t){var on=S.tab===t[0];return'<button type="button" class="sl-tab'+(on?' on':'')+'" data-slt="'+t[0]+'" aria-pressed="'+on+'">'+t[1]+'</button>'}).join('');
  $('#slSecs').innerHTML=SECS.filter(function(s){return S.tab==='all'||S.tab===s.k}).map(secHtml).join('');
  $('#slLeads').hidden=!(S.tab==='all'||S.tab==='leads');
  $('#slLd').innerHTML=LEADS.map(function(l){return'<a class="glass sl-ld" href="leads.html#grid" data-slld="'+l.id+'"><div><b>'+esc(l.t)+'</b><small>'+l.s+'</small></div><span class="sl-st">New</span></a>'}).join('');
- var all=S.view.g1==='grid'&&S.view.live==='grid'&&S.view.pipe==='grid',none=S.view.g1==='list'&&S.view.live==='list'&&S.view.pipe==='list';
+ var all=SECS.every(function(x){return S.view[x.k]==='grid'}),none=SECS.every(function(x){return S.view[x.k]==='list'});
  document.querySelectorAll('[data-slv]').forEach(function(b){var on=b.dataset.slv==='grid'?all:none;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
 }
 /* ---------- panels ---------- */
 var D={open:false,last:null};
 function dOpen(html){if(!D.open)D.last=document.activeElement;var d=$('#drw');d.classList.remove('wide');d.innerHTML=html;$('#app').classList.add('open');D.open=true;setTimeout(function(){var f=d.querySelector('.db select,.db input,.db textarea')||d.querySelector('.df .mint,[data-close]');f&&f.focus({preventScroll:true})},60)}
 function dClose(){if(!D.open)return;$('#app').classList.remove('open');D.open=false;D.last&&D.last.focus&&D.last.focus()}
-function find(reg){var all=G1.concat(PIPE);return all.filter(function(b){return b.reg===reg})[0]}
+function find(reg,sk){var sec=SECS.filter(function(s){return s.k===sk})[0],all=(sec?sec.rows:[]).concat(G1,PIPE,DEALS);return all.filter(function(b){return b.reg===reg})[0]}
 var XB='<button class="ib" type="button" data-close aria-label="Close" title="Close (Esc)">'+I.x+'</button>';
-function rowPanel(reg,sk){var b=find(reg);if(!b)return;var sec=SECS.filter(function(s){return s.k===sk})[0]||SECS[2];
- var kv=[['Vehicle',esc(b.veh)+' '+b.yr],['Status',b.st]];if(b.days!=null)kv.push(['Days',b.days+' days in stock']);
+function rowPanel(reg,sk){var b=find(reg,sk);if(!b)return;var sec=SECS.filter(function(s){return s.k===sk})[0]||SECS[2];
+ var kv=[['Vehicle',esc(b.veh)+(b.yr?' '+b.yr:'')],['Status',b.st]];if(b.days!=null)kv.push(['Days',b.days+' days in stock']);
  dOpen('<div class="dh"><div style="flex:1"><div class="sl-ph"><span class="reg">'+b.reg+'</span>'+grades(b)+play(b)+'</div><p class="sl-sub" id="dTitle">'+sec.t.replace(': grade call due','')+'</p></div><div class="hb">'+XB+'</div></div>'
- +'<div class="db"><div class="sl-cap">The bus</div><dl class="sl-kv">'+kv.map(function(k){return'<div><dt>'+k[0]+'</dt><dd>'+k[1]+'</dd></div>'}).join('')+'</dl>'+(b.tags.length?'<div class="sl-cd" style="padding:0;cursor:default;border:0;background:none"><div class="tags">'+tags(b)+'</div></div>':'')+'</div>'
+ +'<div class="db"><div class="sl-cap">The bus</div><dl class="sl-kv">'+kv.map(function(k){return'<div><dt>'+k[0]+'</dt><dd>'+k[1]+'</dd></div>'}).join('')+'</dl>'+(b.tags.length?'<div class="sl-cd" style="padding:0;cursor:default;border:0;background:none"><div class="tags">'+tags(b)+'</div></div>':'')
+  +(b.cp?'<div class="sl-cap">The deal</div><dl class="sl-kv"><div><dt>Counterparty</dt><dd>'+esc(b.cp)+'</dd></div><div><dt>Stage</dt><dd>'+stPill(b)+'</dd></div><div><dt>Agreed</dt><dd>'+(b.agreed!=null?kr(b.agreed)+' kr':'—')+'</dd></div><div><dt>Walk-away</dt><dd>'+(b.walk!=null?kr(b.walk)+' kr':'—')+'</dd></div></dl>'+(b.agreed!=null&&b.walk!=null&&b.walk>b.agreed?'<div class="sl-wa"><i style="background:#8FE6C3"></i><div><b>'+kr(b.walk-b.agreed)+' kr under walk-away</b><small>Every offer is checked against the G1 walk-away.</small></div></div>':''):'')+'</div>'
  +'<div class="df" style="justify-content:flex-end"><a class="mint" href="'+(b.reg==='MLN887'?'leads.html#lead-MLN887':'journey.html')+'">Open the bus <span aria-hidden="true">→</span></a></div>')}
 function newOffer(){
  dOpen('<div class="dh"><span class="sl-n5" aria-hidden="true">05</span><div style="flex:1"><h3 id="dTitle">Negotiate the seller ticket</h3><p>Sales owns this step</p></div><div class="hb">'+XB+'</div></div>'
@@ -1034,7 +1043,7 @@ addEventListener('hashchange',applyHash);
 document.addEventListener('click',function(e){var t=e.target.closest('button,a,[data-slrow],[data-slon]');if(!t)return;var ds=t.dataset;
  if(t.hasAttribute('data-close')||t.id==='dim'){dClose();return}
  if(ds.iv){var h=ds.iv==='orbit'?'orbit':'grid';if(location.hash.slice(1)===h)applyHash();else location.hash=h;return}
- if(ds.slv){['g1','live','pipe'].forEach(function(k){S.view[k]=ds.slv});render();return}
+ if(ds.slv){SECS.forEach(function(x){S.view[x.k]=ds.slv});render();return}
  if(ds.slsv){var p=ds.slsv.split(':');S.view[p[0]]=p[1];render();return}
  if(ds.slt){S.tab=ds.slt;render();return}
  if(ds.sls){var q=ds.sls.split(':'),o=S.sort[q[0]]||{k:'reg',d:-1};S.sort[q[0]]=o.k===q[1]?{k:q[1],d:-o.d}:{k:q[1],d:q[1]==='reg'?-1:1};S.page.pipe=0;render();return}
@@ -1052,12 +1061,13 @@ document.addEventListener('keydown',function(e){
 });
 $('#slQ').addEventListener('input',function(){S.q=this.value;S.page.pipe=0;render();orbit()});
 /* ---------- Orbit view: the same queues and figures ---------- */
-var OI={pipe:'M2 9h3l2-4 4 8 2-4h3',due:'M9 2l7 13H2zM9 7v4M9 13v.5',live:'M3 4h12v8H3zM6 15h6M9 12v3',all:'M2.5 10.5h3.5l1 2h4l1-2h3.5M2.5 10.5L4.5 4h9l2 6.5v4h-13z',lead:'M3 5h12v9H3zM3 6l6 4 6-4',acc:'M3 14l4-4 3 3 5-6M11 7h4v4'};
+var OI={deal:'M4 3h10a2 2 0 0 1 2 2v7H2V5a2 2 0 0 1 2-2zM2 9h14M5.5 15v-3M12.5 15v-3',pipe:'M2 9h3l2-4 4 8 2-4h3',due:'M9 2l7 13H2zM9 7v4M9 13v.5',live:'M3 4h12v8H3zM6 15h6M9 12v3',all:'M2.5 10.5h3.5l1 2h4l1-2h3.5M2.5 10.5L4.5 4h9l2 6.5v4h-13z',lead:'M3 5h12v9H3zM3 6l6 4 6-4',acc:'M3 14l4-4 3 3 5-6M11 7h4v4'};
 var OCOL={QUEUES:'#8FE6C3',FIGURES:'#6FD8EC'};
 var O={k:'pipe',key:'',sel:'',rev:0,nodes:[],ids:[]};
 function f1(v){return v.toFixed(1)}
 function cnt(rows){return rows.filter(match).length}
 function nodes(){var ns=[
+ {k:'deals',grp:'QUEUES',tag:'QUEUE · DEALS',title:'Deals',mini:String(DEALS.length),icon:OI.deal,dim:!cnt(DEALS),label:'Deals: '+DEALS.length},
  {k:'g1',grp:'QUEUES',tag:'QUEUE · GRADE CALL DUE',title:'G1 backlog',mini:String(G1.length),icon:OI.due,dim:!cnt(G1),label:'G1 backlog: '+G1.length},
  {k:'live',grp:'QUEUES',tag:'QUEUE',title:'Listings live',mini:String(LIVE.length),icon:OI.live,dim:!cnt(LIVE),label:'Listings live: '+LIVE.length},
  {k:'pipe',grp:'QUEUES',tag:'QUEUE',title:'Pipeline',mini:String(PIPE.length),icon:OI.pipe,dim:!cnt(PIPE),label:'Pipeline: '+PIPE.length},
@@ -1100,12 +1110,12 @@ function build(ns,G){
  O.sel='';
 }
 function rs(i,html,tag,cls){tag=tag||'div';return'<'+tag+' class="o-rs '+(cls||'')+'" style="--d:'+(i*0.05).toFixed(2)+'s">'+html+'</'+tag+'>'}
-function readout(k){return{g1:{tg:'QUEUE · GRADE CALL DUE',tt:'G1 backlog',vl:G1.length,sb:'grade call due',pct:G1.length/18},live:{tg:'QUEUE · LISTINGS LIVE',tt:'Listings live',vl:LIVE.length,sb:'live with G4 verified',pct:LIVE.length/18},pipe:{tg:'QUEUE · PIPELINE',tt:'Pipeline',vl:PIPE.length,sb:'bought, in prep or listed',pct:PIPE.length/18},leads:{tg:'PRE-ASSET FUNNEL',tt:'Leads',vl:LEADS.length,sb:'new, before we own it',pct:LEADS.length/18},mine:{tg:'FIGURE · MY PIPELINE',tt:'My pipeline',vl:18,sb:'1 G1 backlog + 17 pipeline',pct:1},acc:{tg:'FIGURE · GRADE CALLS',tt:'Grade-call accuracy',vl:'92 %',sb:'approximate',pct:.92}}[k]}
-function oRow(b,sk){return'<div class="sl-or" data-slrow="'+b.reg+'" data-slsec="'+sk+'" role="button" tabindex="0" aria-label="Open '+b.reg+'"><span class="reg">'+b.reg+'</span><span class="sl-v" style="font-size:14px">'+esc(b.veh)+' <span class="sl-d">'+b.yr+'</span><small style="display:block;font-size:12.5px;color:var(--mut)">'+b.st+(b.days!=null?' · '+b.days+' days in stock':'')+'</small></span><span class="gs">'+grades(b)+'</span><span class="gs" style="justify-content:flex-end">'+(b.tags.length?tags(b):play(b))+'</span></div>'}
+function readout(k){var ag=DEALS.filter(function(d){return d.stage==='agreed'}).length;return{deals:{tg:'QUEUE · DEALS',tt:'Deals',vl:DEALS.length,sb:ag+' agreed',pct:DEALS.length/18},g1:{tg:'QUEUE · GRADE CALL DUE',tt:'G1 backlog',vl:G1.length,sb:'grade call due',pct:G1.length/18},live:{tg:'QUEUE · LISTINGS LIVE',tt:'Listings live',vl:LIVE.length,sb:'live with G4 verified',pct:LIVE.length/18},pipe:{tg:'QUEUE · PIPELINE',tt:'Pipeline',vl:PIPE.length,sb:'bought, in prep or listed',pct:PIPE.length/18},leads:{tg:'PRE-ASSET FUNNEL',tt:'Leads',vl:LEADS.length,sb:'new, before we own it',pct:LEADS.length/18},mine:{tg:'FIGURE · MY PIPELINE',tt:'My pipeline',vl:18,sb:'1 G1 backlog + 17 pipeline',pct:1},acc:{tg:'FIGURE · GRADE CALLS',tt:'Grade-call accuracy',vl:'92 %',sb:'approximate',pct:.92}}[k]}
+function oRow(b,sk){return'<div class="sl-or" data-slrow="'+b.reg+'" data-slsec="'+sk+'" role="button" tabindex="0" aria-label="Open '+b.reg+'"><span class="reg">'+b.reg+'</span><span class="sl-v" style="font-size:14px">'+esc(b.veh)+' <span class="sl-d">'+b.yr+'</span><small style="display:block;font-size:12.5px;color:var(--mut)">'+(b.cp?esc(b.cp)+' · ':'')+b.st+(b.days!=null?' · '+b.days+' days in stock':'')+(b.agreed!=null?' · agreed '+kr(b.agreed)+' kr':'')+'</small></span><span class="gs">'+grades(b)+'</span><span class="gs" style="justify-content:flex-end">'+(b.tags.length?tags(b):b.play?play(b):stPill(b))+'</span></div>'}
 function card2(k){
  var ft='<span>Sales owns the grade, the play and the walk-away price, and records G1 and G4. Sales cannot overrule a workshop verdict at G2 or G3.</span>';
- if(k==='g1'||k==='live'||k==='pipe'){var sec=SECS.filter(function(s){return s.k===k})[0],L=sec.rows.filter(match);
-  return'<div class="o-ch"><div style="min-width:0">'+rs(0,'QUEUE · '+sec.t.toUpperCase(),'div','o-k')+rs(1,sec.t,'h2')+rs(2,{g1:'Buses waiting on a grade call before they can be bought.',live:'Listed, live and G4 verified.',pipe:'Everything we own on the way to a sale.'}[k],'p','ps')+'</div>'+rs(2,'<small>SHOWING</small><p>'+L.length+' of '+sec.rows.length+'</p>','div','o-ins')+'</div>'
+ if(k==='deals'||k==='g1'||k==='live'||k==='pipe'){var sec=SECS.filter(function(s){return s.k===k})[0],L=sec.rows.filter(match);
+  return'<div class="o-ch"><div style="min-width:0">'+rs(0,'QUEUE · '+sec.t.toUpperCase(),'div','o-k')+rs(1,sec.t,'h2')+rs(2,{deals:'Every offer is checked against the G1 walk-away.',g1:'Buses waiting on a grade call before they can be bought.',live:'Listed, live and G4 verified.',pipe:'Everything we own on the way to a sale.'}[k],'p','ps')+'</div>'+rs(2,'<small>SHOWING</small><p>'+L.length+' of '+sec.rows.length+'</p>','div','o-ins')+'</div>'
   +'<div class="o-sec">'+rs(3,L.length?'<div class="sl-ol">'+L.map(function(b){return oRow(b,k)}).join('')+'</div>':'<div class="sl-empty">No buses match “'+esc(S.q)+'”.</div>')+'</div>'+rs(6,ft,'div','o-ft')}
  if(k==='leads')return'<div class="o-ch"><div style="min-width:0">'+rs(0,'PRE-ASSET FUNNEL','div','o-k')+rs(1,'Leads','h2')+rs(2,'Newest first, at most five.','p','ps')+'</div>'+rs(2,'<small>NEW</small><p>'+LEADS.length+'</p>','div','o-ins')+'</div>'
   +'<div class="o-sec">'+rs(3,'<div class="sl-leads">'+LEADS.map(function(l){return'<a class="glass sl-ld" href="leads.html#grid"><div><b>'+esc(l.t)+'</b><small>'+l.s+'</small></div><span class="sl-st">New</span></a>'}).join('')+'</div>')+'</div>'+rs(6,'<span>Leads live on their own page.</span><a class="sl-ml" style="margin:0" href="leads.html#grid">Manage leads <span aria-hidden="true">→</span></a>','div','o-ft');
