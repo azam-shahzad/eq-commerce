@@ -4,17 +4,18 @@
   if (window.__eqCount) return; window.__eqCount = 1;
   var RE = /^(\s*)([−\-+]?)(\d{1,3}(?:[   ]\d{3})+|\d+)(?:,(\d+))?(\s+[A-Za-z][A-Za-z ,.&()'·-]*|\s*(?:kr|Mkr|SEK|%))?(\s*)$/;
   var SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, INPUT: 1, OPTION: 1, SELECT: 1, NOSCRIPT: 1, TITLE: 1 };
-  var DUR = 900, live = new WeakMap();
+  var DUR = 900, live = new WeakMap(), fin = new WeakMap();
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function run(node) {
-    var m = RE.exec(node.nodeValue); if (!m) return;
+    var src = live.has(node) ? fin.get(node) : node.nodeValue;   /* mid-count re-scan: keep the real figure */
+    var m = RE.exec(src); if (!m) return;
     var sep = (m[3].match(/[   ]/) || [''])[0];
     var dec = m[4] ? m[4].length : 0;
     var target = parseFloat(m[3].replace(/[   ]/g, '') + (dec ? '.' + m[4] : ''));
     if (!target) return;
-    var final = node.nodeValue, t0 = performance.now(), id = {};
-    live.set(node, id);
+    var final = src, t0 = performance.now(), id = {};
+    live.set(node, id); fin.set(node, src);
     function fmt(v) {
       var s = v.toFixed(dec).split('.'), i = s[0];
       if (sep) i = i.replace(/\B(?=(\d{3})+(?!\d))/g, sep);
@@ -24,7 +25,7 @@
       if (live.get(node) !== id) return;
       var p = Math.min(1, (now - t0) / DUR), e = 1 - Math.pow(1 - p, 3);
       node.nodeValue = p < 1 ? fmt(target * e) : final;
-      if (p < 1) requestAnimationFrame(step); else live.delete(node);
+      if (p < 1) requestAnimationFrame(step); else { live.delete(node); fin.delete(node); }
     }
     node.nodeValue = fmt(0);
     requestAnimationFrame(step);
