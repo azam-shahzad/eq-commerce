@@ -851,6 +851,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .sl-pg button:disabled{color:var(--faint);cursor:default}
 .sl-pg button:not(:disabled):hover{background:rgba(255,255,255,.06)}
 .sl-empty{padding:28px 18px;text-align:center;color:var(--mut);font-size:14px}
+.o-card .sl-empty{border:1px dashed var(--line);border-radius:14px}
 .sl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .sl-cd{position:relative;display:flex;flex-direction:column;gap:9px;padding:14px 16px;border-radius:12px;cursor:pointer;transition:border-color .2s}
 .sl-cd:hover{border-color:rgba(143,230,195,.45)!important}
@@ -1165,17 +1166,17 @@ function build(ns,G){
 }
 function rs(i,html,tag,cls){tag=tag||'div';return'<'+tag+' class="o-rs '+(cls||'')+'" style="--d:'+(i*0.05).toFixed(2)+'s">'+html+'</'+tag+'>'}
 function readout(k){var sec=SECS.filter(function(s){return s.k===k})[0];
- if(sec)return{tg:'QUEUE',tt:NT[k],vl:sec.rows.length,sb:{move:'1 delivery, waiting on Finance',drv:'jobs on buses we hold'}[k],pct:sec.rows.length/14};
+ if(sec)return{tg:'QUEUE',tt:{move:'Movements',drv:'Assignments'}[k],vl:sec.rows.length,sb:{move:'waiting on Finance',drv:'jobs on our buses'}[k],pct:sec.rows.length/14};
  if(k[0]==='d'){var n=DRIVERS[+k.slice(1)],c=byDrv(n).length;return{tg:'DRIVER',tt:n,vl:c,sb:c===1?'job':'jobs',pct:c/14}}
- return{plan:{tg:'FIGURE',tt:'Pickups to plan',vl:0,sb:'nothing to plan',pct:0},stg:{tg:'FIGURE',tt:'Deliveries staged',vl:1,sb:'ready to go out',pct:1/14},blk:{tg:'FIGURE',tt:'Blocked on payment',vl:1,sb:'dispatch waits on Finance',pct:1/14}}[k]}
-function oRow(b,sk){return'<div class="sl-or" data-slrow="'+b.reg+'" data-slsec="'+sk+'" role="button" tabindex="0" aria-label="Open '+b.reg+'"><span class="reg">'+b.reg+'</span><span class="sl-v" style="font-size:14px">'+esc(b.veh)+' <span class="sl-d" data-yr="'+b.yr+'"></span><small style="display:block;font-size:12.5px;color:var(--mut)">'+esc(b.from.split(',')[0])+' to '+esc(b.to.split(',')[0])+' · '+b.date+'</small></span><span class="gs" style="font-size:13px;color:var(--mut);white-space:nowrap">'+esc(b.drv)+'</span><span class="gs" style="justify-content:flex-end;font:600 13px var(--body);color:var(--hi);white-space:nowrap">'+b.ast+'</span></div>'}
-function list(L,sk){return L.length<4?'<div class="sl-ol fn-oc">'+L.map(function(b){return card(b,{k:sk})}).join('')+'</div>':'<div class="sl-ol">'+L.map(function(b){return oRow(b,sk)}).join('')+'</div>'}
+ return{plan:{tg:'FIGURE',tt:'To plan',vl:0,sb:'no pickups',pct:0},stg:{tg:'FIGURE',tt:'Staged',vl:1,sb:'deliveries',pct:1/14},blk:{tg:'FIGURE',tt:'Blocked',vl:1,sb:'on payment',pct:1/14}}[k]}
+function oRow(b,sk,nd){return'<div class="sl-or" data-slrow="'+b.reg+'" data-slsec="'+sk+'" role="button" tabindex="0" aria-label="Open '+b.reg+'"><span class="reg">'+b.reg+'</span><span class="sl-v" style="font-size:14px">'+esc(b.veh)+' <span class="sl-d" data-yr="'+b.yr+'"></span><small style="display:block;font-size:12.5px;color:var(--mut)">'+esc(b.from.split(',')[0])+' to '+esc(b.to.split(',')[0])+' · '+b.date+'</small></span><span class="gs" style="font-size:13px;color:var(--mut);white-space:nowrap">'+(nd?'':esc(b.drv))+'</span><span class="gs" style="justify-content:flex-end;font:600 13px var(--body);color:var(--hi);white-space:nowrap">'+b.ast+'</span></div>'}
+function list(L,sk,nd){return L.length<4?'<div class="sl-ol fn-oc">'+L.map(function(b){return card(b,{k:sk})}).join('')+'</div>':'<div class="sl-ol">'+L.map(function(b){return oRow(b,sk,nd)}).join('')+'</div>'}
 function head(tg,tt,ps,lab,val){return'<div class="o-ch"><div style="min-width:0">'+rs(0,tg,'div','o-k')+rs(1,tt,'h2')+rs(2,ps,'p','ps')+'</div>'+rs(2,'<small>'+lab+'</small><p>'+val+'</p>','div','o-ins')+'</div>'}
 function card2(k){
  var ft='<span>No prices, margins or contracts appear here: the server removes them.</span>';
  var sec=SECS.filter(function(s){return s.k===k})[0],L,empty;
  if(sec){L=sorted(sec);return head('QUEUE · '+sec.t.toUpperCase(),sec.t,ND[k],'SHOWING',L.length+' of '+sec.rows.length)+'<div class="o-sec">'+rs(3,L.length?list(L,k):'<div class="sl-empty">No buses match “'+esc(S.q)+'”.</div>')+'</div>'+rs(6,ft,'div','o-ft')}
- if(k[0]==='d'){var n=DRIVERS[+k.slice(1)];L=sorted({k:'drv',rows:byDrv(n)});return head('DRIVER',esc(n),'The jobs assigned to this driver.','JOBS',L.length)+'<div class="o-sec">'+rs(3,L.length?list(L,'drv'):'<div class="sl-empty">No buses match “'+esc(S.q)+'”.</div>')+'</div>'+rs(6,ft,'div','o-ft')}
+ if(k[0]==='d'){var n=DRIVERS[+k.slice(1)];L=sorted({k:'drv',rows:byDrv(n)});return head('DRIVER',esc(n),'The jobs assigned to this driver.','JOBS',L.length)+'<div class="o-sec">'+rs(3,L.length?list(L,'drv',1):'<div class="sl-empty">No buses match “'+esc(S.q)+'”.</div>')+'</div>'+rs(6,ft,'div','o-ft')}
  var F={plan:['Pickups to plan','No pickups are waiting to be planned.',[]],stg:['Deliveries staged','Deliveries that are planned and ready to go out.',STAGED],blk:['Blocked on payment','Dispatch waits until Finance clears the bus.',BLOCKED]}[k];L=F[2].filter(match);
  return head('FIGURE',F[0],F[1],'NOW',F[2].length)+'<div class="o-sec">'+rs(3,L.length?list(L,'move'):'<div class="sl-empty">'+(F[2].length?'No buses match “'+esc(S.q)+'”.':'Nothing here right now.')+'</div>')+'</div>'+rs(6,ft,'div','o-ft')}
 function orbit(){
