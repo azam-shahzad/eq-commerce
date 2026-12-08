@@ -257,6 +257,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 .hd{position:relative;z-index:2}
 #orbitV{position:relative;margin-top:18px;height:700px}
 body:not(.vorb) #orbitV{display:none}
+body.vorb #kpis,body.vorb .tbl,body.vorb .tbl+.foot{display:none}
 @property --osweep{syntax:'<angle>';inherits:false;initial-value:0deg}
 @keyframes ob-sweep{to{--osweep:360deg}}
 @keyframes ob-spin{to{rotate:360deg}}
@@ -299,7 +300,7 @@ body:not(.vorb) #orbitV{display:none}
 .o-zap{position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle,#FFFFFF 0%,#8FE6C3 35%,rgba(143, 230, 195,0) 70%);box-shadow:0 0 18px 4px rgba(143, 230, 195,.7);opacity:0}
 .o-zap.za{animation:ob-zap-a .85s cubic-bezier(.6,0,.25,1) both}.o-zap.zb{animation:ob-zap-b .85s cubic-bezier(.6,0,.25,1) both}
 .o-read{position:absolute;left:24px;width:150px;z-index:3}
-.o-read .otg{font-size:10px;font-weight:600;letter-spacing:.1em;color:#8FE6C3}
+.o-read .tg{font-size:10px;font-weight:600;letter-spacing:.1em;color:#8FE6C3}
 .o-read .tt{margin-top:4px;font:700 15px/1.25 var(--display);color:#fff}
 .o-read .vl{margin-top:10px;font:700 44px/1 var(--display);letter-spacing:-.02em;color:#FFFFFF;text-shadow:0 0 24px rgba(111, 216, 236,.6);font-variant-numeric:tabular-nums;white-space:nowrap}
 .o-read .sb{margin-top:8px;font-size:12px;line-height:1.35;color:#DCEBF2}
@@ -314,14 +315,14 @@ body:not(.vorb) #orbitV{display:none}
 .o-node .ch{position:relative;width:36px;height:36px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid transparent;color:var(--gc);transition:all .3s ease}
 .o-node:hover .ch{border-color:rgba(143, 230, 195,.6);color:#F1F5F7}
 .o-node .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.o-node .otg{font-size:9px;font-weight:700;letter-spacing:.1em;color:var(--gc);opacity:.85;white-space:nowrap}
+.o-node .tg{font-size:9px;font-weight:700;letter-spacing:.1em;color:var(--gc);opacity:.85;white-space:nowrap}
 .o-node .tt{font-size:13px;font-weight:600;color:#F1F5F7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .o-node .mn{flex:none;font:700 12px var(--display);color:#A9B3B8;font-variant-numeric:tabular-nums;white-space:nowrap}
 .o-node.bad .mn{color:var(--red)}
 .o-node.dim{opacity:.4}
 .o-node.on{background:linear-gradient(90deg,rgba(50, 62, 68,.85),rgba(28, 38, 44,.8));border-color:rgba(143, 230, 195,.35);box-shadow:0 10px 30px rgba(143, 230, 195,.22)}
 .o-node.on .ch{background:radial-gradient(circle at 35% 30%,#8FE6C3,#8FE6C3);border-color:rgba(241, 245, 247,.7);color:#141B1F;box-shadow:0 0 16px rgba(143, 230, 195,.65);animation:ob-chip .7s cubic-bezier(.34,1.56,.64,1) both}
-.o-node.on .otg{color:#8FE6C3;opacity:1}.o-node.on .tt{color:#fff}.o-node.on .mn{color:#F1F5F7}
+.o-node.on .tg{color:#8FE6C3;opacity:1}.o-node.on .tt{color:#fff}.o-node.on .mn{color:#F1F5F7}
 .o-node.on::before{content:'';position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--osweep),rgba(143, 230, 195,0) 0deg,rgba(143, 230, 195,0) 200deg,rgba(143, 230, 195,.6) 290deg,#F1F5F7 335deg,rgba(143, 230, 195,0) 360deg);-webkit-mask:linear-gradient(#000000 0 0) content-box,linear-gradient(#000000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:ob-sweep 2.8s linear infinite;pointer-events:none}
 .o-node.gone{opacity:0;translate:30px 0}
 /* detail card */
@@ -335,6 +336,23 @@ body:not(.vorb) #orbitV{display:none}
 .o-ins small{display:block;font-size:11px;letter-spacing:.08em;color:var(--faint)}
 .o-ins p{margin:4px 0 0;font-size:13px;line-height:1.4;color:var(--text)}.o-ins p+p{color:var(--mut)}
 .o-sec{margin-top:22px}.o-sec>.sec{margin:0 0 10px}
+.o-road{position:relative;height:104px;margin:14px 46px 0}
+.o-road .ln{position:absolute;left:0;right:0;top:9px;height:3px;border-radius:2px;background:#3A454B}
+.o-road .ln i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:linear-gradient(90deg,var(--teal),var(--cyan2));box-shadow:0 0 12px rgba(111, 216, 236,.55)}
+.o-st{position:absolute;top:0;width:150px;margin-left:-75px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.o-st .nd{width:20px;height:20px;border-radius:50%;background:#1C262C;border:2.5px solid #66737A}
+.o-st b{margin-top:10px;font:700 13px var(--body);color:var(--mut)}
+.o-st small{margin-top:3px;font-size:10.5px;letter-spacing:.08em;color:var(--faint)}
+.o-st.done .nd{background:var(--mint);border-color:var(--mint)}
+.o-st.here .nd{border-color:var(--cyan);box-shadow:0 0 0 5px rgba(111, 216, 236,.15),0 0 14px var(--cyan);background:var(--cyan)}
+.o-st.here.bad .nd{border-color:var(--or);background:var(--or);box-shadow:0 0 0 5px rgba(240, 131, 78,.16),0 0 14px var(--or)}
+.o-st.here b{color:var(--hi)}
+.o-cks{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.o-cks .it.na{border-color:var(--line2);background:none}.o-cks .it.na .okc{background:#283238;color:var(--faint)}
+.o-sec .bud{margin-top:0;max-width:640px}
+.o-card .tiles{margin-top:0}.o-card .tile b{font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.o-st .reg{margin-top:8px;font-size:11px;padding:2px 6px;cursor:pointer}.o-st .reg:hover{border-color:var(--mint)}.o-st .reg.cur{border-color:var(--cyan2)}.o-st .reg.bad{border-color:rgba(242, 116, 89,.6);color:var(--red)}
+.o-card .rows{gap:9px}
 .o-card .fc{margin-top:14px}
 .o-ft{margin-top:auto;padding-top:18px;display:flex;align-items:center;gap:10px;border-top:1px solid var(--line2)}
 .o-ft>span{margin-right:auto;font-size:12px;color:var(--faint)}
@@ -342,22 +360,13 @@ body:not(.vorb) #orbitV{display:none}
 .o-gap{height:18px;flex:none}
 .o-card .o-rs{animation-delay:var(--d,0s)}
 @media (prefers-reduced-motion:reduce){.o-radar,.o-slow,.o-rev,.o-mid,.o-arc,.o-flow,.o-orb,.o-wave,.o-rip,.o-mote,.o-zap,.o-node,.o-node.on .ch,.o-node.on::before,.o-dot.on,.o-swa *,.o-swb *{animation:none!important}.o-mote,.o-zap,.o-wave{display:none}.o-node:hover{translate:0 0}}
-
-/* page additions: summary rows, channel tiles, no orange inside the orbit */
-.o-list{display:flex;flex-direction:column;gap:8px}
-.o-li{display:grid;grid-template-columns:96px minmax(0,1fr) auto auto;gap:14px;align-items:center;width:100%;text-align:left;padding:11px 14px;border-radius:10px;border:1px solid var(--line2);background:rgba(36, 45, 50,.5);color:var(--text);font-size:13.5px;transition:border-color .2s,background .2s}
-.o-li:hover{border-color:rgba(143, 230, 195,.45);background:rgba(36, 45, 50,.78)}
-.o-li .nm{color:var(--hi);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.o-li .v{font:700 13px var(--display);color:var(--hi);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
-.o-li .go2{font-size:12px;color:#8FE6C3;white-space:nowrap}
-.o-chs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.o-card .it.na{border-color:var(--line2);background:none}.o-card .it.na .okc{background:#283238;color:var(--faint)}.o-card .it.na b{color:var(--mut)}
-.o-card .it.cy{border-color:rgba(111, 216, 236,.4);background:rgba(111, 216, 236,.06)}.o-card .it.cy .okc{background:rgba(111, 216, 236,.16);color:var(--cyan)}.o-card .it.cy b{color:var(--hi)}
-.tile i.o-tl,.o-tl{display:block;height:5px;border-radius:3px;margin-top:8px;background:linear-gradient(90deg,#6FD8EC,#8FE6C3)}
-.tile i.o-tl.cy{background:linear-gradient(90deg,#6FD8EC,#6FD8EC)}.o-tl.dm{opacity:.35}
-.o-ft .go{min-width:170px}
-.tbl .tph{margin:10px 0 2px;align-items:center}.tbl .tph h2{font-size:17px}
-body.vorb .kpis,body.vorb .tbl,body.vorb .wrap>.foot{display:none}
+/* sales orbit extras */
+.o-card .o-rows{display:flex;flex-direction:column}
+.o-card .tr2{cursor:pointer;padding:0 10px}
+.o-card .tr2 .nm small{display:block;font-size:12px;color:var(--faint);margin-top:4px}
+.o-card .tile b{font-size:18px}
+.o-card .o-ch .ml .st{font-size:11.5px}
+.tbl .ph{padding-top:12px;margin-bottom:6px;align-items:center}
 </style><style id="eq-toast-css">
 .eqt-stack{position:fixed;left:50%;top:78px;transform:translateX(-50%);z-index:80;display:flex;flex-direction:column;gap:10px;align-items:center;pointer-events:none}
 .eqt{--tc:#8FE6C3;pointer-events:auto;position:relative;display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:start;width:380px;max-width:calc(100vw - 48px);box-sizing:border-box;padding:14px 14px 14px 18px;border-radius:12px;background:rgba(20, 27, 31,.92);border:1px solid rgba(220, 235, 242,.14);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 18px 40px rgba(0, 0, 0,.45);color:#F1F5F7;overflow:hidden;animation:eqt-in .35s cubic-bezier(.2,.8,.2,1) both}
@@ -781,26 +790,221 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 <script src="pagefx.js"></script><script src="countup.js" defer></script><script src="glow.js" defer></script>
+<style id="listings-staging">
+/* Listings, matched to the pre-Orbit reference (list, grid, listing drawer, Create listing, truxco.se storefront) in Figma v4 colours */
+.hd{align-items:flex-start!important}
+.lt-ht{flex:1;min-width:320px;max-width:860px}
+.tcol{margin-left:auto!important;align-items:flex-end!important}
+.lt-tools{display:flex;align-items:center;gap:10px}
+.seg button{display:inline-flex;align-items:center;gap:7px}
+.seg button.on{background:rgba(255,255,255,.08);color:var(--hi)}
+.mint{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:39px;padding:0 14px;border-radius:7.5px;background:rgba(143,230,195,.12);color:#8FE6C3;font:700 13.5px var(--body);text-decoration:none;border:1px solid rgba(143,230,195,.6);cursor:pointer;transition:background .2s,opacity .2s;white-space:nowrap}
+.mint:hover{background:rgba(143,230,195,.18)}
+.mint:disabled,.mint[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* panel + filter bar */
+.lt-panel{margin-top:22px;padding:0 20px 20px;border-radius:14px}
+.lt-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 -20px 18px;padding:14px 20px;border-bottom:1px solid rgba(220,235,242,.1)}
+.lt-sel select{height:39px;padding:0 32px 0 12px;border-radius:8px;border:1px solid var(--line);background:rgba(15,21,24,.6);color:var(--hi);font:600 13.5px var(--body);cursor:pointer}
+.lt-sel select:focus-visible,.lt-srch:focus-within,.lt-exp:focus-visible{outline:none;border-color:rgba(143,230,195,.6)}
+.lt-srch{display:flex;align-items:center;gap:10px;flex:1 1 220px;max-width:320px;height:39px;padding:0 13px;border-radius:8px;background:rgba(15,21,24,.6);border:1px solid var(--line);color:var(--mut)}
+.lt-srch input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--hi);font:14px var(--body)}
+.lt-srch input::placeholder{color:var(--mut)}
+.lt-exp{display:inline-flex;align-items:center;gap:8px;height:39px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:rgba(15,21,24,.6);color:var(--hi);font:700 13.5px var(--body);cursor:pointer}
+.lt-exp:hover{border-color:#66737A}
+.lt-sum{margin:14px 2px 0;font-size:13px;color:var(--mut)}
+/* table */
+.lt-tw{padding:0;overflow:hidden;border-radius:12px}
+.lt-th,.lt-tr{display:grid;grid-template-columns:28px minmax(200px,1.5fr) minmax(130px,1fr) 70px minmax(200px,1.4fr) 110px 90px 128px;gap:14px;align-items:center;padding:0 16px}
+.lt-th{height:48px;background:rgba(28,38,44,.6);border-bottom:1px solid var(--line)}
+.lt-th button,.lt-th span{font:700 11px var(--body);letter-spacing:.1em;color:var(--mut);display:inline-flex;align-items:center;gap:5px;background:none;border:0;padding:0;cursor:pointer;text-transform:uppercase;white-space:nowrap}
+.lt-th span{cursor:default}
+.lt-th button:hover,.lt-th button[aria-sort]{color:var(--hi)}
+.lt-tr{min-height:70px;padding-top:10px;padding-bottom:10px;border-bottom:1px solid rgba(74,86,92,.55);cursor:pointer;transition:background .2s}
+.lt-tr:last-child{border-bottom:0}
+.lt-tr:hover{background:rgba(255,255,255,.025)}
+.lt-tr:focus-visible,.lt-cd:focus-visible{outline:2px solid rgba(143,230,195,.6);outline-offset:-2px}
+.lt-ck{width:17px;height:17px;margin:0;accent-color:#8FE6C3;cursor:pointer}
+.lt-bus b{display:block;font:600 14.5px var(--body);color:var(--hi)}
+.lt-bus .reg{margin-top:6px}
+.lt-v{font-size:14.5px;color:var(--hi)}
+.lt-m{font-size:14px;color:var(--mut)}
+.lt-chs{display:flex;flex-direction:column;gap:6px}
+.lt-chs small{font:600 12px var(--body);color:var(--hi)}
+.lt-chips{display:flex;gap:6px;flex-wrap:wrap}
+.lt-chip{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:6px;border:1px solid var(--line);background:rgba(20,27,31,.5);font:600 12.5px var(--body);color:var(--hi);text-decoration:none}
+a.lt-chip:hover{border-color:rgba(143,230,195,.5);color:#8FE6C3}
+.lt-acts{display:flex;align-items:center;justify-content:flex-end;gap:2px}
+.lt-ib{width:36px;height:36px;display:grid;place-items:center;border-radius:7px;border:0;background:none;color:var(--mut);cursor:pointer}
+.lt-ib:hover{background:rgba(255,255,255,.06);color:var(--hi)}
+.lt-tf{display:flex;align-items:center;justify-content:space-between;min-height:46px;padding:0 16px;font-size:13px;color:var(--mut);background:rgba(28,38,44,.4);border-top:1px solid var(--line2)}
+.lt-empty{padding:30px 18px;text-align:center;color:var(--mut);font-size:14px}
+/* pills */
+.lt-st{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;border:1px solid;font:700 10.5px var(--body);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.lt-st i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.lt-st.LISTED{border-color:rgba(143,230,195,.6);background:rgba(143,230,195,.12);color:#8FE6C3}
+.lt-st.RESERVED{border-color:#66737A;background:rgba(220,235,242,.06);color:#DCEBF2}
+.lt-st.RESERVED i{display:none}
+.lt-st.DRAFT{border-color:var(--line);background:transparent;color:var(--mut)}
+.lt-g{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;border:1px solid;font:700 10.5px var(--body);letter-spacing:.08em;white-space:nowrap}
+.lt-g.GOLD{border-color:rgba(242,201,76,.5);background:rgba(242,201,76,.08);color:#F2C94C}
+.lt-g.SILVER{border-color:#66737A;background:rgba(220,235,242,.05);color:#DCEBF2}
+.lt-g.BRONZE{border-color:rgba(240,131,78,.5);background:rgba(240,131,78,.07);color:#F0834E}
+.lt-cs{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:5px;font:700 11px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.06em;white-space:nowrap}
+.lt-cs.pub{background:rgba(143,230,195,.12);color:#8FE6C3;border:1px solid rgba(143,230,195,.4)}
+.lt-cs.con{color:var(--mut);border:1px solid var(--line)}
+.lt-cs.lock{background:rgba(242,116,89,.12);color:#F27459;border:1px solid rgba(242,116,89,.4)}
+/* grid + card (same card in grid, drawer and Orbit) */
+.lt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.lt-cd{display:flex;flex-direction:column;gap:16px;padding:22px 22px 20px;border-radius:14px}
+.lt-cd.flat{padding:0;border:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.lt-top{display:flex;align-items:center;gap:8px}
+.lt-top .reg{font:800 14px var(--display);letter-spacing:.08em;padding:5px 9px;margin:0}
+.lt-top .lt-st{margin-left:auto}
+.lt-h b{font:600 16px var(--body);color:var(--hi)}
+.lt-h span{margin-left:6px;font-size:15px;color:var(--mut)}
+.lt-h p{margin:6px 0 0;font-size:12.5px;color:var(--mut)}
+.lt-kv{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px}
+.lt-kv small{display:block;font-size:12px;color:var(--mut)}
+.lt-kv b{display:block;margin-top:5px;font:600 15px var(--body);color:var(--hi)}
+.lt-kv b.num{font:700 16px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.02em;text-align:left}
+.lt-kv p{margin:6px 0 0;font-size:12px;color:var(--mut);line-height:1.45}
+.lt-kv .ph{font:500 14.5px var(--body);line-height:1.5}
+.lt-warn{display:flex;align-items:flex-start;gap:10px;padding:11px 14px;border-radius:10px;border:1px solid rgba(242,201,76,.5);background:rgba(242,201,76,.08);font-size:14px;color:var(--hi);line-height:1.45}
+.lt-warn svg{flex:none;margin-top:2px;color:#F2C94C}
+.lt-cap{display:flex;align-items:center;justify-content:space-between;gap:12px;font:700 11px var(--body);letter-spacing:.12em;color:var(--mut);text-transform:uppercase}
+.lt-cap span{font:500 12.5px var(--body);letter-spacing:0;text-transform:none}
+.lt-chl{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:-6px}
+.lt-chr{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-bottom:1px solid rgba(74,86,92,.55)}
+.lt-chr:last-child{border-bottom:0}
+.lt-chr b{font:600 14.5px var(--body);color:var(--hi);margin-right:auto}
+.lt-chr a{color:var(--hi);text-decoration:none}.lt-chr a:hover{color:#8FE6C3}
+.lt-chr small{font-size:12px;color:var(--mut)}
+.lt-x{width:28px;height:28px;display:grid;place-items:center;border-radius:6px;border:0;background:none;color:var(--mut);cursor:pointer}
+.lt-x:hover{background:rgba(255,255,255,.06);color:var(--hi)}
+.lt-none{margin-top:-6px;padding:12px 14px;border:1px dashed var(--line);border-radius:10px;font-size:12.5px;color:var(--mut)}
+.lt-pub p{margin:6px 0 12px;font-size:12.5px;color:var(--mut)}
+.lt-opts{display:flex;flex-wrap:wrap;gap:8px}
+.lt-opt{display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 13px;border-radius:8px;border:1px solid var(--line);background:rgba(20,27,31,.45);font:600 14px var(--body);color:var(--hi);cursor:pointer}
+.lt-opt:hover{border-color:#66737A}
+.lt-opt:has(input:checked){border-color:rgba(143,230,195,.6);background:rgba(143,230,195,.07)}
+.lt-opt input{width:16px;height:16px;margin:0;accent-color:#8FE6C3}
+.lt-opt small{font:600 11px var(--body);letter-spacing:.06em;color:var(--mut)}
+.lt-ft{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:4px}
+.lt-ft p{margin:6px 0 0;max-width:230px;font-size:12px;color:var(--mut);line-height:1.45}
+.lt-op{display:inline-flex;align-items:center;gap:6px;margin-left:auto;font:700 14.5px var(--body);color:#8FE6C3;text-decoration:none;white-space:nowrap}
+.lt-op:hover{text-decoration:underline}
+#drw .lt-dbody{padding:4px 2px}
+/* create listing */
+.lt-back{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font:600 14.5px var(--body);color:var(--hi);text-decoration:none}
+.lt-back:hover{color:#8FE6C3}
+.lt-step{display:block;margin-top:18px;font:600 12px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.08em;color:var(--mut)}
+.lt-nh h1{margin:6px 0 0}
+.lt-nh p{margin:6px 0 0;font-size:14px;color:var(--mut)}
+.lt-form{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:18px;align-items:start;margin-top:18px}
+.lt-col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.lt-box{padding:22px 24px;border-radius:14px}
+.lt-box h3{margin:0;font:700 16px var(--display);color:var(--hi)}
+.lt-box>p.ds{margin:6px 0 0;font-size:14px;color:var(--mut)}
+.lt-fg{display:grid;grid-template-columns:1fr 1fr;gap:16px 16px;margin-top:16px}
+.lt-fg .full{grid-column:1/-1}
+.lt-fd label{display:flex;align-items:center;gap:8px;margin-bottom:8px;font:600 14.5px var(--body);color:var(--hi)}
+.lt-fd em{font-style:normal;color:var(--red)}
+.lt-tag{display:inline-flex;align-items:center;height:18px;padding:0 7px;border-radius:5px;background:rgba(111,216,236,.08);border:1px solid rgba(111,216,236,.25);font:600 10px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.08em;color:#6FD8EC}
+.lt-tag.need{background:rgba(242,201,76,.08);border-color:rgba(242,201,76,.4);color:#F2C94C}
+.lt-fd input,.lt-fd select,.lt-fd textarea{width:100%;box-sizing:border-box;height:41px;padding:0 13px;border-radius:8px;border:1px solid var(--line);background:rgba(15,21,24,.55);color:var(--hi);font:14px var(--body);outline:0}
+.lt-fd textarea{height:130px;padding:11px 13px;resize:vertical}
+.lt-fd input:focus,.lt-fd select:focus,.lt-fd textarea:focus{border-color:rgba(143,230,195,.6)}
+.lt-fd .hint{display:block;margin-top:7px;font-size:12px;color:var(--mut)}
+.lt-radio{display:flex;align-items:flex-start;gap:12px;margin-top:10px;padding:14px 16px;border-radius:10px;border:1px solid var(--line);background:rgba(15,21,24,.35);cursor:pointer}
+.lt-radio:has(input:checked){border-color:rgba(143,230,195,.6);background:rgba(143,230,195,.06)}
+.lt-radio input{margin:3px 0 0;width:16px;height:16px;accent-color:#8FE6C3}
+.lt-radio b{display:block;font:600 14.5px var(--body);color:var(--hi)}
+.lt-radio small{display:block;margin-top:4px;font-size:12.5px;color:var(--mut)}
+.lt-check{display:flex;align-items:flex-start;gap:12px;margin-top:16px;padding:13px 14px;border-radius:10px;border:1px solid var(--line);cursor:pointer}
+.lt-check input{margin:2px 0 0;width:16px;height:16px;accent-color:#8FE6C3}
+.lt-check b{display:block;font:600 14.5px var(--body);color:var(--hi)}
+.lt-check small{display:block;margin-top:4px;font-size:12.5px;color:var(--mut)}
+.lt-eqg{margin-top:18px;font:700 11px var(--body);letter-spacing:.1em;color:var(--mut);text-transform:uppercase}
+.lt-eq{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.lt-eq label{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 14px;border-radius:9px;border:1px solid var(--line);background:rgba(15,21,24,.3);font:600 14px var(--body);color:var(--hi);cursor:pointer}
+.lt-eq label:has(input:checked){border-color:rgba(143,230,195,.6);background:rgba(143,230,195,.06)}
+.lt-eq input{width:16px;height:16px;margin:0;accent-color:#8FE6C3}
+.lt-side{position:sticky;top:16px;display:flex;flex-direction:column;gap:14px}
+.lt-sb{padding:18px;border-radius:14px}
+.lt-sb h4{display:flex;align-items:center;gap:12px;margin:0 0 10px;font:600 12px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.12em;color:var(--mut);text-transform:uppercase}
+.lt-sb h4::after{content:"";flex:1;height:1px;background:var(--line2)}
+.lt-need{display:flex;align-items:center;gap:10px;min-height:35px;border-bottom:1px solid rgba(74,86,92,.45);font-size:14.5px}
+.lt-need:last-of-type{border-bottom:0}
+.lt-need i{width:16px;flex:none;text-align:center;font-style:normal;font-weight:800}
+.lt-need span{margin-right:auto}
+.lt-need small{font:500 12px 'JetBrains Mono',ui-monospace,monospace;color:var(--mut)}
+.lt-need.no i,.lt-need.no span{color:#F2C94C}
+.lt-need.ok i{color:#8FE6C3}.lt-need.ok span{color:var(--hi)}
+.lt-need.wt i{color:var(--mut)}.lt-need.wt span{color:var(--hi)}
+.lt-sb>p{margin:12px 0 0;font-size:12.5px;color:var(--mut);line-height:1.5}
+.lt-land{display:flex;flex-direction:column;gap:6px;padding:6px;border-radius:9px;border:1px solid var(--line)}
+.lt-land div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;border-radius:6px;background:rgba(28,38,44,.6);font:600 13px var(--body);color:var(--hi)}
+.lt-land small{font:600 10.5px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.08em;color:var(--mut)}
+.lt-never{margin:0;font:500 15px var(--body);color:var(--hi);line-height:1.6}
+.lt-nbar{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:18px;padding:12px 16px;border-radius:14px}
+.lt-nbar .gh{height:39px;color:var(--hi)}
+/* storefront */
+.lt-sfb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.lt-sfb label{display:flex;align-items:center;gap:8px;font:600 14px var(--body);color:var(--hi)}
+.lt-sfl{margin-top:16px;padding:0;overflow:hidden;border-radius:14px}
+.lt-sfr{display:grid;grid-template-columns:100px minmax(160px,1fr) 70px 150px 180px 190px auto;gap:14px;align-items:center;min-height:64px;padding:0 16px;border-bottom:1px solid rgba(74,86,92,.55)}
+.lt-sfr:last-child{border-bottom:0}
+.lt-sfr .reg{justify-self:start;margin:0}
+.lt-sfr .gr{font:600 11.5px var(--body);letter-spacing:.06em;color:var(--mut)}
+.lt-sfr .q{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:14px}
+.lt-sfr .q b{color:#F2C94C}
+/* orbit rows */
+body.vorb #ltMain,body.vorb #ltNew,body.vorb #ltStore,body.vorb .lt-seg-h{display:none!important}
+#oStage .o-node{width:228px}
+#oStage .o-node .tg{display:block;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lt-or{display:grid;grid-template-columns:90px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:11px 14px;border-radius:10px;background:rgba(20,27,31,.45);border:1px solid var(--line);cursor:pointer;transition:border-color .2s}
+.lt-or:hover{border-color:rgba(143,230,195,.45)}
+.lt-or .reg{margin:0;justify-self:start}
+.lt-or small{display:block;font-size:12.5px;color:var(--mut)}
+.lt-ol{display:flex;flex-direction:column;gap:8px}
+.o-card:has(.lt-scroll){overflow:hidden}
+.o-card .o-sec.lt-scroll{flex:1 1 auto;min-height:0;overflow:auto;scrollbar-width:thin;margin-right:-10px;padding-right:10px}
+[data-yr]::after{content:attr(data-yr)}
+@media (max-width:1100px){.lt-tw{overflow-x:auto}.lt-th,.lt-tr{min-width:1000px}.lt-grid,.lt-form{grid-template-columns:1fr}.lt-side{position:static}.lt-sfl{overflow-x:auto}.lt-sfr{min-width:960px}}
+@media (max-width:700px){.tcol{margin-left:0!important;align-items:flex-start!important}.lt-fg,.lt-kv,.lt-eq{grid-template-columns:1fr}.lt-srch{max-width:none}}
+</style>
 </head><body><div id="app">
 <div class="wrap">
   <header class="eqtb" role="banner"><div class="eqtb-l"><div class="eqtb-dd"><button type="button" class="eqtb-brand" data-eqmenu="co" aria-haspopup="menu" aria-expanded="false" aria-label="Company: Truxco AB. Change company"><svg class="eqtb-logo" viewBox="-26 -29 116 116" fill="none" aria-hidden="true"><rect x="-26" y="-29" width="116" height="116" rx="26" fill="#FF9800"/><path d="M25.6 0C11.451 1.94296 0 14.0895 0 28.9C0 43.7105 11.451 55.857 25.6 57.8V50.1626C15.8215 48.4151 8.25255 40.5944 7.92294 32.6637H25.6V25.4051H7.92294C9.07048 16.509 16.029 9.51928 25.6 7.67408V0Z" fill="#0F1518"/><path d="M32.8003 0C46.9276 1.94296 58.3612 14.0895 58.3612 28.9C58.3612 34.6922 56.7888 40.0079 53.8755 44.3459L63.2003 51.7512L58.6415 57.3479L49.3289 49.9304C44.8555 54.1951 39.1143 56.9324 32.8003 57.8V50.1626C43.1002 48.183 50.6332 39.5069 50.6332 28.9C50.6332 18.2932 43.1002 9.61704 32.8003 7.67408V0Z" fill="#0F1518"/></svg><span class="eqtb-bt"><b>Commerce</b><small><span data-eqco-label>Truxco AB</span><svg class="eqtb-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></small></span></button><div class="eqtb-drop" role="menu" hidden><div class="eqtb-dh">Switch company</div><button type="button" role="menuitemradio" aria-checked="true" data-eqco="Truxco AB"><span>Truxco AB</span><small>✓</small></button><button type="button" role="menuitemradio" aria-checked="false" data-eqco="Truxco Norge AS"><span>Truxco Norge AS</span><small></small></button><button type="button" role="menuitemradio" aria-checked="false" data-eqco="Truxco Danmark ApS"><span>Truxco Danmark ApS</span><small></small></button></div></div><a class="eqtb-chip eqtb-wheel" id="aiBtn" href="assistant.html" title="eQ Orbit opens the AI Assistant"><svg class="eqtb-ic" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="9.5" ry="4.6" transform="rotate(-28 12 12)"/><ellipse cx="12" cy="12" rx="4.6" ry="2.4" transform="rotate(-28 12 12)"/></svg>eQ Orbit</a><nav class="eqtb-crumb" aria-label="Breadcrumb"><a href="index.html">eQ Commerce</a><i aria-hidden="true">/</i><b id="crumbCur" aria-current="page">Listings</b></nav></div><nav class="eqtb-nav" aria-label="Main"><div class="eqtb-dd"><button type="button" class="eqtb-tab" data-eqmenu="home" aria-haspopup="menu" aria-expanded="false"><i class="eqtb-dot" aria-hidden="true"></i>Home<svg class="eqtb-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="eqtb-drop" role="menu" hidden><div class="eqtb-dh">Home</div><a role="menuitem" href="index.html"><span>Overview</span><small></small></a><a role="menuitem" href="approvals.html"><span>Approvals</span><small>4</small></a><a role="menuitem" href="mywork.html"><span>My Work</span><small>17</small></a></div></div><div class="eqtb-dd"><button type="button" class="eqtb-tab" data-eqmenu="ops" aria-haspopup="menu" aria-expanded="false" data-on="1"><i class="eqtb-dot" aria-hidden="true"></i>Operate<svg class="eqtb-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="eqtb-drop" role="menu" hidden><div class="eqtb-dh">Operate</div><a role="menuitem" href="leads.html"><span>Leads</span><small>4</small></a><a role="menuitem" href="sales.html"><span>Sales</span><small>4</small></a><a role="menuitem" href="listings.html" aria-current="page"><span>Listings</span><small>3</small></a><a role="menuitem" href="finance.html"><span>Finance</span><small>1</small></a><a role="menuitem" href="logistics.html"><span>Logistics</span><small>3</small></a><a role="menuitem" href="depot.html"><span>Depot Manager</span><small>1</small></a><a role="menuitem" href="prep.html"><span>Prep</span><small>4</small></a><a role="menuitem" href="pipeline.html"><span>Pipeline</span><small></small></a><a role="menuitem" href="stock.html"><span>Stock</span><small></small></a><a role="menuitem" href="projects.html"><span>Projects</span><small></small></a><a role="menuitem" href="#" data-soon="Damage and exits"><span>Damage and exits</span><small></small></a></div></div><div class="eqtb-dd"><button type="button" class="eqtb-tab" data-eqmenu="manage" aria-haspopup="menu" aria-expanded="false"><i class="eqtb-dot" aria-hidden="true"></i>Manage<svg class="eqtb-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="eqtb-drop" role="menu" hidden><div class="eqtb-dh">Manage</div><a role="menuitem" href="stakeholders.html"><span>Stakeholders</span><small></small></a><a role="menuitem" href="decisions.html"><span>Decision Log</span><small></small></a><a role="menuitem" href="admin.html"><span>Administration</span><small></small></a></div></div></nav><div class="eqtb-r"><div class="eqtb-dd eqtb-view"><span class="eqtb-vl">View as</span><button type="button" class="eqtb-sel" data-eqmenu="role" aria-haspopup="menu" aria-expanded="false"><b data-eqrole-label>Admin</b><svg class="eqtb-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="eqtb-drop eqtb-dr" role="menu" hidden><div class="eqtb-dh">See the app as</div><button type="button" role="menuitemradio" aria-checked="true" data-eqrole="Admin"><span>Admin</span><small>✓</small></button><button type="button" role="menuitemradio" aria-checked="false" data-eqrole="Yard manager"><span>Yard manager</span><small></small></button><button type="button" role="menuitemradio" aria-checked="false" data-eqrole="Sales"><span>Sales</span><small></small></button><button type="button" role="menuitemradio" aria-checked="false" data-eqrole="Finance"><span>Finance</span><small></small></button><button type="button" role="menuitemradio" aria-checked="false" data-eqrole="Workshop"><span>Workshop</span><small></small></button></div></div><label class="eqtb-chip eqtb-search"><svg class="eqtb-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input class="eqtb-q" type="search" id="q" placeholder="Plate or title" aria-label="Plate or title"></label><button type="button" class="eqtb-chip eqtb-sq" data-soon="Preferences" aria-label="Preferences"><svg class="eqtb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button><button type="button" class="eqtb-chip eqtb-sq" data-soon="Notifications" aria-label="Notifications, 4 unread"><svg class="eqtb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg><span class="eqtb-badge">4</span></button><button type="button" class="eqtb-chip eqtb-sq eqtb-av" data-soon="Account" aria-label="Account">AA</button></div></header>
-  <section class="hd">
-    <div><h1>Listings <span class="live" id="livePill">2 LIVE</span></h1><p id="sub">What is advertised, where, and for how much.</p></div>
+  <section class="hd" id="ltHd">
+    <div class="lt-ht"><h1 id="ltH1">Listings</h1><p id="sub">What is advertised, where, and at what price.</p></div>
     <div class="tcol">
-      <div class="upd"><span><i></i>Updated 14:48</span><div class="ivt" role="group" aria-label="View"><span data-iv="orbit" role="button" tabindex="0" title="Orbit view" aria-label="Orbit view"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="4.5" cy="9" r="2.6"></circle><path d="M7.1 9H13.6M6.8 7.8C9 6.6 10.6 4.9 12.6 4.1M6.8 10.2C9 11.4 10.6 13.1 12.6 13.9"></path><circle cx="14.6" cy="9" r="1.3" fill="currentColor" stroke="none"></circle><circle cx="13.8" cy="3.7" r="1.3" fill="currentColor" stroke="none"></circle><circle cx="13.8" cy="14.3" r="1.3" fill="currentColor" stroke="none"></circle></svg></span><span data-iv="grid" role="button" tabindex="0" title="Grid view" aria-label="Grid view" class="on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></span></div></div>
-      <div class="tools"><label class="pill"><span style="position:absolute;width:1px;height:1px;overflow:hidden">Channel</span><select id="chSel" aria-label="Filter by channel"><option value="">All channels</option><option>Blocket</option><option>Mascus</option><option>Truckscout24</option><option>Our own site</option></select></label><button class="cta" id="newBtn"><span aria-hidden="true">+</span> Create listing</button></div>
+      <div class="upd"><span><i></i>Updated 14:48</span><div class="ivt" role="group" aria-label="View"><button type="button" data-iv="orbit" aria-pressed="false" aria-label="Orbit view" title="Orbit view"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="4.5" cy="9" r="2.6"></circle><path d="M7.1 9H13.6M6.8 7.8C9 6.6 10.6 4.9 12.6 4.1M6.8 10.2C9 11.4 10.6 13.1 12.6 13.9"></path><circle cx="14.6" cy="9" r="1.3" fill="currentColor" stroke="none"></circle><circle cx="13.8" cy="3.7" r="1.3" fill="currentColor" stroke="none"></circle><circle cx="13.8" cy="14.3" r="1.3" fill="currentColor" stroke="none"></circle></svg></button><button type="button" data-iv="grid" class="on" aria-pressed="true" aria-label="Grid view" title="Grid view"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></button></div></div>
+      <div class="lt-tools" id="ltTools"><div class="seg lt-seg-h" role="group" aria-label="Layout"><button type="button" data-ltv="list" class="on" aria-pressed="true" title="List"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>List</button><button type="button" data-ltv="grid" aria-pressed="false" title="Grid"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg>Grid</button></div><a class="mint" id="newBtn" href="#new"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Create listing</a></div>
     </div>
   </section>
 
   <section id="orbitV" aria-label="Orbit view"><div class="o-stage" id="oStage"></div><div class="glass o-card" id="oCard" aria-live="polite"></div></section>
 
-  <section class="kpis" id="kpis" aria-label="Listings by state"></section>
+  <div id="ltMain">
+    <div class="glass lt-panel">
+      <div class="lt-bar" role="search">
+        <label class="lt-sel"><span class="vh">Status</span><select id="fSt" aria-label="Status"><option value="">All states</option><option value="LISTED">Listed</option><option value="RESERVED">Reserved</option><option value="DRAFT">Draft</option></select></label>
+        <label class="lt-srch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" id="fQ" placeholder="Search listings" aria-label="Search listings"></label>
+        <label class="lt-sel"><span class="vh">Channels</span><select id="fCh" aria-label="Channels"><option value="">All channels</option><option>truxco.se storefront</option><option>Autoline</option><option>mobile.de</option><option>Blocket.se</option><option>Mascus</option></select></label>
+        <label class="lt-sel"><span class="vh">Make / model</span><select id="fMk" aria-label="Make"><option value="">All makes</option><option>Iveco</option><option>Setra</option><option>Volvo</option></select></label>
+        <label class="lt-sel"><span class="vh">Model</span><select id="fMd" aria-label="Model"><option value="">All models</option><option>9900</option><option>Crossway LE</option><option>S515 HD</option><option>S516 HD</option></select></label>
+        <label class="lt-sel"><span class="vh">Year</span><select id="fYr" aria-label="Year"><option value="">All years</option><option>2019</option><option>2018</option><option>2017</option><option>2014</option></select></label>
+        <button type="button" class="lt-exp" id="ltExp" data-soon="Export"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Export</button>
+      </div>
+      <div id="ltBody"></div>
+    </div>
+    <p class="lt-sum" id="ltSum">4 listings · 1 draft</p>
+  </div>
 
-  <section class="glass tbl" aria-label="Listings">
-    <div class="ph tph"><div><h2 id="cardH">All listings</h2></div><div class="seg" role="group" aria-label="Layout"><button type="button" data-v="list" aria-pressed="false">List</button><button type="button" data-v="grid" aria-pressed="true" class="on">Grid</button></div></div>
-    <div id="list"></div>
-  </section>
-  <div class="foot"><span id="showing">3 listings · 1 draft</span><span>Only the export pack leaves the building. Nothing internal travels with it.</span></div>
+  <div id="ltNew" hidden></div>
+  <div id="ltStore" hidden></div>
 </div>
 
 <div class="dim" id="dim"></div>
@@ -808,238 +1012,259 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div class="toast" id="toast" role="status"></div>
 </div>
 
-<script>
+<script id="listings-staging-js">
 (function(){
-const $=s=>document.querySelector(s);
-const $$=s=>Array.from(document.querySelectorAll(s));
-const now=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
-const kr=n=>n==null?'':String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
-const parseKr=s=>{const v=String(s||'').replace(/[^\d]/g,'');return v?+v:null};
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function toast(t,k){eqtAdapt(t,k)}
-function setHash(h){try{history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}catch(e){}}
-let VIEW='grid',PAGE='page',OSEL='all',lastFocus=null,drawerOpen=false;
-function baseHash(){return PAGE==='orbit'?oHash():VIEW}
-function setView(v,keepHash){VIEW=v;PAGE='page';render();if(!keepHash&&!drawerOpen)setHash(baseHash())}
-function setPage(p){PAGE=p;render();if(!drawerOpen)setHash(baseHash())}
-const dHead=(tag,title,sub)=>`<div class="dh">${tag?`<span class="${/^G\d/.test(tag)?'gtag':'dtag'}">${tag}</span>`:''}<div><h3 id="dTitle">${title}</h3><p>${sub}</p></div><div class="hb"><button class="ib" data-expand aria-label="Expand panel" title="Expand"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5L9 7M6.5 13.5h-4v-4M2.5 13.5L7 9"/></svg></button><button class="ib" data-close aria-label="Close" title="Close (Esc)">✕</button></div></div>`;
-const dFoot=(note,btn)=>`<div class="df"><span>${note}</span><button class="gh" data-close>Cancel</button>${btn}</div>`;
-function openDrawer(html,hash){
-  if(!drawerOpen)lastFocus=document.activeElement;
-  const d=$('#drw');d.classList.remove('wide');d.innerHTML=html;$('#app').classList.add('open');drawerOpen=true;setHash(hash);
-  setTimeout(()=>{const f=d.querySelector('.db input:not([readonly]),.db select,.db textarea');(f||d.querySelector('[data-close]')).focus({preventScroll:true})},drawerOpen?60:0);
-}
-function closeDrawer(){if(!drawerOpen)return;$('#app').classList.remove('open');drawerOpen=false;setHash(baseHash());lastFocus&&lastFocus.focus&&document.contains(lastFocus)&&lastFocus.focus()}
-$('#dim').onclick=closeDrawer;
-$('#drw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.hasAttribute('data-close')){closeDrawer();return}
-  if(b.hasAttribute('data-expand')){const w=$('#drw').classList.toggle('wide');b.setAttribute('aria-label',w?'Shrink panel':'Expand panel');return}});
-document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'&&drawerOpen){e.preventDefault();closeDrawer();return}
-  if(e.key==='Tab'&&drawerOpen){const f=$$('#drw button,#drw input:not([readonly]),#drw select,#drw textarea').filter(x=>!x.disabled&&x.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1];
-    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}else if(!$('#drw').contains(document.activeElement)){e.preventDefault();a.focus()}}
-});
-$$('.ivt [data-iv]').forEach(b=>{const go=()=>setPage(b.dataset.iv==='orbit'?'orbit':'page');b.addEventListener('click',go);b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
-$('#aiBtn')&&$('#aiBtn').addEventListener('click',()=>{location.href='assistant.html'});
-function requireField(id){const el=$('#'+id),f=el.closest('.f');if(String(el.value).trim())return true;f.classList.add('bad');el.focus();el.addEventListener('input',()=>f.classList.remove('bad'),{once:true});return false}
-
-const D=[
- {id:'EKC922',title:'Volvo 9700, 2019, 53 seats — retail ready',price:1690000,ch:['Blocket','Mascus'],state:'live',views:1284},
- {id:'NCA146',title:'VDL Futura 2016 — priced to move',price:740000,ch:['Blocket'],state:'live',views:312},
- {id:'TRN067',title:'MAN Lion’s Coach 2021 — Gold',price:null,ch:[],state:'draft',views:null,step:20,
-  draft:{price:1940000,vat:'Margin scheme',loc:'Stockholm',ch:{'Blocket':'Publish','Mascus':'Publish','Truckscout24':'Skip','Our own site':'Publish'},photos:'24 selected',cover:'exterior-front.jpg'}}];
-const ST={live:['ok','Live'],draft:['ne','Draft']};
-const CH=['Blocket','Mascus','Truckscout24','Our own site'];
-const COLS='120px minmax(0,1.7fr) 150px minmax(0,1fr) 110px 90px 100px';
-let F='all',Q='',C='';
-const pill=s=>`<span class="st ${ST[s][0]}">${ST[s][1]}</span>`;
-const chips=a=>a.length?`<span class="chn">${a.map(c=>`<span class="agec">${c}</span>`).join('')}</span>`:'<span class="dash">—</span>';
-const openBtn=d=>`<button class="${d.state==='draft'?'cta':'gh'}" data-open="${d.id}" aria-label="Open ${d.id}">Open</button>`;
-const dash='<span class="dash">—</span>';
-function visible(){return D.filter(d=>(F==='all'||d.state===F)&&(!C||d.ch.includes(C))&&(!Q||(d.id+' '+d.title).toLowerCase().includes(Q)))}
+var $=function(s){return document.querySelector(s)};
+var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+function toast(t,k){if(window.eqtAdapt)eqtAdapt(t,k);else if(window.eqToast)eqToast({type:k||'success',title:t})}
+/* ---------- data: buildListings(admin) as the reference shows it (fixture order) ---------- */
+var SYNC='synced 10 May 2026',LOCKMSG='Reserved: locked on every channel, auto-releases 24 Jul 2026';
+var L=[
+ {reg:'GBX330',make:'Setra',model:'S516 HD',year:2019,grade:'GOLD',life:'LISTED',desc:'Setra S516 HD (2019), 57 seats, EURO 6. Gold: retail-ready, full history.',price:2650000,photos:'2 after-photographs',
+  ch:[{n:'truxco.se storefront',s:'pub'},{n:'Autoline',s:'pub'},{n:'mobile.de',s:'con'},{n:'Blocket.se',s:'con'},{n:'Mascus',s:'con'}],pub:true},
+ {reg:'HNS204',make:'Volvo',model:'9900',year:2017,grade:'SILVER',life:'RESERVED',desc:'Volvo 9900 (2017), 53 seats, EURO 6. Silver: reserved, sale pending payment.',price:1520000,photos:'1 after-photograph',lock:true,
+  ch:[{n:'truxco.se storefront',s:'lock'},{n:'Autoline',s:'lock'}]},
+ {reg:'KXB118',make:'Iveco',model:'Crossway LE',year:2014,grade:'SILVER',life:'DRAFT',desc:'Iveco Crossway LE (2014)',price:780000,photos:'No after-photographs yet. A listing shows the bus as it is now, not as it arrived.',noPhoto:true,
+  warn:'G4 verification + a complete dossier are required before this listing can be published.',ch:[]},
+ {reg:'PVK742',make:'Setra',model:'S515 HD',year:2018,grade:'SILVER',life:'RESERVED',desc:'Setra S515 HD (2018), 51 seats, EURO 6. Silver: reserved, sale in progress.',price:1420000,photos:'1 after-photograph',lock:true,
+  ch:[{n:'Mascus',s:'lock'},{n:'truxco.se storefront',s:'lock'}]}];
+L.forEach(function(l){l.mm=l.make+' '+l.model;l.title=l.mm+' '+l.year;l.live=l.ch.filter(function(c){return c.s==='pub'});l.of=l.live.length+' of '+l.ch.length});
+var LIFE={LISTED:'Listed',RESERVED:'Reserved',DRAFT:'Draft'};
+var PUBTO=[['Private Garage'],['Mascus'],['mobile.de'],['Blocket.se'],['finn.no'],['OTOMOTO.pl'],['BusHandel.pl','MANUAL']];
+var STORE=['GBX330','HNS204','PVK742'],DEPOT='Truxco depot, Malmö';
+var S={view:'list',sort:{k:'st',d:-1},sel:{},f:{st:'',q:'',ch:'',mk:'',md:'',yr:''},sf:{st:'',dp:''}};
+var I={arr:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+ sort:'<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/></svg>',
+ down:'<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg>',
+ up:'<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 20V4M6 10l6-6 6 6"/></svg>',
+ pen:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>',
+ more:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>',
+ x:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+ lock:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+ send:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>',
+ back:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>',
+ close:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
+function kr(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
+function find(reg){return L.filter(function(l){return l.reg===reg})[0]}
+function match(l){var f=S.f,q=f.q.trim().toLowerCase();
+ return(!f.st||l.life===f.st)&&(!q||(l.reg+' '+l.title).toLowerCase().indexOf(q)>-1)&&(!f.ch||l.ch.some(function(c){return c.n===f.ch}))&&(!f.mk||l.make===f.mk)&&(!f.md||l.model===f.md)&&(!f.yr||String(l.year)===f.yr)}
+function stPill(l){return'<span class="lt-st '+l.life+'"><i></i>'+LIFE[l.life]+'</span>'}
+function gPill(g){return'<span class="lt-g '+g+'">'+g+'</span>'}
+function chName(n){return n==='truxco.se storefront'?'<a href="#storefront">'+n+'</a>':n}
+/* ---------- the listing card: one function for the grid, the drawer and Orbit ---------- */
+function card(l,mode){
+ var ch='';
+ if(l.ch.length)ch='<div class="lt-chl">'+l.ch.map(function(c){return'<div class="lt-chr"><b>'+chName(c.n)+'</b>'+(c.s==='pub'?'<small>'+SYNC+'</small><span class="lt-cs pub">PUBLISHED</span><button type="button" class="lt-x" data-soon="Withdraw from '+c.n+'" aria-label="Withdraw from '+c.n+'" title="Withdraw from '+c.n+'">'+I.x+'</button>':c.s==='lock'?'<span class="lt-cs lock">LOCKED</span>':'<span class="lt-cs con">TO CONNECT</span>')+'</div>'}).join('')+'</div>';
+ else ch='<div class="lt-none">Not on any channel yet.</div>';
+ var pub=l.pub?'<div class="lt-pub"><div class="lt-cap">Publish to channels</div><p>Pick the marketplaces to advertise on, then publish once: we syndicate to each.</p><div class="lt-opts">'+PUBTO.map(function(p){return'<label class="lt-opt"><input type="checkbox" data-ltpub="'+l.reg+'" value="'+p[0]+'">'+p[0]+(p[1]?'<small>'+p[1]+'</small>':'')+'</label>'}).join('')+'</div><button type="button" class="mint" style="margin-top:12px" data-ltgo="'+l.reg+'" disabled>'+I.send+'Publish / syndicate</button></div>':'';
+ var foot=l.life==='DRAFT'?'<div class="lt-ft"><div><button type="button" class="mint" disabled>'+I.send+'Publish</button><p>Opens after G4. A bus is advertised only once the verdict is recorded.</p></div><a class="lt-op" href="journey.html">Open project <span aria-hidden="true">→</span></a></div>'
+  :'<div class="lt-ft"><span></span><a class="lt-op" href="journey.html">Open project <span aria-hidden="true">→</span></a></div>';
+ return'<article class="'+(mode==='orbit'?'lt-cd flat':'glass lt-cd')+'"'+(mode==='grid'?' data-ltcard="'+l.reg+'"':'')+'>'
+  +'<div class="lt-top"><span class="reg">'+l.reg+'</span>'+gPill(l.grade)+stPill(l)+'</div>'
+  +'<div class="lt-h"><b>'+esc(l.mm)+'</b><span data-yr="'+l.year+'"></span><p>'+esc(l.desc)+'</p></div>'
+  +'<div class="lt-kv"><div><small>Target price</small><b class="num">'+kr(l.price)+' kr</b><p>Asking. Not agreed, and not what a buyer has paid.</p></div><div><small>Photos</small><b class="'+(l.noPhoto?'ph':'')+'">'+esc(l.photos)+'</b></div></div>'
+  +(l.lock?'<div class="lt-warn">'+I.lock+'<span>'+LOCKMSG+'</span></div>':'')+(l.warn?'<div class="lt-warn">'+I.lock+'<span>'+esc(l.warn)+'</span></div>':'')
+  +'<div class="lt-cap">Channels<span>'+l.of+' published</span></div>'+ch+pub+foot+'</article>'}
+/* ---------- list + grid ---------- */
+var SK={bus:function(l){return l.title},mm:function(l){return l.mm},yr:function(l){return l.year},ch:function(l){return l.live.length},st:function(l){return LIFE[l.life]},up:function(){return 0}};
+function rows(){var o=S.sort,V=L.filter(match).map(function(l,i){return{l:l,i:i}});V.sort(function(a,b){var va=SK[o.k](a.l),vb=SK[o.k](b.l);return(va<vb?-1:va>vb?1:0)*o.d||a.i-b.i});return V.map(function(x){return x.l})}
+function hb(k,label){var on=S.sort.k===k;return'<button type="button" data-lts="'+k+'"'+(on?' aria-sort="'+(S.sort.d>0?'ascending':'descending')+'"':'')+'>'+label+' '+(on?(S.sort.d>0?I.up:I.down):I.sort)+'</button>'}
+function row(l){return'<div class="lt-tr" role="button" tabindex="0" data-ltrow="'+l.reg+'" aria-label="Open '+l.reg+'">'
+ +'<input type="checkbox" class="lt-ck" data-ltck="'+l.reg+'" aria-label="Select '+l.reg+'"'+(S.sel[l.reg]?' checked':'')+'>'
+ +'<div class="lt-bus"><b>'+esc(l.title)+'</b><span class="reg">'+l.reg+'</span></div><span class="lt-v">'+esc(l.mm)+'</span><span class="lt-v" data-yr="'+l.year+'"></span>'
+ +(l.live.length?'<div class="lt-chs"><small>'+l.of+'</small><div class="lt-chips">'+l.live.map(function(c){return c.n==='truxco.se storefront'?'<a class="lt-chip" href="#storefront">'+c.n+'</a>':'<span class="lt-chip">'+c.n+'</span>'}).join('')+'</div></div>':'<span class="lt-m">Not published</span>')
+ +'<span>'+stPill(l)+'</span><span></span>'
+ +'<div class="lt-acts"><button type="button" class="lt-ib" data-soon="Edit the listing" aria-label="Edit the listing for '+l.reg+'" title="Edit the listing">'+I.pen+'</button><button type="button" class="lt-ib" data-soon="More for '+l.reg+'" aria-label="More for '+l.reg+'" title="More">'+I.more+'</button><span class="lt-ib" aria-hidden="true">'+I.arr+'</span></div></div>'}
 function render(){
-  const live=D.filter(d=>d.state==='live'),draft=D.filter(d=>d.state==='draft'),views=live.reduce((s,d)=>s+(d.views||0),0);
-  const K=[['all','ALL','var(--hi)',D.length,'listings'],['live','LIVE','var(--mint)',live.length,'on the market'],['draft','DRAFT','var(--faint)',draft.length,'not published']];
-  $('#kpis').innerHTML=K.map(([k,l,c,n,t])=>`<button class="glass kpi${F===k?' on':''}" data-f="${k}" aria-pressed="${F===k}"><span class="kl"><i style="--c:${c}"></i>${l}</span><span class="kv"><b>${n}</b><small>${t}</small></span></button>`).join('')+
-    `<div class="glass kpi"><span class="kl"><i style="--c:var(--or)"></i>VIEWS</span><span class="kv"><b>${kr(views)}</b><small>across live listings</small></span></div>`;
-  $('#livePill').textContent=`${live.length} LIVE`;
-  const V=visible();let h='';
-  if(!V.length)h=`<div class="empty" style="margin:12px 0"><b>No listings match</b><p>Try another filter or clear the search.</p><button class="gh" id="clr">Show all listings</button></div>`;
-  else if(VIEW==='list')h=`<div class="th" style="grid-template-columns:${COLS}"><span>REG</span><span>TITLE</span><span class="num">PRICE</span><span style="padding-left:28px">CHANNELS</span><span>STATE</span><span class="num">VIEWS</span><span></span></div>`+
-    V.map(d=>`<div class="tr2${d.state==='draft'?' hl':''}" style="grid-template-columns:${COLS}"><span><span class="reg">${d.id}</span></span><span class="nm">${d.title}</span>
-    <span class="num">${d.price!=null?`<b>${kr(d.price)} kr</b>`:dash}</span><span style="padding-left:28px">${chips(d.ch)}</span><span>${pill(d.state)}</span><span class="num">${d.views!=null?`<b>${kr(d.views)}</b>`:dash}</span><span class="act2">${openBtn(d)}</span></div>`).join('');
-  else h=`<div class="cards">${V.map(d=>`<article class="card${d.state==='draft'?' hl':''}"><div class="ct"><span class="reg">${d.id}</span>${pill(d.state)}</div><h3>${d.title}</h3>
-    <dl><dt>PRICE</dt><dd>${d.price!=null?`<b>${kr(d.price)} kr</b>`:dash}</dd><dt>CHANNELS</dt><dd>${chips(d.ch)}</dd><dt>VIEWS</dt><dd>${d.views!=null?`<b>${kr(d.views)}</b>`:dash}</dd></dl>${openBtn(d)}</article>`).join('')}</div>`;
-  $('#list').innerHTML=h;
-  const base=`${D.length} listing${D.length>1?'s':''}${draft.length?` · ${draft.length} draft`:''}`;
-  $('#showing').textContent=(F!=='all'||Q||C)?`Showing ${V.length} of ${base}`:base;
-  $('#cardH').textContent=F==='live'?'Live listings':F==='draft'?'Draft listings':'All listings';
-  $$('.seg [data-v]').forEach(b=>{const on=b.dataset.v===VIEW;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
-  $$('.ivt [data-iv]').forEach(b=>{const on=b.dataset.iv===(PAGE==='orbit'?'orbit':'grid');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
-  document.body.classList.toggle('vorb',PAGE==='orbit');
-  if(PAGE==='orbit')renderOrbit();
+ var V=rows(),n=V.length,all=n&&V.every(function(l){return S.sel[l.reg]});
+ var body;
+ if(!n)body='<div class="glass lt-tw"><div class="lt-empty">No listings match these filters.</div></div>';
+ else if(S.view==='grid')body='<div class="lt-grid">'+L.filter(match).map(function(l){return card(l,'grid')}).join('')+'</div>';
+ else body='<div class="glass lt-tw"><div class="lt-th"><input type="checkbox" class="lt-ck" data-ltall aria-label="Select every listing"'+(all?' checked':'')+'>'+hb('bus','Bus')+hb('mm','Make / model')+hb('yr','Year')+hb('ch','Channels')+hb('st','Status')+hb('up','Updated')+'<span class="vh">Actions</span></div>'
+  +V.map(row).join('')+'<div class="lt-tf"><span>Showing 1-'+n+' of '+n+'</span></div></div>';
+ $('#ltBody').innerHTML=body;
+ var dr=L.filter(function(l){return l.life==='DRAFT'}).length;$('#ltSum').textContent=L.length+' listings · '+dr+' draft';
+ $('#ltExp').setAttribute('aria-label','Export '+n+' listings');
+ document.querySelectorAll('[data-ltv]').forEach(function(b){var on=b.dataset.ltv===S.view;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
 }
-/* orbit view engine (same visual language as approvals.html) */
-const OG={key:'',sel:'',rev:0,nodes:[]};
-const f1=v=>v.toFixed(1);
-const oRs=(i,html,tag='div',cls='')=>`<${tag} class="o-rs ${cls}" style="--d:${(i*0.05).toFixed(2)}s">${html}</${tag}>`;
-function oGeo(){const v=$('#orbitV'),T=v.offsetTop,zh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--zh'))||innerHeight;
-  const H=Math.max(600,Math.floor(zh-T-24));v.style.height=H+'px';return{T,H,cx:-150,cy:Math.round(T+H/2)}}
-function oBuild(ns,G){
-  const {T,H,cx,cy}=G,R=452,r0=332,step=11.5,gap=15,st=$('#oStage');st.style.top=-T+'px';st.style.height=(T+H+24)+'px';
-  let pos=[],a=0;ns.forEach((n,i)=>{if(i){a+=step;if(n.grp!==ns[i-1].grp)a+=gap-step}pos.push(a)});const mid=a/2;
-  const P=(r,deg)=>{const t=deg*Math.PI/180;return[cx+r*Math.cos(t),cy+r*Math.sin(t)]};
-  const arcD=(r,d0,d1)=>{const p0=P(r,d0),p1=P(r,d1);return`M${f1(p0[0])},${f1(p0[1])} A${r},${r} 0 0 1 ${f1(p1[0])},${f1(p1[1])}`};
-  OG.nodes=ns.map((n,i)=>{const deg=pos[i]-mid,t=deg*Math.PI/180,[px,py]=P(R,deg),[ox,oy]=P(r0,deg);
-    const c1x=ox+70*Math.cos(t),c1y=oy+70*Math.sin(t),c2x=px-60,c2y=py;
-    return{...n,deg,px,py,fwd:`M${f1(ox)},${f1(oy)} C${f1(c1x)},${f1(c1y)} ${f1(c2x)},${f1(c2y)} ${f1(px)},${f1(py)}`,rev:`M${f1(px)},${f1(py)} C${f1(c2x)},${f1(c2y)} ${f1(c1x)},${f1(c1y)} ${f1(ox)},${f1(oy)}`}});
-  const grps=[];OG.nodes.forEach(n=>{let g=grps.find(x=>x.name===n.grp);if(!g)grps.push(g={name:n.grp,d0:n.deg,d1:n.deg});g.d1=n.deg});
-  const g0=P(356,-50),g1=P(356,50);OG.gaugeD=`M${f1(g0[0])},${f1(g0[1])} A356,356 0 0 1 ${f1(g1[0])},${f1(g1[1])}`;
-  const W=548,SH=T+H+24,o=`style="transform-origin:${cx}px ${cy}px"`;
-  st.innerHTML=`<svg class="o-svg" width="${W}" height="${SH}" viewBox="0 0 ${W} ${SH}" fill="none" aria-hidden="true">
-  <defs><radialGradient id="oHalo" cx="0.5" cy="0.5" r="0.5"><stop offset="0.62" stop-color="#6FD8EC" stop-opacity="0"/><stop offset="0.7" stop-color="#6FD8EC" stop-opacity="0.16"/><stop offset="1" stop-color="#6FD8EC" stop-opacity="0"/></radialGradient>
-  <linearGradient id="oGaugeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FE6C3"/><stop offset="1" stop-color="#6FD8EC"/></linearGradient>
-  <filter id="oGlow" filterUnits="userSpaceOnUse" x="-200" y="0" width="1000" height="${SH}"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-  ${grps.map((g,i)=>`<path id="oGp${i}" d="${arcD(392,g.d0-6,g.d1+6)}"/>`).join('')}</defs>
-  <circle cx="${cx}" cy="${cy}" r="470" fill="url(#oHalo)"/>
-  <g class="o-slow" ${o}><circle cx="${cx}" cy="${cy}" r="343" stroke="#C3CBCF" stroke-opacity="0.35" stroke-width="7" stroke-dasharray="1.2 16.76"/></g>
-  <path d="${OG.gaugeD}" stroke="#C3CBCF" stroke-opacity="0.12" stroke-width="4" stroke-linecap="round"/>
-  <path id="oGauge" d="${OG.gaugeD}" stroke="url(#oGaugeG)" stroke-width="4" stroke-linecap="round" filter="url(#oGlow)" style="stroke-dasharray:0 1000;transition:stroke-dasharray 1.2s cubic-bezier(.16,1,.3,1)"/>
-  ${grps.map((g,i)=>`<path class="o-arc" d="${arcD(380,g.d0-5,g.d1+5)}" stroke="${OCOL[g.name]}" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/><text class="o-arc" font-size="9" font-weight="700" letter-spacing="3" fill="${OCOL[g.name]}" fill-opacity="0.8"><textPath href="#oGp${i}" startOffset="50%" text-anchor="middle">${g.name}</textPath></text>`).join('')}
-  <g class="o-rev" ${o}><circle cx="${cx}" cy="${cy}" r="425" stroke="#C3CBCF" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="2 9"/><circle cx="${cx+425}" cy="${cy}" r="2.5" fill="#8FE6C3"/><circle cx="${cx}" cy="${cy-425}" r="2" fill="#6FD8EC"/></g>
-  <g class="o-mid" ${o}><circle cx="${cx}" cy="${cy}" r="362" stroke="#8FE6C3" stroke-opacity="0.08" stroke-width="1"/><circle cx="${cx+362}" cy="${cy}" r="3" fill="#8FE6C3" filter="url(#oGlow)"/></g>
-  ${OG.nodes.map((n,i)=>`<path data-oc="${i}" d="${n.fwd}" stroke="#C3CBCF" stroke-opacity="0.2" stroke-width="1" style="transition:stroke-opacity .3s"/>`).join('')}
-  <path id="oFlow" class="o-flow" d="" stroke="#8FE6C3" stroke-width="1.6" filter="url(#oGlow)"/></svg>
-  <div class="o-fx"><i class="o-mote" style="width:5px;height:5px"></i><i class="o-mote" style="width:4px;height:4px;animation-delay:.8s"></i><i class="o-mote" style="width:3px;height:3px;animation-delay:1.6s"></i><i class="o-zap" id="oZap"></i></div>
-  <div class="o-orb" style="left:${cx-330}px;top:${cy-330}px"><i class="o-grid"></i><i class="o-radar"></i></div>
-  <div class="o-wave" style="left:${cx-330}px;top:${cy-330}px"></div><div class="o-wave w2" style="left:${cx-330}px;top:${cy-330}px"></div><div class="o-rip" id="oRip" style="left:${cx-330}px;top:${cy-330}px"></div>
-  <div class="o-read" id="oRead" role="status" aria-live="polite" style="top:${cy-102}px"></div>
-  <nav aria-label="${OLABEL}">${OG.nodes.map((n,i)=>`<span class="o-dot" data-od="${i}" style="--gc:${OCOL[n.grp]};left:${Math.round(n.px)}px;top:${Math.round(n.py)}px"></span><button type="button" class="o-node fly" data-onode="${n.k}" aria-label="${esc(n.label)}" style="--gc:${OCOL[n.grp]};left:${Math.round(n.px+12)}px;top:${Math.round(n.py-25)}px;animation-delay:${(0.3+i*0.08).toFixed(2)}s"><span class="ch"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${n.icon}"/></svg></span><span class="tx"><span class="otg">${n.tag}</span><span class="tt">${n.title}</span></span><span class="mn">${n.mini}</span></button>`).join('')}</nav>`;
-  st.querySelectorAll('.o-node.fly').forEach(b=>b.addEventListener('animationend',e=>{if(e.target===b)b.classList.remove('fly')}));
-  /* right-hand card starts exactly 88px right of the right-most capsule (stage sits at -24px, capsule is 208px wide) */
-  $('#oCard').style.left=(Math.max(...OG.nodes.map(n=>Math.round(n.px+12)))+208-24+88)+'px';
-  OG.sel='';
+/* ---------- drawer ---------- */
+var D={open:false,last:null};
+function dOpen(reg){var l=find(reg);if(!l)return;if(!D.open)D.last=document.activeElement;var d=$('#drw');
+ d.innerHTML='<div class="dh"><div style="flex:1"><h3 id="dTitle">'+l.reg+'</h3></div><div class="hb"><button class="ib" type="button" data-close aria-label="Close" title="Close (Esc)">'+I.close+'</button></div></div><div class="db"><div class="lt-dbody">'+card(l,'drawer')+'</div></div>';
+ $('#app').classList.add('open');D.open=true;setTimeout(function(){var f=d.querySelector('[data-close]');f&&f.focus()},60)}
+function dClose(){if(!D.open)return;$('#app').classList.remove('open');D.open=false;D.last&&D.last.focus&&D.last.focus()}
+/* ---------- Create listing (step 20) ---------- */
+function tag(t){return t?'<span class="lt-tag'+(t==='NEEDS YOU'?' need':'')+'">'+t+'</span>':''}
+var FID=0;
+function fd(label,t,req,ctl,hint,full){var id='nf'+(++FID);return'<div class="lt-fd'+(full?' full':'')+'"><label for="'+id+'">'+label+tag(t)+(req?'<em aria-hidden="true">*</em>':'')+'</label>'+ctl.replace('@ID@',id)+(hint?'<span class="hint">'+hint+'</span>':'')+'</div>'}
+function inp(){return'<input id="@ID@" type="text" autocomplete="off">'}
+function sel(o){return'<select id="@ID@"><option>'+o+'</option></select>'}
+function ta(){return'<textarea id="@ID@"></textarea>'}
+var EQ=[['Safety and assistance',['Safety features','Brakes ABS','EBS','Brakes retarder','ASR (anti-slip)','AEBS (emergency braking)','Lane departure warning','Hill descent control','Cruise control','Speed limiter','Parking assistance','Reverse camera','Seat belts','Airbag']],
+ ['Comfort',['Air conditioning','Interior heating','Parking heater','Auxiliary heater','Soft seats','Headrests','Armrests','Individual lighting','Individual air cooling','Luggage rack','Tables','Sunroof','Sun visor','Tinted windows','Power windows']],
+ ['Access and on board',['Toilet','Low entry','High entry','Equipment for disabled passengers','Wheelchair ramp','Kneeling (lowering)','Stop request button','Pram space','Seat for guide','Kitchen','Refrigerator','Bar','Coffee machine','Cool box','Luggage compartment','Ski box']],
+ ['Media',['Auto radio','TV / video','DVD','Monitor','Microphone','Destination display']],
+ ["Driver's area",['Right-hand drive','Power steering','Tachograph','Electronic dashboard','Rev counter','Multifunction steering wheel','Adjustable steering wheel',"Driver's air conditioning",'Electric mirrors','Heated mirrors','Heated windscreen']],
+ ['Lights',['Headlights','Auxiliary lamps','Fog lights','Daytime running lights','Headlight washers']],
+ ['Engine and chassis',['Particulate filter','EEV','AdBlue tank','Central lubrication','Differential lock','Trailer coupling','Twin tyres','Solar panel']]];
+var NEED=[['no','Headline, both languages','empty'],['ok','Asking price',''],['no','Description, Swedish','empty'],['no','Description, English','empty'],['wt','Channels chosen','at step 21'],['ok','At least one photo',''],['no','Sales contact','empty'],['no','Year, seats, location','empty'],['no','Make','empty'],['no','Category','empty'],['no','Reference','empty'],['no','Engine make','empty'],['no','Length','empty']];
+var LAND=[['Title, year, seats, price','THE ADVERT'],['Photo gallery','PHOTOGRAPHS'],['About this bus','DESCRIPTION'],['Full specifications','SPECS'],['Equipment and features','EQUIPMENT'],['Get an offer · sales contact','CONTACT']];
+function newPage(){FID=0;
+ var ni={no:'!',ok:'✓',wt:'◷'};
+ return'<a class="lt-back" href="#list">'+I.back+'Back to listings</a><div class="lt-nh"><span class="lt-step">STEP 20</span><h1>Create the sales listing</h1><p>Sales owns this step.</p></div>'
+ +'<div class="glass lt-box" style="margin-top:18px"><h3 style="font:600 15px var(--body)">Which bus?</h3>'
+ +'<label class="lt-radio"><input type="radio" name="ltSrc" checked><div><b>A bus already in eQ Commerce</b><small>Graded at G4 and waiting for its advert.</small></div></label>'
+ +'<label class="lt-radio"><input type="radio" name="ltSrc"><div><b>A bus Truxco already owns, not in eQ Commerce yet</b><small>Bought outside eQ Commerce. It is added on step 19 and graded here.</small></div></label>'
+ +'<div class="lt-fg"><div class="full">'+fd('Choose the bus','',1,sel('Choose a bus'))+'</div></div></div>'
+ +'<div class="lt-form"><div class="lt-col">'
+ +'<section class="glass lt-box"><h3>The advert · the title block</h3><div class="lt-fg">'+fd('Headline · Swedish','TYPED',1,inp())+fd('Headline · English','TYPED',1,inp())+fd('Asking price','STEP 19',1,inp(),'Shown excl. VAT, as the page states.')+fd('Location shown','STEP 12',0,inp(),'The depot the buyer is sent to.')+fd('Category','CHOSEN',1,sel('Choose a category'))+'</div>'
+ +'<label class="lt-check"><input type="checkbox" checked><div><b>Show as Price on request</b><small>Hides the figure on the page and prints Price on request. The enquiry button stays.</small></div></label></section>'
+ +'<section class="glass lt-box"><h3>About this bus · the description</h3><p class="ds">Plain words, no adjectives. This is the only free text the buyer reads.</p><div class="lt-fg">'+fd('Swedish','TYPED',1,ta(),'',1)+fd('English','NEEDS YOU',1,ta(),'Nothing yet. The English page cannot go live without it.',1)+'</div></section>'
+ +'<section class="glass lt-box"><h3>Identification</h3><div class="lt-fg">'+fd('Make','STEP 3',0,inp())+fd('Model','STEP 3',0,inp())+fd('Year','STEP 3',0,inp())+fd('Condition','STEP 19',0,sel('Not stated'))+fd('Reference','STEP 1',0,inp(),'The project number. The VIN never reaches the page.')+'</div></section>'
+ +'<section class="glass lt-box"><h3>Engine and drivetrain</h3><div class="lt-fg">'+fd('Engine make','TYPED',1,inp())+fd('Engine volume','STEP 3',0,inp(),'In cm³.')+fd('Top speed','STEP 3',0,inp())+fd('Euro standard','STEP 3',0,inp())+fd('Transmission','STEP 3',0,sel('Not stated'))+fd('Turbo','STEP 16',0,sel('Not stated'))+fd('Inter-cooler','STEP 16',0,sel('Not stated'))+fd('Suspension','STEP 16',0,sel('Not stated'))+fd('Gearbox note','STEP 16',0,inp())+'</div></section>'
+ +'<section class="glass lt-box"><h3>Dimensions and capacity</h3><div class="lt-fg">'+fd('Length','STEP 3',0,inp(),'In metres.')+fd('Height','STEP 3',0,inp(),'In metres.')+fd('Seats','STEP 3',0,inp())+fd('Doors','STEP 16',0,inp())+'</div></section>'
+ +'<section class="glass lt-box"><h3>Equipment and features</h3><p class="ds">Ticked from the workshop record at step 16. Whatever is left unticked never appears — the page prints no empty rows.</p><div class="lt-fg"><div class="lt-fd full"><label for="ltFind">Find a feature</label><input id="ltFind" type="search" autocomplete="off"><span class="hint" id="ltTick"><span data-yr="0"></span> ticked. Searching hides the rest, it never unticks them.</span></div></div>'
+ +EQ.map(function(g){return'<div class="lt-eqb"><div class="lt-eqg">'+g[0]+'</div><div class="lt-eq">'+g[1].map(function(x){return'<label data-eqn="'+esc(x.toLowerCase())+'"><input type="checkbox" data-eq>'+esc(x)+'</label>'}).join('')+'</div></div>'}).join('')+'</section>'
+ +'</div><aside class="lt-side">'
+ +'<div class="glass lt-sb"><h4>Before it can publish</h4>'+NEED.map(function(n){return'<div class="lt-need '+n[0]+'"><i aria-hidden="true">'+ni[n[0]]+'</i><span>'+n[1]+'</span>'+(n[2]?'<small>'+n[2]+'</small>':'')+'</div>'}).join('')+'<p>The server has not said what is still needed, so publishing stays shut. This is the publishing backend, not something missing on this page.</p></div>'
+ +'<div class="glass lt-sb"><h4>Where each block lands</h4><div class="lt-land">'+LAND.map(function(x){return'<div>'+x[0]+'<small>'+x[1]+'</small></div>'}).join('')+'</div><p>The page has no block this form does not fill, and this form has no field the page does not show.</p></div>'
+ +'<div class="glass lt-sb"><h4>Never leaves eQ Commerce</h4><p class="lt-never">Walk-away price · Prep budget · Margin and cost · Supplier and country of origin · VIN · Grade notes · Every attachment</p><p>None of it has a field above, so none of it can reach the public page by accident.</p></div>'
+ +'</aside></div>'
+ +'<div class="glass lt-nbar"><a class="gh" href="#list" style="display:inline-flex;align-items:center;text-decoration:none">Cancel</a><button type="button" class="gh" disabled style="opacity:.5;cursor:not-allowed">Save draft</button><button type="button" class="gh" data-soon="Preview the page">Preview the page</button><button type="button" class="mint" disabled>Save and choose channels</button></div>'}
+function tick(){var n=document.querySelectorAll('#ltNew [data-eq]:checked').length;$('#ltTick').innerHTML='<span data-yr="'+n+'"></span> ticked. Searching hides the rest, it never unticks them.'}
+/* ---------- truxco.se storefront ---------- */
+function storeRows(){var st=S.sf.st;return STORE.map(find).filter(function(l){return(!st||st==='Not confirmed yet')&&(!S.sf.dp||S.sf.dp===DEPOT)})}
+function storePage(){
+ return'<a class="lt-back" href="#list">'+I.back+'Back to listings</a><div class="lt-nh"><h1>truxco.se</h1><p>Which buses are on the website, what each still needs, and what a buyer sees.</p></div>'
+ +'<div class="lt-sfb"><label for="sfSt">State</label><span class="lt-sel"><select id="sfSt"><option value="">Any state</option><option>Not published</option><option>Published</option><option>Edited since published</option><option>Still needed</option><option>Not confirmed yet</option></select></span><label for="sfDp">Depot</label><span class="lt-sel"><select id="sfDp"><option value="">Any depot</option><option>'+DEPOT+'</option></select></span></div>'
+ +'<div class="glass lt-sfl" id="sfList"></div>'}
+function storeList(){var R=storeRows();$('#sfList').innerHTML=R.length?R.map(function(l){return'<div class="lt-sfr"><span class="reg">'+l.reg+'</span><span class="lt-v">'+esc(l.mm)+'</span><span class="gr">'+l.grade+'</span><span class="lt-v">Price on request</span><span class="lt-m">'+DEPOT+'</span><span class="q"><b aria-hidden="true">?</b>Not confirmed yet</span><button type="button" class="gh" data-ltopen="'+l.reg+'" aria-label="Open the advert for '+l.reg+'">Open the advert</button></div>'}).join(''):'<div class="lt-empty">No bus is in this state.</div>'}
+/* ---------- routing ---------- */
+var VIEW='';
+function show(v){VIEW=v;$('#ltMain').hidden=v!=='main';$('#ltNew').hidden=v!=='new';$('#ltStore').hidden=v!=='store';$('#ltHd').hidden=v==='new'||v==='store'}
+function setPage(v){document.body.classList.toggle('vorb',v==='orbit');document.querySelectorAll('.ivt [data-iv]').forEach(function(b){var on=b.dataset.iv===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+function applyHash(){var h=decodeURIComponent(location.hash.slice(1));dClose();
+ if(h==='orbit'||h.indexOf('orbit-')===0){show('main');setPage('orbit');nodes();var k=h.slice(6);if(k&&O.ids.indexOf(k)>-1)O.k=k;render();orbit();return}
+ setPage('grid');
+ if(h==='new'){show('new');if(!$('#ltNew').firstChild)$('#ltNew').innerHTML=newPage();scrollTo(0,0);return}
+ if(h==='storefront'){show('store');if(!$('#ltStore').firstChild){$('#ltStore').innerHTML=storePage()}storeList();scrollTo(0,0);return}
+ if(h==='list'||h==='grid-list'){S.view='list'}
+ show('main');render()}
+addEventListener('hashchange',applyHash);
+document.addEventListener('click',function(e){
+ var t=e.target.closest('button,a,input,[data-ltrow],[data-lton],[data-ltor]');if(!t)return;var ds=t.dataset;
+ if(t.hasAttribute('data-close')||t.id==='dim'){dClose();return}
+ if(ds.iv){var h=ds.iv==='orbit'?'orbit':'grid';if(location.hash.slice(1)===h)applyHash();else location.hash=h;return}
+ if(ds.ltv){S.view=ds.ltv;render();return}
+ if(ds.lts){var o=S.sort;S.sort=o.k===ds.lts?{k:ds.lts,d:-o.d}:{k:ds.lts,d:1};render();return}
+ if(t.hasAttribute('data-ltall')){var V=rows(),on=t.checked;V.forEach(function(l){S.sel[l.reg]=on});render();return}
+ if(ds.ltck){S.sel[ds.ltck]=t.checked;render();return}
+ if(ds.ltgo){var picked=[].slice.call(document.querySelectorAll('[data-ltpub="'+ds.ltgo+'"]:checked')).map(function(x){return x.value});if(picked.length){toast('Publishing '+ds.ltgo+' to '+picked.join(', '));document.querySelectorAll('[data-ltpub="'+ds.ltgo+'"]').forEach(function(x){x.checked=false});document.querySelectorAll('[data-ltgo="'+ds.ltgo+'"]').forEach(function(b){b.disabled=true})}return}
+ if(ds.ltopen){dOpen(ds.ltopen);return}
+ if(ds.ltor){O.k='l-'+ds.ltor;orbit();return}
+ if(ds.lton){O.k=ds.lton;orbit();return}
+ if(t.tagName==='A'||t.tagName==='BUTTON'||t.tagName==='INPUT')return;
+ if(ds.ltrow){dOpen(ds.ltrow);return}
+});
+document.addEventListener('change',function(e){var t=e.target;
+ if(t.dataset&&t.dataset.ltpub){var any=document.querySelectorAll('[data-ltpub="'+t.dataset.ltpub+'"]:checked').length;document.querySelectorAll('[data-ltgo="'+t.dataset.ltpub+'"]').forEach(function(b){b.disabled=!any});return}
+ if(t.hasAttribute&&t.hasAttribute('data-eq')){tick();return}
+ var m={fSt:'st',fCh:'ch',fMk:'mk',fMd:'md',fYr:'yr'}[t.id];if(m){S.f[m]=t.value;render();return}
+ if(t.id==='sfSt'){S.sf.st=t.value;storeList();return}
+ if(t.id==='sfDp'){S.sf.dp=t.value;storeList();return}
+});
+document.addEventListener('input',function(e){var t=e.target;
+ if(t.id==='fQ'){S.f.q=t.value;render();return}
+ if(t.id==='ltFind'){var q=t.value.trim().toLowerCase();document.querySelectorAll('#ltNew [data-eqn]').forEach(function(x){x.hidden=!!q&&x.dataset.eqn.indexOf(q)<0});document.querySelectorAll('#ltNew .lt-eqb').forEach(function(b){b.hidden=!b.querySelector('[data-eqn]:not([hidden])')})}
+});
+$('#dim').addEventListener('click',dClose);
+document.addEventListener('keydown',function(e){
+ if(e.key==='Escape'&&D.open){e.preventDefault();dClose();return}
+ var r=e.target.closest&&e.target.closest('[data-ltrow],.lt-or');if(r&&e.target===r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();r.click()}
+ if(e.key==='Tab'&&D.open){var box=$('#drw'),f=[].slice.call(box.querySelectorAll('button,input,select,textarea,a[href]')).filter(function(el){return!el.disabled&&el.offsetParent!==null});if(!f.length)return;var a=f[0],z=f[f.length-1];
+  if(!box.contains(document.activeElement)){e.preventDefault();a.focus()}else if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
+});
+/* ---------- Orbit view: the same listings, the same card ---------- */
+var OI={bus:'M4 3h10a2 2 0 0 1 2 2v7H2V5a2 2 0 0 1 2-2zM2 9h14M5.5 15v-3M12.5 15v-3',all:'M2.5 10.5h3.5l1 2h4l1-2h3.5M2.5 10.5L4.5 4h9l2 6.5v4h-13z',LISTED:'M3 9.5l4 4 8-9',RESERVED:'M5 8V6a4 4 0 0 1 8 0v2M4 8h10v7H4z',DRAFT:'M4 14l1-4 7-7 3 3-7 7zM10 5l3 3',store:'M3 7l1.5-4h9L15 7M3 7h12v8H3zM7 15v-4h4v4'};
+var OCOL={LISTINGS:'#8FE6C3',SUMMARY:'#6FD8EC'};
+var O={k:'all',key:'',sel:'',rev:0,nodes:[],ids:[]};
+function nodes(){var ns=L.map(function(l){return{k:'l-'+l.reg,grp:'LISTINGS',tag:LIFE[l.life].toUpperCase()+' · '+l.grade,title:l.reg,mini:l.of,icon:OI.bus,dim:!match(l),label:l.reg+', '+l.title+', '+LIFE[l.life]+', '+l.of+' published'}});
+ function n(s){return L.filter(function(l){return l.life===s}).length}
+ ns.push({k:'all',grp:'SUMMARY',tag:'SUMMARY',title:'All listings',mini:String(L.length),icon:OI.all,label:'All listings: '+L.length},
+  {k:'store',grp:'SUMMARY',tag:'STOREFRONT',title:'truxco.se',mini:String(STORE.length),icon:OI.store,label:'truxco.se storefront: '+STORE.length});
+ O.ids=ns.map(function(x){return x.k});return ns}
+function f1(v){return v.toFixed(1)}
+function readout(k){
+ if(k.indexOf('l-')===0){var l=find(k.slice(2));return{tg:'LISTING · '+LIFE[l.life].toUpperCase(),tt:l.reg,vl:kr(l.price),sb:'kr target price · '+l.of+' published',pct:l.ch.length?Math.max(.1,l.live.length/l.ch.length):.06}}
+ if(k==='all'){return{tg:'SUMMARY · ALL',tt:'All listings',vl:L.length,sb:L.filter(function(l){return l.life==='DRAFT'}).length+' draft',pct:1}}
+ if(k==='store')return{tg:'STOREFRONT · TRUXCO.SE',tt:'truxco.se',vl:STORE.length,sb:'not confirmed yet',pct:STORE.length/L.length};
+ var c=L.filter(function(l){return l.life===k}).length;return{tg:'SUMMARY · STATUS',tt:LIFE[k],vl:c,sb:c+' of '+L.length+' listings',pct:c/L.length}}
+function oRow(l,small,right){return'<div class="lt-or" data-ltor="'+l.reg+'" role="button" tabindex="0" aria-label="Show '+l.reg+'"><span class="reg">'+l.reg+'</span><span class="lt-v" style="font-size:14px">'+esc(l.mm)+' <span class="lt-m" data-yr="'+l.year+'"></span><small>'+small+'</small></span>'+gPill(l.grade)+right+'</div>'}
+function card2(k){
+ var ft='<span>'+$('#ltSum').textContent+'</span><a class="lt-op" href="#new">Create listing <span aria-hidden="true">→</span></a>';
+ if(k.indexOf('l-')===0){var l=find(k.slice(2));
+  return'<div class="o-ch"><div style="min-width:0">'+rs(0,'LISTING · '+LIFE[l.life].toUpperCase(),'div','o-k')+rs(1,l.reg+' · '+esc(l.mm),'h2')+rs(2,'What is advertised, where, and at what price.','p','ps')+'</div>'+rs(2,'<small>CHANNELS</small><p>'+l.of+'</p>','div','o-ins')+'</div>'
+  +'<div class="o-sec lt-scroll">'+rs(3,card(l,'orbit'))+'</div>'+rs(6,ft,'div','o-ft')}
+ if(k==='store'){var R=STORE.map(find);
+  return'<div class="o-ch"><div style="min-width:0">'+rs(0,'STOREFRONT','div','o-k')+rs(1,'truxco.se','h2')+rs(2,'Which buses are on the website, what each still needs, and what a buyer sees.','p','ps')+'</div>'+rs(2,'<small>SHOWING</small><p>'+R.length+' of '+R.length+'</p>','div','o-ins')+'</div>'
+  +'<div class="o-sec lt-scroll">'+rs(3,'<div class="lt-ol">'+R.map(function(l){return oRow(l,'Price on request · '+DEPOT,'<span class="lt-m" style="white-space:nowrap"><b style="color:#F2C94C">?</b> Not confirmed yet</span>')}).join('')+'</div>')+'</div>'+rs(6,'<span>Every row reads “Not confirmed yet” until the publishing backend answers.</span><a class="lt-op" href="#storefront">Open truxco.se <span aria-hidden="true">→</span></a>','div','o-ft')}
+ var V=k==='all'?L:L.filter(function(l){return l.life===k}),t=k==='all'?'All listings':LIFE[k];
+ return'<div class="o-ch"><div style="min-width:0">'+rs(0,k==='all'?'SUMMARY · ALL':'SUMMARY · STATUS','div','o-k')+rs(1,t,'h2')+rs(2,'What is advertised, where, and at what price.','p','ps')+'</div>'+rs(2,'<small>SHOWING</small><p>'+V.length+' of '+L.length+'</p>','div','o-ins')+'</div>'
+ +'<div class="o-sec lt-scroll">'+rs(3,V.length?'<div class="lt-ol">'+V.map(function(l){return oRow(l,(l.live.length?l.of+' published · '+l.live.map(function(c){return c.n}).join(', '):'Not published')+' · '+kr(l.price)+' kr',stPill(l))}).join('')+'</div>':'<div class="lt-empty">No listings.</div>')+'</div>'+rs(6,ft,'div','o-ft')}
+function geo(){var v=$('#orbitV'),T=v.offsetTop,zh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--zh'))||innerHeight;
+ var H=Math.max(600,Math.floor(zh-T-24));v.style.height=H+'px';return{T:T,H:H,cx:-150,cy:Math.round(T+H/2)}}
+function build(ns,G){
+ var T=G.T,H=G.H,cx=G.cx,cy=G.cy,R=452,r0=332,step=13,gap=17,st=$('#oStage');st.style.top=-T+'px';st.style.height=(T+H+24)+'px';
+ var pos=[],a=0;ns.forEach(function(n,i){if(i){a+=step;if(n.grp!==ns[i-1].grp)a+=gap-step}pos.push(a)});var mid=a/2;
+ function P(r,deg){var t=deg*Math.PI/180;return[cx+r*Math.cos(t),cy+r*Math.sin(t)]}
+ function arcD(r,d0,d1){var p0=P(r,d0),p1=P(r,d1);return'M'+f1(p0[0])+','+f1(p0[1])+' A'+r+','+r+' 0 0 1 '+f1(p1[0])+','+f1(p1[1])}
+ O.nodes=ns.map(function(n,i){var deg=pos[i]-mid,t=deg*Math.PI/180,p=P(R,deg),o=P(r0,deg),px=p[0],py=p[1],ox=o[0],oy=o[1];
+  var c1x=ox+70*Math.cos(t),c1y=oy+70*Math.sin(t),c2x=px-60,c2y=py;
+  return Object.assign({},n,{deg:deg,px:px,py:py,fwd:'M'+f1(ox)+','+f1(oy)+' C'+f1(c1x)+','+f1(c1y)+' '+f1(c2x)+','+f1(c2y)+' '+f1(px)+','+f1(py),rev:'M'+f1(px)+','+f1(py)+' C'+f1(c2x)+','+f1(c2y)+' '+f1(c1x)+','+f1(c1y)+' '+f1(ox)+','+f1(oy)})});
+ var grps=[];O.nodes.forEach(function(n){var g=grps.filter(function(x){return x.name===n.grp})[0];if(!g)grps.push(g={name:n.grp,d0:n.deg,d1:n.deg});g.d1=n.deg});
+ var g0=P(356,-50),g1=P(356,50),gd='M'+f1(g0[0])+','+f1(g0[1])+' A356,356 0 0 1 '+f1(g1[0])+','+f1(g1[1]);
+ var W=548,SH=T+H+24,o='style="transform-origin:'+cx+'px '+cy+'px"';
+ st.innerHTML='<svg class="o-svg" width="'+W+'" height="'+SH+'" viewBox="0 0 '+W+' '+SH+'" fill="none" aria-hidden="true">'
+ +'<defs><radialGradient id="oHalo" cx="0.5" cy="0.5" r="0.5"><stop offset="0.62" stop-color="#6FD8EC" stop-opacity="0"/><stop offset="0.7" stop-color="#6FD8EC" stop-opacity="0.16"/><stop offset="1" stop-color="#6FD8EC" stop-opacity="0"/></radialGradient>'
+ +'<linearGradient id="oGaugeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FE6C3"/><stop offset="1" stop-color="#6FD8EC"/></linearGradient>'
+ +'<filter id="oGlow" filterUnits="userSpaceOnUse" x="-200" y="0" width="1000" height="'+SH+'"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
+ +grps.map(function(g,i){return'<path id="oGp'+i+'" d="'+arcD(392,g.d0-6,g.d1+6)+'"/>'}).join('')+'</defs>'
+ +'<circle cx="'+cx+'" cy="'+cy+'" r="470" fill="url(#oHalo)"/>'
+ +'<g class="o-slow" '+o+'><circle cx="'+cx+'" cy="'+cy+'" r="343" stroke="#C3CBCF" stroke-opacity="0.35" stroke-width="7" stroke-dasharray="1.2 16.76"/></g>'
+ +'<path d="'+gd+'" stroke="#C3CBCF" stroke-opacity="0.12" stroke-width="4" stroke-linecap="round"/>'
+ +'<path id="oGauge" d="'+gd+'" stroke="url(#oGaugeG)" stroke-width="4" stroke-linecap="round" filter="url(#oGlow)" style="stroke-dasharray:0 1000;transition:stroke-dasharray 1.2s cubic-bezier(.16,1,.3,1)"/>'
+ +grps.map(function(g,i){return'<path class="o-arc" d="'+arcD(380,g.d0-5,g.d1+5)+'" stroke="'+OCOL[g.name]+'" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/><text class="o-arc" font-size="9" font-weight="700" letter-spacing="3" fill="'+OCOL[g.name]+'" fill-opacity="0.8"><textPath href="#oGp'+i+'" startOffset="50%" text-anchor="middle">'+g.name+'</textPath></text>'}).join('')
+ +'<g class="o-rev" '+o+'><circle cx="'+cx+'" cy="'+cy+'" r="425" stroke="#C3CBCF" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="2 9"/><circle cx="'+(cx+425)+'" cy="'+cy+'" r="2.5" fill="#8FE6C3"/><circle cx="'+cx+'" cy="'+(cy-425)+'" r="2" fill="#6FD8EC"/></g>'
+ +'<g class="o-mid" '+o+'><circle cx="'+cx+'" cy="'+cy+'" r="362" stroke="#8FE6C3" stroke-opacity="0.08" stroke-width="1"/><circle cx="'+(cx+362)+'" cy="'+cy+'" r="3" fill="#8FE6C3" filter="url(#oGlow)"/></g>'
+ +O.nodes.map(function(n,i){return'<path data-soc="'+i+'" d="'+n.fwd+'" stroke="#C3CBCF" stroke-opacity="0.2" stroke-width="1" style="transition:stroke-opacity .3s"/>'}).join('')
+ +'<path id="oFlow" class="o-flow" d="" stroke="#8FE6C3" stroke-width="1.6" filter="url(#oGlow)"/></svg>'
+ +'<div class="o-fx"><i class="o-mote" style="width:5px;height:5px"></i><i class="o-mote" style="width:4px;height:4px;animation-delay:.8s"></i><i class="o-mote" style="width:3px;height:3px;animation-delay:1.6s"></i><i class="o-zap" id="oZap"></i></div>'
+ +'<div class="o-orb" style="left:'+(cx-330)+'px;top:'+(cy-330)+'px"><i class="o-grid"></i><i class="o-radar"></i></div>'
+ +'<div class="o-wave" style="left:'+(cx-330)+'px;top:'+(cy-330)+'px"></div><div class="o-wave w2" style="left:'+(cx-330)+'px;top:'+(cy-330)+'px"></div><div class="o-rip" id="oRip" style="left:'+(cx-330)+'px;top:'+(cy-330)+'px"></div>'
+ +'<div class="o-read" id="oRead" role="status" aria-live="polite" style="top:'+(cy-102)+'px"></div>'
+ +'<nav aria-label="Listings and summary">'+O.nodes.map(function(n,i){return'<span class="o-dot" data-sod="'+i+'" style="--gc:'+OCOL[n.grp]+';left:'+Math.round(n.px)+'px;top:'+Math.round(n.py)+'px"></span><button type="button" class="o-node fly" data-lton="'+n.k+'" aria-label="'+esc(n.label)+'" style="--gc:'+OCOL[n.grp]+';left:'+Math.round(n.px+12)+'px;top:'+Math.round(n.py-25)+'px;animation-delay:'+(0.3+i*0.08).toFixed(2)+'s"><span class="ch"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="'+n.icon+'"/></svg></span><span class="tx"><span class="tg">'+esc(n.tag)+'</span><span class="tt">'+esc(n.title)+'</span></span><span class="mn">'+esc(n.mini)+'</span></button>'}).join('')+'</nav>';
+ st.querySelectorAll('.o-node.fly').forEach(function(b){b.addEventListener('animationend',function(e){if(e.target===b)b.classList.remove('fly')})});
+ O.sel='';
 }
-function renderOrbit(){
-  const ns=oNodes(),G=oGeo(),key=ns.map(n=>n.k).join()+'|'+G.T+'|'+G.H;
-  if(key!==OG.key){oBuild(ns,G);OG.key=key}
-  OG.nodes.forEach((n,i)=>{const m=ns[i];const b=document.querySelector(`.o-node[data-onode="${m.k}"]`);b.querySelector('.otg').textContent=m.tag;b.querySelector('.mn').textContent=m.mini;b.classList.toggle('bad',!!m.bad);b.classList.toggle('dim',!!m.dim);document.querySelector(`[data-od="${i}"]`).classList.toggle('dim',!!m.dim);b.setAttribute('aria-label',m.label)});
-  let k=oKey(),i=OG.nodes.findIndex(n=>n.k===k);if(i<0){i=0;k=OG.nodes[0].k}const n=OG.nodes[i];
-  OG.nodes.forEach((m,j)=>{const on=j===i,b=document.querySelector(`.o-node[data-onode="${m.k}"]`);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);document.querySelector(`[data-od="${j}"]`).classList.toggle('on',on);document.querySelector(`[data-oc="${j}"]`).style.strokeOpacity=on?0:.2});
-  $('#oFlow').setAttribute('d',n.fwd);document.querySelectorAll('.o-mote').forEach(m=>m.style.offsetPath=`path('${n.fwd}')`);
-  const rd=oReadout(k),changed=OG.sel!==k,sw=changed?(OG.rev++%2?'o-swb':'o-swa'):($('#oRead').className.match(/o-sw[ab]/)||['o-swa'])[0];
-  $('#oRead').className='o-read '+sw;$('#oRead').innerHTML=`<div class="o-rs otg">${rd.tg}</div><div class="o-rs tt" style="animation-delay:.05s">${rd.tt}</div><div class="vl">${rd.vl}</div><div class="o-rs sb" style="animation-delay:.1s">${rd.sb}</div>`;
-  requestAnimationFrame(()=>{const g=$('#oGauge');g&&(g.style.strokeDasharray=`${f1(Math.max(.06,Math.min(1,rd.pct))*621.3)} 1000`)});
-  if(changed&&OG.sel){const z=$('#oZap');z.style.offsetPath=`path('${n.rev}')`;z.className='o-zap '+(OG.rev%2?'za':'zb');$('#oRip').className='o-rip '+(OG.rev%2?'ra':'rb')}
-  const c=$('#oCard');c.className='glass o-card '+sw;c.setAttribute('aria-label',rd.tt);
-  c.innerHTML=oCard(k);
-  if(changed)c.scrollTop=0;
-  OG.sel=k;
+function rs(i,html,tag,cls){tag=tag||'div';return'<'+tag+' class="o-rs '+(cls||'')+'" style="--d:'+(i*0.05).toFixed(2)+'s">'+html+'</'+tag+'>'}
+function orbit(){
+ if(!document.body.classList.contains('vorb'))return;
+ var ns=nodes(),G=geo(),key=ns.map(function(n){return n.k}).join()+'|'+G.T+'|'+G.H;
+ if(key!==O.key){build(ns,G);O.key=key}
+ O.nodes.forEach(function(n,i){var m=ns[i],b=document.querySelector('.o-node[data-lton="'+m.k+'"]');b.querySelector('.mn').textContent=m.mini;b.classList.toggle('dim',!!m.dim);document.querySelector('[data-sod="'+i+'"]').classList.toggle('dim',!!m.dim)});
+ var k=O.k,i=0;O.nodes.forEach(function(n,j){if(n.k===k)i=j});var n=O.nodes[i];
+ O.nodes.forEach(function(m,j){var on=j===i,b=document.querySelector('.o-node[data-lton="'+m.k+'"]');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);document.querySelector('[data-sod="'+j+'"]').classList.toggle('on',on);document.querySelector('[data-soc="'+j+'"]').style.strokeOpacity=on?0:.2});
+ $('#oFlow').setAttribute('d',n.fwd);document.querySelectorAll('.o-mote').forEach(function(m){m.style.offsetPath="path('"+n.fwd+"')"});
+ var rd=readout(k),changed=O.sel!==k,sw=changed?(O.rev++%2?'o-swb':'o-swa'):(($('#oRead').className.match(/o-sw[ab]/)||['o-swa'])[0]);
+ $('#oRead').className='o-read '+sw;$('#oRead').innerHTML='<div class="o-rs tg">'+esc(rd.tg)+'</div><div class="o-rs tt" style="animation-delay:.05s">'+esc(rd.tt)+'</div><div class="vl">'+esc(rd.vl)+'</div><div class="o-rs sb" style="animation-delay:.1s">'+esc(rd.sb)+'</div>';
+ requestAnimationFrame(function(){var g=$('#oGauge');g&&(g.style.strokeDasharray=f1(Math.max(.06,Math.min(1,rd.pct))*621.3)+' 1000')});
+ if(changed&&O.sel){var z=$('#oZap');z.style.offsetPath="path('"+n.rev+"')";z.className='o-zap '+(O.rev%2?'za':'zb');$('#oRip').className='o-rip '+(O.rev%2?'ra':'rb')}
+ var c=$('#oCard');c.className='glass o-card '+sw;c.setAttribute('aria-label',rd.tt);c.innerHTML=card2(k);if(changed)c.scrollTop=0;
+ O.sel=k;history.replaceState(null,'','#orbit-'+k);
 }
-const cpt=n=>n==null?'—':n>=1e6?(n/1e6).toFixed(2).replace(/\.?0+$/,'').replace('.',',')+' M':n>=1e4?(n/1e3).toFixed(1).replace(/\.0$/,'').replace('.',',')+' k':String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
-/* listings orbit: nodes = the listings + the four state cards */
-const OCOL={LISTINGS:'#8FE6C3',SUMMARY:'#6FD8EC'},OLABEL='Listings and summary';
-const OI={bus:'M4 3h10a2 2 0 0 1 2 2v7H2V5a2 2 0 0 1 2-2zM2 9h14M5.5 15v-3M12.5 15v-3',all:'M3 4.5h12M3 9h12M3 13.5h12',live:'M9 10.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM5.5 12.5a5 5 0 0 1 0-7M12.5 5.5a5 5 0 0 1 0 7M3.3 14.7a8 8 0 0 1 0-11.4M14.7 3.3a8 8 0 0 1 0 11.4',draft:'M11.5 3l3.5 3.5L7 14.5H3.5V11zM10 4.5l3.5 3.5',views:'M1.5 9s2.7-5 7.5-5 7.5 5 7.5 5-2.7 5-7.5 5-7.5-5-7.5-5zM9 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4z'};
-const OSUM=['all','live','draft','views'];
-const oMatch=d=>(!C||d.ch.includes(C))&&(!Q||(d.id+' '+d.title).toLowerCase().includes(Q));
-const oPrice=d=>d.price!=null?d.price:(d.draft&&d.draft.price);
-const oViews=()=>D.filter(d=>d.state==='live').reduce((s,d)=>s+(d.views||0),0);
-function oHash(){return OSEL==='all'?'orbit':'orbit-'+OSEL}
-function oKey(){return OSUM.includes(OSEL)||D.some(d=>d.id===OSEL)?OSEL:'all'}
-function oPick(k){OSEL=k;PAGE='orbit';render();if(!drawerOpen)setHash(oHash())}
-function oNodes(){const live=D.filter(d=>d.state==='live'),draft=D.filter(d=>d.state==='draft');
-  const ns=D.map(d=>({k:d.id,grp:'LISTINGS',tag:d.state==='live'?`LIVE · ${d.ch.length} CHANNEL${d.ch.length===1?'':'S'}`:`DRAFT · STEP ${d.step}`,title:d.id,mini:cpt(oPrice(d)),icon:OI.bus,dim:!oMatch(d),
-    label:`${d.id}, ${d.state==='live'?'live':'draft'}, ${kr(oPrice(d))} kr`}));
-  ns.push({k:'all',grp:'SUMMARY',tag:'SUMMARY',title:'All listings',mini:String(D.length),icon:OI.all,label:`All listings: ${D.length}`},
-    {k:'live',grp:'SUMMARY',tag:'SUMMARY',title:'Live',mini:String(live.length),icon:OI.live,label:`Live: ${live.length}`},
-    {k:'draft',grp:'SUMMARY',tag:'SUMMARY',title:'Draft',mini:String(draft.length),icon:OI.draft,label:`Draft: ${draft.length}`},
-    {k:'views',grp:'SUMMARY',tag:'SUMMARY',title:'Views',mini:kr(oViews()),icon:OI.views,label:`Views: ${kr(oViews())}`});
-  return ns}
-function oReadout(k){const live=D.filter(d=>d.state==='live'),draft=D.filter(d=>d.state==='draft');
-  const d=D.find(x=>x.id===k);
-  if(d)return{tg:d.state==='live'?'LISTING · LIVE':'LISTING · DRAFT',tt:d.id,vl:cpt(oPrice(d)),sb:`${kr(oPrice(d))} kr · ${d.state==='live'?'asking':'draft price'}`,pct:d.ch.length/CH.length};
-  if(k==='live')return{tg:'LISTINGS · LIVE',tt:'Live',vl:live.length,sb:'on the market',pct:D.length?live.length/D.length:0};
-  if(k==='draft')return{tg:'LISTINGS · DRAFT',tt:'Draft',vl:draft.length,sb:'not published',pct:D.length?draft.length/D.length:0};
-  if(k==='views')return{tg:'LISTINGS · VIEWS',tt:'Views',vl:kr(oViews()),sb:'across live listings',pct:live.length?1:0};
-  return{tg:'LISTINGS · ALL',tt:'All listings',vl:D.length,sb:`${live.length} live · ${draft.length} draft`,pct:D.length?1:0}}
-function oListingCard(d){const live=d.state==='live',g=d.draft||{},p=oPrice(d);
-  const chs=`<div class="o-chs">${CH.map(c=>live?(d.ch.includes(c)?`<div class="it"><span class="okc">✓</span><div><b>${c}</b><small>Published</small></div></div>`:`<div class="it na"><span class="okc">·</span><div><b>${c}</b><small>Not on this channel</small></div></div>`)
-    :((g.ch||{})[c]==='Publish'?`<div class="it cy"><span class="okc">○</span><div><b>${c}</b><small>Publish when created</small></div></div>`:`<div class="it na"><span class="okc">·</span><div><b>${c}</b><small>Skip</small></div></div>`)).join('')}</div>`;
-  const nCh=live?d.ch.length:CH.filter(c=>(g.ch||{})[c]==='Publish').length;
-  const tiles=live?`<div class="tiles"><div class="tile"><small>Asking price</small><b>${kr(p)} kr</b><i class="o-tl"></i></div><div class="tile"><small>Views</small><b>${kr(d.views||0)}</b><i class="o-tl cy" style="width:${Math.max(8,Math.min(100,(d.views||0)/Math.max(1,oViews())*100))}%"></i></div><div class="tile"><small>Channels</small><b>${nCh} of ${CH.length}</b><i class="o-tl" style="width:${nCh/CH.length*100}%"></i></div></div>`
-    :`<div class="tiles"><div class="tile"><small>Draft price</small><b>${kr(p)} kr</b><i class="o-tl dm"></i></div><div class="tile"><small>Photographs</small><b>${g.photos||'—'}</b><i class="o-tl cy dm"></i></div><div class="tile"><small>Channels planned</small><b>${nCh} of ${CH.length}</b><i class="o-tl" style="width:${nCh/CH.length*100}%"></i></div></div>`;
-  return `<div class="o-ch"><div style="min-width:0">${oRs(0,`LISTING · ${live?'LIVE':'DRAFT'}`,'div','o-k')}${oRs(1,esc(d.title),'h2')}
-    ${oRs(2,`<span class="reg">${d.id}</span>${pill(d.state)}${live&&d.views!=null?`<span class="agec">${kr(d.views)} views</span>`:''}`,'div','ml')}</div>
-    ${oRs(2,`<small>YOUR PART</small><p>${live?'Build the export pack':'Create the sales listing'}</p><p>${live?'Step 21 · what leaves the building':`Step ${d.step} · Sales owns this`}</p>`,'div','o-ins')}</div>
-   <div class="o-sec">${oRs(3,`<div class="sec">CHANNELS</div>${chs}`)}</div>
-   <div class="o-sec">${oRs(4,tiles)}</div>
-   ${oRs(6,`<span>Only the export pack leaves the building. Nothing internal travels with it.</span><button type="button" class="go" data-open="${d.id}" aria-label="Open ${d.id}">${live?'Build the export pack':'Create the listing'} <span aria-hidden="true">→</span></button>`,'div','o-ft')}`}
-function oSumCard(k){const live=D.filter(d=>d.state==='live'),draft=D.filter(d=>d.state==='draft');
-  const T={all:['All listings','What is advertised, where, and for how much.',D],live:['Live','On the market.',live],draft:['Draft','Not published.',draft],views:['Views','Across live listings, most viewed first.',live.slice().sort((a,b)=>(b.views||0)-(a.views||0))]}[k];
-  const L=T[2].filter(oMatch),hid=T[2].length-L.length;
-  const rows=L.length?`<div class="o-list">${L.map(d=>`<button type="button" class="o-li" data-onode="${d.id}" aria-label="Show ${d.id}"><span><span class="reg">${d.id}</span></span><span class="nm">${esc(d.title)}</span><span class="v">${k==='views'?kr(d.views||0)+' views':d.price!=null?kr(d.price)+' kr':'—'}</span>${pill(d.state)}</button>`).join('')}</div>`
-    :`<div class="empty"><b>No listings match</b><p>Try another filter or clear the search.</p><button type="button" class="gh" id="clr">Show all listings</button></div>`;
-  const tiles=`<div class="tiles"><div class="tile"><small>Live</small><b>${live.length}</b><i class="o-tl" style="width:${D.length?live.length/D.length*100:0}%"></i></div><div class="tile"><small>Draft</small><b>${draft.length}</b><i class="o-tl cy" style="width:${D.length?Math.max(8,draft.length/D.length*100):0}%"></i></div><div class="tile"><small>Views</small><b>${kr(oViews())}</b><i class="o-tl cy"></i></div></div>`;
-  return `<div class="o-ch"><div style="min-width:0">${oRs(0,`SUMMARY · ${T[0].toUpperCase()}`,'div','o-k')}${oRs(1,T[0],'h2')}${oRs(2,T[1]+(k!=='all'?'<button type="button" class="fl" data-onode="all">Show all</button>':''),'p','ps')}</div>
-    ${oRs(2,`<small>SHOWING</small><p>${L.length} of ${D.length} listing${D.length===1?'':'s'}${hid?` · ${hid} filtered out`:''}</p>`,'div','o-ins')}</div>
-   <div class="o-sec">${oRs(3,rows)}</div>
-   <div class="o-sec">${oRs(4,tiles)}</div>
-   ${oRs(6,`<span>Only the export pack leaves the building. Nothing internal travels with it.</span><button type="button" class="go" data-new><span aria-hidden="true">+</span> Create listing</button>`,'div','o-ft')}`}
-function oCard(k){const d=D.find(x=>x.id===k);return d?oListingCard(d):oSumCard(k)}
-addEventListener('resize',()=>{if(PAGE==='orbit')renderOrbit()});
-
-let CUR=null;
-const sel=(id,label,opts,v)=>`<div class="f"><label for="${id}">${label}</label><select id="${id}">${opts.map(o=>`<option${o===v?' selected':''}>${o}</option>`).join('')}</select></div>`;
-function openCreate(id){
-  const d=id?D.find(x=>x.id===id):D.find(x=>x.state==='draft');
-  if(!d){toast('No drafts left · every listing is live');return true}
-  if(d.state!=='draft')return false;
-  CUR=d;const g=d.draft;
-  openDrawer(dHead('G4','Create the sales listing',`${d.id} · step ${d.step} · Sales owns this`)+`<div class="db">
-   <div class="sec">THE ADVERT</div><div class="fg">
-    <div class="f"><label for="lHead">Headline<em>required</em></label><input id="lHead" value="${esc(d.title)}"><div class="err">Add a headline buyers will see.</div></div>
-    <div class="f"><label for="lPrice">Asking price<em>required</em></label><div class="kr"><input id="lPrice" inputmode="numeric" value="${kr(g.price)}"><span>kr</span></div><div class="err">Add the asking price.</div></div>
-    ${sel('lVat','VAT scheme',['Margin scheme','VAT deductible'],g.vat)}
-    <div class="f"><label for="lLoc">Location shown</label><input id="lLoc" value="${esc(g.loc)}"></div></div>
-   <div class="sec">DESCRIPTION</div><div class="f"><label for="lDesc">What a buyer needs to know<em>required</em></label><textarea id="lDesc"></textarea><div class="err">Add a description — it is what the buyer reads first.</div></div>
-   <div class="sec">CHANNELS</div><div class="fg">${CH.map((c,i)=>sel('lc'+i,c,['Publish','Skip'],g.ch[c])).join('')}</div>
-   <div class="sec">MEDIA</div><div class="fg"><div class="f"><label for="lPh">Photographs</label><input id="lPh" value="${g.photos}" readonly></div><div class="f"><label for="lCov">Cover photo</label><input id="lCov" value="${g.cover}" readonly></div></div>
-  </div>`+dFoot('Logged against you, with the time.','<button class="cta" data-save="create">Create the listing <span aria-hidden="true">→</span></button>'),'create-'+d.id);
-  return true}
-function openExport(id){const d=D.find(x=>x.id===id);if(!d||d.state!=='live')return false;CUR=d;
-  openDrawer(dHead('Step 21','Build the export pack',`${d.id} · what leaves the building`)+`<div class="db">
-   <div class="it"><span class="okc">✓</span><div><b>The pack is what the channel receives</b><small>Photographs, the dossier and the price. Nothing internal travels with it.</small></div></div>
-   <div class="sec">WHAT GOES IN</div><div class="fg">${sel('ePh','Photographs',['24 included','Cover only','None'],'24 included')}${sel('eDos','Grade dossier',['Included','Left out'],'Included')}${sel('eSvc','Service history',['Included','Left out'],'Included')}${sel('eReg','Registry extract',['Included','Left out'],'Included')}</div>
-   <div class="sec">FORMAT</div><div class="fg">${sel('eFmt','Pack format',['ZIP','PDF'],'ZIP')}<div class="f"><label for="eSize">Estimated size</label><input id="eSize" value="20,6 MB" readonly></div></div>
-  </div>`+dFoot('Logged against you, with the time.','<button class="cta" data-save="export">Build the pack <span aria-hidden="true">→</span></button>'),'export-'+d.id);return true}
-$('#drw').addEventListener('input',e=>{if(e.target.id==='lPrice'){const p=parseKr(e.target.value);if(p!=null&&e.target.selectionEnd===e.target.value.length)e.target.value=kr(p)}});
-$('#drw').addEventListener('click',e=>{const b=e.target.closest('[data-save]');if(!b)return;const d=CUR;
-  if(b.dataset.save==='create'){if(!requireField('lHead')||!requireField('lPrice')||!requireField('lDesc'))return;
-    d.title=$('#lHead').value.trim();d.price=parseKr($('#lPrice').value);d.ch=CH.filter((c,i)=>$('#lc'+i).value==='Publish');d.state=d.ch.length?'live':'draft';d.views=d.ch.length?0:null;
-    closeDrawer();render();toast(d.state==='live'?`${d.id} is live on ${d.ch.join(', ')} · recorded against Ada Admin, ${now()}`:`${d.id} saved as a draft · no channel picked`);return}
-  const fmt=$('#eFmt').value;closeDrawer();toast(`${d.id} export pack built · ${fmt} · recorded against Ada Admin, ${now()}`)});
-document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
-  if(t.dataset.onode){oPick(t.dataset.onode);return}
-  if(t.dataset.v&&t.closest('.seg')){setView(t.dataset.v);return}
-  if(t.hasAttribute('data-new')){openCreate();return}
-  if(t.dataset.f){F=t.dataset.f;render();return}
-  if(t.dataset.open){const d=D.find(x=>x.id===t.dataset.open);d.state==='draft'?openCreate(d.id):openExport(d.id);return}
-  if(t.id==='newBtn'){openCreate();return}
-  if(t.id==='clr'){F='all';Q='';C='';$('#q').value='';$('#chSel').value='';render();return}});
-$('#chSel').addEventListener('change',e=>{C=e.target.value;render()});
-$('#q').addEventListener('input',e=>{Q=e.target.value.trim().toLowerCase();render()});
-function route(){const h=decodeURIComponent(location.hash.slice(1));let m;
-  if(h===''||h==='grid'||h==='list'){if(drawerOpen)closeDrawer();setView(h||'grid',true);if(!h)setHash('grid');return}
-  if(h==='orbit'||(m=h.match(/^orbit-(\w+)$/i))){if(drawerOpen)closeDrawer();const k=m?m[1]:'all',u=k.toUpperCase();OSEL=OSUM.includes(k.toLowerCase())?k.toLowerCase():D.some(d=>d.id===u)?u:'all';PAGE='orbit';render();setHash(oHash());return}
-  if(PAGE!=='page'){PAGE='page';render()}
-  if(h==='create'){openCreate();return}
-  if((m=h.match(/^create-(\w+)$/))&&openCreate(m[1].toUpperCase()))return;
-  if((m=h.match(/^export-(\w+)$/))&&openExport(m[1].toUpperCase()))return;
-  if((m=h.match(/^listing-(\w+)$/))){const d=D.find(x=>x.id===m[1].toUpperCase());if(d&&(d.state==='draft'?openCreate(d.id):openExport(d.id)))return}
-  if(drawerOpen)closeDrawer();}
-addEventListener('hashchange',route);
-render();route();
-
+var orbit0=orbit;orbit=function(){orbit0();var v=document.querySelector('#oRead .vl');if(v)v.style.fontSize=/\d{3} \d{3}/.test(v.textContent)||String(v.textContent).length>7?'34px':''};
+addEventListener('resize',function(){if(document.body.classList.contains('vorb')){O.key='';orbit()}});
+applyHash();
 })();
 </script>
 <script>
