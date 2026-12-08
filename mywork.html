@@ -825,13 +825,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="glass kp"><div class="kl">AWAITING PAYMENT</div><div class="kv"><b>1</b></div></div>
     <div class="glass kp"><div class="kl">BLOCKED ON PARTS</div><div class="kv"><b>1</b></div></div>
   </section>
-  <section class="mw-hi" aria-label="Today"><div class="mw-date">WEDNESDAY 22 JULY 2026</div><h2>Good morning, Azam</h2><p id="hiN">19 in your queue, 6 unread notifications</p></section>
   <div class="mwB-grid">
     <div class="mw-left">
     <section class="glass mcard" aria-label="Today's focus">
-      <div class="ph"><h2>Today’s focus</h2><div class="seg" role="group" aria-label="Focus view"><button type="button" data-fv="list" class="on" aria-pressed="true">List</button><button type="button" data-fv="grid" aria-pressed="false">Grid</button></div></div>
+      <div class="ph"><h2>Today’s focus</h2></div>
       <div class="mw-frow"><div class="chips" role="group" aria-label="Filter today's focus"><button type="button" data-ff="all" class="on" aria-pressed="true">All 19</button><button type="button" data-ff="blocked" aria-pressed="false">Blocked 1</button><button type="button" data-ff="others" aria-pressed="false">Others 18</button></div>
-        <label class="mw-srch"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" id="fq" placeholder="Search by bus number" aria-label="Search by bus number"></label></div>
+        <label class="mw-srch"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" id="fq" placeholder="Search by bus number" aria-label="Search by bus number"></label><div class="seg" role="group" aria-label="Focus view"><button type="button" data-fv="list" class="on" aria-pressed="true">List</button><button type="button" data-fv="grid" aria-pressed="false">Grid</button></div></div>
       <div class="mw-focus" id="focus"></div>
     </section>
     <section class="glass mcard" aria-label="Follow-ups">
@@ -847,7 +846,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </aside>
   </div>
   <section class="glass mcard mw-allw" aria-label="All work">
-    <div class="ph"><h2>All work</h2><div class="seg" role="group" aria-label="View"><button type="button" data-av="list" class="on" aria-pressed="true">List</button><button type="button" data-av="grid" aria-pressed="false">Grid</button></div><span class="mw-items">19 items</span></div>
+    <div class="ph"><h2>All work</h2><span class="mw-items">19 items</span><div class="seg" role="group" aria-label="View"><button type="button" data-av="list" class="on" aria-pressed="true">List</button><button type="button" data-av="grid" aria-pressed="false">Grid</button></div></div>
     <div class="mw-tools">
       <label class="mw-srch mw-q"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" id="aq" placeholder="Search your queue" aria-label="Search your queue"></label>
       <label class="mw-sel"><span class="sr">Type</span><select aria-label="Type" id="ftype"><option value="">Everything</option><option value="blocking">Blocking</option><option value="sched">Scheduled</option></select></label>
@@ -1004,6 +1003,7 @@ a.cta,a.gh{text-decoration:none}
 .mw-left{display:flex;flex-direction:column;gap:16px;min-width:0}
 .mw-left .mcard{margin-top:0}
 .mw-frow .chips{margin-bottom:0}
+.mw-frow{flex-wrap:nowrap;align-items:center;gap:10px}.mw-frow .chips{flex:none;height:40px;box-sizing:border-box;align-items:center;padding:4px}.mw-frow .chips button{height:30px}.mw-frow .mw-srch{flex:1 1 auto;width:auto;min-width:160px;margin-left:auto;max-width:300px}.mw-frow .seg{flex:none;margin:0}
 .mw-focus{margin-top:12px;max-height:372px;padding:12px 6px 2px 0}
 .mw-focus .mwc{cursor:pointer;transition:border-color .2s}
 .mw-focus .mwc:hover{border-color:#66737A}
@@ -1023,6 +1023,34 @@ a.cta,a.gh{text-decoration:none}
 .mw-tl:hover{text-decoration:underline}
 .mw-st i{font-style:normal;color:var(--faint);margin:0 4px}
 @media(max-width:1100px){.mw-kpis.mw-k4{grid-template-columns:1fr 1fr}}
+/* UX pass */
+.mw-hi{margin-top:24px}
+.mw-hi h2{margin-top:4px;font-size:22px}
+.mw-hi p{margin:4px 0 0;font-size:13.5px}
+.mwB-grid{align-items:stretch;margin-top:20px}
+.mw-left > .mcard:last-child{flex:none}
+.mw-focus{max-height:none;flex:1;min-height:0;-webkit-mask-image:linear-gradient(#000 calc(100% - 26px),transparent);mask-image:linear-gradient(#000 calc(100% - 26px),transparent);padding-bottom:22px}
+.mw-left > .mcard:first-child{display:flex;flex-direction:column;flex:1 1 0;min-height:480px}
+.mwc{padding:18px 20px 16px}
+.mwc h3{margin-top:14px;font-size:15.5px;line-height:1.4}
+.mwc .d{margin-top:12px;font-size:13px;gap:10px}
+.mwc .mwt{gap:10px}
+.mw-focus{gap:14px;padding-top:14px}
+.mwc.mwup{padding-top:22px}
+.mwc .d{justify-content:flex-start}
+.mwc .d .lnk2{margin-left:auto}
+.mwc:focus-visible{outline:2px solid #6FD8EC;outline-offset:2px}
+.mw-allw .ph{justify-content:flex-start}
+.mw-allw .mw-items{margin-left:auto}
+.mw-allw .ph .seg{margin:0}
+.mw-tb .th,.mw-tb .trw{grid-template-columns:100px 96px minmax(240px,1fr) 170px 100px 120px}
+.mw-tb .trw{min-height:58px}
+.mw-tb .trw.blkrow{box-shadow:inset 3px 0 0 #F27459;background:rgba(242,116,89,.05)}
+.mw-tb .oc{flex-direction:row;justify-content:flex-end;align-items:center;gap:8px}
+.mw-tb .oc .mint,.mw-tb .oc .mw-open{height:34px;min-width:72px;padding:0 14px;font-size:13px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px}
+.mw-tli{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:8px;border:1px solid var(--line);color:var(--gold);flex:none}
+.mw-tli:hover{border-color:var(--gold);background:rgba(242,201,76,.08)}
+.mw-tb .trw:hover .mw-open{border-color:#8FE6C3;color:#8FE6C3}
 </style>
 <script id="mywork-staging-js">
 (function(){
@@ -1051,7 +1079,7 @@ let NOTES=[
 let S={ff:'all',fv:'list',fq:'',av:'list',aq:'',sk:'',sd:1,unread:6,ty:'',own:'',ph:'',so:'blocked'};
 const dd=(a,b)=>(!a.due)-(!b.due)||(a.due&&b.due?Date.parse(a.due)-Date.parse(b.due):0);
 const stepN=x=>parseInt(x.st)||0;
-function card(x){return `<div class="mwc${x.up?' mwup':''}" data-go="journey.html" role="link" tabindex="0">${x.up?'<span class="upf">UP FIRST</span>':''}<div class="mwt"><span class="reg">${x.reg}</span><span class="stp">Step ${stepN(x)}</span>${x.gr?`<span class="gr ${x.gr}">${x.gr}</span>`:''}${x.b?'<span class="tag blk">Blocking</span>':''}<span class="chev" aria-hidden="true">›</span></div><h3>${x.w}</h3>${x.due?`<div class="d">${x.asg?x.asg+' · ':''}Due ${x.due}<span class="ok2">${OK}On track</span></div>`:''}<div class="tl"><a class="lnk2" href="journey.html">${TL}Timeline</a></div></div>`}
+function card(x){return `<div class="mwc${x.up?' mwup':''}" data-go="journey.html" role="link" tabindex="0">${x.up?'<span class="upf">UP FIRST</span>':''}<div class="mwt"><span class="reg">${x.reg}</span><span class="stp">Step ${stepN(x)}</span>${x.gr?`<span class="gr ${x.gr}">${x.gr}</span>`:''}${x.b?'<span class="tag blk">Blocking</span>':''}<span class="chev" aria-hidden="true">›</span></div><h3>${x.w}</h3><div class="d">${x.due?`<span>${x.asg?x.asg+' · ':''}Due ${x.due}</span><span class="ok2">${OK}On track</span>`:''}<a class="lnk2" href="journey.html">${TL}Timeline</a></div></div>`}
 function focus(){
   const q=S.fq.toLowerCase();
   let L=ALL.filter(x=>(S.ff==='all'||(S.ff==='blocked')===!!x.b)&&(!q||x.reg.toLowerCase().includes(q))).slice().sort((a,b)=>(!a.b)-(!b.b)||dd(a,b));
@@ -1060,7 +1088,6 @@ function focus(){
 }
 function notes(){
   $('#ncnt').textContent=S.unread;
-  $('#hiN').textContent='19 in your queue, '+S.unread+' unread notification'+(S.unread===1?'':'s');
   $('#notes').innerHTML=NOTES.length?NOTES.map((n,i)=>`<div class="nt"><div style="min-width:0"><div class="r1"><i aria-hidden="true"></i><span class="reg">${n.reg}</span><h3>${n.t}</h3></div><p>${n.p}</p></div>
     <div class="acts"><button type="button" class="gh" data-seen="${i}">Mark seen</button>${n.h?`<a class="mint" href="${n.h}">Open</a>`:''}</div></div>`).join('')+
     `<button type="button" class="mw-seen" data-seenall><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12l5 5L18 6M12 16l1 1L23 6"/></svg>Mark these ${NOTES.length} as seen</button>`
@@ -1080,7 +1107,7 @@ function all(){
   const h=(k,l)=>`<span><button type="button" data-sort="${k}">${l} ${SORT}</button></span>`;
   el.className='mw-tb';
   el.innerHTML=`<div class="th">${h('due','DUE')}${h('reg','REG')}${h('w','WHAT YOU OWE')}${h('st','STEP')}${h('tone','TONE')}<span></span></div>`+
-   L.map(x=>`<div class="trw"><span>${x.due}</span><span><span class="reg">${x.reg}</span></span><span class="w"><span class="wt" title="${x.w}">${x.w}</span>${x.b?'<span class="tag blk">Blocking</span>':''}</span><span class="mw-st"><b>${x.st}</b> ${x.ph}<i>·</i><b>${x.g}</b></span><span>${x.tone?`<span class="tone">${x.tone}</span>`:''}</span><span class="oc"><a class="mint" href="journey.html">Open</a><a class="mw-tl" href="journey.html">${TL}Timeline</a></span></div>`).join('');
+   L.map(x=>`<div class="trw${x.b?' blkrow':''}"><span>${x.due||'<i class="mw-na">—</i>'}</span><span><span class="reg">${x.reg}</span></span><span class="w"><span class="wt" title="${x.w}">${x.w}</span>${x.b?'<span class="tag blk">Blocking</span>':''}</span><span class="mw-st"><b>${x.st}</b> ${x.ph}<i>·</i><b>${x.g}</b></span><span>${x.tone?`<span class="tone">${x.tone}</span>`:''}</span><span class="oc"><a class="${x.b?'mint':'gh mw-open'}" href="journey.html">Open</a><a class="mw-tli" href="journey.html" title="Timeline" aria-label="Timeline for ${x.reg}">${TL}</a></span></div>`).join('');
 }
 function seg(sel,v){document.querySelectorAll(sel).forEach(b=>{const on=Object.values(b.dataset)[0]===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
 function render(){focus();notes();all();seg('[data-ff]',S.ff);seg('[data-fv]',S.fv);seg('[data-av]',S.av)}
