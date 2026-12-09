@@ -894,6 +894,14 @@ header.eqtb{margin:5.6px 24px 0}
 #ovx .c1r{display:flex;flex-direction:column;gap:16px;min-height:0}
 #ovx .c1r>.cap{flex:1;min-height:0}
 #ovx .kq1{grid-template-columns:1fr}
+#ovx .kq1 .k{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:1fr auto;column-gap:14px;align-items:center}
+#ovx .kq1 .k>.ic{grid-row:1/3}
+#ovx .kq1 .k>span:nth-child(2){grid-row:1/3}
+#ovx .evm{grid-column:3;width:100%;height:72px;overflow:visible}
+#ovx .evl{grid-column:3;display:flex;gap:14px;justify-content:flex-end;font-size:11px;color:#A9B3B8}
+#ovx .evl span{display:inline-flex;align-items:center;gap:6px}
+#ovx .evl i{width:14px;height:3px;border-radius:2px;background:var(--d)}
+#ovx .evl i.ds{background:repeating-linear-gradient(90deg,#A9B3B8 0 3px,transparent 3px 6px)}
 #ovx .csec .kq:last-child{border-bottom:0}
 #ovx .csec .inv{margin-top:16px}
 #ovx .csec .inv>.card{min-height:330px}
@@ -1055,7 +1063,7 @@ function cats(){
  '<section class="csec" id="ovs-cap" aria-label="Capital and margin">'+secH(0)+'<div class="c1">'+
   '<section class="card in"><div class="dbody">'+dBody('margin')+'</div></section>'+
   '<div class="c1r"><section class="card cap in" style="animation-delay:.1s">'+dBody('cap')+'</section>'+
-  '<section class="card fl2 in" style="animation-delay:.15s">'+K([['Expected vs actual margin','+3,1 %','Actual beating the G1 estimate','Expected margin, not yet realised.',I.target,'#8FE6C3','#5EE6A0']],'kq1')+'</section></div></div></section>'+
+  '<section class="card fl2 in" style="animation-delay:.15s">'+K([['Expected vs actual margin','+3,1 %','Actual beating the G1 estimate','Expected margin, not yet realised.',I.target,'#8FE6C3','#5EE6A0']],'kq1').replace(/<\/span><\/div><\/div>$/,'</span><svg class="evm" viewBox="0 0 300 80" preserveAspectRatio="none" role="img" aria-label="Actual margin above the G1 estimate"><defs><linearGradient id="evmg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FE6C3" stop-opacity=".25"/><stop offset="1" stop-color="#8FE6C3" stop-opacity="0"/></linearGradient></defs><path d="M0,64 L50,58 L100,54 L150,46 L200,38 L250,30 L300,20 L300,80 L0,80 Z" fill="url(#evmg)"/><path d="M0,66 L300,40" stroke="#A9B3B8" stroke-opacity=".6" stroke-dasharray="3 5" fill="none" vector-effect="non-scaling-stroke"/><path d="M0,64 L50,58 L100,54 L150,46 L200,38 L250,30 L300,20" stroke="#8FE6C3" stroke-width="2.2" fill="none" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><span class="evl"><span><i style="--d:#8FE6C3"></i>Actual</span><span><i class="ds"></i>G1 estimate</span></span></div></div>')+'</section></div></div></section>'+
  '<section class="csec" id="ovs-flow" aria-label="Bus flow">'+secH(1)+'<section class="card fl2 in"><div class="pp">'+st.map(function(x,i){return (i?'<span class="ar" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l5 5-5 5"/></svg></span>':'')+
    '<div class="sp" style="--d:'+x[5]+'"><div class="t"><i></i>'+x[0]+'</div><span class="num">'+x[1]+'</span><div class="gt"><span class="g">'+x[2]+'</span><span class="r"><i style="width:'+(x[4]*100).toFixed(0)+'%"></i></span><b>'+x[3]+'</b></div></div>'}).join('')+'</div></section></section>'+
  '<section class="csec" id="ovs-inv" aria-label="Inventory health">'+secH(2)+
