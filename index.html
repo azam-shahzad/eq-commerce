@@ -882,6 +882,25 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 header.eqtb{margin:5.6px 24px 0}
 </style>
 <script>document.addEventListener("click",function(e){var s=e.target.closest&&e.target.closest(".eqtb-drop [data-soon]");if(s){e.preventDefault();window.eqToast&&eqToast({type:"info",title:s.dataset.soon+" is not in this prototype yet"})}});</script>
+<style id="ovx-cat-css">
+/* Overview grid: 6 categories, same names as Orbit */
+#ovx .csh{display:flex;align-items:center;gap:12px;margin:30px 0 14px}
+#ovx .csec:first-child .csh{margin-top:4px}
+#ovx .csh .cn{width:26px;height:26px;flex:none;border-radius:8px;display:grid;place-items:center;font:700 12px Manrope,Inter,sans-serif;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 38%,transparent)}
+#ovx .csh .ttl{margin:0;font-size:18px}
+#ovx .csh .stl{margin:0;font-size:12.5px}
+#ovx .csh .cl{flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 50%,transparent),rgba(74,86,92,.5) 30%)}
+#ovx .c1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;height:660px}
+#ovx .c1>.card{display:flex;flex-direction:column;min-height:0}
+#ovx .c1r{display:flex;flex-direction:column;gap:16px;min-height:0}
+#ovx .c1r>.cap{flex:1;min-height:0}
+#ovx .kq1{grid-template-columns:1fr}
+#ovx .csec .kq:last-child{border-bottom:0}
+#ovx .csec .inv{margin-top:16px}
+#ovx .csec .inv>.card{min-height:330px}
+#ovx .csec .inv .vcol{margin-top:12px}
+#ovx .csec #ovxF{margin-top:0}
+@media(max-width:1100px){#ovx .c1{grid-template-columns:1fr;height:auto}#ovx .c1>.card{min-height:560px}#ovx .c1r>.cap{min-height:520px}#ovx .csec .inv{grid-template-columns:1fr}</style>
 <script id="ovx-js">
 (function(){
 var SV='fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
@@ -1027,7 +1046,30 @@ function bind(root){
   if(x=t.closest('[data-ovx-soon]')){soon(x.getAttribute('data-ovx-soon')+' detail');return}});
  root.addEventListener('keydown',function(e){var r=e.target.closest&&e.target.closest('tr[data-ovx-bus],.hero[data-ovx-dt]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();r.click()}});
  root.addEventListener('input',function(e){if(e.target.matches('[data-ovx-q]')){S.q=e.target.value;document.getElementById('ovxB').innerHTML=fleetRows()}});}
-window.__ovxFill=function(){var r=document.getElementById('ovx');if(!r||r.dataset.f)return;r.dataset.f='1';r.innerHTML=fold()+below()+fleet();bind(r);panel();setDt(S.dt)};
+var CAT=[['cap','Capital & margin','#8FE6C3'],['flow','Bus flow','#6FD8EC'],['inv','Inventory health','#8FB4FF'],['money','Money flow','#C3A6FF'],['cash','Cash gates','#F2C94C'],['fleet','The Fleet','#F0834E']];
+function secH(i,sub){var c=CAT[i];return '<div class="csh" style="--c:'+c[2]+'"><span class="cn">'+(i+1)+'</span><h2 class="ttl">'+c[1].replace('&','&amp;')+'</h2>'+(sub?'<span class="stl">'+sub+'</span>':'')+'<span class="cl"></span></div>'}
+function K(l,cls){return '<div class="kq '+(cls||'')+'">'+l.map(function(k){return '<div class="k"><span class="ic" style="color:'+k[5]+'">'+k[4]+'</span><span><small>'+k[0]+'</small><b class="num"'+(k[7]?' style="color:'+k[7]+'"':'')+'>'+k[1]+'</b>'+(k[2]?'<span class="kc" style="--d:'+k[6]+'">'+k[2]+'</span>':'')+(k[3]?'<em>'+k[3]+'</em>':'')+'</span></div>'}).join('')+'</div>'}
+function cats(){
+ var st=[['Buy',1,'G1','17/17',1,'#F0834E'],['Prepare',11,'G2','7/16',7/16,'#F2C94C'],['Sell',5,'G4','4/5',4/5,'#5EE6A0']];
+ var gr=function(g,i){return '<div class="gr2"><span class="gp" style="--d:'+g[2]+'">'+(g[3]?'↑ ':'')+g[0]+'</span><span class="tr"><i style="width:'+(g[1]/17*100).toFixed(1)+'%;background:'+g[2]+';animation-delay:'+(i*.1)+'s"></i></span><b>'+g[1]+'</b></div>'};
+ return ''+
+ '<section class="csec" id="ovs-cap" aria-label="Capital and margin">'+secH(0)+'<div class="c1">'+
+  '<section class="card in"><div class="dbody">'+dBody('margin')+'</div></section>'+
+  '<div class="c1r"><section class="card cap in" style="animation-delay:.1s">'+dBody('cap')+'</section>'+
+  '<section class="card fl2 in" style="animation-delay:.15s">'+K([['Expected vs actual margin','+3,1 %','Actual beating the G1 estimate','Expected margin, not yet realised.',I.target,'#8FE6C3','#5EE6A0']],'kq1')+'</section></div></div></section>'+
+ '<section class="csec" id="ovs-flow" aria-label="Bus flow">'+secH(1)+'<section class="card fl2 in"><div class="pp">'+st.map(function(x,i){return (i?'<span class="ar" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l5 5-5 5"/></svg></span>':'')+
+   '<div class="sp" style="--d:'+x[5]+'"><div class="t"><i></i>'+x[0]+'</div><span class="num">'+x[1]+'</span><div class="gt"><span class="g">'+x[2]+'</span><span class="r"><i style="width:'+(x[4]*100).toFixed(0)+'%"></i></span><b>'+x[3]+'</b></div></div>'}).join('')+'</div></section></section>'+
+ '<section class="csec" id="ovs-inv" aria-label="Inventory health">'+secH(2)+
+  '<section class="card fl2 in">'+K([['Buses in stock','16','Pipeline 17, incl. 1 in buying','Counted from buses received at depot.',I.bus,'#6FD8EC','#5EE6A0'],['Avg days in stock','24','0 over 90 days','Measured from the date each bus was received.',I.clock,'#F2C94C','#A9B3B8'],['Returns & exits','1','Act now','1 open return, 0 open exits',I.exit,'#F0834E','#F0834E']])+'</section>'+
+  '<div class="inv">'+
+   '<section class="card in">'+hd('Stock by grade','Org-wide, rolled up')+[['Gold',4,'#F2C94C'],['Silver',7,'#DCE3E6'],['Bronze',6,'#D9946A'],['Ungraded',0,'#8C989E']].map(gr).join('')+'</section>'+
+   '<section class="card in" style="animation-delay:.05s">'+hd('Plays','Value-creation strategy per bus')+[['Hold',10,'#DCE3E6',0],['Upgrade one band',6,'#F0834E',1],['Upgrade two bands',1,'#F0834E',1]].map(gr).join('')+'<div class="slw" style="--c:#F0834E"><div class="tx"><span class="v">7 upgrades in flight</span></div></div></section>'+
+   '<section class="card in" style="animation-delay:.1s">'+dBody('vel').replace('<span class="eb sxe">Inventory</span>','')+'</section>'+
+  '</div></section>'+
+ '<section class="csec" id="ovs-money" aria-label="Money flow">'+secH(3)+money().replace('<span class="eb sxe">Money &amp; margin</span>','')+'</section>'+
+ '<section class="csec" id="ovs-cash" aria-label="Cash gates">'+secH(4,'Owed vs received, paid does not mean reconciled')+'<section class="card fl2 in">'+K([['Awaiting proforma','1','','',I.pause,'#DCE3E6','','#DCE3E6'],['Awaiting payment','1','','Proforma invoiced, payment not yet received.',I.pause,'#FF5A4F','','#FF5A4F'],['Ready but unpaid','2','','',I.pause,'#FF5A4F','','#FF5A4F']])+'</section></section>'+
+ '<section class="csec" id="ovs-fleet" aria-label="The Fleet">'+secH(5)+fleet()+'</section>'}
+window.__ovxFill=function(){var r=document.getElementById('ovx');if(!r||r.dataset.f)return;r.dataset.f='1';r.innerHTML=cats();bind(r);panel()};
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.ovx-multi'))soon('Multi dashboard')});
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.orb-next'))soon('Fleet page 2')});
 })();
