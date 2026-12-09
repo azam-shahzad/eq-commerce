@@ -889,11 +889,21 @@ header.eqtb{margin:5.6px 24px 0}
 #ovx .csh .ttl{margin:0;font-size:18px}
 #ovx .csh .stl{margin:0;font-size:12.5px}
 #ovx .csh .cl{flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 50%,transparent),rgba(74,86,92,.5) 30%)}
-#ovx .c1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;height:660px}
+#ovx .c1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
 #ovx .c1>.card{display:flex;flex-direction:column;min-height:0}
 #ovx .c1r{display:flex;flex-direction:column;gap:16px;min-height:0}
 #ovx .c1r>.cap{flex:1;min-height:0}
 #ovx .kq1{grid-template-columns:1fr}
+#ovx .stc{display:flex;flex-direction:column;padding:22px 22px 18px}
+#ovx .stc .stv{display:block;margin-top:14px;font-size:32px;line-height:1}
+#ovx .stc p{margin:10px 0 0;font-size:13px;color:#A9B3B8}
+#ovx .stg{display:grid;grid-template-columns:76px 1fr;grid-template-rows:84px auto;column-gap:10px;margin-top:20px}
+#ovx .sty{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;font:500 11px 'JetBrains Mono',ui-monospace,Menlo,monospace;color:#A9B3B8;padding:7px 0}
+#ovx .stp{position:relative;padding:7px 0}
+#ovx .stp svg{display:block;width:100%;height:70px;overflow:visible}
+#ovx .std{position:absolute;right:-4px;width:8px;height:8px;border-radius:50%;margin-top:3px;transform:translateY(-50%)}
+#ovx .ste{position:absolute;right:0;margin-top:-10px;transform:translateY(-100%);font:700 12px 'JetBrains Mono',ui-monospace,Menlo,monospace;color:#F1F5F7}
+#ovx .stx{display:flex;justify-content:space-between;margin-top:6px;font:500 11px 'JetBrains Mono',ui-monospace,Menlo,monospace;color:#A9B3B8}
 #ovx .evc{display:flex;flex-direction:column;height:100%;padding:20px 22px 0}
 #ovx .evh{font:600 12px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:#A9B3B8}
 #ovx .evv{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin-top:12px}
@@ -1056,13 +1066,15 @@ function bind(root){
 var CAT=[['cap','Capital & margin','#8FE6C3'],['flow','Bus flow','#6FD8EC'],['inv','Inventory health','#8FB4FF'],['money','Money flow','#C3A6FF'],['cash','Cash gates','#F2C94C'],['fleet','The Fleet','#F0834E']];
 function secH(i,sub){var c=CAT[i];return '<div class="csh" style="--c:'+c[2]+'"><h2 class="ttl">'+c[1].replace('&','&amp;')+'</h2>'+(sub?'<span class="stl">'+sub+'</span>':'')+'<span class="cl"></span></div>'}
 function K(l,cls){return '<div class="kq '+(cls||'')+'">'+l.map(function(k){return '<div class="k"><span class="ic" style="color:'+k[5]+'">'+k[4]+'</span><span><small>'+k[0]+'</small><b class="num"'+(k[7]?' style="color:'+k[7]+'"':'')+'>'+k[1]+'</b>'+(k[2]?'<span class="kc" style="--d:'+k[6]+'">'+k[2]+'</span>':'')+(k[3]?'<em>'+k[3]+'</em>':'')+'</span></div>'}).join('')+'</div>'}
+function stC(t,v,desc,c,d,tk,lo,hi,dl){var W=300,H=70,y=function(x){return (H-(x-lo)/(hi-lo)*H).toFixed(1)},pts=d.map(function(x,i){return (i?'L':'M')+(i/(d.length-1)*W).toFixed(1)+','+y(x)}).join(' '),id='stg'+t.length;
+ return '<section class="card stc in" style="animation-delay:'+dl+'"><span class="evh">'+t+'</span><span class="num stv">'+v+'</span><p>'+desc+'</p><div class="stg"><div class="sty">'+tk.map(function(x){return '<span>'+x+' Mkr</span>'}).join('')+'</div><div class="stp"><span class="ste" style="top:'+(y(d[d.length-1])/H*100)+'%">'+v+'</span><svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="'+t+' over 7 weeks, now '+v+'"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c+'" stop-opacity=".22"/><stop offset="1" stop-color="'+c+'" stop-opacity=".02"/></linearGradient></defs>'+[0,1/3,2/3,1].map(function(f){return '<path d="M0,'+(f*H).toFixed(1)+' H'+W+'" stroke="#C3CBCF" stroke-opacity=".12" vector-effect="non-scaling-stroke"/>'}).join('')+'<path d="'+pts+' L'+W+','+H+' L0,'+H+' Z" fill="url(#'+id+')"/><path d="'+pts+'" stroke="'+c+'" stroke-width="2.2" fill="none" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><span class="std" style="top:'+(y(d[d.length-1])/H*100)+'%;background:'+c+'"></span></div><span></span><div class="stx"><span>7 weeks ago</span><span>now</span></div></div></section>'}
 function cats(){
  var st=[['Buy',1,'G1','17/17',1,'#F0834E'],['Prepare',11,'G2','7/16',7/16,'#F2C94C'],['Sell',5,'G4','4/5',4/5,'#5EE6A0']];
  var gr=function(g,i){return '<div class="gr2"><span class="gp" style="--d:'+g[2]+'">'+(g[3]?'↑ ':'')+g[0]+'</span><span class="tr"><i style="width:'+(g[1]/17*100).toFixed(1)+'%;background:'+g[2]+';animation-delay:'+(i*.1)+'s"></i></span><b>'+g[1]+'</b></div>'};
  return ''+
  '<section class="csec" id="ovs-cap" aria-label="Capital and margin">'+secH(0)+'<div class="c1">'+
   '<section class="card in"><div class="dbody">'+dBody('margin')+'</div></section>'+
-  '<div class="c1r"><section class="card cap in" style="animation-delay:.1s">'+dBody('cap')+'</section>'+
+  '<div class="c1r">'+stC('Capital tied up','20,6 Mkr','purchase price excluding VAT of every bought bus not yet closed','#F5A623',[13.65,14.89,15.92,16.94,18.18,19.62,20.6],['21,7','18,6','15,6','12,6'],12.6,21.7,'.1s')+stC('Pipeline value','25,9 Mkr','expected resale in flight','#4ADE80',[17.1,18.67,19.95,21.24,22.79,24.59,25.9],['27,2','23,4','19,6','15,8'],15.8,27.2,'.15s')+
   '<section class="card fl2 in" style="animation-delay:.15s">'+'<div class="evc"><span class="evh">Expected vs actual margin</span><div class="evv"><span class="num">+3,1 %<sup>~</sup></span><span class="evp"><svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l6-6M4.5 3H9v4.5"/></svg>Actual beating the G1 estimate</span></div><p>Expected margin, not yet realised.</p><svg class="evm" viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="Actual margin above the G1 estimate"><defs><linearGradient id="evmg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5A623" stop-opacity=".28"/><stop offset="1" stop-color="#F5A623" stop-opacity="0"/></linearGradient></defs><path d="M0,50 L45,44 L90,42 L135,33 L180,29 L225,21 L270,18 L300,16 L300,60 L0,60 Z" fill="url(#evmg)"/><path d="M0,58 L300,46" stroke="#F5A623" stroke-opacity=".55" stroke-dasharray="3 4" fill="none" vector-effect="non-scaling-stroke"/><path d="M0,50 L45,44 L90,42 L135,33 L180,29 L225,21 L270,18 L300,16" stroke="#F5A623" stroke-width="2.4" fill="none" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg></div>'+'</section></div></div></section>'+
  '<section class="csec" id="ovs-flow" aria-label="Bus flow">'+secH(1)+'<section class="card fl2 in"><div class="pp">'+st.map(function(x,i){return (i?'<span class="ar" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l5 5-5 5"/></svg></span>':'')+
    '<div class="sp" style="--d:'+x[5]+'"><div class="t"><i></i>'+x[0]+'</div><span class="num">'+x[1]+'</span><div class="gt"><span class="g">'+x[2]+'</span><span class="r"><i style="width:'+(x[4]*100).toFixed(0)+'%"></i></span><b>'+x[3]+'</b></div></div>'}).join('')+'</div></section></section>'+
