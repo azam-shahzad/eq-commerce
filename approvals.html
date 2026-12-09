@@ -504,7 +504,7 @@ var COS=[{n:'Truxco AB',h:'Laryan Holding AB',r:'Tenant admin',p:'eQ Commerce'},
 var IC={dmg:'<path d="M12 3.5l9 16H3z"/><path d="M12 10v4M12 17v.1"/>',gate:'<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/>',doc:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',user:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/>',ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',sh:'<circle cx="9" cy="9" r="3"/><circle cx="17" cy="11" r="2.5"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5M14.5 19c.4-2 1.6-3 3.2-3s2.6 1 2.8 3"/>'};
 var N=[
  {id:'n1',ic:'dmg',c:'#F27459',t:'Damage reported on GRH482',s:'Arrived at the depot not signed for. Work it first.',m:'Depot Manager · 2 h ago',h:'depot.html#bus-GRH482'},
- {id:'n2',ic:'gate',c:'#F0834E',t:'RKM340 waits for your second signature',s:'Upgrade over the prep budget by 40 000 kr.',m:'Approvals · 3 h ago',h:'approvals.html'},
+ {id:'n2',ic:'gate',c:'#F0834E',t:'RKM340 waits for your second signature',s:'Upgrade over the prep budget by 40 000 kr.',m:'Approvals · 3 h ago',h:'approvals.html'},
  {id:'n3',ic:'doc',c:'#F2C94C',t:'Obligation raised on NOT119',s:'Registry transfer could not be confirmed.',m:'Decision Log · 12 Sept, 09:14',h:'decisions.html#dl-d42'},
  {id:'n4',ic:'user',c:'#6FD8EC',t:'Nils Förare has not joined yet',s:'Invited as Driver. The invite is still open.',m:'Administration · yesterday',h:'admin.html#edit-nils'},
  {id:'n5',ic:'ok',c:'#8FE6C3',t:'TRN067 passed G4',s:'Gold confirmed, dossier complete.',m:'Decision Log · 28 Aug, 16:30',h:'decisions.html#dl-d39',rd:1},
@@ -779,7 +779,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (function(){
 const $=s=>document.querySelector(s);
 const SEED=[
- {id:'RKM340',g:3,gate:'Upgrade gate',title:'Upgrade · Bronze to Silver',full:'Upgrade request · Bronze to Silver, 40 000 kr',who:'M. Persson',ini:'MP',age:'5 d',ageH:120,safe:false,cta:'Decide',kind:'decide',checks:[['x','40 000 kr over the prep budget'],['ok','Upgrade beats Hold on margin'],['ok','Workshop quote attached']]},
+ {id:'RKM340',g:3,gate:'Upgrade gate',title:'Upgrade · Bronze to Silver',full:'Upgrade request · Bronze to Silver, 40 000 kr',who:'M. Persson',ini:'MP',age:'5 d',ageH:120,safe:false,cta:'Decide',kind:'decide',checks:[['x','40 000 kr over the prep budget'],['ok','Upgrade beats Hold on margin'],['ok','Workshop quote attached']]},
  {id:'HGS204',g:2,gate:'Workshop gate',title:'Workshop grade approval',full:'Workshop grade approval · confirm, correct or reject',who:'S. Ahmed',ini:'SA',age:'2 d',ageH:48,safe:true,cta:'Record G2',kind:'g2',checks:[['ok','Verdict recorded'],['ok','Matches the target grade'],['n','No test-drive report yet']],pn:'Verdict recorded by S. Ahmed, matches the target grade'},
  {id:'VJP881',g:4,gate:'Listing gate',title:'Grade verification and dossier',full:'Grade verification and dossier before listing',who:'K. Berg',ini:'KB',age:'1 d',ageH:24,safe:true,cta:'Approve',kind:'approve',checks:[['ok','Dossier complete'],['ok','After-photos filed']],pn:'Dossier complete, after-photos filed'},
  {id:'EKC922',g:1,gate:'Pre-purchase gate',title:'Pre-purchase grade and terms',full:'Pre-purchase grade and terms before the offer',who:'J. Nyström',ini:'JN',age:'6 h',ageH:6,safe:true,cta:'Approve',kind:'approve',checks:[['ok','Inside the walk-away price'],['ok','Reason recorded']],pn:'Inside the walk-away price, reason recorded'}];
@@ -855,10 +855,10 @@ function renderFocus(){
 function focusHTML(x,nm){return `
    <div class="fc bad"${S.sel===x.id?' style="box-shadow:0 0 0 3px rgba(240, 131, 78,.18)"':''}><div style="display:flex;gap:8px;align-items:center"><span class="ob">Over budget</span><span class="nm">${x.title}</span></div>
    <div class="ml"><span class="reg">${x.id}</span>G${x.g} · ${x.gate}<span class="av">${x.ini}</span>${x.who} · waiting ${x.age}</div>
-   <div class="bud"><div class="h3"><span>Prep budget</span><span class="r">+40 000 kr over</span></div><div class="bb"><i></i><s></s><b></b></div><div class="lg"><span>Budget</span><span>Upgrade request</span></div></div>
+   <div class="bud"><div class="h3"><span>Prep budget</span><span class="r">+40 000 kr over</span></div><div class="bb"><i></i><s></s><b></b></div><div class="lg"><span>Budget</span><span>Upgrade request</span></div></div>
    ${ck(x.checks.filter(c=>c[0]!=='x'))}
    <div class="sec" style="margin-top:16px">YOUR DECISION</div>
-   <div class="opts" style="margin-top:8px"><label class="opt"><input type="radio" name="${nm}" value="upgrade approved" checked><div><b>Approve the upgrade</b><small>Raise the prep budget by 40 000 kr. The bus aims for Silver.</small></div></label>
+   <div class="opts" style="margin-top:8px"><label class="opt"><input type="radio" name="${nm}" value="upgrade approved" checked><div><b>Approve the upgrade</b><small>Raise the prep budget by 40 000 kr. The bus aims for Silver.</small></div></label>
    <label class="opt"><input type="radio" name="${nm}" value="kept at Bronze"><div><b>Keep it Bronze</b><small>Stay inside the budget and sell as Bronze.</small></div></label></div>
    <div class="fa"><button class="cta strong" data-pdecide="${x.id}">Record decision <span aria-hidden="true">→</span></button><button class="gh" data-back="${x.id}">Send back</button></div></div>`;
 }
@@ -926,7 +926,7 @@ function oGateCard(x,oldest){
   const okN=x.checks.filter(c=>c[0]==='ok').length;
   const tiles=`<div class="tiles"><div class="tile"><small>Waiting</small><b>${x.age}</b><i style="--g:${x.safe?'var(--gm)':'var(--gr)'};width:${Math.max(8,Math.min(100,x.ageH/120*100))}%"></i></div><div class="tile"><small>Raised by</small><b>${x.who}</b><i style="--g:var(--gm);width:100%;opacity:.35"></i></div><div class="tile"><small>Checks met</small><b>${okN} of ${x.checks.length}</b><i style="--g:${x.safe?'var(--gm)':'var(--gr)'};width:${okN/x.checks.length*100}%"></i></div></div>`;
   const cks=`<div class="o-cks">${x.checks.map(([t,c])=>`<div class="it${t==='x'?' out':t==='n'?' na':''}"><span class="okc">${t==='x'?'✕':t==='n'?'·':'✓'}</span><div><b>${c}</b></div></div>`).join('')}</div>`;
-  const bud=x.kind==='decide'?`<div class="o-sec">${oRs(5,`<div class="sec">PREP BUDGET</div><div class="bud"><div class="h3"><span>Prep budget</span><span class="r">+40 000 kr over</span></div><div class="bb"><i></i><s></s><b></b></div><div class="lg"><span>Budget</span><span>Upgrade request</span></div></div>`)}</div>`:'';
+  const bud=x.kind==='decide'?`<div class="o-sec">${oRs(5,`<div class="sec">PREP BUDGET</div><div class="bud"><div class="h3"><span>Prep budget</span><span class="r">+40 000 kr over</span></div><div class="bb"><i></i><s></s><b></b></div><div class="lg"><span>Budget</span><span>Upgrade request</span></div></div>`)}</div>`:'';
   return `<div class="o-ch"><div style="min-width:0">${oRs(0,`${oldest?'OLDEST · ':''}G${x.g} · ${x.gate.toUpperCase()}`,'div','o-k')}${oRs(1,`${x.safe?'':'<span class="ob">Over budget</span>'}${x.full}`,'h2')}
     ${oRs(2,`<span class="reg">${x.id}</span><span class="av">${x.ini}</span>${x.who}<span class="agec${x.safe?'':' r'}">◷ waiting ${x.age}</span>`,'div','ml')}</div>
     ${oRs(2,`<small>YOUR PART</small><p>${HINT[x.kind]}</p>${x.pn?`<p>${x.pn}</p>`:''}`,'div','o-ins')}</div>
@@ -957,7 +957,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.v){S.view=t.dataset.v;render();return}
   if(t.dataset.act){e.stopPropagation();openDrawer(S.pending.find(p=>p.id===t.dataset.act).kind,t.dataset.act);return}
   if(t.dataset.back){openDrawer('back',t.dataset.back);return}
-  if(t.dataset.pdecide){const id=t.dataset.pdecide,o=t.closest('.fc').querySelector('input[type=radio]:checked').value,i=S.pending.findIndex(p=>p.id===id),it=S.pending.splice(i,1)[0];S.cleared.unshift({id,g:it.g,item:it,outcome:o,back:false,at:now()});render();(/upgrade/i.test(o)&&eqToast({type:'warning',title:'Prep budget raised by 40 000 kr',msg:`${id} goes over its original budget. Finance is told automatically.`}),eqToast({type:'success',title:`${id} ${o}`,msg:`Recorded against Ada Admin, ${now()}`,action:{label:'Undo',fn:()=>undoIds([id])}}));return}
+  if(t.dataset.pdecide){const id=t.dataset.pdecide,o=t.closest('.fc').querySelector('input[type=radio]:checked').value,i=S.pending.findIndex(p=>p.id===id),it=S.pending.splice(i,1)[0];S.cleared.unshift({id,g:it.g,item:it,outcome:o,back:false,at:now()});render();(/upgrade/i.test(o)&&eqToast({type:'warning',title:'Prep budget raised by 40 000 kr',msg:`${id} goes over its original budget. Finance is told automatically.`}),eqToast({type:'success',title:`${id} ${o}`,msg:`Recorded against Ada Admin, ${now()}`,action:{label:'Undo',fn:()=>undoIds([id])}}));return}
   if(t.hasAttribute('data-pass')||t.id==='passTop'){openDrawer('pass');return}
   if(t.dataset.undo!==undefined){const c=S.cleared.splice(+t.dataset.undo,1)[0];S.pending.push(c.item);S.pending.sort((a,b)=>b.ageH-a.ageH);S.sel=c.id;render();eqToast({type:'info',title:`${c.id} is back in your queue`,msg:'Nothing was recorded.'});return}
   if(t.id==='clr'||t.hasAttribute('data-clr')){S.filter='all';S.gate='';S.q='';$('#q').value='';$('#gateSel').value='';render();return}
@@ -977,14 +977,14 @@ function openDrawer(kind,id){
   const head=(tag,title,sub)=>`<div class="dh">${tag?`<span class="gtag">${tag}</span>`:''}<div><h3 id="dTitle">${title}</h3><p>${sub}</p></div><button class="ib" data-close aria-label="Close">✕</button></div>`;
   const foot=(note,btn)=>`<div class="df"><span>${note}</span><button class="gh" data-close>Cancel</button>${btn}</div>`;
   if(kind==='pass'){h=head('',`Review ${safe.length} safe gate${safe.length>1?'s':''}`,'Nothing is approved until you confirm below.')+`<div class="db"><div class="sec">WILL PASS · ${safe.length}</div>${safe.map(p=>`<div class="it"><span class="okc">✓</span><div><b><span class="reg" style="margin-right:8px">${p.id}</span>G${p.g} · ${p.title}</b><small>${p.pn||p.checks.filter(c=>c[0]==='ok').map(c=>c[1]).join(', ')}</small></div></div>`).join('')}
-    ${out.length?`<div class="sec">LEFT OUT · ${out.length}</div>${out.map(p=>`<div class="it out"><span class="okc">✕</span><div><b><span class="reg" style="margin-right:8px">${p.id}</span>G${p.g} · ${p.title}</b><small>Excluded: 40 000 kr is over the prep budget</small></div></div>`).join('')}`:''}</div>`+foot('Recorded as Ada Admin, second approver',`<button class="go" data-confirm="pass">✓ Pass ${safe.length} gate${safe.length>1?'s':''}</button>`)}
+    ${out.length?`<div class="sec">LEFT OUT · ${out.length}</div>${out.map(p=>`<div class="it out"><span class="okc">✕</span><div><b><span class="reg" style="margin-right:8px">${p.id}</span>G${p.g} · ${p.title}</b><small>Excluded: 40 000 kr is over the prep budget</small></div></div>`).join('')}`:''}</div>`+foot('Recorded as Ada Admin, second approver',`<button class="go" data-confirm="pass">✓ Pass ${safe.length} gate${safe.length>1?'s':''}</button>`)}
   if(kind==='g2'){h=head('G2','Record the workshop verdict',`<span class="reg" style="font-size:11px;padding:2px 6px">${x.id}</span> · step 14 · Workshop owns this · Sales cannot overrule it`)+`<div class="db"><div class="warn"><span style="color:var(--gold)">!</span><div><b>No driver test-drive report yet</b>A soft input, not a blocker.</div></div>
     <div class="sec">YOUR VERDICT</div><div class="fg"><div class="f"><label for="v1">Verdict<em>required</em></label><select id="v1"><option>Confirm</option><option>Correct</option><option>Reject</option></select></div><div class="f"><label for="v2">Corrected grade</label><select id="v2"><option>Silver · unchanged</option><option>Gold</option><option>Bronze</option></select></div></div>
-    <div class="sec">THE BUDGET</div><div class="fg"><div class="f"><label for="v3">Proposed prep budget (kr)</label><input id="v3" value="30 000" inputmode="numeric"></div><div class="f"><label for="v4">Hours</label><input id="v4" value="14" inputmode="numeric"></div></div>
+    <div class="sec">THE BUDGET</div><div class="fg"><div class="f"><label for="v3">Proposed prep budget (kr)</label><input id="v3" value="30 000" inputmode="numeric"></div><div class="f"><label for="v4">Hours</label><input id="v4" value="14" inputmode="numeric"></div></div>
     <div class="sec">THE FIGURES</div><div class="f" id="fM"><label for="v5">What you measured<em>required</em></label><textarea id="v5" placeholder="Tyre depth, brake wear, panel gaps…"></textarea><div class="err">Add what you measured, so the verdict can be checked later.</div></div></div>`+foot('Recorded against step 14, with your name and the time.',`<button class="cta" data-confirm="g2" data-id2="${x.id}">Record G2 →</button>`)}
-  if(kind==='decide'){h=head('G3','Decide on the upgrade',`<span class="reg" style="font-size:11px;padding:2px 6px">${x.id}</span> · raised by M. Persson · 5 days ago`)+`<div class="db"><div class="it out"><span class="okc">!</span><div><b>40 000 kr over the prep budget</b><small style="color:var(--mut)">Upgrade beats Hold on margin · workshop quote attached</small></div></div>
+  if(kind==='decide'){h=head('G3','Decide on the upgrade',`<span class="reg" style="font-size:11px;padding:2px 6px">${x.id}</span> · raised by M. Persson · 5 days ago`)+`<div class="db"><div class="it out"><span class="okc">!</span><div><b>40 000 kr over the prep budget</b><small style="color:var(--mut)">Upgrade beats Hold on margin · workshop quote attached</small></div></div>
     <div class="sec">YOUR DECISION</div><div class="opts">
-    <label class="opt"><input type="radio" name="dec" value="Upgrade approved" checked><div><b>Approve the upgrade</b><small>Raise the prep budget by 40 000 kr. The bus aims for Silver.</small></div></label>
+    <label class="opt"><input type="radio" name="dec" value="Upgrade approved" checked><div><b>Approve the upgrade</b><small>Raise the prep budget by 40 000 kr. The bus aims for Silver.</small></div></label>
     <label class="opt"><input type="radio" name="dec" value="Kept at Bronze"><div><b>Keep it Bronze</b><small>Stay inside the budget and sell as Bronze.</small></div></label>
     <label class="opt"><input type="radio" name="dec" value="Upgrade rejected"><div><b>Reject the request</b><small>M. Persson gets your reason and can raise it again.</small></div></label></div>
     <div class="f"><label for="dn">Note to M. Persson</label><textarea id="dn" placeholder="Optional"></textarea></div></div>`+foot('Recorded against G3, with your name and the time.',`<button class="cta" data-confirm="decide" data-id2="${x.id}">Record decision →</button>`)}
@@ -1007,7 +1007,7 @@ $('#drw').addEventListener('click',e=>{
   ids.forEach(id=>{const el=document.querySelector(`.rw[data-id="${id}"]`);el&&el.classList.add('leaving');const on=document.querySelector(`.o-node[data-onode="gate:${id}"]`);on&&on.classList.add('gone')});
   setTimeout(()=>{ids.forEach(id=>{const i=S.pending.findIndex(p=>p.id===id);const it=S.pending.splice(i,1)[0];S.cleared.unshift({id,g:it.g,item:it,outcome,back:k==='back',at:now()})});
     S.sel=(S.pending.find(p=>!p.safe)||S.pending[0]||{}).id;render();
-    if(k==='decide'&&/upgrade/i.test(outcome))eqToast({type:'warning',title:'Prep budget raised by 40 000 kr',msg:`${ids[0]} goes over its original budget. Finance is told automatically.`});
+    if(k==='decide'&&/upgrade/i.test(outcome))eqToast({type:'warning',title:'Prep budget raised by 40 000 kr',msg:`${ids[0]} goes over its original budget. Finance is told automatically.`});
     eqToast({type:k==='back'?'info':'success',title:ids.length>1?`${ids.length} gates passed`:k==='back'?`${ids[0]} sent back`:`${ids[0]} ${outcome}`,msg:`Recorded against Ada Admin, ${now()}`,action:{label:'Undo',fn:()=>undoIds(ids)}})},320);
   });
 });
@@ -1093,7 +1093,7 @@ var ROWS=[
  {reg:'YDD729',t:'Time-bounded read access to one project: approver-granted (late…',sub:'Access request',by:'',ini:'',h:17,later:true},
  {reg:'TRP512',t:'The next owner is ambiguous: choose who takes this vehicle nex…',sub:'Workshop estimate over the prep budget',by:'',ini:'',h:2},
  {reg:'GBX330',t:'The implied margin is below the grade’s band: four-eyes approval…',sub:'Offer below the margin band',by:'Mikael Sales',ini:'MS',h:2},
- {reg:'TRP512',t:'Payment release to the parts supplier: needs a sepa…',amt:'185 000 kr',sub:'Payment release',by:'Eva Finance',ini:'EF',h:1}
+ {reg:'TRP512',t:'Payment release to the parts supplier: needs a sepa…',amt:'185 000 kr',sub:'Payment release',by:'Eva Finance',ini:'EF',h:1}
 ];
 ROWS.forEach(function(r,i){r.i=i});
 var S={view:'list',q:'',sort:'h',dir:-1,done:{}};

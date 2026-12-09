@@ -560,7 +560,7 @@ var COS=[{n:'Truxco AB',h:'Laryan Holding AB',r:'Tenant admin',p:'eQ Commerce'},
 var IC={dmg:'<path d="M12 3.5l9 16H3z"/><path d="M12 10v4M12 17v.1"/>',gate:'<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/>',doc:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',user:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/>',ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',sh:'<circle cx="9" cy="9" r="3"/><circle cx="17" cy="11" r="2.5"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5M14.5 19c.4-2 1.6-3 3.2-3s2.6 1 2.8 3"/>'};
 var N=[
  {id:'n1',ic:'dmg',c:'#F27459',t:'Damage reported on GRH482',s:'Arrived at the depot not signed for. Work it first.',m:'Depot Manager · 2 h ago',h:'depot.html#bus-GRH482'},
- {id:'n2',ic:'gate',c:'#F0834E',t:'RKM340 waits for your second signature',s:'Upgrade over the prep budget by 40 000 kr.',m:'Approvals · 3 h ago',h:'approvals.html'},
+ {id:'n2',ic:'gate',c:'#F0834E',t:'RKM340 waits for your second signature',s:'Upgrade over the prep budget by 40 000 kr.',m:'Approvals · 3 h ago',h:'approvals.html'},
  {id:'n3',ic:'doc',c:'#F2C94C',t:'Obligation raised on NOT119',s:'Registry transfer could not be confirmed.',m:'Decision Log · 12 Sept, 09:14',h:'decisions.html#dl-d42'},
  {id:'n4',ic:'user',c:'#6FD8EC',t:'Nils Förare has not joined yet',s:'Invited as Driver. The invite is still open.',m:'Administration · yesterday',h:'admin.html#edit-nils'},
  {id:'n5',ic:'ok',c:'#8FE6C3',t:'TRN067 passed G4',s:'Gold confirmed, dossier complete.',m:'Decision Log · 28 Aug, 16:30',h:'decisions.html#dl-d39',rd:1},
@@ -802,7 +802,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <section class="glass busbar" aria-label="The bus">
     <span class="ico" style="--c:var(--or)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="15" rx="2"/><path d="M5 11h14M8 21v-3M16 21v-3"/></svg></span>
     <div><h2>Volvo 9700 HD</h2><div class="ml"><span class="reg">NOT119</span>Silver · bought from Borås · Stockholm depot</div></div>
-    <div class="kv"><div><small>NOW AT</small><span>Step 14 · Workshop · G2</span></div><div><small>PAID</small><span>1 200 000 kr</span></div><div><small>WALK-AWAY</small><span>1 230 000 kr</span></div><div><small>OWNER</small><span>S. Ahmed</span></div></div>
+    <div class="kv"><div><small>NOW AT</small><span>Step 14 · Workshop · G2</span></div><div><small>PAID</small><span>1 200 000 kr</span></div><div><small>WALK-AWAY</small><span>1 230 000 kr</span></div><div><small>OWNER</small><span>S. Ahmed</span></div></div>
   </section>
 
   <section class="glass line25" aria-label="The 25 steps">
@@ -824,14 +824,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (function(){
 const $=s=>document.querySelector(s);
 const K={Gate:['var(--or)','gates'],Workshop:['var(--gold)','yard'],Logistics:['var(--cyan)','yard'],Finance:['var(--mint)','money'],Contract:['#A9B3B8','money'],Commercial:['var(--gold)','money'],Lead:['var(--cyan)','leads']};
-const R=[['14 Sept 2026, 10:32',14,'G2 workshop verdict recorded · Silver confirmed, 30 000 kr prep','SA','S. Ahmed','Gate'],
+const R=[['14 Sept 2026, 10:32',14,'G2 workshop verdict recorded · Silver confirmed, 30 000 kr prep','SA','S. Ahmed','Gate'],
 ['13 Sept 2026, 15:40',13,'Inspection photos filed, 64 photos and the damage map','SA','S. Ahmed','Workshop'],
 ['12 Sept 2026, 09:14',13,'Received at the Stockholm depot; 38 of 38 checks passed','JN','J. Nyström','Logistics'],
 ['12 Sept 2026, 07:02',12,'Collected from Industrigatan 12, Borås','JN','J. Nyström','Logistics'],
-['4 Sept 2026, 14:20',10,'Payment sent to the seller, 1 200 000 kr','SY','System','Finance'],
+['4 Sept 2026, 14:20',10,'Payment sent to the seller, 1 200 000 kr','SY','System','Finance'],
 ['30 Aug 2026, 12:11',8,'Project opened · köpeavtal counter-signed in Scrive','SY','System','Contract'],
-['30 Aug 2026, 12:08',6,'Deal agreed at 1 200 000 kr, 30 000 kr under the walk-away','MP','M. Persson','Commercial'],
-['30 Aug 2026, 12:07',4,'G1 set · Silver, Hold, walk-away 1 230 000 kr','SS','S. Soomro','Gate'],
+['30 Aug 2026, 12:08',6,'Deal agreed at 1 200 000 kr, 30 000 kr under the walk-away','MP','M. Persson','Commercial'],
+['30 Aug 2026, 12:07',4,'G1 set · Silver, Hold, walk-away 1 230 000 kr','SS','S. Soomro','Gate'],
 ['28 Aug 2026, 16:45',2,'Lead qualified · seller in Borås, Volvo 9700 HD','KB','K. Berg','Lead'],
 ['27 Aug 2026, 09:30',1,'Lead created from a Blocket enquiry','SY','System','Lead']];
 const FL={gates:'Gates',money:'Money',yard:'Yard',leads:'Leads'};
@@ -934,7 +934,7 @@ function oReadout(k){
   if(k.startsWith('g-')){const g=k.slice(2),n=R.filter(y=>K[y[5]][1]===g).length;return{tg:'RECORD · '+FL[g].toUpperCase(),tt:FL[g],vl:n,sb:`of ${R.length} entries in the record`,pct:n/R.length}}
   if(k[0]==='e'){const r=R[+k.slice(1)];return{tg:`${r[5].toUpperCase()} · ${day(r).toUpperCase()}`,tt:short(r[2]),vl:String(r[1]).padStart(2,'0'),sb:`step of 25 · ${band(r[1]).toLowerCase()}`,pct:r[1]/25}}
   if(k==='now')return{tg:'BUS · NOW AT',tt:'Workshop · G2',vl:'14',sb:'step of 25 · NOT119',pct:14/25};
-  if(k==='paid')return{tg:'BUS · PAID',tt:'Paid to the seller',vl:'1.2M kr',sb:'walk-away 1 230 000 kr',pct:1200/1230};
+  if(k==='paid')return{tg:'BUS · PAID',tt:'Paid to the seller',vl:'1.2M kr',sb:'walk-away 1 230 000 kr',pct:1200/1230};
   const V=R.filter(match);return{tg:'RECORD · ENTRIES',tt:'The record',vl:S.f==='all'&&!S.q?R.length:`${V.length}/${R.length}`,sb:S.f==='all'?'written by the steps':'filtered to '+FL[S.f],pct:V.length/R.length}}
 const segk=()=>`<div class="segk" role="group" aria-label="Filter by kind">${[['all','All'],['gates','Gates'],['money','Money'],['yard','Yard'],['leads','Leads']].map(([k,l])=>`<button data-f="${k}" class="${S.f===k?'on':''}" aria-pressed="${S.f===k}">${l}</button>`).join('')}</div>`;
 const rowsOf=L=>L.length?`<div>${L.map(([r,i])=>lrow(r,i,null)).join('')}</div>`:`<div class="empty"><b>Nothing matches</b><p>Try another kind or clear the search.</p><button class="gh" data-f="all">Show all entries</button></div>`;
@@ -955,14 +955,14 @@ function oCard(k){
      ${oRs(6,`${FT}<button class="gh" data-onode="g-${g}">← All ${FL[g]}</button><button class="go" data-find="${i}">Find it in the record <span aria-hidden="true">→</span></button>`,'div','o-ft')}`}
   if(k==='now')return `<div class="o-ch"><div style="min-width:0">${oRs(0,'SUMMARY · NOW AT','div','o-k')}${oRs(1,'Volvo 9700 HD','h2')}${oRs(2,'<span class="reg">NOT119</span>Silver · bought from Borås · Stockholm depot','div','ml')}</div>
       ${oRs(2,`<small>NOW AT</small><p>Step 14 · Workshop · G2</p><p>Owner S. Ahmed</p>`,'div','o-ins')}</div>
-     <div class="o-sec">${oRs(3,`<div class="tiles t4">${tile('Now at','Step 14',56)}${tile('Paid','1 200 000 kr',97.6)}${tile('Walk-away','1 230 000 kr',100)}${tile('Owner','S. Ahmed',100)}</div>`)}</div>
+     <div class="o-sec">${oRs(3,`<div class="tiles t4">${tile('Now at','Step 14',56)}${tile('Paid','1 200 000 kr',97.6)}${tile('Walk-away','1 230 000 kr',100)}${tile('Owner','S. Ahmed',100)}</div>`)}</div>
      <div class="o-sec">${oRs(4,`<div class="sec">THE 25 STEPS · EACH PIN IS AN ENTRY</div><div class="lw o-lw">${lineHTML(-1)}</div>`)}</div>
      <div class="o-sec">${oRs(5,`<div class="sec">LATEST IN THE RECORD</div><div class="o-elist">${R.slice(0,3).map((r,i)=>`<button class="o-erow" data-onode="e${i}"><span class="d">${r[0]}</span><span class="st">${String(r[1]).padStart(2,'0')}</span><span class="w">${r[2]}</span><span class="kind" style="--c:${K[r[5]][0]}">${r[5]}</span><span class="ar" aria-hidden="true">→</span></button>`).join('')}</div>`)}</div>
      ${oRs(6,`${FT}<button class="go" data-find="${S.sel}">Open the record <span aria-hidden="true">→</span></button>`,'div','o-ft')}`;
   if(k==='paid'){const M=R.map((y,j)=>[y,j]).filter(([y])=>K[y[5]][1]==='money');
-    return `<div class="o-ch"><div style="min-width:0">${oRs(0,'SUMMARY · PAID','div','o-k')}${oRs(1,'Paid to the seller','h2')}${oRs(2,'Deal agreed at 1 200 000 kr, 30 000 kr under the walk-away','p','ps')}</div>
-      ${oRs(2,`<small>WALK-AWAY</small><p>1 230 000 kr</p>`,'div','o-ins')}</div>
-     <div class="o-sec">${oRs(3,`<div class="tiles">${tile('Paid','1 200 000 kr',97.6)}${tile('Walk-away','1 230 000 kr',100)}${tile('Under the walk-away','30 000 kr',2.4)}</div>`)}</div>
+    return `<div class="o-ch"><div style="min-width:0">${oRs(0,'SUMMARY · PAID','div','o-k')}${oRs(1,'Paid to the seller','h2')}${oRs(2,'Deal agreed at 1 200 000 kr, 30 000 kr under the walk-away','p','ps')}</div>
+      ${oRs(2,`<small>WALK-AWAY</small><p>1 230 000 kr</p>`,'div','o-ins')}</div>
+     <div class="o-sec">${oRs(3,`<div class="tiles">${tile('Paid','1 200 000 kr',97.6)}${tile('Walk-away','1 230 000 kr',100)}${tile('Under the walk-away','30 000 kr',2.4)}</div>`)}</div>
      <div class="o-sec">${oRs(4,`<div class="sec">MONEY IN THE RECORD</div>${rowsOf(M)}`)}</div>
      ${oRs(6,`${FT}<button class="go" data-showf="money">Show all Money <span aria-hidden="true">→</span></button>`,'div','o-ft')}`}
   const V=R.map((y,j)=>[y,j]).filter(([y])=>match(y)),cnt=g=>R.filter(y=>K[y[5]][1]===g).length;

@@ -518,7 +518,7 @@ var COS=[{n:'Truxco AB',h:'Laryan Holding AB',r:'Tenant admin',p:'eQ Commerce'},
 var IC={dmg:'<path d="M12 3.5l9 16H3z"/><path d="M12 10v4M12 17v.1"/>',gate:'<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/>',doc:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',user:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/>',ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',sh:'<circle cx="9" cy="9" r="3"/><circle cx="17" cy="11" r="2.5"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5M14.5 19c.4-2 1.6-3 3.2-3s2.6 1 2.8 3"/>'};
 var N=[
  {id:'n1',ic:'dmg',c:'#F27459',t:'Damage reported on GRH482',s:'Arrived at the depot not signed for. Work it first.',m:'Depot Manager · 2 h ago',h:'depot.html#bus-GRH482'},
- {id:'n2',ic:'gate',c:'#F0834E',t:'RKM340 waits for your second signature',s:'Upgrade over the prep budget by 40 000 kr.',m:'Approvals · 3 h ago',h:'approvals.html'},
+ {id:'n2',ic:'gate',c:'#F0834E',t:'RKM340 waits for your second signature',s:'Upgrade over the prep budget by 40 000 kr.',m:'Approvals · 3 h ago',h:'approvals.html'},
  {id:'n3',ic:'doc',c:'#F2C94C',t:'Obligation raised on NOT119',s:'Registry transfer could not be confirmed.',m:'Decision Log · 12 Sept, 09:14',h:'decisions.html#dl-d42'},
  {id:'n4',ic:'user',c:'#6FD8EC',t:'Nils Förare has not joined yet',s:'Invited as Driver. The invite is still open.',m:'Administration · yesterday',h:'admin.html#edit-nils'},
  {id:'n5',ic:'ok',c:'#8FE6C3',t:'TRN067 passed G4',s:'Gold confirmed, dossier complete.',m:'Decision Log · 28 Aug, 16:30',h:'decisions.html#dl-d39',rd:1},
@@ -1001,50 +1001,50 @@ const phaseOf=s=>PHASES.find(p=>s>=p.a&&s<=p.b);
 /* ---------- NOT119 record ---------- */
 const DEPTS=[['everything','Everything'],['sales','Sales'],['finance','Finance'],['logistics','Logistics'],['workshop','Workshop'],['autowash','Autowash']];
 const SEC=[
- {k:'grade',t:'Grade and play',st:'Steps 4, 14, 15, 19',g:'G2',hl:'Silver → Silver · Hold',dl:'Prep budget 30 000 kr · walk-away 1 230 000 kr',tone:'info',now:1,dp:['sales','workshop']},
+ {k:'grade',t:'Grade and play',st:'Steps 4, 14, 15, 19',g:'G2',hl:'Silver → Silver · Hold',dl:'Prep budget 30 000 kr · walk-away 1 230 000 kr',tone:'info',now:1,dp:['sales','workshop']},
  {k:'test-drive',t:'Test-drive report',st:'Steps 13–14',g:'G2',hl:'Not filed — due today, 16:00',dl:'Filed blind: no grade and no price reach the driver.',tone:'bad',dp:['workshop']},
  {k:'recond',t:'Workshop and recond',st:'Steps 16–18',hl:'Repairs not started',dl:'Recond queued behind step 16. Nothing opens until G2.',dp:['workshop','autowash']},
  {k:'logistics',t:'Logistics',st:'Steps 12–13',hl:'At the Stockholm depot',dl:'Ownership transfer cannot be confirmed — the registry lacks the plate.',tone:'bad',dp:['logistics']},
- {k:'money',t:'Money',st:'Steps 10–11, 24–25',hl:'Margin −100 000 kr',dl:'Cost 1 500 000 kr invoiced against 1 400 000 kr expected.',tone:'bad',dp:['finance']},
- {k:'money',t:'Invoice and payment',st:'Steps 10–11, 24',hl:'Supplier invoice booked, seller paid 30 Aug',dl:'Fortnox shows 1 500 000 kr outstanding until the bookkeeper registers the payment.',tone:'bad',dp:['finance']},
- {k:'negotiation',t:'Negotiation',st:'Steps 5–6',hl:'Agreed 1 200 000 kr on 30 Aug',dl:'30 000 kr under the walk-away set at G1.',dp:['sales'],href:'sales.html#log-NOT119'},
+ {k:'money',t:'Money',st:'Steps 10–11, 24–25',hl:'Margin −100 000 kr',dl:'Cost 1 500 000 kr invoiced against 1 400 000 kr expected.',tone:'bad',dp:['finance']},
+ {k:'money',t:'Invoice and payment',st:'Steps 10–11, 24',hl:'Supplier invoice booked, seller paid 30 Aug',dl:'Fortnox shows 1 500 000 kr outstanding until the bookkeeper registers the payment.',tone:'bad',dp:['finance']},
+ {k:'negotiation',t:'Negotiation',st:'Steps 5–6',hl:'Agreed 1 200 000 kr on 30 Aug',dl:'30 000 kr under the walk-away set at G1.',dp:['sales'],href:'sales.html#log-NOT119'},
  {k:'contracts',t:'Contracts',st:'Steps 7–8, 24',hl:'Köpeavtal signed 30 Aug',dl:'The säljavtal opens at step 24.',dp:['sales']},
  {k:'counterparties',t:'Counterparties',st:'Steps 2, 22',hl:'Nettbuss Sør AS, Norway',dl:'One field short of C4 — the counterparty country.',tone:'bad',dp:['sales']},
  {k:'attachments',t:'Attachments',st:'4 files',hl:'Every file carries its step and type',dl:'One filename names a plate that is not this bus.',tone:'bad',dp:[]},
  {k:'obligations',t:'Obligations',st:'Never dropped',hl:'2 open, 1 blocking',dl:'Invoice over the agreed price; registry unconfirmed since step 12.',tone:'bad',dp:[]}];
 // Full view (v3 Projects 07): [title, badge, steps covered, rows, panel]
 const FULL=[
- [ ['Vehicle identity','Steps 2–3',[2,3],[['Registration','NOT119'],['Make and model','Volvo 9700 HD'],['Model year','2018'],['Country of origin','Norway'],['Chassis','YV3S8P1A7EA160903'],['Mileage','612 400 km'],['Seats','51'],['Euro class','EURO 6']],''],
-   ['Grade and play','Steps 4, 14, 15, 19',[4,14,15,19],[['Current grade','Silver'],['Target grade','Silver'],['Play','Hold'],['Prep budget','30 000 kr'],['Max walk-away','1 230 000 kr'],['Expected margin','10 %']],'grade'],
+ [ ['Vehicle identity','Steps 2–3',[2,3],[['Registration','NOT119'],['Make and model','Volvo 9700 HD'],['Model year','2018'],['Country of origin','Norway'],['Chassis','YV3S8P1A7EA160903'],['Mileage','612 400 km'],['Seats','51'],['Euro class','EURO 6']],''],
+   ['Grade and play','Steps 4, 14, 15, 19',[4,14,15,19],[['Current grade','Silver'],['Target grade','Silver'],['Play','Hold'],['Prep budget','30 000 kr'],['Max walk-away','1 230 000 kr'],['Expected margin','10 %']],'grade'],
    ['Grading verdicts','G1 · G2 · G3 · G4',[4,14,15,23],[['G1','Recorded 30 Aug, S. Soomro','ok'],['G2','Due now, Workshop','warn'],['G3','Opens at step 15'],['G4','Locked until prep completes']],'grade'],
    ['Test-drive report','Steps 13–14',[13,14],[['Filed','Not yet'],['Due','Today, 16:00','warn'],['Driver','Nils Förare'],['Visibility','Blind — no grade, no price']],'test-drive'] ],
- [ ['Workshop','Steps 16, 18',[16,18],[['Repairs','Not started'],['Blocked by','The G2 verdict','warn'],['Budget','30 000 kr'],['Spent','0 kr']],'recond'],
-   ['Autowash and recond','Step 17',[17],[['Finish','Queued behind step 16'],['Recond budget','14 000 kr'],['Spent','0 kr'],['Photographs','0 before, 0 after']],'recond'],
+ [ ['Workshop','Steps 16, 18',[16,18],[['Repairs','Not started'],['Blocked by','The G2 verdict','warn'],['Budget','30 000 kr'],['Spent','0 kr']],'recond'],
+   ['Autowash and recond','Step 17',[17],[['Finish','Queued behind step 16'],['Recond budget','14 000 kr'],['Spent','0 kr'],['Photographs','0 before, 0 after']],'recond'],
    ['Checklist','Step 13',[13],[['Interior and exterior','12 of 12','ok'],['Under the vehicle','9 of 9','ok'],['Under the hood','7 of 7','ok'],['Road test','10 of 10','ok']],''],
    ['Logistics and assignment','Steps 12–13',[12,13],[['Driver','Nils Förare'],['Transport','Driven, 12 Sept 2026'],['Received','Stockholm depot, 11 Sept'],['Ownership transfer','Cannot be confirmed','bad']],'logistics'],
    ['Addresses and dates','Steps 11–13',[11,12,13],[['Collection','Industrigatan 12, 504 62 Borås'],['Collected on','12 Sept 2026'],['Delivery','Truxco depot, Stockholm'],['Parked in','Row 3']],'logistics'] ],
- [ ['Negotiation','Steps 5–6',[5,6],[['Agreed price','1 200 000 kr'],['Agreed on','30 Aug 2026'],['Walk-away','1 230 000 kr'],['Under the walk-away by','30 000 kr','ok']],'negotiation'],
+ [ ['Negotiation','Steps 5–6',[5,6],[['Agreed price','1 200 000 kr'],['Agreed on','30 Aug 2026'],['Walk-away','1 230 000 kr'],['Under the walk-away by','30 000 kr','ok']],'negotiation'],
    ['Counterparties','Steps 2, 22',[2,22],[['Seller','Nettbuss Sør AS'],['Organisation number','913 442 118'],['Country','Missing — needed for C4','bad'],['Buyer','None yet']],'counterparties'],
    ['Contracts','Steps 7–8, 24',[7,8,24],[['Köpeavtal','Signed in Scrive, 30 Aug 2026','ok'],['Evidence package','On file'],['Säljavtal','Opens at step 24']],'contracts'],
-   ['Invoice and payment','Steps 10–11, 24',[10,11,24],[['Supplier invoice','NCT-2026-0412, booked'],['Invoiced','1 500 000 kr','bad'],['Seller paid','1 200 000 kr on 30 Aug'],['Fortnox shows','1 500 000 kr outstanding','bad']],'money'],
+   ['Invoice and payment','Steps 10–11, 24',[10,11,24],[['Supplier invoice','NCT-2026-0412, booked'],['Invoiced','1 500 000 kr','bad'],['Seller paid','1 200 000 kr on 30 Aug'],['Fortnox shows','1 500 000 kr outstanding','bad']],'money'],
    ['Listing','Steps 20–21',[20,21],[['State','Not created'],['Opens at','Step 20, once G4 passes']],''] ]];
 const TOPC=[
- ['Obligations','Never dropped',[['Open','2','em'],['Blocking','Invoice 300 000 kr over the agreed price','bad'],['Open since step 12','Registry transfer unconfirmed','bad']],'obligations'],
+ ['Obligations','Never dropped',[['Open','2','em'],['Blocking','Invoice 300 000 kr over the agreed price','bad'],['Open since step 12','Registry transfer unconfirmed','bad']],'obligations'],
  ['Department status','Steps 12–18',[['Sales','Contracts signed','ok'],['Finance','Invoice differs from the agreed price','bad'],['Workshop','G2 verdict due','warn'],['Autowash','Queued behind step 16'],['Logistics','Dispatch not cleared']],''],
- ['Per-vehicle P&L','Steps 24–25',[['Purchase','1 500 000 kr invoiced'],['Workshop','0 kr booked'],['Autowash and recond','0 kr booked'],['Transport','0 kr booked'],['Total cost','1 500 000 kr','em'],['Expected resale','1 400 000 kr'],['Margin, computed','−100 000 kr · −7 %','bad'],['Margin at G1','140 000 kr · 10 %']],'money']];
+ ['Per-vehicle P&L','Steps 24–25',[['Purchase','1 500 000 kr invoiced'],['Workshop','0 kr booked'],['Autowash and recond','0 kr booked'],['Transport','0 kr booked'],['Total cost','1 500 000 kr','em'],['Expected resale','1 400 000 kr'],['Margin, computed','−100 000 kr · −7 %','bad'],['Margin at G1','140 000 kr · 10 %']],'money']];
 const FILES=[
  {n:'kopeavtal-NOT119-signed.pdf',t:'PDF',m:'Step 7 · Agreement · S. Soomro · 30 Aug'},
  {n:'NOT119-condition-front.jpg',t:'IMG',m:'Step 13 · Photo · before · J. Nyström · 12 Sept'},
  {n:'NOT119-interior.jpg',t:'IMG',m:'Step 13 · Photo · before · J. Nyström · 12 Sept'},
  {n:'ydd729-condition.png',t:'IMG',m:'Step 13 · Photo · before · S. Ahmed · 12 Sept',w:'The name says YDD729, which is not this bus. Kept, with the warning on record.'}];
 const AUDIT=[
- {mo:'SEPTEMBER 2026',k:'flow',l:'E',t:'Received at the Stockholm depot · Step 13',s:13,m:'38 of 38 checks passed · odometer 612 400 km',w:'12 Sept, 09:14 · J. Nyström'},
+ {mo:'SEPTEMBER 2026',k:'flow',l:'E',t:'Received at the Stockholm depot · Step 13',s:13,m:'38 of 38 checks passed · odometer 612 400 km',w:'12 Sept, 09:14 · J. Nyström'},
  {mo:'SEPTEMBER 2026',k:'flow',l:'E',t:'Collected from Industrigatan 12, Borås · Step 12',s:12,m:'Driven · seller contact +47 38 00 12 40',w:'12 Sept, 07:02 · J. Nyström'},
  {mo:'SEPTEMBER 2026',k:'assignments',l:'A',t:'Step 14 handed to S. Ahmed · Step 14',s:14,m:'Workshop · reassigning leaves a reason',w:'11 Sept, 16:40 · A. Admin'},
  {mo:'SEPTEMBER 2026',k:'decisions',l:'D',t:'Attachment flagged — filename names another plate · Step 13',s:13,m:'ydd729-condition.png · kept, with the warning on record',w:'11 Sept, 14:50 · S. Ahmed',bad:1},
  {mo:'AUGUST 2026',k:'flow',l:'E',t:'Project opened — köpeavtal counter-signed in Scrive · Step 8',s:8,m:'Project number P-2026-0188 minted',w:'30 Aug, 12:11 · System'},
- {mo:'AUGUST 2026',k:'decisions',l:'D',t:'Deal agreed at 1 200 000 kr · Step 6',s:6,m:'30 000 kr under the walk-away',w:'30 Aug, 12:08 · M. Persson'},
- {mo:'AUGUST 2026',k:'gates',l:'G',t:'G1 recorded — Silver, Hold · Step 4',s:4,m:'Expected resale 1 400 000 kr · walk-away 1 230 000 kr · prep budget 30 000 kr',w:'30 Aug, 12:07 · S. Soomro',gate:'G1'}];
+ {mo:'AUGUST 2026',k:'decisions',l:'D',t:'Deal agreed at 1 200 000 kr · Step 6',s:6,m:'30 000 kr under the walk-away',w:'30 Aug, 12:08 · M. Persson'},
+ {mo:'AUGUST 2026',k:'gates',l:'G',t:'G1 recorded — Silver, Hold · Step 4',s:4,m:'Expected resale 1 400 000 kr · walk-away 1 230 000 kr · prep budget 30 000 kr',w:'30 Aug, 12:07 · S. Soomro',gate:'G1'}];
 const KINDS=[['all','Everything',42],['flow','Flow',24],['gates','Gates',4],['decisions','Decisions',9],['assignments','Assignments',5]];
 const GATES={4:'G1',14:'G2',15:'G3',23:'G4'};
 const ROADL={4:'Step 4',7:'Sales',11:'Finance',13:'Logistics',17:'Workshop',20:'Autowash',23:'Step 23'};
@@ -1125,7 +1125,7 @@ function flowCard(){
   <div class="rt"><span class="grs"><span class="gr">SILVER</span>→<span class="gr">SILVER</span><span class="gr" style="color:var(--hi)">HOLD</span>14 days in stock</span><span class="lg2"><span style="--c:var(--cyan)"><i></i>Done</span><span style="--c:var(--or)"><i></i>Now</span><span style="--c:#4A565C"><i></i>Ahead</span></span>
   <button class="gh${S.mode==='tab'?' on':''}" data-go="tab" aria-pressed="${S.mode==='tab'}">Tab view</button><button class="gh" data-panel="audit">Audit trail</button></div></div>
   <div class="road2"><div class="ln0"></div><div class="ln1" style="width:${pos(14)}"></div><span class="nowl" style="left:${pos(14)}">Step 14</span>${dots}${labs}</div>
-  ${obOpen?`<div class="hold"><b>${obOpen===2?'Two things are holding this bus':'One thing is holding this bus'}</b><span>${[S.obl.inv?'':'The supplier invoice is 300 000 kr over the agreed price',S.obl.reg?'':'the registry transfer is unconfirmed since step 12'].filter(Boolean).join(', and ').replace(/^t/,'T')}.</span><button class="gh" data-panel="obligations">${obOpen===2?'Open both':'Open'}</button></div>`:''}</section>`;
+  ${obOpen?`<div class="hold"><b>${obOpen===2?'Two things are holding this bus':'One thing is holding this bus'}</b><span>${[S.obl.inv?'':'The supplier invoice is 300 000 kr over the agreed price',S.obl.reg?'':'the registry transfer is unconfirmed since step 12'].filter(Boolean).join(', and ').replace(/^t/,'T')}.</span><button class="gh" data-panel="obligations">${obOpen===2?'Open both':'Open'}</button></div>`:''}</section>`;
 }
 function gateCard(){return S.g2?`<section class="glass gatec ok"><span class="gtag">GATE 2</span><div><h2>Workshop grade approval</h2><p>G2 recorded · ${S.g2}. Step 15 is open.</p></div><button class="gh" style="margin-left:auto" data-panel="grade">View the verdict</button></section>`
  :`<section class="glass gatec"><span class="gtag">GATE 2</span><div><h2>Workshop grade approval</h2><p>Workshop owns this step. Nothing after step 14 opens until it is recorded.</p></div><button class="cta" data-panel="grade">Record G2 verdict <span aria-hidden="true">→</span></button></section>`}
@@ -1180,21 +1180,21 @@ const fileList=()=>`<div class="fls">${S.files.map(f=>`<div class="fi${f.w?' bad
 const P={
  grade:{tag:['Gate 2',''],t:'Grade and play',s:'NOT119 · Steps 4, 14, 15 and 19 · Sales owns the numbers',note:'Workshop owns this verdict. Sales cannot overrule it.',act:'Record the G2 verdict',
   body:()=>`<div class="sec">THE GRADE</div><div class="fg">${F('Current grade','Silver',{sel:['Bronze','Silver','Gold']})}${F('Target grade','Silver',{sel:['Bronze','Silver','Gold']})}${F('Play','Hold',{sel:['Hold','Upgrade']})}${F('Days in stock','14',{ro:1})}</div>
-  <div class="sec">THE NUMBERS</div><div class="fg">${F('Prep budget','30 000',{req:1,u:'kr'})}${F('Max walk-away','1 230 000',{req:1,u:'kr',hint:'Sales owns this. Workshop never sees it.'})}${F('Expected resale','1 400 000',{req:1,u:'kr'})}${F('Margin at G1','140 000',{ro:1,u:'kr'})}</div>
-  ${NT('bad','!','The margin has flipped since G1','Recorded at +140 000 kr, now −100 000 kr against the invoice. Record why before G4.')}
+  <div class="sec">THE NUMBERS</div><div class="fg">${F('Prep budget','30 000',{req:1,u:'kr'})}${F('Max walk-away','1 230 000',{req:1,u:'kr',hint:'Sales owns this. Workshop never sees it.'})}${F('Expected resale','1 400 000',{req:1,u:'kr'})}${F('Margin at G1','140 000',{ro:1,u:'kr'})}</div>
+  ${NT('bad','!','The margin has flipped since G1','Recorded at +140 000 kr, now −100 000 kr against the invoice. Record why before G4.')}
   <div class="sec">THE REASONING</div>${F('Why this grade','',{req:1,ta:1,hint:'What the next person needs to know.',err:'Say why, in a line or two, so the next person knows.'})}`,
   done:()=>{S.g2=now()+' by Ada Admin';return 'G2 verdict recorded on NOT119 · against Ada Admin, '+now()}},
  'test-drive':{tag:['Gate 2',''],t:'Test-drive report',s:'NOT119 · Steps 13 and 14 · the driver files this blind',note:'Filed against NOT119, by name, with the time.',act:'File the report',
   body:()=>`${NT('gold','!','Not filed, and due today at 16:00','Step 14 cannot close without it.')}
-  <div class="sec">WHO DROVE IT</div><div class="fg">${F('Driver','Nils Förare',{ro:1})}${F('Driven on','12 Sept 2026',{ro:1})}${F('Odometer at start','612 400',{req:1})}${F('Odometer at end','612 486',{req:1})}</div>
+  <div class="sec">WHO DROVE IT</div><div class="fg">${F('Driver','Nils Förare',{ro:1})}${F('Driven on','12 Sept 2026',{ro:1})}${F('Odometer at start','612 400',{req:1})}${F('Odometer at end','612 486',{req:1})}</div>
   <div class="sec">WHAT THEY FOUND</div><div class="fg">${F('Drivable','Yes',{sel:['Yes','No']})}${F('Brakes','Sound',{sel:['Sound','Worn','Faulty']})}${F('Steering','Sound',{sel:['Sound','Worn','Faulty']})}${F('Noise or vibration','None',{sel:['None','Some','A lot']})}</div>
   ${F('Notes','',{ta:1,hint:'Plain words. This is read by the workshop.'})}
   ${NT('','i','The driver sees no grade and no price','The server does not send either field to the driver role, so there is nothing to hide.')}`,
   done:()=>'Test-drive report filed on NOT119 · Ada Admin, '+now()},
  recond:{tag:['Step 16','n'],t:'Workshop and recond',s:'NOT119 · Steps 16, 17 and 18 · Workshop and Autowash',note:'Over budget goes to a second approver.',act:'Save',lock:()=>!S.g2,
   body:()=>{const d=!S.g2;return `${d?NT('gold','!','Nothing here opens until G2 is recorded','The fields are shown so the workshop can see what is coming.'):''}
-  <div class="sec">REPAIRS</div><div class="fg">${F('State','Not started',{sel:['Not started','In progress','Done'],dis:d})}${F('Budget','30 000',{u:'kr',dis:d})}${F('Spent','0',{u:'kr',dis:d})}${F('Booked in','20 Sept 2026',{dis:d})}</div>
-  <div class="sec">THE FINISH</div><div class="fg">${F('Recond budget','14 000',{u:'kr',dis:d})}${F('Spent','0',{u:'kr',dis:d})}${F('Photographs after','0 of 8',{ro:1,dis:d})}${F('Queued behind','Step 16',{ro:1,dis:d})}</div>
+  <div class="sec">REPAIRS</div><div class="fg">${F('State','Not started',{sel:['Not started','In progress','Done'],dis:d})}${F('Budget','30 000',{u:'kr',dis:d})}${F('Spent','0',{u:'kr',dis:d})}${F('Booked in','20 Sept 2026',{dis:d})}</div>
+  <div class="sec">THE FINISH</div><div class="fg">${F('Recond budget','14 000',{u:'kr',dis:d})}${F('Spent','0',{u:'kr',dis:d})}${F('Photographs after','0 of 8',{ro:1,dis:d})}${F('Queued behind','Step 16',{ro:1,dis:d})}</div>
   ${F('What was done','',{ta:1,dis:d,hint:'One line per job.'})}`},
   done:()=>'Workshop and recond saved on NOT119 · '+now()},
  logistics:{tag:['Step 12','n'],t:'Logistics',s:'NOT119 · Steps 12 and 13 · Logistics owns the movement',note:'Logistics is not sent price, grade or margin.',act:'Save',
@@ -1204,10 +1204,10 @@ const P={
   <div class="sec">THE REGISTRY</div>${F('Bilvision reference','',{req:1,hint:'Required before this can be resolved.',err:'Add the Bilvision reference so the transfer can be confirmed.'})}`,
   done:()=>{S.obl.reg=1;return 'Registry transfer resolved on NOT119 · '+now()}},
  money:{tag:['Step 10','n'],t:'Money',s:'NOT119 · Steps 10, 11, 24 and 25 · Finance owns the record',note:'Every amount here carries the source it came from.',act:'Record the reason',
-  body:()=>`${S.obl.inv?NT('ok','✓','The difference is recorded','Resolved with the reason on record.'):NT('bad','!','The invoice is 300 000 kr over the agreed price','Blocking until Finance records why, or the supplier credits it.')}
-  <div class="sec">WHAT WE PAID</div><div class="fg">${F('Agreed price','1 200 000',{ro:1,u:'kr'})}${F('Supplier invoice','NCT-2026-0412',{ro:1})}${F('Invoiced','1 500 000',{req:1,u:'kr'})}${F('Paid to seller','1 200 000',{ro:1,u:'kr'})}</div>
-  <div class="sec">WHAT IT HAS COST SINCE</div><div class="fg">${F('Workshop','0',{ro:1,u:'kr'})}${F('Autowash and recond','0',{ro:1,u:'kr'})}${F('Transport','0',{ro:1,u:'kr'})}${F('Total cost','1 500 000',{ro:1,u:'kr'})}</div>
-  <div class="sec">WHAT WE EXPECT BACK</div><div class="fg">${F('Expected resale','1 400 000',{ro:1,u:'kr'})}${F('Margin, computed','−100 000',{ro:1,u:'kr'})}${F('Fortnox','1 500 000 kr outstanding',{ro:1})}${F('Fortnox project','Open since step 9',{ro:1})}</div>
+  body:()=>`${S.obl.inv?NT('ok','✓','The difference is recorded','Resolved with the reason on record.'):NT('bad','!','The invoice is 300 000 kr over the agreed price','Blocking until Finance records why, or the supplier credits it.')}
+  <div class="sec">WHAT WE PAID</div><div class="fg">${F('Agreed price','1 200 000',{ro:1,u:'kr'})}${F('Supplier invoice','NCT-2026-0412',{ro:1})}${F('Invoiced','1 500 000',{req:1,u:'kr'})}${F('Paid to seller','1 200 000',{ro:1,u:'kr'})}</div>
+  <div class="sec">WHAT IT HAS COST SINCE</div><div class="fg">${F('Workshop','0',{ro:1,u:'kr'})}${F('Autowash and recond','0',{ro:1,u:'kr'})}${F('Transport','0',{ro:1,u:'kr'})}${F('Total cost','1 500 000',{ro:1,u:'kr'})}</div>
+  <div class="sec">WHAT WE EXPECT BACK</div><div class="fg">${F('Expected resale','1 400 000',{ro:1,u:'kr'})}${F('Margin, computed','−100 000',{ro:1,u:'kr'})}${F('Fortnox','1 500 000 kr outstanding',{ro:1})}${F('Fortnox project','Open since step 9',{ro:1})}</div>
   ${F('Why the difference','',{req:1,ta:1,hint:'Required before this obligation can be resolved.',err:'Say why the invoice differs, so the obligation can be resolved.'})}`,
   done:()=>{S.obl.inv=1;return 'Reason recorded · invoice obligation resolved on NOT119 · '+now()}},
  contracts:{tag:['Step 7','n'],t:'Contracts',s:'NOT119 · Steps 7, 8 and 24 · signed in Scrive',note:'A signed agreement cannot be edited, only superseded.',act:'Save',
@@ -1240,7 +1240,7 @@ const P={
    const f={n:nm,t:/\.pdf$/i.test(nm)?'PDF':'IMG',m:`${st} · ${ty} · Ada Admin · today`};if(!/^not119/i.test(nm))f.w='The name does not start with NOT119. Kept, with the warning on record.';S.files.push(f);return nm+' attached to NOT119 · '+now()}},
  obligations:{tag:['Never dropped','g'],t:'Obligations',s:()=>`NOT119 · Never dropped · ${2-S.obl.inv-S.obl.reg} open, ${S.obl.inv?0:1} blocking`,note:'',act:null,
   body:()=>`<div class="sec">OPEN ON THIS BUS</div>
-  <div class="ob2${S.obl.inv?' done':' bl'}"><div class="h"><b>Invoice 300 000 kr over the agreed price</b><span class="bdg ${S.obl.inv?'g':'r'}">${S.obl.inv?'RESOLVED':'BLOCKING'}</span></div><small>Raised step 10 · Finance · A. Admin · open 6 days</small>${S.obl.inv?'':`<div class="ac"><button class="gh" data-ob="snooze">Snooze</button><button class="gh" data-ob="escalate">Escalate</button><button class="go" data-panel="money">Resolve</button></div>`}</div>
+  <div class="ob2${S.obl.inv?' done':' bl'}"><div class="h"><b>Invoice 300 000 kr over the agreed price</b><span class="bdg ${S.obl.inv?'g':'r'}">${S.obl.inv?'RESOLVED':'BLOCKING'}</span></div><small>Raised step 10 · Finance · A. Admin · open 6 days</small>${S.obl.inv?'':`<div class="ac"><button class="gh" data-ob="snooze">Snooze</button><button class="gh" data-ob="escalate">Escalate</button><button class="go" data-panel="money">Resolve</button></div>`}</div>
   <div class="ob2${S.obl.reg?' done':''}"><div class="h"><b>Ownership transfer unconfirmed at the registry</b><span class="bdg g">${S.obl.reg?'RESOLVED':'OPEN'}</span></div><small>Raised step 12 · Logistics · J. Nyström · needs the Bilvision reference</small>${S.obl.reg?'':`<div class="ac"><button class="gh" data-ob="snooze">Snooze</button><button class="gh" data-ob="escalate">Escalate</button><button class="go" data-panel="logistics">Resolve</button></div>`}</div>
   ${NT('','i','Resolving asks for the evidence.','Nothing here is ever dropped, only resolved or escalated.')}
   ${NT('ok','✓','An obligation outlives the step that raised it','It travels with the bus until somebody resolves it with evidence, or escalates it.')}`},
@@ -1280,7 +1280,7 @@ function requestClose(){if(S.panel)go({panel:null});else closeDrawer()}
 const OI={bus:'M4 3h10a2 2 0 0 1 2 2v7H2V5a2 2 0 0 1 2-2zM2 9h14M5.5 15v-3M12.5 15v-3',all:'M2.5 10.5h3.5l1 2h4l1-2h3.5M2.5 10.5L4.5 4h9l2 6.5v4h-13z',phase:'M2.5 9h13M5 5.5h8M7 12.5h4',sec:'M3 3h12v12H3zM3 7.5h12M7.5 7.5V15',link:'M7.5 10.5l3-3M6 8L4.5 9.5a2.5 2.5 0 0 0 3.5 3.5L9.5 11.5M12 10l1.5-1.5a2.5 2.5 0 0 0-3.5-3.5L8.5 6.5'};
 const OCOL={PHASES:'#6FD8EC',SUMMARY:'#8FE6C3',SECTIONS:'#8FE6C3'};
 const RS=SEC.map((s,i)=>Object.assign({},s,{slug:i===5?'invoice':s.k}));
-const RKEY={grade:['G2','Silver → Silver · Hold'],'test-drive':['16:00','due today · not filed'],recond:['30 000','kr repair budget · not started'],logistics:['38/38','checks passed'],money:['−100k','kr margin, computed'],invoice:['300k','kr over the agreed price'],negotiation:['1.2M','kr agreed on 30 Aug'],contracts:['30 Aug','köpeavtal signed'],counterparties:['C4','one field short'],attachments:[()=>S.files.length,'files on this bus'],obligations:[()=>2-S.obl.inv-S.obl.reg,()=>`open · ${S.obl.inv?0:1} blocking`]};
+const RKEY={grade:['G2','Silver → Silver · Hold'],'test-drive':['16:00','due today · not filed'],recond:['30 000','kr repair budget · not started'],logistics:['38/38','checks passed'],money:['−100k','kr margin, computed'],invoice:['300k','kr over the agreed price'],negotiation:['1.2M','kr agreed on 30 Aug'],contracts:['30 Aug','köpeavtal signed'],counterparties:['C4','one field short'],attachments:[()=>S.files.length,'files on this bus'],obligations:[()=>2-S.obl.inv-S.obl.reg,()=>`open · ${S.obl.inv?0:1} blocking`]};
 const ov=v=>typeof v==='function'?v():v;
 let OG={key:'',sel:'',rev:0,nodes:[],csig:''};
 const capN=n=>n[0]+n.slice(1).toLowerCase();
