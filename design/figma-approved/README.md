@@ -90,3 +90,4 @@ The Overview is built in two views that show the same content in the same style:
 - Same cards, glass, colours, type tokens and charts in both views; only the layout changes (stacked page vs one category per screen). In Orbit the category title is 24, in Grid the category title is 18.
 - Header is the same in both, with the Grid/Orbit switch in row 2 (active pill shows the current view).
 - Every new page that has a Grid and an Orbit view follows this pattern: group the content into categories, show all of them stacked in Grid, and give each category its own Orbit screen with the same style.
+- **No outer box in Orbit view:** the category content sits directly on the background under the title + chip (like Overview Orbit 03 Inventory health). Do not wrap the category cards in an outer container box. Content area runs x 552–1412 (860 wide), top y 264; "Show more →" is right-aligned to 1412.
