@@ -93,3 +93,7 @@ The Overview is built in two views that show the same content in the same style:
 - **No outer box in Orbit view:** the category content sits directly on the background under the title + chip (like Overview Orbit 03 Inventory health). Do not wrap the category cards in an outer container box. Content area runs x 552–1412 (860 wide), top y 264; "Show more →" is right-aligned to 1412.
 - **Glass on every box, in every view (Grid, List and Orbit):** cards, notification cards, table boxes, empty-state boxes and toolbar controls all use the glossy glass (fill + gradient sheen + inner shadows + backdrop blur 16). Status borders (UP FIRST yellow, unread mint) stay on top of the glass.
 - **LOCK – list pages (toolbar + table):** on every page that has a search/filter toolbar and a table (e.g. Leads, Approvals), the toolbar and the table sit in ONE glass box (like Approvals list view and My Work All work): search 44 high on the left, filters/chips 44 high next to it, List/Grid switch 44 high at the right end; 20.5 px above and below the toolbar; the table runs edge to edge inside the box (top line only, bottom corners 16); footer "Showing x-y of z" inside the box. Grid view swaps the table for cards in the same box.
+
+## LOCK – no black shadow
+- Do not use a black drop shadow (`0 6px 18px rgba(0,0,0,.14)`) on buttons or controls: buttons, chips, the List/Grid switch, icon buttons and the header chips. The rest of the glass stays (fill, inner shadows, backdrop blur 16).
+- Removed from every button-sized element on the "eQ Commerce v5" page (695 nodes).
