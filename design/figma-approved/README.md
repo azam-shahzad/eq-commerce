@@ -69,3 +69,14 @@ Same changes as Overview, applied to every page:
 - Not changed: form inputs in drawers, coloured status cards (My Work), small tags, hatched filter chips, inner active pill of List/Grid switches inside cards.
 - Export only on Listings (already had a download icon); not added to other pages.
 - Tight spots: "Updated" text sits 4–10 px above the KPI row on My Work, Finance, Depot and Prep.
+
+### Type and colour tokens on the pages (same as Overview)
+- Font sizes mapped to the locked tokens: 9.5/10/10.5 → 11 · 11.5/12.5 → 12 · 13/13.5/14.5/15/15.5 → 14 · 16/17/19 → 18 · 21/26/28 → 24 · 30 → 32.
+- Text colours mapped to the Overview palette: `#DCEBF2` → `#F1F5F7`, `#C3CBCF` → `#A9B3B8`, `#757575` / `#4A565C` → `#66737A`. Kept: `#000000` (bell badge "4") and `#141B1F` ("UP FIRST" chip text).
+- JetBrains Mono → Inter (Overview uses only Inter and Manrope).
+- "All notifications" (My Work) and "Manage leads" (Sales) are now the locked Show more button style with their own label.
+- Not converted: "Open project" (Listings drawer) and "Open the full detail…" (Leads drawer) – these open a detail, they are not "see more" links.
+- Layout fixes after the size change: My Work "On track" chip moved right 19 px; Stock/Pipeline list address truncates with "…" before the Owner column.
+
+## LOCK – every new page
+Every new page uses everything from Overview: the same type tokens (11/12/14/18/24/32/40, 64 for the big number), the same colour palette, the same glass, the same header layout (rows y 22 / 100 / 162, 40 px boxes, radius 12, nav 46) and the locked "Show more →" button for any view-all / see-more link.
