@@ -80,3 +80,13 @@ Same changes as Overview, applied to every page:
 
 ## LOCK – every new page
 Every new page uses everything from Overview: the same type tokens (11/12/14/18/24/32/40, 64 for the big number), the same colour palette, the same glass, the same header layout (rows y 22 / 100 / 162, 40 px boxes, radius 12, nav 46) and the locked "Show more →" button for any view-all / see-more link.
+
+## LOCK – Grid view and Orbit view pattern (from Overview)
+The Overview is built in two views that show the same content in the same style:
+- **Grid view** (Grid 01, node 1334:19952): one long page, content grouped by category, one after another:
+  Capital & margin → Bus flow → Inventory health → Money flow → Cash gates → The Fleet.
+- **Orbit view** (Orbit 01–06): one category per screen (1440 × 900), in the same order:
+  01 Capital & margin · 02 Bus flow · 03 Inventory health · 04 Money flow · 05 Cash gates · 06 The Fleet.
+- Same cards, glass, colours, type tokens and charts in both views; only the layout changes (stacked page vs one category per screen). In Orbit the category title is 24, in Grid the category title is 18.
+- Header is the same in both, with the Grid/Orbit switch in row 2 (active pill shows the current view).
+- Every new page that has a Grid and an Orbit view follows this pattern: group the content into categories, show all of them stacked in Grid, and give each category its own Orbit screen with the same style.
