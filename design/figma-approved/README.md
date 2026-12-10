@@ -33,6 +33,7 @@ Status: approved by the client (10 Dec 2026). This is the reference for the HTML
 - Removed: Admin dropdown, Multi dashboard dropdown.
 - Row 1 (y 22, height 40): eQ Orbit, Search, Filter, Bell, AA — right-aligned to x 1416, gap 12; icon chips 40 × 40.
 - Nav box (Home / Operate / Manage): height 46 (was 49), y 19.
+- All header boxes (eQ Orbit, chips, Export, switch) corner radius 12; active pill inside the switch radius 8.
 - Row 2 (y 100, height 40): Export (download icon + label, width 101) then Grid/Orbit switch (77 × 40), gap 13, right edge 1416.
 - Row 3 (y 162): "Live, as of 22 Jul 2026, 08:00" with green dot, right-aligned to 1416.
 
