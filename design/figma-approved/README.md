@@ -1,0 +1,55 @@
+# Overview — approved Figma design
+
+Source: Figma file "EQ Commerce – Overview Dashboard", page "eQ Commerce v5"
+https://www.figma.com/design/WG54Fggc8UCTfquBFzfZPt/EQ-Commerce-%E2%80%93-Overview-Dashboard?node-id=1272-52
+
+Status: approved by the client (10 Dec 2026). This is the reference for the HTML/CSS update of `index.html` (Overview). Not yet built in code.
+
+## Frames (PNG, 1x)
+
+| File | Figma node | Size |
+|---|---|---|
+| grid-01-overview.png | 1334:19952 | 1440 × 2951 |
+| grid-02-fleet-grid.png | 1292:20799 | 1440 × 3333 |
+| orbit-01-capital-margin.png | 1292:21446 | 1440 × 900 |
+| orbit-02-bus-flow.png | 1292:21694 | 1440 × 900 |
+| orbit-03-inventory-health.png | 1292:21944 | 1440 × 900 |
+| orbit-04-money-flow.png | 1292:22266 | 1440 × 900 |
+| orbit-05-cash-gates.png | 1292:22526 | 1440 × 900 |
+| orbit-06-fleet.png | 1292:22765 | 1440 × 900 |
+| orbit-06-fleet-list-full.png | 1351:19949 | 1778 × 1128 |
+| orbit-06-fleet-grid-full.png | 1354:19949 | 1440 × 1776 |
+
+## Approved changes vs current code
+
+### Glass style (boxes and buttons, from eQ Connect Portal)
+- Fill: `rgba(19,27,30,.36)` + linear gradient white `.10 → .04 (45%) → .01`.
+- Border 1px inside: linear gradient white `.38 → .14 (50%) → .22`.
+- Shadow: `0 6px 18px rgba(0,0,0,.14)`, inset `0 1px 0 rgba(255,255,255,.22)`, inset `0 0 24px rgba(255,255,255,.06)`, inset `0 -1px 0 rgba(0,0,0,.18)`; backdrop blur 16.
+- Active segment / active pill: `rgba(241,245,247,.12)`.
+- Applied to: cards, KPI boxes, fleet bus cards, search, sort, view switch, Export, pagination, and every top-bar box (eQ Orbit, nav, search, filter, bell, AA).
+
+### Header (all frames)
+- Removed: Admin dropdown, Multi dashboard dropdown.
+- Row 1 (y 22, height 40): eQ Orbit, Search, Filter, Bell, AA — right-aligned to x 1416, gap 12; icon chips 40 × 40.
+- Nav box (Home / Operate / Manage): height 46 (was 49), y 19.
+- Row 2 (y 100, height 40): Export (download icon + label, width 101) then Grid/Orbit switch (77 × 40), gap 13, right edge 1416.
+- Row 3 (y 162): "Live, as of 22 Jul 2026, 08:00" with green dot, right-aligned to 1416.
+
+### Orbit view
+- No outer box around the panel.
+- Panel content aligned left x 551 (nav line) to right x 1416 (AA / Export line).
+
+### Orbit 06 · The Fleet (top list)
+- Heading "The Fleet" + tag "Latest Arrivals"; right side "Show more →" button.
+- Search / sort / view toggle and pagination removed in this view.
+- Table header flush with the card top, full card width, top corners rounded (15), height 48.
+- Table side padding 20 left and right; Vehicle column −10, Grade column −9 so Location fits.
+- Card height fits the 7 rows + 20 bottom padding; card radius 16.
+- Note: rows are still sorted by days in stock (oldest first), not by arrival date.
+
+### Locked components
+- "Show more →" button: 106 × 27, pill, text 12 Medium `#6FD8EC`, fill `rgba(111,216,236,.08)`, border `rgba(111,216,236,.28)`. Use it wherever a "View all / see more" link is needed.
+
+## Open points
+- Segment text in eQ Connect is 13px; our type tokens are 11/12/14/18/24/32/40 (+64 for the big number). 13px was not used.
