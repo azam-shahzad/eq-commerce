@@ -54,3 +54,18 @@ Status: approved by the client (10 Dec 2026). This is the reference for the HTML
 
 ## Open points
 - Segment text in eQ Connect is 13px; our type tokens are 11/12/14/18/24/32/40 (+64 for the big number). 13px was not used.
+
+## Other pages (approved, `pages/` folder, JPG 1x)
+
+Figma section "Grid View - Layout" (node 1277:22984), 38 frames:
+Approvals 01–05, My Work 01–02, Leads 01–06, Sales 01–04, Listings 01–03, Finance 01–04,
+Logistics 01–03, Depot Manager 01–03, Prep 01–03, Pipeline 01–03, Stock 01–02.
+
+Same changes as Overview, applied to every page:
+- Top bar: Admin removed; eQ Orbit + Search + Filter + Bell + AA right-aligned, 40 px, radius 12, glass; nav 46 px glass, active pill `rgba(241,245,247,.12)`.
+- Row 2 (y 100, 40 px, radius 12, gap 13, right edge 1416): Grid/Orbit switch, then the page List/Grid switch, then the page action (Log a lead, New offer, Create listing, Book an invoice, Review routine items). Mint action buttons keep their mint colours.
+- Row 3 (y 162): "Updated 14:48" with green dot, right-aligned.
+- Glass on cards, KPI boxes, table boxes, search, filter selects, ghost buttons and switches.
+- Not changed: form inputs in drawers, coloured status cards (My Work), small tags, hatched filter chips, inner active pill of List/Grid switches inside cards.
+- Export only on Listings (already had a download icon); not added to other pages.
+- Tight spots: "Updated" text sits 4–10 px above the KPI row on My Work, Finance, Depot and Prep.
