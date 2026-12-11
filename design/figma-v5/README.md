@@ -93,11 +93,11 @@ Changes in Figma since the 10 Dec approved snapshot:
 | Leads / Orbit / 04 · Log a lead | `1511:19948` | 1920×900 | [leads-04-log-a-lead.jpg](orbit/leads-04-log-a-lead.jpg) |
 | Leads / Orbit / 05 · Bus sheet | `1511:20221` | 1920×900 | [leads-05-bus-sheet.jpg](orbit/leads-05-bus-sheet.jpg) |
 | Leads / Orbit / 06 · Find the bus | `1511:20506` | 1920×900 | [leads-06-find-the-bus.jpg](orbit/leads-06-find-the-bus.jpg) |
-| Leads / Orbit / 07 · Sell request (RMT418) | `1511:20777` | 1920×900 | [leads-07-sell-request-rmt418-1511-20777.jpg](orbit/leads-07-sell-request-rmt418-1511-20777.jpg) |
-| Leads / Orbit / 08 · Candidate detail (MLN887) | `1517:19948` | 1920×2396 | [leads-08-candidate-detail-mln887-1517-19948.jpg](orbit/leads-08-candidate-detail-mln887-1517-19948.jpg) |
-| Leads / Orbit / 08b · Candidate detail (MLN887) · Sections grid | `1548:19948` | 1920×2382 | [leads-08b-candidate-detail-mln887-sections-grid-1548-19948.jpg](orbit/leads-08b-candidate-detail-mln887-sections-grid-1548-19948.jpg) |
-| Leads / Orbit / 09 · Counterparties (MLN887) | `1517:20396` | 1920×900 | [leads-09-counterparties-mln887-1517-20396.jpg](orbit/leads-09-counterparties-mln887-1517-20396.jpg) |
-| Leads / Orbit / 10 · Attachments (MLN887) | `1517:20670` | 1920×900 | [leads-10-attachments-mln887-1517-20670.jpg](orbit/leads-10-attachments-mln887-1517-20670.jpg) |
+| Leads / Orbit / 07 · Sell request (RMT418) | `1511:20777` | 1920×900 | [leads-07-sell-request-rmt418.jpg](orbit/leads-07-sell-request-rmt418.jpg) |
+| Leads / Orbit / 08 · Candidate detail (MLN887) | `1517:19948` | 1920×2396 | [leads-08-candidate-detail-mln887.jpg](orbit/leads-08-candidate-detail-mln887.jpg) |
+| Leads / Orbit / 08b · Candidate detail (MLN887) · Sections grid | `1548:19948` | 1920×2382 | [leads-08b-candidate-detail-mln887-sections-grid.jpg](orbit/leads-08b-candidate-detail-mln887-sections-grid.jpg) |
+| Leads / Orbit / 09 · Counterparties (MLN887) | `1517:20396` | 1920×900 | [leads-09-counterparties-mln887.jpg](orbit/leads-09-counterparties-mln887.jpg) |
+| Leads / Orbit / 10 · Attachments (MLN887) | `1517:20670` | 1920×900 | [leads-10-attachments-mln887.jpg](orbit/leads-10-attachments-mln887.jpg) |
 | Sales / Orbit / 01 · Deals | `1553:19948` | 1440×900 | [sales-01-deals.jpg](orbit/sales-01-deals.jpg) |
 | Sales / Orbit / 02 · G1 backlog | `1554:19948` | 1440×900 | [sales-02-g1-backlog.jpg](orbit/sales-02-g1-backlog.jpg) |
 | Sales / Orbit / 03 · Listings live | `1554:20304` | 1440×900 | [sales-03-listings-live.jpg](orbit/sales-03-listings-live.jpg) |
