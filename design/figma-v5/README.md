@@ -2,9 +2,9 @@
 
 Snapshot of the Figma page **"eQ Commerce v5"** (file `WG54Fggc8UCTfquBFzfZPt`, page `1272:52`), exported 11 Dec 2026 at 1x as JPG. Frames are listed in the same module order as the Figma page.
 
-- `grid/`: 51 frames from the section "Grid View - Layout" (`1277:22984`)
-- `orbit/`: 84 frames from the section "Orbit View - Layout" (`1277:22985`)
-- Total: 135 frames
+- `grid/`: 56 frames from the section "Grid View - Layout" (`1277:22984`)
+- `orbit/`: 89 frames from the section "Orbit View - Layout" (`1277:22985`)
+- Total: 145 frames
 
 Changes in Figma since the 10 Dec approved snapshot:
 
@@ -12,6 +12,8 @@ Changes in Figma since the 10 Dec approved snapshot:
 - Hero numbers on every Orbit frame now use tight spacing (Manrope Bold 40, letter spacing -0.8%).
 - Pipeline Orbit 02 is now the Grid view (10 cards, 2 per row, "Showing 1-10 of 18"). Orbit 01 is the List view.
 - Leads Orbit 01 is now the List view (the 4 rows from Leads Grid 01 · List). The old Orbit 01 is 02 · Leads · Grid, and the other Leads Orbit frames moved up one number.
+- Leads Orbit 08c and 08d: the candidate page (MLN887) shown side by side with the Orbit view instead of as a popup. The popup versions 08 and 08b are kept.
+- Holding: 5 Grid and 4 Orbit frames, added in Figma by another session.
 - Module order in both sections: Overview, My Work, Approvals, Leads, Sales, Listings, Finance, Logistics, Depot Manager, Prep, Pipeline, Stock, Damage and exits, Projects, Holding.
 
 ## Grid view
@@ -69,6 +71,11 @@ Changes in Figma since the 10 Dec approved snapshot:
 | Projects / Grid / 05 · Grade and play (YDD729) | `1643:19948` | 1440×900 | [projects-05-grade-and-play-ydd729.jpg](grid/projects-05-grade-and-play-ydd729.jpg) |
 | Projects / Grid / 06 · Attachments (YDD729) | `1643:20038` | 1440×900 | [projects-06-attachments-ydd729.jpg](grid/projects-06-attachments-ydd729.jpg) |
 | Projects / Grid / 07 · Create the sales listing (YDD729) | `1643:20198` | 1440×900 | [projects-07-create-the-sales-listing-ydd729.jpg](grid/projects-07-create-the-sales-listing-ydd729.jpg) |
+| Holding / Grid / 01 · All companies | `1826:19948` | 1440×900 | [holding-01-all-companies.jpg](grid/holding-01-all-companies.jpg) |
+| Holding / Grid / 02 · All companies, List view | `1826:20415` | 1440×900 | [holding-02-all-companies-list-view.jpg](grid/holding-02-all-companies-list-view.jpg) |
+| Holding / Grid / 03 · Truxco AB | `1826:20891` | 1440×900 | [holding-03-truxco-ab.jpg](grid/holding-03-truxco-ab.jpg) |
+| Holding / Grid / 04 · Wetlandia AB | `1826:21358` | 1440×900 | [holding-04-wetlandia-ab.jpg](grid/holding-04-wetlandia-ab.jpg) |
+| Holding / Grid / 05 · Truxco: Battery line | `1826:21777` | 1440×900 | [holding-05-truxco-battery-line.jpg](grid/holding-05-truxco-battery-line.jpg) |
 
 ## Orbit view
 
@@ -96,6 +103,8 @@ Changes in Figma since the 10 Dec approved snapshot:
 | Leads / Orbit / 07 · Sell request (RMT418) | `1511:20777` | 1920×900 | [leads-07-sell-request-rmt418.jpg](orbit/leads-07-sell-request-rmt418.jpg) |
 | Leads / Orbit / 08 · Candidate detail (MLN887) | `1517:19948` | 1920×2396 | [leads-08-candidate-detail-mln887.jpg](orbit/leads-08-candidate-detail-mln887.jpg) |
 | Leads / Orbit / 08b · Candidate detail (MLN887) · Sections grid | `1548:19948` | 1920×2382 | [leads-08b-candidate-detail-mln887-sections-grid.jpg](orbit/leads-08b-candidate-detail-mln887-sections-grid.jpg) |
+| Leads / Orbit / 08c · Candidate detail (MLN887) · Side by side | `1833:19948` | 1920×2568 | [leads-08c-candidate-detail-mln887-side-by-side.jpg](orbit/leads-08c-candidate-detail-mln887-side-by-side.jpg) |
+| Leads / Orbit / 08d · Candidate detail (MLN887) · Sections grid · Side by side | `1833:20394` | 1920×2554 | [leads-08d-candidate-detail-mln887-sections-grid-side-by-side.jpg](orbit/leads-08d-candidate-detail-mln887-sections-grid-side-by-side.jpg) |
 | Leads / Orbit / 09 · Counterparties (MLN887) | `1517:20396` | 1920×900 | [leads-09-counterparties-mln887.jpg](orbit/leads-09-counterparties-mln887.jpg) |
 | Leads / Orbit / 10 · Attachments (MLN887) | `1517:20670` | 1920×900 | [leads-10-attachments-mln887.jpg](orbit/leads-10-attachments-mln887.jpg) |
 | Sales / Orbit / 01 · Deals | `1553:19948` | 1440×900 | [sales-01-deals.jpg](orbit/sales-01-deals.jpg) |
@@ -157,4 +166,7 @@ Changes in Figma since the 10 Dec approved snapshot:
 | Projects / Orbit / 02 · Buy | `1651:20487` | 1440×900 | [projects-02-buy.jpg](orbit/projects-02-buy.jpg) |
 | Projects / Orbit / 03 · Prepare | `1651:20977` | 1440×1067 | [projects-03-prepare.jpg](orbit/projects-03-prepare.jpg) |
 | Projects / Orbit / 04 · Sell | `1651:21512` | 1440×900 | [projects-04-sell.jpg](orbit/projects-04-sell.jpg) |
-| Holding / Orbit / 01 · All companies | `1824:19948` | 1440×900 | [holding-01-all-companies.jpg](orbit/holding-01-all-companies.jpg) |
+| Holding / Orbit / 01 · All companies | `1825:19948` | 1440×900 | [holding-01-all-companies.jpg](orbit/holding-01-all-companies.jpg) |
+| Holding / Orbit / 02 · Truxco AB | `1825:20239` | 1440×900 | [holding-02-truxco-ab.jpg](orbit/holding-02-truxco-ab.jpg) |
+| Holding / Orbit / 03 · Wetlandia AB | `1825:20544` | 1440×900 | [holding-03-wetlandia-ab.jpg](orbit/holding-03-wetlandia-ab.jpg) |
+| Holding / Orbit / 04 · Truxco: Battery line | `1825:20934` | 1440×900 | [holding-04-truxco-battery-line.jpg](orbit/holding-04-truxco-battery-line.jpg) |
