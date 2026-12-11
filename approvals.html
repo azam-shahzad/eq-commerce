@@ -744,7 +744,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </div>
   </section>
 
-  <section id="orbitV" aria-label="Orbit view"><div class="o-stage" id="oStage"></div><div class="glass o-card" id="oCard" aria-live="polite"></div></section>
+  <section id="orbitV" aria-label="Orbit view"><div class="o-stage" id="oStage"></div><div class="glass o-card" id="oCard" aria-live="polite"></div><div id="apOP"></div></section>
 
   <section class="ap-note" aria-label="How approvals work"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>A separate approver decides here. Every decision lands in the audit log with the person and the numbers: approving is an action, not a read receipt.</span></section>
   <section class="glass ap-bar" aria-label="Search approvals"><label class="ap-srch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" id="apQ" placeholder="Plate or gate" aria-label="Plate or gate"></label></section>
@@ -845,7 +845,7 @@ function render(){
   $('#cleared').hidden=!S.cleared.length;
   $('#clearedList').innerHTML=S.cleared.map((c,i)=>`<div class="cl"><span class="tick ${c.back?'bk':'ok'}">${c.back?'↩':'✓'}</span><span class="reg">${c.id}</span>${c.outcome} · ${c.at}<button data-undo="${i}">Undo</button></div>`).join('');
   renderFocus();
-  if(S.page==='orbit')renderOrbit();
+  renderOrbit();
 }
 function renderFocus(){
   const x=S.pending.find(p=>!p.safe);
@@ -1083,7 +1083,19 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')document.que
 .ap-or:hover{border-color:rgba(143,230,195,.45);background:rgba(20,27,31,.6)}
 .ap-or .reg{margin:0;justify-self:start}
 .ap-or .ap-w .t{font-size:14px}
-body.vorb .ap-note,body.vorb .ap-bar,body.vorb .ap-tw,body.vorb .ap-sum,body.vorb .ap-seg{display:none}
+body.vorb .ap-note,body.vorb #oCard{display:none!important}
+/* orbit: the grid's own seg / search / table / summary are moved into #apOP (Figma: right panel at x 552) */
+#apOP{display:none}
+body.vorb #apOP{position:absolute;left:528px;right:0;top:-6px;bottom:0;z-index:1;display:flex;flex-direction:column;gap:16px;overflow:auto;scrollbar-width:thin}
+#apOP>*{flex:none;margin:0}
+#apOP.o-in{animation:ob-rise-a .7s cubic-bezier(.16,1,.3,1) both}
+#apOP .ap-seg{align-self:flex-end}
+#apOP .ap-bar{align-self:flex-end;padding:0;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+#apOP .ap-srch{width:240px}
+#apOP .ap-tw{margin-top:8px}
+#apOP .ap-th,#apOP .ap-tr{grid-template-columns:100px minmax(0,1fr) 190px 90px 240px}
+body.vorb .tcol{flex-direction:row;align-items:center!important;gap:16px}body.vorb .tcol .upd{display:contents}body.vorb .tcol .ivt{order:3}
+.o-read .ol{margin-top:8px;font-size:11px;color:#8FE6C3}.o-read .on2{margin-top:8px;font-size:11px;line-height:1.35;color:#C3CBCF}
 @media (max-width:1100px){.ap-tw{overflow-x:auto}.ap-th,.ap-tr{min-width:1000px}.ap-grid{grid-template-columns:1fr}}
 @media (max-width:700px){.tcol{margin-left:0!important;align-items:flex-start!important}.ap-tools{flex-wrap:wrap}}
 </style>
@@ -1156,18 +1168,12 @@ function open_(){return ROWS.filter(function(r){return !S.done[r.i]})}
 function oldest(){return ROWS.slice().sort(function(a,b){return b.h-a.h||a.i-b.i})[0]}
 function match(r){var q=S.q.trim().toLowerCase();return !q||(r.reg+' '+r.t+' '+r.sub).toLowerCase().indexOf(q)>-1}
 function nodes(){
-  var you=ROWS.filter(function(r){return !r.later}),oth=ROWS.filter(function(r){return r.later}),od=oldest();
-  var ns=ROWS.map(function(r){var st=S.done[r.i];return{k:'a'+r.i,grp:'APPROVALS',tag:r.sub.toUpperCase(),title:r.reg,mini:st?(st==='ok'?'✓':'✕'):r.h+' h',icon:OI.req,dim:!match(r),label:r.reg+', '+r.sub+', waiting '+r.h+' h'}});
-  ns.push({k:'all',grp:'SUMMARY',tag:'SUMMARY',title:'Waiting for you',mini:String(ROWS.length),icon:OI.all,label:'Waiting for you: '+ROWS.length},
-   {k:'you',grp:'SUMMARY',tag:'SUMMARY',title:'Waiting on you',mini:String(you.length),icon:OI.you,label:'Waiting on you: '+you.length},
-   {k:'oth',grp:'SUMMARY',tag:'SUMMARY',title:'Waiting on others',mini:String(oth.length),icon:OI.oth,label:'Waiting on others: '+oth.length},
-   {k:'old',grp:'SUMMARY',tag:'SUMMARY',title:'Oldest',mini:od.h+' h',icon:OI.old,label:'Oldest: '+od.reg+', '+od.h+' h'});
-  return ns}
+  return [{k:'all',grp:'APPROVALS',tag:'APPROVALS',title:'Approvals',mini:String(ROWS.length),icon:OI.you,label:'Approvals: '+ROWS.length+' waiting'}]}
 function geo(){var v=$('#orbitV'),T=v.offsetTop,zh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--zh'))||innerHeight;
   var H=Math.max(600,Math.floor(zh-T-24));v.style.height=H+'px';return{T:T,H:H,cx:-150,cy:Math.round(T+H/2)}}
 function build(ns,G){
   var T=G.T,H=G.H,cx=G.cx,cy=G.cy,R=452,r0=332,step=11.5,gap=15,st=$('#oStage');st.style.top=-T+'px';st.style.height=(T+H+24)+'px';
-  var pos=[],a=0;ns.forEach(function(n,i){if(i){a+=step;if(n.grp!==ns[i-1].grp)a+=gap-step}pos.push(a)});var mid=a/2;
+  var pos=[],a=0;ns.forEach(function(n,i){if(i){a+=step;if(n.grp!==ns[i-1].grp)a+=gap-step}pos.push(a)});var mid=a/2;if(ns.length===1)mid=17.25;/* Figma: the single node sits in the first slot of the arc */
   function P(r,deg){var t=deg*Math.PI/180;return[cx+r*Math.cos(t),cy+r*Math.sin(t)]}
   function arcD(r,d0,d1){var p0=P(r,d0),p1=P(r,d1);return'M'+f1(p0[0])+','+f1(p0[1])+' A'+r+','+r+' 0 0 1 '+f1(p1[0])+','+f1(p1[1])}
   O.nodes=ns.map(function(n,i){var deg=pos[i]-mid,t=deg*Math.PI/180,p=P(R,deg),o=P(r0,deg),px=p[0],py=p[1],ox=o[0],oy=o[1];
@@ -1205,7 +1211,11 @@ function readout(k){
   if(k==='you')return{tg:'APPROVALS · ON YOU',tt:'Waiting on you',vl:you.length,sb:'approve or decline',pct:you.length/ROWS.length}
   if(k==='oth')return{tg:'APPROVALS · ON OTHERS',tt:'Waiting on others',vl:oth.length,sb:'later phase',pct:oth.length/ROWS.length}
   if(k==='old')return{tg:'APPROVALS · OLDEST',tt:od.reg+' · '+od.sub,vl:od.h+' h',sb:'waiting the longest',pct:1}
-  return{tg:'APPROVALS · WAITING',tt:'Waiting for you',vl:ROWS.length,sb:you.length+' on you · '+oth.length+' on others',pct:1}}
+  var sm=$('#apSum').textContent,om=sm.match(/oldest ([^·]+?)\s*·/),nm=sm.match(/nothing here[^·]*$/);
+  return{tg:'WAITING',tt:'Approvals',vl:ROWS.length,sb:['decisions waiting,',you.length+' on you, '+oth.length+' on others'],ol:om?'Oldest '+om[1]:'',nt:nm?nm[0].charAt(0).toUpperCase()+nm[0].slice(1)+'.':'',pct:1}}
+/* orbit right panel = the grid's own controls and table, moved in (Figma) */
+var PAN=['.ap-seg','.ap-bar','.ap-tw','#apSum'].map(function(q){var el=$(q),c=document.createComment('apo');el.parentNode.insertBefore(c,el);return[el,c]});
+function oPanel(on){var P=$('#apOP');PAN.forEach(function(x){if(on){if(x[0].parentNode!==P)P.appendChild(x[0])}else if(x[0].parentNode===P)x[1].parentNode.insertBefore(x[0],x[1].nextSibling)})}
 function itemCard(r,isOld){
   var tiles='<div class="tiles"><div class="tile"><small>Waiting</small><b>'+r.h+' h</b><i style="--g:var(--gm);width:'+Math.max(8,r.h/oldest().h*100)+'%"></i></div><div class="tile"><small>Raised by</small><b>'+(r.by?esc(r.by):'—')+'</b><i style="--g:var(--gm);width:100%;opacity:.35"></i></div>'+(r.amt?'<div class="tile"><small>Amount</small><b>'+esc(r.amt)+'</b><i style="--g:var(--gm);width:100%;opacity:.35"></i></div>':'<div class="tile"><small>Asked</small><b>'+esc(r.sub)+'</b><i style="--g:var(--gm);width:100%;opacity:.35"></i></div>')+'</div>';
   return '<div class="o-ch"><div style="min-width:0">'+rs(0,(isOld?'OLDEST · ':'')+esc(r.sub.toUpperCase()),'div','o-k')+rs(1,esc(r.t)+(r.amt?' <span class="ap-amt">'+esc(r.amt)+'</span>':''),'h2')
@@ -1224,7 +1234,8 @@ function listCard(k){
    +rs(6,'<span>3 waiting on you, 1 waiting on others · oldest 0 days · nothing here is also in My Work</span>','div','o-ft');
 }
 function orbit(){
-  if(!document.body.classList.contains('vorb'))return;
+  if(!document.body.classList.contains('vorb')){oPanel(false);O.sel='';return}
+  oPanel(true);if(!O.nodes.some(function(n){return n.k===O.k})&&O.nodes.length)O.k='all';
   var ns=nodes(),G=geo(),key=ns.map(function(n){return n.k}).join()+'|'+G.T+'|'+G.H;
   if(key!==O.key){build(ns,G);O.key=key}
   O.nodes.forEach(function(n,i){var m=ns[i],b=document.querySelector('.o-node[data-aon="'+m.k+'"]');b.querySelector('.mn').textContent=m.mini;b.classList.toggle('dim',!!m.dim);document.querySelector('[data-aod="'+i+'"]').classList.toggle('dim',!!m.dim)});
@@ -1232,12 +1243,10 @@ function orbit(){
   O.nodes.forEach(function(m,j){var on=j===i,b=document.querySelector('.o-node[data-aon="'+m.k+'"]');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);document.querySelector('[data-aod="'+j+'"]').classList.toggle('on',on);document.querySelector('[data-aoc="'+j+'"]').style.strokeOpacity=on?0:.2});
   $('#oFlow').setAttribute('d',n.fwd);document.querySelectorAll('.o-mote').forEach(function(m){m.style.offsetPath="path('"+n.fwd+"')"});
   var rd=readout(k),changed=O.sel!==k,sw=changed?(O.rev++%2?'o-swb':'o-swa'):(($('#oRead').className.match(/o-sw[ab]/)||['o-swa'])[0]);
-  $('#oRead').className='o-read '+sw;$('#oRead').innerHTML='<div class="o-rs tg">'+esc(rd.tg)+'</div><div class="o-rs tt" style="animation-delay:.05s">'+esc(rd.tt)+'</div><div class="vl">'+rd.vl+'</div><div class="o-rs sb" style="animation-delay:.1s">'+esc(rd.sb)+'</div>';
+  $('#oRead').className='o-read '+sw;$('#oRead').innerHTML='<div class="o-rs tg">'+esc(rd.tg)+'</div><div class="o-rs tt" style="animation-delay:.05s">'+esc(rd.tt)+'</div><div class="vl">'+rd.vl+'</div><div class="o-rs sb" style="animation-delay:.1s">'+[].concat(rd.sb).map(esc).join('<br>')+'</div>'+(rd.ol?'<div class="o-rs ol" style="animation-delay:.15s">'+esc(rd.ol)+'</div>':'')+(rd.nt?'<div class="o-rs on2" style="animation-delay:.2s">'+esc(rd.nt)+'</div>':'');
   requestAnimationFrame(function(){var g=$('#oGauge');g&&(g.style.strokeDasharray=f1(Math.max(.06,Math.min(1,rd.pct))*621.3)+' 1000')});
   if(changed&&O.sel){var z=$('#oZap');z.style.offsetPath="path('"+n.rev+"')";z.className='o-zap '+(O.rev%2?'za':'zb');$('#oRip').className='o-rip '+(O.rev%2?'ra':'rb')}
-  var c=$('#oCard');c.className='glass o-card '+sw;c.setAttribute('aria-label',rd.tt);
-  c.innerHTML=(k.charAt(0)==='a'&&k!=='all')?itemCard(ROWS[+k.slice(1)]):k==='old'?itemCard(oldest(),1):listCard(k);
-  if(changed)c.scrollTop=0;
+  var P=$('#apOP');if(changed){if(O.sel){P.classList.remove('o-in');void P.offsetWidth;P.classList.add('o-in')}P.scrollTop=0}
   O.sel=k;
 }
 window.apOrbit=orbit;

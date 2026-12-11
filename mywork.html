@@ -819,7 +819,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div><h1>My Work</h1><p>The steps you own, ready to clear. Gates raised by someone else are in Approvals.</p></div>
     <div class="tcol"><div class="upd"><span><i></i>Updated 19:58 GMT+5</span><div class="ivt" role="group" aria-label="View"><span data-iv="orbit" role="button" tabindex="0" title="Orbit view" aria-label="Orbit view"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="4.5" cy="9" r="2.6"></circle><path d="M7.1 9H13.6M6.8 7.8C9 6.6 10.6 4.9 12.6 4.1M6.8 10.2C9 11.4 10.6 13.1 12.6 13.9"></path><circle cx="14.6" cy="9" r="1.3" fill="currentColor" stroke="none"></circle><circle cx="13.8" cy="3.7" r="1.3" fill="currentColor" stroke="none"></circle><circle cx="13.8" cy="14.3" r="1.3" fill="currentColor" stroke="none"></circle></svg></span><span data-iv="grid" role="button" tabindex="0" title="Grid view" aria-label="Grid view" class="on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></span></div></div></div>
   </section>
-  <section id="orbitV" aria-label="Orbit view"><div class="o-stage" id="oStage"></div><div class="glass o-card" id="oCard" aria-live="polite"></div></section>
+  <section id="orbitV" aria-label="Orbit view"><div class="o-stage" id="oStage"></div><div class="glass o-card" id="oCard" aria-live="polite"></div><div id="mwOP"><button type="button" class="mwo-more" id="mwoMore">Show more<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6h7M6.5 3l3 3-3 3"/></svg></button></div></section>
   <section class="mw-kpis mw-k4" aria-label="Your queue in numbers">
     <div class="glass kp"><div class="kl">TODAY ITEMS</div><div class="kv"><b>19</b></div></div>
     <div class="glass kp"><div class="kl">OPEN ITEMS</div><div class="kv"><b>17</b></div></div>
@@ -864,7 +864,37 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div class="toast" id="toast" role="status"></div>
 </div><style id="mywork-staging">
 /* My Work orbit view */
-body.vorb .mw-kpis,body.vorb .mwB-grid,body.vorb .mw-allw{display:none!important}
+body.vorb .wrap>.mw-kpis,body.vorb .mwB-grid,body.vorb .wrap>.mw-allw,body.vorb #oCard{display:none!important}
+/* orbit: the grid's own panels are moved into #mwOP (Figma: right panel at x 552) */
+#mwOP{display:none}
+body.vorb #mwOP{position:absolute;left:528px;right:0;top:-6px;bottom:0;z-index:1;display:flex;flex-direction:column;gap:16px;overflow:auto;scrollbar-width:thin}
+#mwOP.o-in{animation:ob-rise-a .7s cubic-bezier(.16,1,.3,1) both}
+#mwOP>.mcard{display:contents}
+#mwOP .ph,#mwOP .mw-frow,#mwOP .mw-tools,#mwOP .mw-kpis,#mwOP .mw-focus,#mwOP .mw-tw,#mwOP #notes,#mwOP .mw-empty{flex:none}
+#mwOP .ph{order:2;margin:0;justify-content:flex-start}#mwOP .ph h2{font-size:24px;display:flex;align-items:center;gap:14px}
+#mwOP .mw-cnt{margin:0;padding:3px 10px;border-radius:999px;font:400 12px var(--body);color:#C3CBCF;vertical-align:0}
+#mwOP #ncnt::after{content:' unread'}
+.ph .mwo-pill{display:none}#mwOP .ph .mwo-pill{display:inline-block}
+#mwOP .mw-all{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;border:1px solid color-mix(in srgb,#6FD8EC 28%,transparent);background:color-mix(in srgb,#6FD8EC 8%,transparent);font:500 12px var(--body);color:#6FD8EC}
+#mwOP .mw-frow,#mwOP .mw-tools{order:1;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:16px 10px;margin:0}
+#mwOP .mw-frow::after,#mwOP .mw-tools::after{content:'';order:3;flex-basis:100%;height:0;margin-top:-16px}
+#mwOP .mw-frow .chips{order:1;margin:0}#mwOP .mw-frow .seg,#mwOP .mw-tools .seg{order:2}#mwOP .mw-srch{order:4;flex:none;width:240px}
+#mwOP .mw-tools .mw-q{flex:none;width:240px;max-width:none;min-width:0}
+#mwOP .mw-tools .mw-items,#mwOP .mw-tools .mw-clr,#mwOP .mw-tf{display:none}
+#mwOP .mw-kpis{order:3;margin:0}
+#mwOP .mw-focus{order:4;max-height:none;overflow:visible;padding:10px 0 0;gap:16px}
+#mwOP .mw-tw{order:4}
+#mwOP .mw-tb .th>span:nth-child(5),#mwOP .mw-tb .trw>span:nth-child(5){display:none}
+#mwOP .mw-tb .th,#mwOP .mw-tb .trw{grid-template-columns:100px 96px minmax(0,1fr) 170px 110px}
+#mwOP:not(.mwo-x) #focus:not(.grid)>.mwc:nth-child(n+4),#mwOP:not(.mwo-x) #focus.grid>.mwc:nth-child(n+5),#mwOP:not(.mwo-x) #all>.trw:nth-child(n+9),#mwOP:not(.mwo-x) #all>.mwc:nth-child(n+9){display:none}
+#mwOP #notes{order:3;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+#mwOP #notes .nt{margin:0;grid-template-columns:1fr}#mwOP #notes .acts{justify-content:flex-start}
+#mwOP .mw-nt>.ph,#mwOP section[aria-label="Follow-ups"]>.ph{margin-top:36px}#mwOP #notes .mw-seen{grid-column:1/-1;justify-self:start;margin:0}
+#mwOP>.mcard>.mw-empty{order:3;border:1px solid rgba(220,235,242,.14);border-radius:12px;background:rgba(30,38,43,.55);padding:22px 20px}
+.mwo-more{display:none}
+#mwOP .mwo-more{order:5;align-self:flex-end;display:inline-flex;align-items:center;gap:6px;flex:none;height:28px;padding:0 10px 0 12px;border-radius:999px;border:1px solid color-mix(in srgb,#6FD8EC 28%,transparent);background:color-mix(in srgb,#6FD8EC 8%,transparent);color:#6FD8EC;font:500 12px var(--body)}
+#mwOP .mwo-more[hidden]{display:none}
+.o-read .ol{margin-top:8px;font-size:11px;color:#8FE6C3}.o-read .on2{margin-top:8px;font-size:11px;line-height:1.35;color:#C3CBCF}
 #oStage .o-node .tt{white-space:nowrap}
 .mwo-l{display:flex;flex-direction:column;gap:8px}
 .mwo-r{display:grid;grid-template-columns:84px minmax(0,1fr) 170px 104px 72px;gap:12px;align-items:center;padding:12px 14px;border-radius:10px;background:rgba(20,27,31,.45);border:1px solid var(--line);cursor:pointer;transition:border-color .2s,background .2s}
@@ -1180,21 +1210,19 @@ $('#fclr').addEventListener('click',()=>{Object.assign(S,{aq:'',ty:'',own:'',ph:
 /* ---------- Orbit view: same data as the grid, Overview-style orbit ---------- */
 const KPI=[['today','Today items',19],['open','Open items',17],['pay','Awaiting payment',1],['blk','Blocked on parts',1]];
 const OI={q:'M3 4h12v10H3zM3 8h12M7 4v10',focus:'M9 2.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM9 6a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',bell:'M5 13V8.5a4 4 0 0 1 8 0V13l1.5 1.5h-11zM7.5 16h3',list:'M6 4.5h9M6 9h9M6 13.5h9M3 4.5h.01M3 9h.01M3 13.5h.01',fu:'M3.5 4.5h11v10h-11zM3.5 8h11M6.5 2.5v3M11.5 2.5v3'};
-const OCOL={'YOUR QUEUE':'#6FD8EC','MY WORK':'#8FE6C3'};
+const OCOL={TODAY:'#6FD8EC',INBOX:'#8FE6C3',FOLLOW:'#C3CBCF',QUEUE:'#F2C94C'};
 const O={k:'focus',key:'',sel:'',rev:0,nodes:[]};
 const f1=v=>v.toFixed(1);
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function oNodes(){
-  const ns=KPI.map(([k,t,v])=>({k,grp:'YOUR QUEUE',tag:'YOUR QUEUE',title:t,mini:String(v),icon:OI.q,bad:k==='blk',label:t+': '+v}));
-  ns.push({k:'focus',grp:'MY WORK',tag:'MY WORK',title:'Today’s focus',mini:'19',icon:OI.focus,label:'Today’s focus: 19'},
-   {k:'notes',grp:'MY WORK',tag:'MY WORK',title:'Notifications',mini:String(S.unread),icon:OI.bell,label:'Notifications: '+S.unread},
-   {k:'all',grp:'MY WORK',tag:'MY WORK',title:'All work',mini:'19',icon:OI.list,label:'All work: 19 items'},
-   {k:'fu',grp:'MY WORK',tag:'MY WORK',title:'Follow-ups',mini:'0',icon:OI.fu,label:'Follow-ups: 0'});
-  return ns}
+  return [{k:'focus',grp:'TODAY',tag:'TODAY',title:'Today’s focus',mini:String(KPI[0][2]),icon:OI.focus,label:'Today’s focus: '+KPI[0][2]},
+   {k:'notes',grp:'INBOX',tag:'INBOX',title:'Notifications',mini:String(S.unread),icon:OI.bell,label:'Notifications: '+S.unread},
+   {k:'fu',grp:'FOLLOW',tag:'FOLLOW-UP',title:'Follow-ups',mini:'0',icon:OI.fu,label:'Follow-ups: 0'},
+   {k:'all',grp:'QUEUE',tag:'QUEUE',title:'All work',mini:String(KPI[0][2]),icon:OI.list,label:'All work: '+KPI[0][2]+' items'}]}
 function oGeo(){const v=$('#orbitV'),T=v.offsetTop,zh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--zh'))||innerHeight;
   const H=Math.max(600,Math.floor(zh-T-24));v.style.height=H+'px';return{T,H,cx:-150,cy:Math.round(T+H/2)}}
 function oBuild(ns,G){
-  const {T,H,cx,cy}=G,R=452,r0=332,step=11.5,gap=15,st=$('#oStage');st.style.top=-T+'px';st.style.height=(T+H+24)+'px';
+  const {T,H,cx,cy}=G,R=452,r0=332,step=11.5,gap=11.5,st=$('#oStage');st.style.top=-T+'px';st.style.height=(T+H+24)+'px';
   let pos=[],a=0;ns.forEach((n,i)=>{if(i){a+=step;if(n.grp!==ns[i-1].grp)a+=gap-step}pos.push(a)});const mid=a/2;
   const P=(r,deg)=>{const t=deg*Math.PI/180;return[cx+r*Math.cos(t),cy+r*Math.sin(t)]};
   const arcD=(r,d0,d1)=>{const p0=P(r,d0),p1=P(r,d1);return`M${f1(p0[0])},${f1(p0[1])} A${r},${r} 0 0 1 ${f1(p1[0])},${f1(p1[1])}`};
@@ -1227,29 +1255,21 @@ function oBuild(ns,G){
   O.sel='';
 }
 const rs=(i,html,tag='div',cls='')=>`<${tag} class="o-rs ${cls}" style="--d:${(i*0.05).toFixed(2)}s">${html}</${tag}>`;
+const DAY=((NOTES[0]||{}).p||'').match(/(\d+ \w{3}) \d{4}/),TM=n=>((n||{}).p||'').match(/(\d+ \w{3} \d{4}), (\d\d:\d\d)$/);
 function readout(k){
-  const kp=KPI.find(x=>x[0]===k);
-  if(kp)return{tg:'MY WORK · YOUR QUEUE',tt:kp[1],vl:kp[2],sb:'in your queue',pct:kp[2]/19};
-  if(k==='notes')return{tg:'MY WORK · NOTIFICATIONS',tt:'Notifications',vl:S.unread,sb:'unread',pct:S.unread/6};
-  if(k==='all')return{tg:'MY WORK · ALL WORK',tt:'All work',vl:19,sb:'items',pct:1};
-  if(k==='fu')return{tg:'MY WORK · FOLLOW-UPS',tt:'Follow-ups',vl:0,sb:'due today',pct:0};
-  return{tg:'MY WORK · TODAY',tt:'Today’s focus',vl:19,sb:'1 blocked · 18 others',pct:1}}
-const oRow=x=>`<div class="mwo-r${x.b?' blk':''}" data-mgo="journey.html" role="link" tabindex="0"><span class="reg">${x.reg}</span><div class="mwo-w"><div class="t">${x.b?'<span class="tag blk">Blocking</span>':''}<span title="${esc(x.w)}">${x.w}</span></div><small>${x.due?`${x.asg?x.asg+' · ':''}Due ${x.due}`:'No due date'}</small></div><span class="mw-st2"><span class="gt">${x.g}</span><b>${x.st}</b><span class="stph stph-${x.ph.toLowerCase()}"><i></i>${x.ph}</span></span><span class="mwo-tn">${x.tone?`<span class="tone">${CAL}${x.tone}</span>`:''}</span><a class="${x.b?'mint':'gh mw-open'}" href="journey.html">Open</a></div>`;
-function head(k,t,p,ins){return `<div class="o-ch"><div style="min-width:0">${rs(0,k,'div','o-k')}${rs(1,t,'h2')}${p?rs(2,p,'p','ps'):''}</div>${ins?rs(2,ins,'div','o-ins'):''}</div>`}
-function kpiCard(k){
-  const tiles=`<div class="tiles mwo-tiles">${KPI.map(([kk,t,v])=>`<div class="tile${kk===k?' on':''}"><small>${t}</small><b>${v}</b><i style="--g:${kk==='blk'?'var(--gr)':'var(--gm)'};width:${Math.max(8,v/19*100)}%"></i></div>`).join('')}</div>`;
-  const kp=KPI.find(x=>x[0]===k);
-  const extra=k==='blk'?`<div class="o-sec">${rs(4,`<div class="sec">BLOCKED</div><div class="mwo-l">${ALL.filter(x=>x.b).map(oRow).join('')}</div>`)}</div>`:'';
-  return head('YOUR QUEUE · '+kp[1].toUpperCase(),'Your queue in numbers','The steps you own, ready to clear.',`<small>${kp[1].toUpperCase()}</small><p>${kp[2]}</p>`)
-   +`<div class="o-sec">${rs(3,tiles)}</div>`+extra+rs(6,'<span>Gates raised by someone else are in Approvals.</span><a class="gh" href="approvals.html">Approvals <span aria-hidden="true">→</span></a>','div','o-ft')}
-function focusCard(){const L=ALL.slice().sort((a,b)=>(!a.b)-(!b.b)||dd(a,b));
-  return head('MY WORK · TODAY','Today’s focus','',`<small>SHOWING</small><p>All 19 · Blocked 1 · Others 18</p>`)+`<div class="o-sec">${rs(3,`<div class="mwo-l">${L.map(oRow).join('')}</div>`)}</div>`+rs(6,'<span>Showing 1-10 of 19</span><a class="gh" href="#grid" data-mgrid>Open in Grid <span aria-hidden="true">→</span></a>','div','o-ft')}
-function allCard(){let L=ALL.slice().sort((a,b)=>(!a.b)-(!b.b));
-  return head('MY WORK · ALL WORK','All work','',`<small>ITEMS</small><p>19 items</p>`)+`<div class="o-sec">${rs(3,`<div class="mwo-l">${L.map(oRow).join('')}</div>`)}</div>`+rs(6,'<span>Showing 1-10 of 19 · Page 1 of 2</span><a class="gh" href="#grid" data-mgrid>Open in Grid <span aria-hidden="true">→</span></a>','div','o-ft')}
-function notesCard(){
-  const L=NOTES.length?`<div class="mwo-n">${NOTES.map((n,i)=>`<div class="nt"><div style="min-width:0"><div class="r1"><i aria-hidden="true"></i><span class="reg">${n.reg}</span><h3>${n.t}</h3></div><p>${n.p}</p></div><div class="acts"><button type="button" class="gh" data-seen="${i}">Mark seen</button>${n.h?`<a class="mint" href="${n.h}">Open</a>`:''}</div></div>`).join('')}</div>`:'<div class="empty2"><b>Nothing new here</b></div>';
-  return head('MY WORK · NOTIFICATIONS','Notifications','',`<small>UNREAD</small><p>${S.unread}</p>`)+`<div class="o-sec">${rs(3,L)}</div>`+rs(6,NOTES.length?`<span>All notifications</span><button type="button" class="gh" data-seenall>Mark these ${NOTES.length} as seen</button>`:'<span>All notifications</span>','div','o-ft')}
-function fuCard(){return head('MY WORK · FOLLOW-UPS','Follow-ups','',`<small>DUE TODAY</small><p>0</p>`)+`<div class="o-sec">${rs(3,'<div class="empty mw-empty"><b>No follow-ups due today.</b></div>')}</div>`}
+  const N=KPI[0][2],bl=ALL.filter(x=>x.b).length,up=ALL.find(x=>x.up);
+  if(k==='notes'){const a=TM(NOTES[0]),z=TM(NOTES[NOTES.length-1]);return{tg:'INBOX · UNREAD',tt:'Notifications',vl:S.unread,sb:['unread notifications,',NOTES.length+' shown here'],ol:a?'Latest: '+a[2]:'',nt:z?z[1]+', oldest shown '+z[2]+'.':'',pct:S.unread/6}}
+  if(k==='all')return{tg:'QUEUE · '+N+' ITEMS',tt:'All work',vl:N,sb:['items in your queue,','sorted blocked first'],ol:bl+' blocking',nt:'Top 7 shown here, Show more for all '+N+'.',pct:1};
+  if(k==='fu')return{tg:'FOLLOW-UP · TODAY',tt:'Follow-ups',vl:0,sb:['follow-ups due today'],ol:'Nothing due',pct:0};
+  return{tg:'TODAY'+(DAY?' · '+DAY[1].toUpperCase():''),tt:'Today’s focus',vl:N,sb:['items in focus · '+bl+' blocked,',(N-bl)+' others'],ol:up?'UP FIRST: '+up.reg:'',nt:up?up.w+'.':'',pct:1}}
+/* orbit right panel = the grid's own panels, moved in (Figma) */
+const PAN={focus:['.wrap>.mw-kpis','section[aria-label="Today\'s focus"]'],notes:['.mw-nt'],fu:['section[aria-label="Follow-ups"]'],all:['.mw-allw']};
+const PH=new Map();Object.values(PAN).flat().forEach(q=>{const el=$(q),c=document.createComment('mwo');el.before(c);PH.set(el,c)});
+PAN.focus=PAN.focus.map($);PAN.notes=PAN.notes.map($);PAN.fu=PAN.fu.map($);PAN.all=PAN.all.map($);
+const pill=(el,t)=>{const h=el.querySelector('.ph h2');if(h&&!h.querySelector('.mwo-pill'))h.insertAdjacentHTML('beforeend',`<span class="mw-cnt mwo-pill">${t}</span>`)};
+pill(PAN.focus[1],KPI[0][2]+' items');pill(PAN.fu[0],'0 due today');pill(PAN.all[0],KPI[0][2]+' items');
+function oPanels(k){const P=$('#mwOP'),more=$('#mwoMore');PH.forEach((c,el)=>{if(el.parentNode===P&&!(PAN[k]||[]).includes(el))c.after(el)});
+  if(k)PAN[k].forEach(el=>{if(el.parentNode!==P)P.insertBefore(el,more)});more.hidden=!(k==='focus'||k==='all')||P.classList.contains('mwo-x')}
 function orbit(){
   if(!document.body.classList.contains('vorb'))return;
   const ns=oNodes(),G=oGeo(),key=ns.map(n=>n.k).join()+'|'+G.T+'|'+G.H;
@@ -1259,27 +1279,27 @@ function orbit(){
   O.nodes.forEach((m,j)=>{const on=j===i,b=document.querySelector(`.o-node[data-mon="${m.k}"]`);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);document.querySelector(`[data-mod="${j}"]`).classList.toggle('on',on);document.querySelector(`[data-moc="${j}"]`).style.strokeOpacity=on?0:.2});
   $('#oFlow').setAttribute('d',n.fwd);document.querySelectorAll('.o-mote').forEach(m=>m.style.offsetPath=`path('${n.fwd}')`);
   const rd=readout(k),changed=O.sel!==k,sw=changed?(O.rev++%2?'o-swb':'o-swa'):(($('#oRead').className.match(/o-sw[ab]/)||['o-swa'])[0]);
-  $('#oRead').className='o-read '+sw;$('#oRead').innerHTML=`<div class="o-rs tg">${rd.tg}</div><div class="o-rs tt" style="animation-delay:.05s">${rd.tt}</div><div class="vl">${rd.vl}</div><div class="o-rs sb" style="animation-delay:.1s">${rd.sb}</div>`;
+  $('#oRead').className='o-read '+sw;$('#oRead').innerHTML=`<div class="o-rs tg">${rd.tg}</div><div class="o-rs tt" style="animation-delay:.05s">${rd.tt}</div><div class="vl">${rd.vl}</div><div class="o-rs sb" style="animation-delay:.1s">${rd.sb.join('<br>')}</div>`+(rd.ol?`<div class="o-rs ol" style="animation-delay:.15s">${esc(rd.ol)}</div>`:'')+(rd.nt?`<div class="o-rs on2" style="animation-delay:.2s">${esc(rd.nt)}</div>`:'');
   requestAnimationFrame(()=>{const g=$('#oGauge');g&&(g.style.strokeDasharray=`${f1(Math.max(.06,Math.min(1,rd.pct))*621.3)} 1000`)});
   if(changed&&O.sel){const z=$('#oZap');z.style.offsetPath=`path('${n.rev}')`;z.className='o-zap '+(O.rev%2?'za':'zb');$('#oRip').className='o-rip '+(O.rev%2?'ra':'rb')}
-  const c=$('#oCard');c.className='glass o-card '+sw;c.setAttribute('aria-label',rd.tt);
-  c.innerHTML=KPI.some(x=>x[0]===k)?kpiCard(k):k==='notes'?notesCard():k==='all'?allCard():k==='fu'?fuCard():focusCard();
-  if(changed)c.scrollTop=0;
-  O.sel=k;
+  const P=$('#mwOP');if(changed){P.classList.remove('mwo-x');oPanels(k);if(O.sel){P.classList.remove('o-in');void P.offsetWidth;P.classList.add('o-in')}P.scrollTop=0}
+  O.sel=k;history.replaceState(null,'','#'+(k==='focus'?'orbit':'orbit-'+k));
 }
 function setPage(v){const orb=v==='orbit';document.body.classList.toggle('vorb',orb);document.querySelectorAll('.ivt [data-iv]').forEach(b=>{const on=b.dataset.iv===(orb?'orbit':'grid');b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
-  if(location.hash.slice(1)!==(orb?'orbit':'grid'))history.replaceState(null,'','#'+(orb?'orbit':'grid'));if(orb){O.key='';orbit()}else render()}
+  if(orb){O.key='';O.sel='';orbit()}else{oPanels('');O.sel='';if(location.hash.slice(1)!=='grid')history.replaceState(null,'','#grid');render()}}
 document.querySelectorAll('.ivt [data-iv]').forEach(b=>{const go=()=>setPage(b.dataset.iv);b.addEventListener('click',go);b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='orbit'||h==='grid')setPage(h)});
+const OK2=h=>h==='orbit'?'focus':/^orbit-(notes|fu|all)$/.test(h)?h.slice(6):'';
+addEventListener('hashchange',()=>{const h=location.hash.slice(1),k=OK2(h);if(k){O.k=k;setPage('orbit')}else if(h==='grid')setPage(h)});
 addEventListener('resize',()=>{if(document.body.classList.contains('vorb'))orbit()});
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-mon]');if(b){O.k=b.dataset.mon;orbit();return}
+  if(e.target.closest('#mwoMore')){$('#mwOP').classList.add('mwo-x');$('#mwoMore').hidden=true;return}
   if(e.target.closest('[data-mgrid]')){e.preventDefault();setPage('grid');return}
   const r=e.target.closest('.mwo-r[data-mgo]');if(r&&!e.target.closest('a,button'))location.href=r.dataset.mgo;
 });
 document.addEventListener('keydown',e=>{const r=e.target.closest&&e.target.closest('.mwo-r[data-mgo]');if(r&&e.target===r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();location.href=r.dataset.mgo}});
 render();
-if(location.hash==='#orbit')setPage('orbit');
+{const k=OK2(location.hash.slice(1));if(k){O.k=k;setPage('orbit')}}
 })();
 </script>
 <script>

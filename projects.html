@@ -206,6 +206,27 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 #orbitV{position:relative;margin-top:18px;height:700px}
 body:not(.vorb) #orbitV{display:none}
 body.vorb #listView,body.vorb #detailView{display:none}
+#oCard.o-lst{left:528px;top:-6px;padding:0;display:block;overflow:auto}
+.o-tb{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px}.o-tb+.o-tb{margin-top:16px}
+.o-srch{display:flex;align-items:center;gap:10px;width:240px;height:39px;padding:0 13px;border-radius:8.5px;background:rgba(15,21,24,.7);border:1px solid var(--line);color:var(--mut)}
+.o-srch input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--hi);font:14px var(--body)}.o-srch input::placeholder{color:var(--mut)}.o-srch:focus-within{border-color:rgba(143,230,195,.6)}
+#oPB{margin-top:20px}#oPB.o-in{animation:ob-rise-a .7s cubic-bezier(.16,1,.3,1) both}#oPB .pgrid{margin:0;grid-template-columns:repeat(2,minmax(0,1fr))}#oPB .pc{text-align:left;width:100%;cursor:pointer}
+.o-pt{padding:0;overflow:hidden}
+.o-pth,.o-ptr{display:grid;grid-template-columns:96px minmax(140px,1.3fr) 96px minmax(130px,1fr) 110px 72px minmax(90px,.8fr) minmax(90px,.8fr) minmax(140px,1.1fr) 30px;gap:14px;align-items:center;padding:0 18px;text-align:left}
+.o-pth{height:48px;background:rgba(28,38,44,.6);border-bottom:1px solid var(--line)}
+.o-pth button{font:700 11px var(--body);letter-spacing:.1em;color:var(--mut);display:inline-flex;align-items:center;gap:5px;background:none;border:0;padding:0;cursor:pointer;text-transform:uppercase;white-space:nowrap}
+.o-pth button:hover,.o-pth button[aria-sort]{color:var(--hi)}.o-pth .n{justify-content:flex-end}
+.o-ptr{width:100%;min-height:72px;padding-block:10px;border:0;border-bottom:1px solid rgba(74,86,92,.55);background:none;color:var(--text);font-size:14px;cursor:pointer;transition:background .2s}
+.o-ptr:hover{background:rgba(255,255,255,.025)}.o-ptr .reg{margin:0}.o-ptr .n{text-align:right}
+.o-ptr .vn{display:block;color:var(--hi);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.o-ptr .vy{display:block;font-size:12px;color:var(--faint);margin-top:2px}
+.o-ptr .stp{font-size:14px;white-space:normal}.o-el{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mut)}
+.o-go{justify-self:end;display:grid;place-items:center;width:30px;height:30px;color:var(--mut)}.o-ptr:hover .o-go{color:var(--hi)}
+.o-ptf{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 18px;font-size:14px;color:var(--mut);background:rgba(28,38,44,.4)}
+.o-pg{display:flex;align-items:center;gap:8px;color:var(--hi)}.o-pg button{width:28px;height:28px;display:grid;place-items:center;border-radius:6px;color:var(--hi)}.o-pg button:disabled{opacity:.35}
+.o-read .ol{margin-top:8px;font-size:11px;color:#8FE6C3}.o-read .sb{width:170px}
+body.vorb #tools .pill:has(#phaseSel),body.vorb #hdL h1:not(:has(.hreg)) .live{display:none}
+body.vorb .tcol:has(#phaseSel){flex-direction:row;align-items:center;gap:12px!important}
+.o-tb .seg button{display:inline-flex;align-items:center;gap:7px}
 @property --osweep{syntax:'<angle>';inherits:false;initial-value:0deg}
 @keyframes ob-sweep{to{--osweep:360deg}}
 @keyframes ob-spin{to{rotate:360deg}}
@@ -1278,6 +1299,7 @@ function closeDrawer(silent){if(!document.getElementById('app').classList.contai
 function requestClose(){if(S.panel)go({panel:null});else closeDrawer()}
 /* ---------- orbit view (header orbit icon): Overview-style orb on the left, glass detail card on the right ---------- */
 const OI={bus:'M4 3h10a2 2 0 0 1 2 2v7H2V5a2 2 0 0 1 2-2zM2 9h14M5.5 15v-3M12.5 15v-3',all:'M2.5 10.5h3.5l1 2h4l1-2h3.5M2.5 10.5L4.5 4h9l2 6.5v4h-13z',phase:'M2.5 9h13M5 5.5h8M7 12.5h4',sec:'M3 3h12v12H3zM3 7.5h12M7.5 7.5V15',link:'M7.5 10.5l3-3M6 8L4.5 9.5a2.5 2.5 0 0 0 3.5 3.5L9.5 11.5M12 10l1.5-1.5a2.5 2.5 0 0 0-3.5-3.5L8.5 6.5'};
+Object.assign(OI,{lead:'M8 3.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 0 0 0-9zM11.3 11.3L15 15',buy:'M2 3h2l1.6 7.5h8L15 5H5M7 14.5h.01M12.5 14.5h.01',prepare:'M11 3.5a3.5 3.5 0 0 0-4.6 4.4L2.5 11.8a1.6 1.6 0 0 0 2.3 2.3l3.9-3.9A3.5 3.5 0 0 0 13 5.6l-2 2-1.6-.4-.4-1.6z',sell:'M9.5 2.5H15v5.5l-7 7-5.5-5.5zM12 5.5h.01'});
 const OCOL={PHASES:'#6FD8EC',SUMMARY:'#8FE6C3',SECTIONS:'#8FE6C3'};
 const RS=SEC.map((s,i)=>Object.assign({},s,{slug:i===5?'invoice':s.k}));
 const RKEY={grade:['G2','Silver → Silver · Hold'],'test-drive':['16:00','due today · not filed'],recond:['30 000','kr repair budget · not started'],logistics:['38/38','checks passed'],money:['−100k','kr margin, computed'],invoice:['300k','kr over the agreed price'],negotiation:['1.2M','kr agreed on 30 Aug'],contracts:['30 Aug','köpeavtal signed'],counterparties:['C4','one field short'],attachments:[()=>S.files.length,'files on this bus'],obligations:[()=>2-S.obl.inv-S.obl.reg,()=>`open · ${S.obl.inv?0:1} blocking`]};
@@ -1286,13 +1308,13 @@ let OG={key:'',sel:'',rev:0,nodes:[],csig:''};
 const capN=n=>n[0]+n.slice(1).toLowerCase();
 const stepsOf=p=>`STEPS ${String(p.a).padStart(2,'0')}–${String(p.b).padStart(2,'0')}`;
 function secBad(s){if(s.slug==='obligations')return 2-S.obl.inv-S.obl.reg>0;if(s.slug==='money'||s.slug==='invoice')return !S.obl.inv;if(s.slug==='logistics')return !S.obl.reg;if(s.slug==='grade')return !S.g2;return s.tone==='bad'}
-function oKey(){if(S.plate)return 'r:'+S.rsel;return PR.some(p=>p.id===S.osel)?'p:'+S.osel:(PHASES.some(p=>p.k===S.osel)?S.osel:'all')}
+function oKey(){if(S.plate)return 'r:'+S.rsel;return PR.some(p=>p.id===S.osel)?'p:'+S.osel:(PHASES.some(p=>p.k===S.osel)?S.osel:'lead')}
+const phTag=p=>`PHASE · ${String(p.a).padStart(2,'0')}-${String(p.b).padStart(2,'0')}`;
 function oPick(k){if(k.startsWith('r:'))S.rsel=k.slice(2);else if(k.startsWith('p:'))S.osel=k.slice(2);else S.osel=k;go({page:'orbit',panel:null})}
 function oNodes(){
  if(S.plate)return RS.map(s=>{const vl=ov(RKEY[s.slug][0]);return{k:'r:'+s.slug,grp:'SECTIONS',tag:(s.g?s.g+' · ':'')+s.st.toUpperCase(),title:s.t,mini:String(vl),bad:secBad(s),icon:s.href?OI.link:OI.sec,label:`${s.t}, ${s.st}: ${s.hl}`}});
  const vis=new Set(filtered().map(p=>p.id)),ns=[];
- PHASES.forEach(ph=>{const L=PR.filter(x=>phaseOf(x.s).k===ph.k);ns.push({k:ph.k,grp:'PHASES',tag:stepsOf(ph),title:capN(ph.n),mini:String(L.length),icon:OI.phase,dim:!L.some(p=>vis.has(p.id)),label:`${capN(ph.n)}, ${stepsOf(ph).toLowerCase()}: ${L.length} project${L.length===1?'':'s'}`})});
- ns.push({k:'all',grp:'SUMMARY',tag:'SUMMARY',title:'All projects',mini:String(PR.length),icon:OI.all,label:`All projects: ${PR.length}`});
+ PHASES.forEach(ph=>{const L=PR.filter(x=>phaseOf(x.s).k===ph.k);ns.push({k:ph.k,grp:'PHASES',tag:phTag(ph),title:capN(ph.n),mini:String(L.length),icon:OI[ph.k],dim:!L.some(p=>vis.has(p.id)),label:`${capN(ph.n)}, ${stepsOf(ph).toLowerCase()}: ${L.length} project${L.length===1?'':'s'}`})});
  return ns}
 function oGeo(){const v=$('#orbitV'),T=v.offsetTop,zh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--zh'))||innerHeight;
  const H=Math.max(600,Math.floor(zh-T-24));v.style.height=H+'px';return{T,H,cx:-150,cy:Math.round(T+H/2)}}
@@ -1300,7 +1322,7 @@ const f1=v=>v.toFixed(1);
 function oBuild(ns,G){
  const {T,H,cx,cy}=G,R=452,r0=332,st=$('#oStage');st.style.top=-T+'px';st.style.height=(T+H+24)+'px';
  let u=[],a=0;ns.forEach((n,i)=>{if(i){a+=1;if(n.grp!==ns[i-1].grp)a+=.7}u.push(a)});
- const sp=a?Math.min(H-70,a*64)/a:0;
+ const sp=a?Math.min(H-70,a*(S.plate?64:88))/a:0;
  const P=(r,deg)=>{const t=deg*Math.PI/180;return[cx+r*Math.cos(t),cy+r*Math.sin(t)]};
  const arcD=(r,d0,d1)=>{const p0=P(r,d0),p1=P(r,d1);return`M${f1(p0[0])},${f1(p0[1])} A${r},${r} 0 0 1 ${f1(p1[0])},${f1(p1[1])}`};
  OG.nodes=ns.map((n,i)=>{const dy=(u[i]-a/2)*sp,deg=Math.asin(dy/R)*180/Math.PI,t=deg*Math.PI/180,[px,py]=P(R,deg),[ox,oy]=P(r0,deg);
@@ -1330,14 +1352,18 @@ function oBuild(ns,G){
  <nav aria-label="${S.plate?'Sections of '+S.plate:'Projects and summary'}">${OG.nodes.map((n,i)=>`<span class="o-dot" data-od="${i}" style="--gc:${OCOL[n.grp]};left:${Math.round(n.px)}px;top:${Math.round(n.py)}px"></span><button class="o-node cmp fly" data-onode="${n.k}" aria-label="${esc(n.label)}" style="--gc:${OCOL[n.grp]};left:${Math.round(n.px+12)}px;top:${Math.round(n.py-22)}px;animation-delay:${(0.3+i*0.06).toFixed(2)}s"><span class="ch"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${n.icon}"/></svg></span><span class="tx"><span class="tg">${n.tag}</span><span class="tt">${esc(n.title)}</span></span><span class="mn">${n.mini}</span></button>`).join('')}</nav>`;
  st.querySelectorAll('.o-node.fly').forEach(b=>b.addEventListener('animationend',e=>{if(e.target===b)b.classList.remove('fly')}));
  /* detail card sits exactly 88px right of the right-most capsule (stage is offset -24px inside #orbitV) */
- const maxR=Math.max(...OG.nodes.map(n=>Math.round(n.px+12)+208))-24;$('#oCard').style.left=(maxR+88)+'px';
+ const maxR=Math.max(...OG.nodes.map(n=>Math.round(n.px+12)+208))-24;OG.cardL=maxR+88;$('#oCard').style.left=OG.cardL+'px';
  OG.sel='';OG.csig='';
 }
 function oReadout(k){
  if(k.startsWith('r:')){const s=RS.find(r=>r.slug===k.slice(2)),m=s.st.match(/\d+/);return{tg:(s.g?s.g+' · ':'')+s.st.toUpperCase(),tt:s.t,vl:ov(RKEY[s.slug][0]),sb:ov(RKEY[s.slug][1]),pct:(m?+m[0]:14)/25}}
  if(k.startsWith('p:')){const p=PR.find(x=>x.id===k.slice(2));return{tg:`STEP ${p.s}/25 · ${p.ph.toUpperCase()}`,tt:p.id,vl:p.d+' d',sb:`in stock · ${esc(p.v)}`,pct:p.s/25}}
  const ph=PHASES.find(p=>p.k===k);
- if(ph){const c=PR.filter(x=>phaseOf(x.s).k===ph.k).length;return{tg:stepsOf(ph),tt:capN(ph.n),vl:c,sb:`of ${PR.length} projects`,pct:PR.length?c/PR.length:0}}
+ if(ph){const L=PR.filter(x=>phaseOf(x.s).k===ph.k),c=L.length,w=c===1?'bus':'buses',st=`steps ${String(ph.a).padStart(2,'0')}-${String(ph.b).padStart(2,'0')}`,b=L[0];let sb,ol='';
+  if(ph.k==='buy'&&c===1){sb=['bus bought,',`${b.id} · ${b.v},`,`step ${b.s}/25 · ${b.ph}`];ol='Next: '+b.nx[0][0].toLowerCase()+b.nx[0].slice(1)}
+  else{sb={lead:[w+' in this phase'],buy:[w+' bought,',st],prepare:[w+' in the workshop','or waiting on a gate,',st],sell:[w+' listed or','getting ready to list,',st]}[ph.k];
+   if(c&&ph.k!=='lead'){const m={};L.forEach(x=>{const t=x.st[0].toLowerCase();m[t]=(m[t]||0)+1});ol=Object.keys(m).sort((a,b)=>m[b]-m[a]).map(t=>m[t]+' '+t).join(', ')}}
+  return{tg:phTag(ph),tt:capN(ph.n),vl:c,sb:sb.map(esc).join('<br>'),ol,pct:PR.length?c/PR.length:0}}
  const o60=PR.filter(p=>p.d>60).length;return{tg:'PROJECTS · ALL',tt:'All projects',vl:PR.length,sb:`${o60} over 60 days in stock`,pct:1}}
 const oRs=(i,html,tag='div',cls='')=>`<${tag} class="o-rs ${cls}" style="--d:${(i*0.05).toFixed(2)}s">${html}</${tag}>`;
 function oProjCard(p){
@@ -1372,6 +1398,25 @@ function oSecCard(s){
 function oSubmit(e){e.preventDefault();const s=RS.find(r=>r.slug===S.rsel),p=s&&P[s.k];if(!p||!p.done)return;
  const bad=[...e.target.querySelectorAll('[required]')].filter(el=>!val(el));if(bad.length){bad[0].focus();return}
  toast(p.done(e.target));OG.csig='';render()}
+const OSK={reg:p=>p.id,v:p=>p.v,g:p=>({BRONZE:1,SILVER:2,GOLD:3}[p.g]||0),s:p=>p.s,st:p=>p.st[0],d:p=>p.d,loc:p=>p.loc,own:p=>p.own,nx:p=>p.nx[0]};
+OG.v='list';OG.sort={k:'reg',d:-1};OG.pg=0;
+const OSV={sort:'<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/></svg>',down:'<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg>',up:'<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 20V4M6 10l6-6 6 6"/></svg>',arr:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',chev:d=>`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="${d?'M9 6l6 6-6 6':'M15 6l-6 6 6 6'}"/></svg>`};
+function oShell(){return `<div class="o-tb"><div class="seg" role="group" aria-label="Orbit layout"><button type="button" data-opv="list"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>List</button><button type="button" data-opv="grid"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg>Grid</button></div></div>
+ <div class="o-tb"><label class="o-srch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" id="oPQ" placeholder="Plate or make" aria-label="Plate or make"></label></div><div id="oPB"></div>`}
+function oBody(){
+ const k=oKey(),ph=PHASES.find(p=>p.k===k),q=S.q.toLowerCase(),o=OG.sort;
+ const L=PR.filter(x=>phaseOf(x.s).k===ph.k&&(!q||(x.id+' '+x.v+' '+x.y).toLowerCase().includes(q))).sort((a,b)=>{const va=OSK[o.k](a),vb=OSK[o.k](b);return(va<vb?-1:va>vb?1:0)*o.d||(a.id<b.id?1:-1)});
+ document.querySelectorAll('[data-opv]').forEach(b=>{const on=b.dataset.opv===OG.v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ const n=L.length,per=7,pages=Math.max(1,Math.ceil(n/per));if(OG.pg>=pages)OG.pg=0;const pg=OG.pg,P=L.slice(pg*per,pg*per+per);
+ const hb=(key,lab,r)=>{const on=o.k===key,ic=on?(o.d>0?OSV.up:OSV.down):OSV.sort;return `<button type="button" data-ops="${key}"${r?' class="n"':''}${on?` aria-sort="${o.d>0?'ascending':'descending'}"`:''}>${r?ic+' '+lab:lab+' '+ic}</button>`};
+ let body;
+ if(OG.v==='grid')body=n?`<div class="pgrid">${L.map(p=>`<button type="button" class="glass pc" data-onode="p:${p.id}" aria-label="Show ${p.id}, ${esc(p.v)}"><div class="top2"><span class="reg">${p.id}</span><span class="st ${p.st[1]}">${p.st[0]}</span></div><div class="vn">${esc(p.v)}</div><div class="vy">${p.y}</div>
+  <dl><dt>GRADE</dt><dd>${grade(p.g)}</dd><dt>STEP</dt><dd>${stepCell(p)}</dd><dt>DAYS</dt><dd><span class="dd${p.d>60?' r':''}">${p.d}</span></dd><dt>LOCATION</dt><dd>${p.loc}</dd><dt>OWNER</dt><dd><span class="own" style="justify-content:flex-end"><span class="av">${p.ini}</span>${p.own}</span></dd><dt>NEXT ACTION</dt><dd><span class="nx ${p.nx[1]}" style="justify-content:flex-end">${p.nx[0]}</span></dd></dl></button>`).join('')}</div>`:'';
+ else body=`<div class="glass o-pt"><div class="o-pth">${hb('reg','Reg')}${hb('v','Vehicle')}${hb('g','Grade')}${hb('s','Step')}${hb('st','Status')}${hb('d','In stock',1)}${hb('loc','Location')}${hb('own','Owner')}${hb('nx','Next action')}<span></span></div>${P.map(p=>`<button type="button" class="o-ptr" data-onode="p:${p.id}" aria-label="Show ${p.id}, ${esc(p.v)}"><span><span class="reg">${p.id}</span></span><span style="min-width:0"><span class="vn">${esc(p.v)}</span><span class="vy">${p.y}</span></span><span>${grade(p.g)}</span><span class="stp"><b>${p.s}/25</b> ${p.ph}${p.gt?' · '+p.gt:''}</span><span><span class="st ${p.st[1]}">${p.st[0]}</span></span><span class="n dd${p.d>60?' r':''}">${p.d} d</span><span class="o-el">${p.loc}</span><span class="o-el">${p.own}</span><span class="nx ${p.nx[1]}">${p.nx[0]}</span><span class="o-go">${OSV.arr}</span></button>`).join('')}
+  <div class="o-ptf"><span>Showing ${n?pg*per+1:0}-${pg*per+P.length} of ${n}</span>${pages>1?`<span class="o-pg"><button type="button" data-opg="-1" aria-label="Previous page"${pg?'':' disabled'}>${OSV.chev(0)}</button>Page ${pg+1} of ${pages}<button type="button" data-opg="1" aria-label="Next page"${pg<pages-1?'':' disabled'}>${OSV.chev(1)}</button></span>`:''}</div></div>`;
+ $('#oPB').innerHTML=body}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-opv],[data-ops],[data-opg]');if(!b)return;const d=b.dataset;
+ if(d.opv)OG.v=d.opv;else if(d.ops){OG.sort=OG.sort.k===d.ops?{k:d.ops,d:-OG.sort.d}:{k:d.ops,d:1};OG.pg=0}else OG.pg+=+d.opg;oBody()});
 function renderOrbit(force){
  const ns=oNodes(),G=oGeo(),key=(S.plate?'R':'L')+ns.map(n=>n.k).join()+'|'+G.T+'|'+G.H;
  if(key!==OG.key){oBuild(ns,G);OG.key=key}
@@ -1380,12 +1425,16 @@ function renderOrbit(force){
  OG.nodes.forEach((m,j)=>{const on=j===i,b=document.querySelector(`.o-node[data-onode="${m.k}"]`);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);document.querySelector(`[data-od="${j}"]`).classList.toggle('on',on);document.querySelector(`[data-oc="${j}"]`).style.strokeOpacity=on?0:.2});
  $('#oFlow').setAttribute('d',n.fwd);document.querySelectorAll('.o-mote').forEach(m=>m.style.offsetPath=`path('${n.fwd}')`);
  const rd=oReadout(k),changed=OG.sel!==k,sw=changed?(OG.rev++%2?'o-swb':'o-swa'):($('#oRead').className.match(/o-sw[ab]/)||['o-swa'])[0];
- if(changed||force||!$('#oRead').innerHTML||OG.rd!==JSON.stringify(rd)){$('#oRead').className='o-read '+sw;$('#oRead').innerHTML=`<div class="o-rs tg">${rd.tg}</div><div class="o-rs tt" style="animation-delay:.05s">${rd.tt}</div><div class="vl">${rd.vl}</div><div class="o-rs sb" style="animation-delay:.1s">${rd.sb}</div>`;OG.rd=JSON.stringify(rd)}
+ if(changed||force||!$('#oRead').innerHTML||OG.rd!==JSON.stringify(rd)){$('#oRead').className='o-read '+sw;$('#oRead').innerHTML=`<div class="o-rs tg">${rd.tg}</div><div class="o-rs tt" style="animation-delay:.05s">${rd.tt}</div><div class="vl">${rd.vl}</div><div class="o-rs sb" style="animation-delay:.1s">${rd.sb}</div>${rd.ol?`<div class="o-rs ol" style="animation-delay:.15s">${esc(rd.ol)}</div>`:''}`;OG.rd=JSON.stringify(rd)}
  requestAnimationFrame(()=>{const g=$('#oGauge');g&&(g.style.strokeDasharray=`${f1(Math.max(.06,Math.min(1,rd.pct))*621.3)} 1000`)});
  if(changed&&OG.sel){const z=$('#oZap');z.style.offsetPath=`path('${n.rev}')`;z.className='o-zap '+(OG.rev%2?'za':'zb');$('#oRip').className='o-rip '+(OG.rev%2?'ra':'rb')}
  const c=$('#oCard'),sig=k+'|'+S.g2+'|'+S.obl.inv+S.obl.reg+'|'+S.files.length+'|'+JSON.stringify(S.audit)+'|'+S.phase+'|'+S.q;
- if(changed||force||sig!==OG.csig){
-  c.className='glass o-card '+sw;c.setAttribute('aria-label',rd.tt.replace(/<[^>]+>/g,''));
+ const lst=!k.startsWith('r:')&&!k.startsWith('p:');
+ if(lst){if(changed||force||!c.querySelector('#oPB')){c.className='o-card o-lst '+sw;c.style.left='528px';c.setAttribute('aria-label',rd.tt);c.innerHTML=oShell();OG.pg=0;
+   $('#oPQ').addEventListener('input',e=>{S.q=e.target.value.trim();$('#q').value=e.target.value;OG.pg=0;oBody()})}
+  if($('#oPQ').value.trim()!==S.q)$('#oPQ').value=S.q;oBody();if(changed){c.scrollTop=0;if(OG.sel){const ob=$('#oPB');ob.classList.remove('o-in');void ob.offsetWidth;ob.classList.add('o-in')}}OG.csig=''}
+ else if(changed||force||sig!==OG.csig){
+  c.style.left=OG.cardL+'px';c.className='glass o-card '+sw;c.setAttribute('aria-label',rd.tt.replace(/<[^>]+>/g,''));
   c.innerHTML=k.startsWith('r:')?oSecCard(RS.find(r=>r.slug===k.slice(2))):k.startsWith('p:')?oProjCard(PR.find(x=>x.id===k.slice(2))):oListCard(k);
   const fm=c.querySelector('#oForm');if(fm){fm.addEventListener('submit',oSubmit);fm.querySelectorAll('[required]').forEach(el=>{el.addEventListener('blur',()=>val(el));el.addEventListener('input',()=>{if(el.value)el.closest('.f').classList.remove('bad')});el.addEventListener('change',()=>{if(el.value)el.closest('.f').classList.remove('bad')})})}
   const as=c.querySelector('#oaStep'),ag=c.querySelector('#oaGate');if(as){as.onchange=e=>{S.audit.s=e.target.value;renderOrbit(true)};ag.onchange=e=>{S.audit.g=e.target.value;renderOrbit(true)}}

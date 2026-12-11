@@ -902,7 +902,38 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .f.bad textarea{border-color:var(--red)}
 .f textarea{height:auto;min-height:88px;padding:10px 14px;resize:vertical}
 .sl-cd .top{min-height:0}
-body.vorb #slMain,body.vorb .sl-seg-h{display:none!important}
+body.vorb .sl-seg-h,body.vorb #oCard,body.vorb #slTabs,body.vorb .sl-own,body.vorb #slLeads,body.vorb .sl-sh,body.vorb:not(.osum) .sl-kpis,body.vorb.oacc .sl-bar{display:none!important}
+body.vorb .tcol{flex-direction:row;align-items:center!important}
+body.vorb #slMain{position:absolute;left:528px;right:0;top:-6px;bottom:0;z-index:1;overflow:auto;scrollbar-width:thin;display:flex;flex-direction:column}
+body.vorb #slMain.o-in{animation:ob-rise-a .7s cubic-bezier(.16,1,.3,1) both}
+body.vorb .sl-panel{display:contents}
+body.vorb .sl-bar{order:1;margin:0;padding:0;border:0;justify-content:flex-end;gap:16px 10px}
+body.vorb .sl-bar::after{content:'';order:3;flex-basis:100%;height:0;margin-top:-16px}
+body.vorb .sl-kpis{order:2;margin-top:20px}body.vorb #slSecs{order:3}body.vorb.oacc #slSecs{margin-top:72px}
+body.vorb .sl-panel .sl-sec{margin-top:20px}body.vorb.oacc .sl-panel .sl-sec{margin-top:0}
+body.vorb #slChips{order:1}body.vorb #slSeg{order:2}body.vorb #slCnt{order:4}body.vorb .sl-srch{order:5;margin-left:0;width:240px}
+.sl-ox{display:none}body.vorb .sl-ox{display:flex;align-items:center}
+.sl-chip{display:inline-flex;align-items:center;gap:8px;height:35px;padding:0 12px;border-radius:8.5px;background:rgba(20,27,31,.5);border:1px solid var(--line);font:600 14px var(--body);color:var(--hi);cursor:pointer}
+.sl-chip::before{content:"";width:2px;height:14px;border-radius:2px;background:var(--cc,#A9B3B8)}
+.sl-chip small{font:700 12px var(--body);color:var(--mut)}
+.sl-chip:hover{border-color:#66737A}
+.sl-chip.on{background:rgba(143,230,195,.12);border-color:rgba(143,230,195,.6);color:#8FE6C3}.sl-chip.on small{color:#8FE6C3}
+.sl-chip:focus-visible{outline:2px solid rgba(143,230,195,.6);outline-offset:1px}
+.sl-cnt{font-size:14px;color:var(--mut)}
+#slSeg button{display:inline-flex;align-items:center;gap:7px}
+.sl-lw .sl-leads{padding:16px 20px 0}.sl-lw .sl-leads.g{display:grid;grid-template-columns:1fr 1fr}
+.sl-lw .sl-ml{margin:14px 20px;height:28px;padding:0 12px;border-radius:999px;border:1px solid rgba(111,216,236,.5);background:rgba(111,216,236,.1);color:#6FD8EC;font-size:12px}
+.sl-acc-h{display:flex;align-items:flex-end;gap:16px;padding:36px 44px 0}
+.sl-acc-h .o-k{display:flex;align-items:center;gap:8px;font:700 11px var(--body);letter-spacing:.14em;color:var(--mut)}.sl-acc-h .o-k::before{content:"";width:7px;height:7px;border-radius:50%;background:#8FE6C3}
+.sl-acc-h h2{margin:10px 0 0;font:700 18px var(--display);color:var(--hi)}
+.sl-acc-h>span{margin-left:auto;font-size:12px;color:var(--mut)}
+.sl-acc-v{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;padding:22px 44px 36px}
+.sl-acc-v dt{font:700 11px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.sl-acc-v dd{margin:14px 0 0;font:600 24px var(--display);color:var(--hi);font-variant-numeric:tabular-nums}
+.sl-acc-f{padding:18px 18px 16px;font-size:14px;line-height:1.35;color:var(--mut);background:rgba(28,38,44,.4);border-top:1px solid var(--line2)}
+.o-read .ol{margin-top:8px;font-size:11px;color:#8FE6C3}
+body.vorb .o-read .tg{white-space:nowrap}.sl-acc-v dd.m{color:#8FE6C3}
+body.vorb .sl-kpi[data-slon]{cursor:pointer}
 #oStage .o-node{width:228px}
 #oStage .o-node .tg{display:block;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sl-g,.sl-pl{white-space:nowrap;flex:none}
@@ -937,10 +968,10 @@ body.vorb #slMain,body.vorb .sl-seg-h{display:none!important}
     <div class="glass sl-kpi"><small>My pipeline</small><b>18</b></div>
     <div class="glass sl-kpi"><small>G1 backlog</small><b class="r">1</b></div>
     <div class="glass sl-kpi"><small>Listings live</small><b class="m">2</b></div>
-    <div class="glass sl-kpi"><small>Grade-call accuracy</small><b class="m">92 %<sup>~</sup></b></div>
+    <div class="glass sl-kpi" data-slon="acc"><small>Grade-call accuracy</small><b class="m">92 %<sup>~</sup></b></div>
   </section>
   <div class="glass sl-panel">
-  <div class="sl-bar"><div role="group" aria-label="Show section" id="slTabs" class="glass sl-tabs"></div><label class="sl-srch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" id="slQ" placeholder="Search by reg or model" aria-label="Search by reg or model"></label></div>
+  <div class="sl-bar"><div role="group" aria-label="Show section" id="slTabs" class="glass sl-tabs"></div><div id="slChips" class="sl-ox" role="group" aria-label="Filter" style="gap:8px;flex-wrap:wrap"></div><div id="slSeg" class="seg sl-ox" role="group" aria-label="Layout"></div><span id="slCnt" class="sl-ox sl-cnt"></span><label class="sl-srch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" id="slQ" placeholder="Search by reg or model" aria-label="Search by reg or model"></label></div>
   <div id="slSecs"></div>
   <section class="sl-sec" id="slLeads"><div class="sl-sh"><h2>Leads</h2><span class="muted">pre-asset funnel</span></div><div class="sl-leads" id="slLd"></div><a class="sl-ml" href="leads.html#grid">Manage leads <span aria-hidden="true">→</span></a></section>
   </div>
@@ -1006,13 +1037,13 @@ function stPill(b){return b.stage?'<span class="st '+STL[b.stage][0]+'">'+STL[b.
 function grades(b){return b.g?'<span class="sl-g '+b.g+'">'+b.g+'</span>'+(b.t?'<span class="sl-ar" aria-label="to">→</span><span class="sl-g '+b.t+'">'+b.t+'</span>':''):''}
 function play(b){return b.play?'<span class="sl-pl'+(b.play==='HOLD'?'':' up')+'">'+(b.play==='HOLD'?'':I.upa)+b.play+'</span>':''}
 function tags(b){return b.tags.map(function(t){return'<span class="sl-tg '+t+'">'+{live:'Live',g4:'G4 verified',due:'G1 due'}[t]+'</span>'}).join('')}
-function sorted(sec){var o=S.sort[sec.k]||{k:'reg',d:-1};var L=sec.rows.filter(match).slice();L.sort(function(a,b){var va=o.k==='veh'?a.list:a.reg,vb=o.k==='veh'?b.list:b.reg;return(va<vb?-1:va>vb?1:0)*o.d});return L}
+function sorted(sec){if(sec.parts)return sec.parts.reduce(function(a,p){return a.concat(sorted({k:sec.k,rows:p}))},[]);var o=S.sort[sec.k]||{k:'reg',d:-1};var L=sec.rows.filter(match).slice();L.sort(function(a,b){var va=o.k==='veh'?a.list:a.reg,vb=o.k==='veh'?b.list:b.reg;return(va<vb?-1:va>vb?1:0)*o.d});return L}
 function hb(sec,k,label,cls){var o=S.sort[sec.k]||{k:'reg',d:-1},on=o.k===k;return'<button type="button" class="'+(cls||'')+'" data-sls="'+sec.k+':'+k+'"'+(on?' aria-sort="'+(o.d>0?'ascending':'descending')+'"':'')+'>'+label+' '+(on?(o.d>0?I.up:I.down):I.sort)+'</button>'}
-function row(b,sec){return'<div class="sl-tr" role="button" tabindex="0" data-slrow="'+b.reg+'" data-slsec="'+sec.k+'" aria-label="Open '+b.reg+'"><span class="reg">'+b.reg+'</span><span class="sl-v">'+esc(b.list)+'</span>'+(b.cp?'<span class="sl-v">'+esc(b.cp)+'</span>':DASH)+(b.agreed!=null?'<span class="sl-v" style="text-align:right;font-variant-numeric:tabular-nums">'+kr(b.agreed)+' kr</span>':'<span class="sl-d r">—</span>')+(b.walk!=null?'<span class="sl-v" style="text-align:right;color:var(--mut);font-variant-numeric:tabular-nums">'+kr(b.walk)+' kr</span>':'<span class="sl-d r">—</span>')+(b.stage?'<span>'+stPill(b)+'</span>':DASH)+'<span class="sl-go" aria-hidden="true">'+I.arr+'</span></div>'}
+function row(b,sec){return'<div class="sl-tr" role="button" tabindex="0" data-slrow="'+b.reg+'" data-slsec="'+(sec.k==='mine'?(G1.indexOf(b)>-1?'g1':'pipe'):sec.k)+'" aria-label="Open '+b.reg+'"><span class="reg">'+b.reg+'</span><span class="sl-v">'+esc(b.list)+'</span>'+(b.cp?'<span class="sl-v">'+esc(b.cp)+'</span>':DASH)+(b.agreed!=null?'<span class="sl-v" style="text-align:right;font-variant-numeric:tabular-nums">'+kr(b.agreed)+' kr</span>':'<span class="sl-d r">—</span>')+(b.walk!=null?'<span class="sl-v" style="text-align:right;color:var(--mut);font-variant-numeric:tabular-nums">'+kr(b.walk)+' kr</span>':'<span class="sl-d r">—</span>')+(b.stage?'<span>'+stPill(b)+'</span>':DASH)+'<span class="sl-go" aria-hidden="true">'+I.arr+'</span></div>'}
 function card(b,sec){return'<div class="glass sl-cd" role="button" tabindex="0" data-slrow="'+b.reg+'" data-slsec="'+sec.k+'" aria-label="Open '+b.reg+'"><span class="chev">'+I.chev+'</span><div class="top"><span class="reg">'+b.reg+'</span>'+grades(b)+stPill(b)+(b.play==='HOLD'?play(b):'')+(b.days!=null&&b.play==='HOLD'?'<span class="sl-days">'+b.days+' days in stock</span>':'')+'</div>'
  +(b.play&&b.play!=='HOLD'?'<div class="top">'+play(b)+'<span class="sl-days">'+b.days+' days in stock</span></div>':'')
  +'<div class="stg">'+b.st+'</div><div class="veh">'+esc(b.veh)+'<span data-yr="'+b.yr+'"></span></div>'+(b.cp?'<dl class="sl-kv sl-kv3"><div><dt>Counterparty</dt><dd>'+esc(b.cp)+'</dd></div><div><dt>Agreed</dt><dd>'+(b.agreed!=null?kr(b.agreed)+' kr':'—')+'</dd></div><div><dt>Walk-away</dt><dd>'+(b.walk!=null?kr(b.walk)+' kr':'—')+'</dd></div></dl>':'')+(b.tags.length?'<div class="tags">'+tags(b)+'</div>':'')+'</div>'}
-function secHtml(sec){var L=sorted(sec),n=L.length,g=S.view[sec.k]==='grid',pg=sec.k==='pipe'?S.page.pipe:0,per=10,pages=Math.max(1,Math.ceil(n/per));if(pg>=pages)pg=S.page.pipe=0;
+function secHtml(sec){var L=sorted(sec),n=L.length,g=S.view[sec.k]==='grid',pg=sec.k==='pipe'||sec.k==='mine'?S.page.pipe:0,per=document.body.classList.contains('vorb')?7:10,pages=Math.max(1,Math.ceil(n/per));if(pg>=pages)pg=S.page.pipe=0;
  var seg='<div class="seg" role="group" aria-label="'+sec.t+' layout"><button type="button" data-slsv="'+sec.k+':list" class="'+(g?'':'on')+'" aria-pressed="'+!g+'">'+I.list+'List</button><button type="button" data-slsv="'+sec.k+':grid" class="'+(g?'on':'')+'" aria-pressed="'+g+'">'+I.grid+'Grid</button></div>';
  var body;
  if(!n)body='<div class="glass sl-tw"><div class="sl-empty">No buses match “'+esc(S.q)+'”.</div></div>';
@@ -1020,7 +1051,7 @@ function secHtml(sec){var L=sorted(sec),n=L.length,g=S.view[sec.k]==='grid',pg=s
  else{var P=L.slice(pg*per,pg*per+per);body='<div class="glass sl-tw"><div class="sl-th">'+hb(sec,'reg','Reg')+hb(sec,'veh','Vehicle')+'<span>Counterparty '+I.sort+'</span><span class="r">'+I.sort+' Agreed</span><span class="r">'+I.sort+' Walk-away</span><span>Stage '+I.sort+'</span><span></span></div>'+P.map(function(b){return row(b,sec)}).join('')
   +'<div class="sl-tf"><span>Showing '+(pg*per+1)+'-'+(pg*per+P.length)+' of '+n+'</span>'+(pages>1?'<span class="sl-pg"><button type="button" data-slpg="-1" aria-label="Previous page"'+(pg?'':' disabled')+'><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>Page '+(pg+1)+' of '+pages+'<button type="button" data-slpg="1" aria-label="Next page"'+(pg<pages-1?'':' disabled')+'>'+I.chev+'</button></span>':'')+'</div></div>'}
  return'<section class="sl-sec" id="sec-'+sec.k+'"><div class="sl-sh"><h2>'+sec.t+'</h2>'+seg+'</div>'+body+'</section>'}
-function render(){
+function render(){if(document.body.classList.contains('vorb')){oRender();return}
  var T=[['all','All'],['deals','Deals'],['g1','G1 backlog: grade call due'],['live','Listings live'],['pipe','Pipeline'],['leads','Leads']];
  $('#slTabs').innerHTML=T.map(function(t){var on=S.tab===t[0];return'<button type="button" class="sl-tab'+(on?' on':'')+'" data-slt="'+t[0]+'" aria-pressed="'+on+'">'+t[1]+'</button>'}).join('');
  $('#slSecs').innerHTML=SECS.filter(function(s){return S.tab==='all'||S.tab===s.k}).map(secHtml).join('');
@@ -1053,8 +1084,8 @@ function newOffer(){
  $('#noOffer').addEventListener('input',function(){var v=this.value.replace(/[^\d]/g,'');this.value=v?v.replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f'):''});
 }
 /* ---------- routing ---------- */
-function setPage(v){document.body.classList.toggle('vorb',v==='orbit');document.querySelectorAll('.ivt [data-iv]').forEach(function(b){var on=b.dataset.iv===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
-function applyHash(){var h=decodeURIComponent(location.hash.slice(1));if(h==='orbit'||h.indexOf('orbit-')===0){setPage('orbit');nodes();var k=h.slice(6);if(k&&O.ids.indexOf(k)>-1)O.k=k}else setPage('grid');render();orbit()}
+function setPage(v){document.body.classList.toggle('vorb',v==='orbit');var ov=$('#orbitV'),sm=$('#slMain');if(v==='orbit'){if(sm.parentNode!==ov)ov.appendChild(sm)}else if(sm.parentNode===ov)ov.parentNode.insertBefore(sm,ov.nextSibling);document.querySelectorAll('.ivt [data-iv]').forEach(function(b){var on=b.dataset.iv===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+function applyHash(){var h=decodeURIComponent(location.hash.slice(1));if(h==='orbit'||h.indexOf('orbit-')===0){setPage('orbit');nodes();var k=h.slice(6);if(k&&(O.ids.indexOf(k)>-1||k==='acc'))O.k=k}else setPage('grid');render();orbit()}
 addEventListener('hashchange',applyHash);
 document.addEventListener('click',function(e){var t=e.target.closest('button,a,[data-slrow],[data-slon]');if(!t)return;var ds=t.dataset;
  if(t.hasAttribute('data-close')||t.id==='dim'){dClose();return}
@@ -1063,7 +1094,8 @@ document.addEventListener('click',function(e){var t=e.target.closest('button,a,[
  if(ds.slsv){var p=ds.slsv.split(':');S.view[p[0]]=p[1];render();return}
  if(ds.slt){S.tab=ds.slt;render();return}
  if(ds.sls){var q=ds.sls.split(':'),o=S.sort[q[0]]||{k:'reg',d:-1};S.sort[q[0]]=o.k===q[1]?{k:q[1],d:-o.d}:{k:q[1],d:q[1]==='reg'?-1:1};S.page.pipe=0;render();return}
- if(ds.slpg){S.page.pipe+=+ds.slpg;render();var s=$('#sec-pipe');s&&s.scrollIntoView({block:'start'});return}
+ if(ds.slpg){S.page.pipe+=+ds.slpg;render();var s=$('#sec-pipe');s&&!document.body.classList.contains('vorb')&&s.scrollIntoView({block:'start'});return}
+ if(ds.slf){S.f=ds.slf;S.page.pipe=0;render();return}
  if(t.id==='newBtn'){newOffer();return}
  if(t.id==='noGo'){var sub=$('#noSub').value.trim();if(!sub){$('#noErr').hidden=false;$('#noSubF').classList.add('bad');return}var off=$('#noOffer').value.trim(),bus=$('#noBus').value;dClose();toast('Exchange logged on '+bus+(off?' · our offer '+off+' kr':'')+' · '+now());return}
  if(ds.slrow&&!e.target.closest('.o-card button')){rowPanel(ds.slrow,ds.slsec);return}
@@ -1077,23 +1109,22 @@ document.addEventListener('keydown',function(e){
 });
 $('#slQ').addEventListener('input',function(){S.q=this.value;S.page.pipe=0;render();orbit()});
 /* ---------- Orbit view: the same queues and figures ---------- */
-var OI={deal:'M4 3h10a2 2 0 0 1 2 2v7H2V5a2 2 0 0 1 2-2zM2 9h14M5.5 15v-3M12.5 15v-3',pipe:'M2 9h3l2-4 4 8 2-4h3',due:'M9 2l7 13H2zM9 7v4M9 13v.5',live:'M3 4h12v8H3zM6 15h6M9 12v3',all:'M2.5 10.5h3.5l1 2h4l1-2h3.5M2.5 10.5L4.5 4h9l2 6.5v4h-13z',lead:'M3 5h12v9H3zM3 6l6 4 6-4',acc:'M3 14l4-4 3 3 5-6M11 7h4v4'};
-var OCOL={QUEUES:'#8FE6C3',FIGURES:'#6FD8EC'};
+var OI={sum:'M6 5h9M6 9h9M6 13h9M3 5h.01M3 9h.01M3 13h.01',deal:'M3 6h11M11 3l3 3-3 3M15 12H4M7 9l-3 3 3 3',pipe:'M9 2.5l6.5 3.5L9 9.5 2.5 6zM2.5 9L9 12.5 15.5 9M2.5 12L9 15.5 15.5 12',due:'M9 2.5a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13zM9 5.5V9l2.5 1.5',live:'M9 8.2a.8.8 0 1 0 0 1.6a.8.8 0 1 0 0-1.6zM6.2 6.2a4 4 0 0 0 0 5.6M11.8 6.2a4 4 0 0 1 0 5.6M4 4a7 7 0 0 0 0 10M14 4a7 7 0 0 1 0 10',all:'M2.5 10.5h3.5l1 2h4l1-2h3.5M2.5 10.5L4.5 4h9l2 6.5v4h-13z',lead:'M3 5h12v9H3zM3 6l6 4 6-4',acc:'M3 14l4-4 3 3 5-6M11 7h4v4'};
+var OCOL={SUMMARY:'#6FD8EC',QUEUES:'#8FE6C3'};
 var O={k:'pipe',key:'',sel:'',rev:0,nodes:[],ids:[]};
 function f1(v){return v.toFixed(1)}
 function cnt(rows){return rows.filter(match).length}
 function nodes(){var ns=[
+ {k:'mine',grp:'SUMMARY',tag:'SUMMARY',title:'Summary',mini:String(G1.length+PIPE.length),icon:OI.sum,label:'Summary: '+(G1.length+PIPE.length)},
  {k:'deals',grp:'QUEUES',tag:'QUEUE',title:'Deals',mini:String(DEALS.length),icon:OI.deal,dim:!cnt(DEALS),label:'Deals: '+DEALS.length},
  {k:'g1',grp:'QUEUES',tag:'QUEUE',title:'G1 backlog',mini:String(G1.length),icon:OI.due,dim:!cnt(G1),label:'G1 backlog: '+G1.length},
  {k:'live',grp:'QUEUES',tag:'QUEUE',title:'Listings live',mini:String(LIVE.length),icon:OI.live,dim:!cnt(LIVE),label:'Listings live: '+LIVE.length},
  {k:'pipe',grp:'QUEUES',tag:'QUEUE',title:'Pipeline',mini:String(PIPE.length),icon:OI.pipe,dim:!cnt(PIPE),label:'Pipeline: '+PIPE.length},
- {k:'leads',grp:'QUEUES',tag:'PRE-ASSET FUNNEL',title:'Leads',mini:String(LEADS.length),icon:OI.lead,label:'Leads: '+LEADS.length},
- {k:'mine',grp:'FIGURES',tag:'FIGURE',title:'My pipeline',mini:'18',icon:OI.all,label:'My pipeline: 18'},
- {k:'acc',grp:'FIGURES',tag:'FIGURE',title:'Grade-call accuracy',mini:'92 %',icon:OI.acc,label:'Grade-call accuracy: 92 %'}];O.ids=ns.map(function(n){return n.k});return ns}
+ {k:'leads',grp:'QUEUES',tag:'PRE-ASSET FUNNEL',title:'Leads',mini:String(LEADS.length),icon:OI.all,label:'Leads: '+LEADS.length}];O.ids=ns.map(function(n){return n.k});return ns}
 function geo(){var v=$('#orbitV'),T=v.offsetTop,zh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--zh'))||innerHeight;
  var H=Math.max(600,Math.floor(zh-T-24));v.style.height=H+'px';return{T:T,H:H,cx:-150,cy:Math.round(T+H/2)}}
 function build(ns,G){
- var T=G.T,H=G.H,cx=G.cx,cy=G.cy,R=452,r0=332,step=13,gap=17,st=$('#oStage');st.style.top=-T+'px';st.style.height=(T+H+24)+'px';
+ var T=G.T,H=G.H,cx=G.cx,cy=G.cy,R=452,r0=332,step=13,gap=13,st=$('#oStage');st.style.top=-T+'px';st.style.height=(T+H+24)+'px';
  var pos=[],a=0;ns.forEach(function(n,i){if(i){a+=step;if(n.grp!==ns[i-1].grp)a+=gap-step}pos.push(a)});var mid=a/2;
  function P(r,deg){var t=deg*Math.PI/180;return[cx+r*Math.cos(t),cy+r*Math.sin(t)]}
  function arcD(r,d0,d1){var p0=P(r,d0),p1=P(r,d1);return'M'+f1(p0[0])+','+f1(p0[1])+' A'+r+','+r+' 0 0 1 '+f1(p1[0])+','+f1(p1[1])}
@@ -1126,7 +1157,30 @@ function build(ns,G){
  O.sel='';
 }
 function rs(i,html,tag,cls){tag=tag||'div';return'<'+tag+' class="o-rs '+(cls||'')+'" style="--d:'+(i*0.05).toFixed(2)+'s">'+html+'</'+tag+'>'}
-function readout(k){var ag=DEALS.filter(function(d){return d.stage==='agreed'}).length;return{deals:{tg:'QUEUE · DEALS',tt:'Deals',vl:DEALS.length,sb:ag+' agreed',pct:DEALS.length/18},g1:{tg:'QUEUE · GRADE CALL DUE',tt:'G1 backlog',vl:G1.length,sb:'grade call due',pct:G1.length/18},live:{tg:'QUEUE · LISTINGS LIVE',tt:'Listings live',vl:LIVE.length,sb:'live with G4 verified',pct:LIVE.length/18},pipe:{tg:'QUEUE · PIPELINE',tt:'Pipeline',vl:PIPE.length,sb:'bought, in prep or listed',pct:PIPE.length/18},leads:{tg:'PRE-ASSET FUNNEL',tt:'Leads',vl:LEADS.length,sb:'new, before we own it',pct:LEADS.length/18},mine:{tg:'FIGURE · MY PIPELINE',tt:'My pipeline',vl:18,sb:'1 G1 backlog + 17 pipeline',pct:1},acc:{tg:'FIGURE · GRADE CALLS',tt:'Grade-call accuracy',vl:'92 %',sb:'approximate',pct:.92}}[k]}
+function readout(k){var ag=DEALS.filter(function(d){return d.stage==='agreed'}),ng=DEALS.filter(function(d){return d.stage==='neg'}).length,se=DEALS.filter(function(d){return d.stage==='sent'}).length,b=G1[0],bl=LEADS.filter(function(l){return l.s==='Blocket'}).length;
+ return{deals:{tg:'IN PLAY',tt:'Deals',vl:DEALS.length,sb:['deals in play,',ag.length+' agreed, '+ng+' negotiating,',se+' offer sent'],ol:'Agreed '+kr(ag.reduce(function(a,d){return a+d.agreed},0))+' kr',pct:DEALS.length/18},
+ g1:{tg:'DUE NOW',tt:'G1 backlog',vl:G1.length,sb:['grade call due,',b.reg+' · '+b.list+',','still '+STL[b.stage][1].toLowerCase()],ol:b.cp,pct:G1.length/18},
+ live:{tg:'LIVE NOW',tt:'Listings live',vl:LIVE.length,sb:['buses listed now,',LIVE.map(function(x){return x.reg}).join(' and ')+',','no counterparty yet'],ol:'No offers in yet',pct:LIVE.length/18},
+ pipe:{tg:'PIPELINE',tt:'Pipeline',vl:PIPE.length,sb:['buses in the pipeline,','no counterparty','or offer yet'],ol:'Showing 7 per page',pct:PIPE.length/18},
+ leads:{tg:'PRE-ASSET',tt:'Leads',vl:LEADS.length,sb:['open briefs,',bl+' from Blocket,',(LEADS.length-bl)+' from dealer network'],ol:'Managed in Leads',pct:LEADS.length/18},
+ mine:{tg:'SUMMARY · MY PIPELINE',tt:'My pipeline',vl:G1.length+PIPE.length,sb:['buses on the Sales side,',G1.length+' G1 backlog,',PIPE.length+' in the pipeline'],ol:'Showing 7 per page',pct:1},
+ acc:{tg:'SUMMARY · GRADE CALLS',tt:'Grade-call accuracy',vl:'92 %',sb:['of G1 grade calls held,','an approximate figure,','Sales records G1 and G4'],ol:'Approximate (~)',pct:.92}}[k]}
+/* orbit right panel: the grid's own toolbar, tables and lead cards, one queue at a time */
+function oRender(){var k=O.k,f=S.f||'all',g=S.view[k]==='grid',C=[['all','All',0,'#8FE6C3']],sec,rows,cnt='';
+ document.body.classList.toggle('osum',k==='mine');document.body.classList.toggle('oacc',k==='acc');
+ if(k==='acc'){$('#slSecs').innerHTML='<section class="sl-sec"><div class="glass sl-tw"><div class="sl-acc-h"><div><div class="o-k">G1 GRADE CALLS</div><h2>Grade-call accuracy</h2></div><span>How often the G1 grade call held · approximate (~)</span></div><dl class="sl-acc-v"><div><dt>Accuracy</dt><dd class="m">92 %</dd></div><div><dt>G1 due now</dt><dd>'+G1.length+'</dd></div><div><dt>Recorded by Sales</dt><dd>G1 · G4</dd></div></dl><div class="sl-acc-f">'+$('.sl-own').textContent+'</div></div></section>';return}
+ if(k==='leads'){var srcs=[];LEADS.forEach(function(l){if(srcs.indexOf(l.s)<0)srcs.push(l.s)});
+  C[0][2]=LEADS.length;srcs.forEach(function(x,i){C.push([x,x,LEADS.filter(function(l){return l.s===x}).length,i?'#F2C94C':'#A9B3B8'])});
+  rows=LEADS.filter(function(l){return f==='all'||l.s===f});cnt='pre-asset funnel';
+  $('#slSecs').innerHTML='<section class="sl-sec"><div class="glass sl-tw sl-lw"><div class="sl-leads'+(g?' g':'')+'">'+rows.map(function(l){return'<a class="glass sl-ld" href="leads.html#grid" data-slld="'+l.id+'"><div><b>'+esc(l.t)+'</b><small>'+l.s+'</small></div><span class="sl-st">New</span></a>'}).join('')+'</div><a class="sl-ml" href="leads.html#grid">Manage leads <span aria-hidden="true">→</span></a><div class="sl-tf"><span>Showing 1-'+rows.length+' of '+rows.length+'</span></div></div></section>'}
+ else{if(k==='mine'){sec={k:'mine',t:'My pipeline',rows:G1.concat(PIPE)};C[0][2]=sec.rows.length;C.push(['g1','G1 backlog',G1.length,'#F2C94C'],['pipe','Pipeline',PIPE.length,'#8FE6C3']);sec.parts=f==='all'?[G1,PIPE]:[f==='g1'?G1:PIPE];sec.rows=[].concat.apply([],sec.parts)}
+  else{var base=SECS.filter(function(x){return x.k===k})[0];C[0][2]=base.rows.length;['agreed','neg','sent'].forEach(function(st){var n=base.rows.filter(function(b){return b.stage===st}).length;if(n)C.push([st,STL[st][1],n,{agreed:'#8FE6C3',neg:'#F2C94C',sent:'#A9B3B8'}[st]])});
+   sec={k:k,t:base.t,rows:base.rows.filter(function(b){return f==='all'||b.stage===f})}}
+  var n=sec.rows.filter(match).length;cnt=n+' '+{deals:'deals',g1:'due',live:'live',pipe:'buses',mine:'buses'}[k];
+  $('#slSecs').innerHTML=secHtml(sec)}
+ $('#slChips').innerHTML=C.map(function(c){var on=f===c[0];return'<button type="button" class="sl-chip'+(on?' on':'')+'" data-slf="'+esc(c[0])+'" aria-pressed="'+on+'" style="--cc:'+c[3]+'">'+esc(c[1])+' <small>'+c[2]+'</small></button>'}).join('');
+ $('#slSeg').innerHTML='<button type="button" data-slsv="'+k+':list" class="'+(g?'':'on')+'" aria-pressed="'+!g+'">'+I.list+'List</button><button type="button" data-slsv="'+k+':grid" class="'+(g?'on':'')+'" aria-pressed="'+g+'">'+I.grid+'Grid</button>';
+ $('#slCnt').textContent=cnt}
 function oRow(b,sk){return'<div class="sl-or" data-slrow="'+b.reg+'" data-slsec="'+sk+'" role="button" tabindex="0" aria-label="Open '+b.reg+'"><span class="reg">'+b.reg+'</span><span class="sl-v" style="font-size:14px">'+esc(b.veh)+' <span class="sl-d" data-yr="'+b.yr+'"></span><small style="display:block;font-size:12.5px;color:var(--mut)">'+(b.cp?esc(b.cp)+' · ':'')+b.st+(b.days!=null?' · '+b.days+' days in stock':'')+(b.agreed!=null?' · agreed '+kr(b.agreed)+' kr':'')+'</small></span><span class="gs">'+grades(b)+'</span><span class="gs" style="justify-content:flex-end">'+(b.tags.length?tags(b):b.play?play(b):stPill(b))+'</span></div>'}
 function card2(k){
  var ft='<span>Sales owns the grade, the play and the walk-away price, and records G1 and G4. Sales cannot overrule a workshop verdict at G2 or G3.</span>';
@@ -1144,17 +1198,17 @@ function orbit(){
  var ns=nodes(),G=geo(),key=ns.map(function(n){return n.k}).join()+'|'+G.T+'|'+G.H;
  if(key!==O.key){build(ns,G);O.key=key}
  O.nodes.forEach(function(n,i){var m=ns[i],b=document.querySelector('.o-node[data-slon="'+m.k+'"]');b.querySelector('.mn').textContent=m.mini;b.classList.toggle('dim',!!m.dim);document.querySelector('[data-sod="'+i+'"]').classList.toggle('dim',!!m.dim)});
- var k=O.k,i=0;O.nodes.forEach(function(n,j){if(n.k===k)i=j});var n=O.nodes[i];
+ var k=O.k,i=0;O.nodes.forEach(function(n,j){if(n.k===(k==='acc'?'mine':k))i=j});var n=O.nodes[i];
  O.nodes.forEach(function(m,j){var on=j===i,b=document.querySelector('.o-node[data-slon="'+m.k+'"]');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);document.querySelector('[data-sod="'+j+'"]').classList.toggle('on',on);document.querySelector('[data-soc="'+j+'"]').style.strokeOpacity=on?0:.2});
  $('#oFlow').setAttribute('d',n.fwd);document.querySelectorAll('.o-mote').forEach(function(m){m.style.offsetPath="path('"+n.fwd+"')"});
  var rd=readout(k),changed=O.sel!==k,sw=changed?(O.rev++%2?'o-swb':'o-swa'):(($('#oRead').className.match(/o-sw[ab]/)||['o-swa'])[0]);
- $('#oRead').className='o-read '+sw;$('#oRead').innerHTML='<div class="o-rs tg">'+esc(rd.tg)+'</div><div class="o-rs tt" style="animation-delay:.05s">'+esc(rd.tt)+'</div><div class="vl">'+esc(rd.vl)+'</div><div class="o-rs sb" style="animation-delay:.1s">'+esc(rd.sb)+'</div>';
+ $('#oRead').className='o-read '+sw;$('#oRead').innerHTML='<div class="o-rs tg">'+esc(rd.tg)+'</div><div class="o-rs tt" style="animation-delay:.05s">'+esc(rd.tt)+'</div><div class="vl">'+esc(rd.vl)+'</div><div class="o-rs sb" style="animation-delay:.1s">'+rd.sb.map(esc).join('<br>')+'</div>'+(rd.ol?'<div class="o-rs ol" style="animation-delay:.15s">'+esc(rd.ol)+'</div>':'');
  requestAnimationFrame(function(){var g=$('#oGauge');g&&(g.style.strokeDasharray=f1(Math.max(.06,Math.min(1,rd.pct))*621.3)+' 1000')});
  if(changed&&O.sel){var z=$('#oZap');z.style.offsetPath="path('"+n.rev+"')";z.className='o-zap '+(O.rev%2?'za':'zb');$('#oRip').className='o-rip '+(O.rev%2?'ra':'rb')}
- var c=$('#oCard');c.className='glass o-card '+sw;c.setAttribute('aria-label',rd.tt);c.innerHTML=card2(k);if(changed)c.scrollTop=0;
+ var sm=$('#slMain');if(changed){S.f='all';S.page.pipe=0}render();if(changed&&O.sel){sm.classList.remove('o-in');void sm.offsetWidth;sm.classList.add('o-in');sm.scrollTop=0}
  O.sel=k;history.replaceState(null,'','#orbit-'+k);
 }
-document.addEventListener('click',function(e){var b=e.target.closest('[data-slon]');if(!b)return;O.k=b.dataset.slon;orbit()});
+document.addEventListener('click',function(e){var b=e.target.closest('[data-slon]');if(!b||!document.body.classList.contains('vorb'))return;O.k=b.dataset.slon;orbit()});
 addEventListener('resize',function(){if(document.body.classList.contains('vorb')){O.key='';orbit()}});
 applyHash();
 })();
