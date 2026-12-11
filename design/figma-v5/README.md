@@ -1,16 +1,18 @@
 # eQ Commerce · Figma v5 export
 
-Snapshot of the Figma page **"eQ Commerce v5"** (file `WG54Fggc8UCTfquBFzfZPt`, page `1272:52`), exported 11 Dec 2026 at 1x as JPG.
+Snapshot of the Figma page **"eQ Commerce v5"** (file `WG54Fggc8UCTfquBFzfZPt`, page `1272:52`), exported 11 Dec 2026 at 1x as JPG. Frames are listed in the same module order as the Figma page.
 
 - `grid/`: 51 frames from the section "Grid View - Layout" (`1277:22984`)
-- `orbit/`: 82 frames from the section "Orbit View - Layout" (`1277:22985`)
-- Total: 133 frames
+- `orbit/`: 84 frames from the section "Orbit View - Layout" (`1277:22985`)
+- Total: 135 frames
 
 Changes in Figma since the 10 Dec approved snapshot:
 
 - Orbit style lock (from Overview 01) applied to every module: mint active chip with dark icon, group-coloured eyebrows and 5px glow dots on inactive nodes, group-coloured arc labels, mint glow on the selected dot.
 - Hero numbers on every Orbit frame now use tight spacing (Manrope Bold 40, letter spacing -0.8%).
 - Pipeline Orbit 02 is now the Grid view (10 cards, 2 per row, "Showing 1-10 of 18"). Orbit 01 is the List view.
+- Leads Orbit 01 is now the List view (the 4 rows from Leads Grid 01 · List). The old Orbit 01 is 02 · Leads · Grid, and the other Leads Orbit frames moved up one number.
+- Module order in both sections: Overview, My Work, Approvals, Leads, Sales, Listings, Finance, Logistics, Depot Manager, Prep, Pipeline, Stock, Damage and exits, Projects, Holding.
 
 ## Grid view
 
@@ -18,10 +20,10 @@ Changes in Figma since the 10 Dec approved snapshot:
 |---|---|---|---|
 | Overview / Grid / 01 · Overview | `1334:19952` | 1440×2951 | [overview-01-overview.jpg](grid/overview-01-overview.jpg) |
 | Overview / Grid / 02 · The Fleet · Grid | `1292:20799` | 1440×3333 | [overview-02-the-fleet-grid.jpg](grid/overview-02-the-fleet-grid.jpg) |
-| Approvals / list view | `1462:19948` | 1440×900 | [approvals-list-view.jpg](grid/approvals-list-view.jpg) |
-| Approvals / Grid view | `1467:19948` | 1440×900 | [approvals-grid-view.jpg](grid/approvals-grid-view.jpg) |
 | My Work / list view | `1413:19949` | 1440×2082 | [my-work-list-view.jpg](grid/my-work-list-view.jpg) |
 | My Work / Grid view | `1441:19948` | 1440×2124 | [my-work-grid-view.jpg](grid/my-work-grid-view.jpg) |
+| Approvals / list view | `1462:19948` | 1440×900 | [approvals-list-view.jpg](grid/approvals-list-view.jpg) |
+| Approvals / Grid view | `1467:19948` | 1440×900 | [approvals-grid-view.jpg](grid/approvals-grid-view.jpg) |
 | Leads / Grid / 01 · List | `1372:22023` | 1440×1373 | [leads-01-list.jpg](grid/leads-01-list.jpg) |
 | Leads / Grid / 02 · Grid | `1372:22266` | 1440×1373 | [leads-02-grid.jpg](grid/leads-02-grid.jpg) |
 | Leads / Grid / 03 · Log a lead | `1372:22419` | 1440×900 | [leads-03-log-a-lead.jpg](grid/leads-03-log-a-lead.jpg) |
@@ -58,6 +60,8 @@ Changes in Figma since the 10 Dec approved snapshot:
 | Pipeline / Grid / 03 · Board | `1372:31769` | 1440×1674 | [pipeline-03-board.jpg](grid/pipeline-03-board.jpg) |
 | Stock / Grid / 01 · List | `1372:32047` | 1440×1556 | [stock-01-list.jpg](grid/stock-01-list.jpg) |
 | Stock / Grid / 02 · Grid | `1372:32507` | 1440×1404 | [stock-02-grid.jpg](grid/stock-02-grid.jpg) |
+| Damage and exits / Grid / 01 · Damage and exits | `1581:19948` | 1440×1629 | [damage-and-exits-01-damage-and-exits.jpg](grid/damage-and-exits-01-damage-and-exits.jpg) |
+| Damage and exits / Grid / 02 · Berglund Buss AB details | `1582:20706` | 1440×900 | [damage-and-exits-02-berglund-buss-ab-details.jpg](grid/damage-and-exits-02-berglund-buss-ab-details.jpg) |
 | Projects / Grid / 01 · Projects | `1630:19948` | 1440×2249 | [projects-01-projects.jpg](grid/projects-01-projects.jpg) |
 | Projects / Grid / 02 · Grid | `1635:19948` | 1440×2145 | [projects-02-grid.jpg](grid/projects-02-grid.jpg) |
 | Projects / Grid / 03 · Bus detail (YDD729) | `1639:19948` | 1440×1631 | [projects-03-bus-detail-ydd729.jpg](grid/projects-03-bus-detail-ydd729.jpg) |
@@ -65,8 +69,6 @@ Changes in Figma since the 10 Dec approved snapshot:
 | Projects / Grid / 05 · Grade and play (YDD729) | `1643:19948` | 1440×900 | [projects-05-grade-and-play-ydd729.jpg](grid/projects-05-grade-and-play-ydd729.jpg) |
 | Projects / Grid / 06 · Attachments (YDD729) | `1643:20038` | 1440×900 | [projects-06-attachments-ydd729.jpg](grid/projects-06-attachments-ydd729.jpg) |
 | Projects / Grid / 07 · Create the sales listing (YDD729) | `1643:20198` | 1440×900 | [projects-07-create-the-sales-listing-ydd729.jpg](grid/projects-07-create-the-sales-listing-ydd729.jpg) |
-| Damage and exits / Grid / 01 · Damage and exits | `1581:19948` | 1440×1629 | [damage-and-exits-01-damage-and-exits.jpg](grid/damage-and-exits-01-damage-and-exits.jpg) |
-| Damage and exits / Grid / 02 · Berglund Buss AB details | `1582:20706` | 1440×900 | [damage-and-exits-02-berglund-buss-ab-details.jpg](grid/damage-and-exits-02-berglund-buss-ab-details.jpg) |
 
 ## Orbit view
 
@@ -80,21 +82,22 @@ Changes in Figma since the 10 Dec approved snapshot:
 | Overview / Orbit / 06 · The Fleet | `1292:22765` | 1440×900 | [overview-06-the-fleet.jpg](orbit/overview-06-the-fleet.jpg) |
 | Overview / Orbit / 06 · The Fleet · List (full) | `1351:19949` | 1778×1128 | [overview-06-the-fleet-list-full.jpg](orbit/overview-06-the-fleet-list-full.jpg) |
 | Overview / Orbit / 06 · The Fleet · Grid (full) | `1354:19949` | 1440×1776 | [overview-06-the-fleet-grid-full.jpg](orbit/overview-06-the-fleet-grid-full.jpg) |
-| Approvals / Orbit | `1407:19948` | 1440×900 | [approvals-orbit.jpg](orbit/approvals-orbit.jpg) |
 | My Work / Orbit / 01 · Today's focus | `1419:19948` | 1440×960 | [my-work-01-today-s-focus.jpg](orbit/my-work-01-today-s-focus.jpg) |
 | My Work / Orbit / 02 · Notifications | `1419:20218` | 1440×900 | [my-work-02-notifications.jpg](orbit/my-work-02-notifications.jpg) |
 | My Work / Orbit / 03 · Follow-ups | `1419:20557` | 1440×900 | [my-work-03-follow-ups.jpg](orbit/my-work-03-follow-ups.jpg) |
 | My Work / Orbit / 04 · All work | `1419:20830` | 1440×900 | [my-work-04-all-work.jpg](orbit/my-work-04-all-work.jpg) |
-| Leads / Orbit / 01 · Leads | `1506:19948` | 1920×900 | [leads-01-leads.jpg](orbit/leads-01-leads.jpg) |
-| Leads / Orbit / 02 · Sell requests | `1508:19949` | 1920×900 | [leads-02-sell-requests.jpg](orbit/leads-02-sell-requests.jpg) |
-| Leads / Orbit / 03 · Log a lead | `1511:19948` | 1920×900 | [leads-03-log-a-lead-1511-19948.jpg](orbit/leads-03-log-a-lead-1511-19948.jpg) |
-| Leads / Orbit / 04 · Bus sheet | `1511:20221` | 1920×900 | [leads-04-bus-sheet-1511-20221.jpg](orbit/leads-04-bus-sheet-1511-20221.jpg) |
-| Leads / Orbit / 05 · Find the bus | `1511:20506` | 1920×900 | [leads-05-find-the-bus-1511-20506.jpg](orbit/leads-05-find-the-bus-1511-20506.jpg) |
-| Leads / Orbit / 06 · Sell request (RMT418) | `1511:20777` | 1920×900 | [leads-06-sell-request-rmt418.jpg](orbit/leads-06-sell-request-rmt418.jpg) |
-| Leads / Orbit / 07 · Candidate detail (MLN887) | `1517:19948` | 1920×2396 | [leads-07-candidate-detail-mln887.jpg](orbit/leads-07-candidate-detail-mln887.jpg) |
-| Leads / Orbit / 07b · Candidate detail (MLN887) · Sections grid | `1548:19948` | 1920×2382 | [leads-07b-candidate-detail-mln887-sections-grid.jpg](orbit/leads-07b-candidate-detail-mln887-sections-grid.jpg) |
-| Leads / Orbit / 08 · Counterparties (MLN887) | `1517:20396` | 1920×900 | [leads-08-counterparties-mln887.jpg](orbit/leads-08-counterparties-mln887.jpg) |
-| Leads / Orbit / 09 · Attachments (MLN887) | `1517:20670` | 1920×900 | [leads-09-attachments-mln887.jpg](orbit/leads-09-attachments-mln887.jpg) |
+| Approvals / Orbit | `1407:19948` | 1440×900 | [approvals-orbit.jpg](orbit/approvals-orbit.jpg) |
+| Leads / Orbit / 01 · Leads · List | `1820:19948` | 1920×900 | [leads-01-leads-list.jpg](orbit/leads-01-leads-list.jpg) |
+| Leads / Orbit / 02 · Leads · Grid | `1506:19948` | 1920×900 | [leads-02-leads-grid.jpg](orbit/leads-02-leads-grid.jpg) |
+| Leads / Orbit / 03 · Sell requests | `1508:19949` | 1920×900 | [leads-03-sell-requests.jpg](orbit/leads-03-sell-requests.jpg) |
+| Leads / Orbit / 04 · Log a lead | `1511:19948` | 1920×900 | [leads-04-log-a-lead.jpg](orbit/leads-04-log-a-lead.jpg) |
+| Leads / Orbit / 05 · Bus sheet | `1511:20221` | 1920×900 | [leads-05-bus-sheet.jpg](orbit/leads-05-bus-sheet.jpg) |
+| Leads / Orbit / 06 · Find the bus | `1511:20506` | 1920×900 | [leads-06-find-the-bus.jpg](orbit/leads-06-find-the-bus.jpg) |
+| Leads / Orbit / 07 · Sell request (RMT418) | `1511:20777` | 1920×900 | [leads-07-sell-request-rmt418-1511-20777.jpg](orbit/leads-07-sell-request-rmt418-1511-20777.jpg) |
+| Leads / Orbit / 08 · Candidate detail (MLN887) | `1517:19948` | 1920×2396 | [leads-08-candidate-detail-mln887-1517-19948.jpg](orbit/leads-08-candidate-detail-mln887-1517-19948.jpg) |
+| Leads / Orbit / 08b · Candidate detail (MLN887) · Sections grid | `1548:19948` | 1920×2382 | [leads-08b-candidate-detail-mln887-sections-grid-1548-19948.jpg](orbit/leads-08b-candidate-detail-mln887-sections-grid-1548-19948.jpg) |
+| Leads / Orbit / 09 · Counterparties (MLN887) | `1517:20396` | 1920×900 | [leads-09-counterparties-mln887-1517-20396.jpg](orbit/leads-09-counterparties-mln887-1517-20396.jpg) |
+| Leads / Orbit / 10 · Attachments (MLN887) | `1517:20670` | 1920×900 | [leads-10-attachments-mln887-1517-20670.jpg](orbit/leads-10-attachments-mln887-1517-20670.jpg) |
 | Sales / Orbit / 01 · Deals | `1553:19948` | 1440×900 | [sales-01-deals.jpg](orbit/sales-01-deals.jpg) |
 | Sales / Orbit / 02 · G1 backlog | `1554:19948` | 1440×900 | [sales-02-g1-backlog.jpg](orbit/sales-02-g1-backlog.jpg) |
 | Sales / Orbit / 03 · Listings live | `1554:20304` | 1440×900 | [sales-03-listings-live.jpg](orbit/sales-03-listings-live.jpg) |
@@ -146,11 +149,12 @@ Changes in Figma since the 10 Dec approved snapshot:
 | Pipeline / Orbit / 02 · Pipeline · Grid | `1581:21008` | 1440×1440 | [pipeline-02-pipeline-grid.jpg](orbit/pipeline-02-pipeline-grid.jpg) |
 | Stock / Orbit / 01 · Stock · Buy | `1585:19948` | 1440×1056 | [stock-01-stock-buy.jpg](orbit/stock-01-stock-buy.jpg) |
 | Stock / Orbit / 02 · Stock · Prepare | `1585:20488` | 1440×1056 | [stock-02-stock-prepare.jpg](orbit/stock-02-stock-prepare.jpg) |
-| Projects / Orbit / 01 · Lead | `1651:19948` | 1440×900 | [projects-01-lead.jpg](orbit/projects-01-lead.jpg) |
-| Projects / Orbit / 02 · Buy | `1651:20487` | 1440×900 | [projects-02-buy.jpg](orbit/projects-02-buy.jpg) |
-| Projects / Orbit / 03 · Prepare | `1651:20977` | 1440×1067 | [projects-03-prepare.jpg](orbit/projects-03-prepare.jpg) |
-| Projects / Orbit / 04 · Sell | `1651:21512` | 1440×900 | [projects-04-sell.jpg](orbit/projects-04-sell.jpg) |
 | Damage and exits / Orbit / 01 · Returns to sellers | `1586:19948` | 1440×900 | [damage-and-exits-01-returns-to-sellers.jpg](orbit/damage-and-exits-01-returns-to-sellers.jpg) |
 | Damage and exits / Orbit / 02 · Scrapped and kept | `1586:20334` | 1440×900 | [damage-and-exits-02-scrapped-and-kept.jpg](orbit/damage-and-exits-02-scrapped-and-kept.jpg) |
 | Damage and exits / Orbit / 03 · Damage patterns | `1586:20687` | 1440×900 | [damage-and-exits-03-damage-patterns.jpg](orbit/damage-and-exits-03-damage-patterns.jpg) |
 | Damage and exits / Orbit / 04 · Berglund Buss AB details | `1587:19948` | 1440×900 | [damage-and-exits-04-berglund-buss-ab-details.jpg](orbit/damage-and-exits-04-berglund-buss-ab-details.jpg) |
+| Projects / Orbit / 01 · Lead | `1651:19948` | 1440×900 | [projects-01-lead.jpg](orbit/projects-01-lead.jpg) |
+| Projects / Orbit / 02 · Buy | `1651:20487` | 1440×900 | [projects-02-buy.jpg](orbit/projects-02-buy.jpg) |
+| Projects / Orbit / 03 · Prepare | `1651:20977` | 1440×1067 | [projects-03-prepare.jpg](orbit/projects-03-prepare.jpg) |
+| Projects / Orbit / 04 · Sell | `1651:21512` | 1440×900 | [projects-04-sell.jpg](orbit/projects-04-sell.jpg) |
+| Holding / Orbit / 01 · All companies | `1824:19948` | 1440×900 | [holding-01-all-companies.jpg](orbit/holding-01-all-companies.jpg) |
