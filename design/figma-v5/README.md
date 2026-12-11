@@ -6,7 +6,7 @@ Snapshot of the Figma page **"eQ Commerce v5"** (file `WG54Fggc8UCTfquBFzfZPt`, 
 - `orbit/`: 82 frames from the section "Orbit View - Layout" (`1277:22985`)
 - Total: 133 frames
 
-Changes in Figma since the 10 Dec snapshot in `design/figma-approved/`:
+Changes in Figma since the 10 Dec approved snapshot:
 
 - Orbit style lock (from Overview 01) applied to every module: mint active chip with dark icon, group-coloured eyebrows and 5px glow dots on inactive nodes, group-coloured arc labels, mint glow on the selected dot.
 - Hero numbers on every Orbit frame now use tight spacing (Manrope Bold 40, letter spacing -0.8%).
