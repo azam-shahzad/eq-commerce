@@ -376,7 +376,10 @@ body.vorb .strip,body.vorb #low{display:none}
 .o-card .o-rs{animation-delay:var(--d,0s)}
 @media (prefers-reduced-motion:reduce){.o-radar,.o-slow,.o-rev,.o-mid,.o-arc,.o-flow,.o-orb,.o-wave,.o-rip,.o-mote,.o-zap,.o-node,.o-node.on .ch,.o-node.on::before,.o-dot.on,.o-swa *,.o-swb *{animation:none!important}.o-mote,.o-zap,.o-wave{display:none}.o-node:hover{translate:0 0}}
 </style><style id="orbit-page">
-body.vorb .kpis,body.vorb #mcard{display:none}
+body.vorb .kpis,body.vorb #oCard{display:none!important}
+body.vorb #mcard{position:absolute;left:528px;right:0;top:0;bottom:0;z-index:1;margin:0;overflow:auto;scrollbar-width:thin}
+#mcard.o-in{animation:ob-rise-a .7s cubic-bezier(.16,1,.3,1) both}
+.o-read .ol{margin-top:8px;font-size:11px;color:#8FE6C3}
 .o-node{height:44px}
 .o-card{left:586px}
 .o-ch h2 .o-yr{font:500 14px var(--body);color:var(--faint)}
@@ -983,7 +986,7 @@ function table(v){return '<div class="th"><span>NAME</span><span>ROLES</span><sp
 function grid(v){return v.map((x,i)=>'<button type="button" class="hc" style="--i:'+i+'" data-sh="'+x.id+'" aria-label="Open '+esc(x.name)+'"><span class="pls">'+kdH(x)+stH(x)+'</span><span class="nm2">'+esc(x.name)+'</span><span class="y">'+x.cat+' · '+(x.city?esc(x.city)+', ':'')+x.country+'</span>'+orgH(x)+(needs(x).length?'<span class="y" style="color:var(--gold)">Contract needs: '+needs(x).join(', ')+'</span>':'')+'<span class="pl"><span>Deals</span><b>'+x.deals+'</b></span></button>').join('')}
 function empty(){return '<div class="empty2"><b>No counterparties match</b>Nothing fits this search or filter.<br><button class="gh" type="button" data-reset>Clear the filters</button></div>'}
 const KP=[['all','ALL','var(--mut)','counterparties'],['sup','SUPPLIERS','var(--cyan)','sell or supply us'],['cus','CUSTOMERS','var(--mint)','buy from us'],['needs','NEEDS DETAILS','var(--gold)','before a contract']];
-function render(){const base=SH.filter(x=>S.kd?x.state===S.kd:x.state!=='Archived');
+function render(){if(S.page==='orbit')S.st=oKey();const base=SH.filter(x=>S.kd?x.state===S.kd:x.state!=='Archived');
   $('#kpis').innerHTML=KP.map(k=>'<button type="button" class="glass kp'+(S.st===k[0]?' on':'')+'" data-st="'+k[0]+'" aria-pressed="'+(S.st===k[0])+'"><div class="kl"><i style="--c:'+k[2]+'"></i>'+k[1]+'</div><div class="kv"><b>'+base.filter(x=>tileOk(x,k[0])).length+'</b><span>'+k[3]+'</span></div></button>').join('');
   const v=SH.filter(match),m=$('#main'),arc=SH.filter(x=>x.state==='Archived').length;
   if(!v.length){m.className='panel';m.innerHTML=empty()}else if(S.view==='grid'){m.className='hcards anim';m.innerHTML=grid(v)}else{m.className='panel sh';m.innerHTML=table(v)}
@@ -1102,7 +1105,7 @@ function openAdd(){
     SH.unshift(norm({id,name,kind:$('#aKind').value,org:$('#aOrg').value.trim(),vat:$('#aVat').value.trim().toUpperCase(),country:$('#aCountry').value,deals:0,state:'Onboarding',street:$('#aStreet').value.trim(),post:$('#aPost').value.trim(),city:$('#aCity').value.trim(),contact:$('#aContact').value.trim(),phone:$('#aPhone').value.trim(),email:m,lang:$('#aLang').value,cat:'To be decided'}));
     S.st='all';S.kd='';$('#kdSel').value='';OG.key='';
     toast(name+' added as a stakeholder · onboarding · recorded against Ada Admin, '+now());closeToView()})}
-document.addEventListener('click',e=>{const k=e.target.closest('[data-st]');if(k){S.st=k.dataset.st;render();return}
+document.addEventListener('click',e=>{const k=e.target.closest('[data-st]');if(k){S.st=k.dataset.st;S.ok=k.dataset.st;render();return}
   const c=e.target.closest('#main [data-sh]');if(c){location.hash='sh-'+c.dataset.sh;return}
   if(e.target.closest('#addBtn,[data-oadd]')){location.hash='add';return}
   if(e.target.closest('#moreBtn')){toast('All '+SH.length+' counterparties are already shown','i');return}
@@ -1123,11 +1126,11 @@ let OG={key:'',sel:'',rev:0,nodes:[]};
 const f1=v=>v.toFixed(1);
 const oSum=k=>OP.sums.find(s=>s.k===k);
 const oSh=k=>k&&k.startsWith('sh:')?SH.find(x=>x.id===k.slice(3)):null;
-function oKey(){const k=S.ok||'all';if(k.startsWith('sh:'))return oSh(k)?k:'all';return oSum(k)?k:'all'}
-function oPick(k){S.ok=k;render()}
-function oNodes(){const ns=SH.filter(x=>x.state!=='Archived').slice(0,6).map(x=>({k:'sh:'+x.id,grp:'COUNTERPARTIES',tag:(x.kind+' · '+x.state).toUpperCase(),title:x.name,mini:String(x.deals),icon:OI.sh,bad:x.state==='Restricted',dim:!match(x),label:x.name+': '+dl(x.deals)+', '+x.state}));
-  OP.sums.filter(s=>s.k!=='all').forEach(s=>ns.push({k:s.k,grp:'SUMMARY',tag:'SUMMARY · STATE',title:s.title,mini:String(s.list().length),icon:s.icon,label:s.title+': '+s.list().length}));
-  ns.push({k:'all',grp:'SUMMARY',tag:'SUMMARY · ALL',title:'All counterparties',mini:String(SH.length),icon:OI.all,label:'All counterparties: '+SH.length});return ns}
+function oKey(){const k=S.ok||'all';return OCAT[k]?k:'all'}
+function oPick(k){if(!OCAT[k])k='all';S.ok=k;S.st=k;render()}
+const OCAT={all:'All counterparties',sup:'Suppliers',cus:'Customers',needs:'Needs details'};
+function oNodes(){const base=SH.filter(x=>S.kd?x.state===S.kd:x.state!=='Archived');
+  return KP.map(k=>{const n=base.filter(x=>tileOk(x,k[0])).length;return{k:k[0],grp:'COUNTERPARTIES',tag:k[1],title:OCAT[k[0]],mini:String(n),icon:k[0]==='all'?OI.all:OI.sh,label:OCAT[k[0]]+': '+n+' '+k[3]}})}
 function oGeo(){const v=$('#orbitV'),T=v.offsetTop,zh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--zh'))||innerHeight;
   const H=Math.max(640,Math.floor(zh-T-24));v.style.height=H+'px';return{T,H,cx:-150,cy:Math.round(T+H/2)}}
 function oBuild(ns,G){
@@ -1163,7 +1166,7 @@ function oBuild(ns,G){
   <nav aria-label="${OP.navLabel}">${OG.nodes.map((n,i)=>`<span class="o-dot" data-od="${i}" style="--gc:${OCOL[n.grp]};left:${Math.round(n.px)}px;top:${Math.round(n.py)}px"></span><button type="button" class="o-node fly" data-onode="${n.k}" aria-label="${esc(n.label)}" style="--gc:${OCOL[n.grp]};left:${Math.round(n.px+12)}px;top:${Math.round(n.py-22)}px;animation-delay:${(0.3+i*0.06).toFixed(2)}s"><span class="ch"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${n.icon}"/></svg></span><span class="tx"><span class="tg">${n.tag}</span><span class="tt">${n.title}</span></span><span class="mn">${n.mini}</span></button>`).join('')}</nav>`;
   st.querySelectorAll('.o-node.fly').forEach(b=>b.addEventListener('animationend',e=>{if(e.target===b)b.classList.remove('fly')}));
   // right-hand card starts exactly 88px right of the right-most capsule (stage sits at left:-24px, capsule 208px wide)
-  const maxR=Math.max(...OG.nodes.map(n=>Math.round(n.px+12)))+208-24;$('#oCard').style.left=(maxR+88)+'px';
+  
   OG.sel='';
 }
 const oRs=(i,html,tag='div',cls='')=>`<${tag} class="o-rs ${cls}" style="--d:${(i*0.05).toFixed(2)}s">${html}</${tag}>`;
@@ -1190,24 +1193,23 @@ function renderOrbit(){
   const i=OG.nodes.findIndex(n=>n.k===k),n=OG.nodes[i];
   OG.nodes.forEach((m,j)=>{const on=j===i,b=document.querySelector(`.o-node[data-onode="${m.k}"]`);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);document.querySelector(`[data-od="${j}"]`).classList.toggle('on',on);document.querySelector(`[data-oc="${j}"]`).style.strokeOpacity=on?0:.2});
   $('#oFlow').setAttribute('d',n.fwd);document.querySelectorAll('.o-mote').forEach(m=>m.style.offsetPath=`path('${n.fwd}')`);
-  const x=oSh(k),tot=SH.reduce((a,y)=>a+y.deals,0)||1,rd=x?{tg:(x.kind+' · '+x.state).toUpperCase(),tt:x.name,vl:x.deals,sb:dl(x.deals)+' · '+x.country,pct:x.deals/tot}:(s=>{const L=s.list(),d=L.reduce((a,y)=>a+y.deals,0);return{tg:'SUMMARY · '+s.tag,tt:s.title,vl:L.length,sb:dl(d)+' between them',pct:SH.length?L.length/SH.length:0}})(oSum(k));
+  const kp=KP.find(q=>q[0]===k),base=SH.filter(y=>S.kd?y.state===S.kd:y.state!=='Archived'),L=base.filter(y=>tileOk(y,k)),dd=L.reduce((a,y)=>a+y.deals,0),rd={tg:kp[1],tt:OCAT[k],vl:L.length,sb:[kp[3]+',',dl(dd)+' between them'],pct:base.length?L.length/base.length:0};
   const changed=OG.sel!==k,sw=changed?(OG.rev++%2?'o-swb':'o-swa'):($('#oRead').className.match(/o-sw[ab]/)||['o-swa'])[0];
-  $('#oRead').className='o-read '+sw;$('#oRead').innerHTML=`<div class="o-rs tg">${rd.tg}</div><div class="o-rs tt" style="animation-delay:.05s">${esc(rd.tt)}</div><div class="vl">${rd.vl}</div><div class="o-rs sb" style="animation-delay:.1s">${rd.sb}</div>`;
+  $('#oRead').className='o-read '+sw;$('#oRead').innerHTML=`<div class="o-rs tg">${rd.tg}</div><div class="o-rs tt" style="animation-delay:.05s">${esc(rd.tt)}</div><div class="vl">${rd.vl}</div><div class="o-rs sb" style="animation-delay:.1s">${rd.sb.map(esc).join('<br>')}</div>`;
   requestAnimationFrame(()=>{const g=$('#oGauge');g&&(g.style.strokeDasharray=`${f1(Math.max(.06,Math.min(1,rd.pct))*621.3)} 1000`)});
   if(changed&&OG.sel){const z=$('#oZap');z.style.offsetPath=`path('${n.rev}')`;z.className='o-zap '+(OG.rev%2?'za':'zb');$('#oRip').className='o-rip '+(OG.rev%2?'ra':'rb')}
-  const c=$('#oCard');c.className='glass o-card '+sw;c.setAttribute('aria-label',rd.tt);
-  c.innerHTML=x?oShCard(x):oSumCard(k);if(changed)c.scrollTop=0;
+  const mc=$('#mcard');if(changed&&OG.sel){mc.classList.remove('o-in');void mc.offsetWidth;mc.classList.add('o-in');mc.scrollTop=0}
   OG.sel=k}
 addEventListener('resize',()=>{if(S.page==='orbit')renderOrbit()});
 function oGo(k,view){if(view==='orbit'){S.page='orbit';S.ok=k;location.hash=k.startsWith('sh:')?'orbit-'+k.slice(3):'orbit';return}OP.apply(k);S.page='page';S.view=view;DH='';location.hash=view;render();scrollTo(0,0)}
 function syncToggles(){
   $$('.seg [data-v]').forEach(b=>{const on=b.dataset.v===S.view;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
   $$('.ivt [data-iv]').forEach(b=>{const on=b.dataset.iv===(S.page==='orbit'?'orbit':'grid');b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
-  document.body.classList.toggle('vorb',S.page==='orbit')}
-function baseHash(){if(S.page==='orbit'){const k=oKey();return k==='all'?'orbit':'orbit-'+(k.startsWith('sh:')?k.slice(3):k)}return S.view}
+  document.body.classList.toggle('vorb',S.page==='orbit');const ov=$('#orbitV'),mc=$('#mcard');if(S.page==='orbit'){if(mc.parentNode!==ov)ov.appendChild(mc)}else if(mc.parentNode===ov)$('#kpis').after(mc)}
+function baseHash(){if(S.page==='orbit'){const k=oKey();return k==='all'?'orbit':'orbit-'+k}return S.view}
 function setHash(){const h=DH||baseHash();if(decodeURIComponent(location.hash.slice(1))!==h)history.replaceState(null,'','#'+h)}
 function readOrbitHash(h){if(h!=='orbit'&&!h.startsWith('orbit-'))return false;S.page='orbit';const r=h.slice(6).toLowerCase();
-  S.ok=!r?'all':oSum(r)?r:SH.some(x=>x.id===r)?'sh:'+r:'all';return true}
+  S.ok=OCAT[r]?r:'all';S.st=S.ok;return true}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-onode],[data-pick],[data-v],[data-ogo],[data-iv],[data-oopen]');if(!t)return;
   if(t.dataset.onode){oPick(t.dataset.onode);return}
   if(t.dataset.pick){oPick('sh:'+t.dataset.pick);return}
