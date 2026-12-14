@@ -376,7 +376,10 @@ body.vorb .strip,body.vorb #low{display:none}
 .o-card .o-rs{animation-delay:var(--d,0s)}
 @media (prefers-reduced-motion:reduce){.o-radar,.o-slow,.o-rev,.o-mid,.o-arc,.o-flow,.o-orb,.o-wave,.o-rip,.o-mote,.o-zap,.o-node,.o-node.on .ch,.o-node.on::before,.o-dot.on,.o-swa *,.o-swb *{animation:none!important}.o-mote,.o-zap,.o-wave{display:none}.o-node:hover{translate:0 0}}
 </style><style id="orbit-page">
-body.vorb .kpis,body.vorb #mcard{display:none}
+body.vorb .kpis,body.vorb #oCard{display:none!important}
+body.vorb #mcard{position:absolute;left:528px;right:0;top:0;bottom:0;z-index:1;margin:0;overflow:auto;scrollbar-width:thin}
+#mcard.o-in{animation:ob-rise-a .7s cubic-bezier(.16,1,.3,1) both}
+body.vorb .dl .th,body.vorb .dl .trw{grid-template-columns:132px 86px minmax(180px,2.4fr) 52px minmax(120px,1fr) 80px}
 .o-node{height:44px}
 .o-card{left:586px}
 .o-ch h2 .o-yr{font:500 14px var(--body);color:var(--faint)}
@@ -932,7 +935,7 @@ function table(v){return '<div class="th"><span>WHEN</span><span>REG</span><span
 function grid(v){return v.map((x,i)=>'<button type="button" class="hc" style="--i:'+i+'" data-dl="'+x.id+'" aria-label="Open the decision: '+esc(x.text)+'"><span class="pls">'+reg(x.reg)+(x.gate?gtH(x):'')+kdH(x)+'</span><span class="nm2">'+esc(x.text)+'</span><span class="pl"><span class="own"><span class="av">'+x.ini+'</span>'+esc(x.who)+'</span><span>'+x.when+'</span></span></button>').join('')}
 function empty(){return '<div class="empty2"><b>No decisions match</b>Nothing fits this search or filter.<br><button class="gh" type="button" data-reset>Clear the filters</button></div>'}
 const KP=[['all','ALL','var(--mut)','entries loaded'],['gate','GATE DECISIONS','var(--mint)','G1 to G4'],['deal','DEALS','var(--cyan)','prices and budgets'],['obligation','OBLIGATIONS','var(--or)','raised and open']];
-function render(){
+function render(){if(S.page==='orbit')S.st=oKey();
   $('#kpis').innerHTML=KP.map(k=>'<button type="button" class="glass kp'+(S.st===k[0]?' on':'')+'" data-st="'+k[0]+'" aria-pressed="'+(S.st===k[0])+'"><div class="kl"><i style="--c:'+k[2]+'"></i>'+k[1]+'</div><div class="kv"><b>'+DL.filter(x=>k[0]==='all'||x.kind.toLowerCase()===k[0]).length+'</b><span>'+k[3]+'</span></div></button>').join('');
   const v=DL.filter(match),m=$('#main');
   if(!v.length){m.className='panel';m.innerHTML=empty()}else if(S.view==='grid'){m.className='hcards anim';m.innerHTML=grid(v)}else{m.className='panel dl';m.innerHTML=table(v)}
@@ -947,7 +950,7 @@ function openDl(id){const x=DL.find(c=>c.id===id);if(!x)return;
    '<div class="info"><span class="ic">i</span><div><b>Append-only</b>A decision is never edited. A correction is a new entry naming the one it replaces.</div></div></div>'+
    '<div class="df"><span>Read only.</span><button class="gh" type="button" data-ogo="orbit" data-ok="dl:'+x.id+'">Show in Orbit</button><button class="cta" type="button" data-close>Close</button></div>';
   showDrawer(h)}
-document.addEventListener('click',e=>{const k=e.target.closest('[data-st]');if(k){S.st=k.dataset.st;render();return}
+document.addEventListener('click',e=>{const k=e.target.closest('[data-st]');if(k){S.st=k.dataset.st;S.ok=k.dataset.st;render();return}
   const c=e.target.closest('#main [data-dl]');if(c){location.hash='dl-'+c.dataset.dl;return}
   if(e.target.closest('#moreBtn')){DL.push(...B2);LOADED=2;OG.key='';toast(B2.length+' older entries loaded · '+DL.length+' of '+TOTAL+' shown','i');render();return}
   if(e.target.closest('[data-reset]')){S.st='all';S.kd='';S.q='';$('#q').value='';$('#kdSel').value='';render()}});
@@ -967,12 +970,12 @@ let OG={key:'',sel:'',rev:0,nodes:[]};
 const f1=v=>v.toFixed(1);
 const oSum=k=>OP.sums.find(s=>s.k===k);
 const oDl=k=>k&&k.startsWith('dl:')?DL.find(x=>x.id===k.slice(3)):null;
-function oKey(){const k=S.ok||'all';if(k.startsWith('dl:'))return oDl(k)?k:'all';return oSum(k)?k:'all'}
-function oPick(k){S.ok=k;render()}
+function oKey(){const k=S.ok||'all';return OCAT[k]?k:'all'}
+function oPick(k){if(!OCAT[k])k='all';S.ok=k;S.st=k;render()}
 const short=w=>w.replace(/, \d\d:\d\d$/,'').replace(' 2026','');
-function oNodes(){const ns=DL.slice(0,5).map(x=>({k:'dl:'+x.id,grp:'DECISIONS',tag:x.reg+' · '+(x.gate||x.kind.toUpperCase()),title:x.text,mini:short(x.when),icon:OI.dl,bad:x.kind==='Obligation',dim:!match(x),label:x.reg+': '+x.text}));
-  OP.sums.filter(s=>s.k!=='all').forEach(s=>ns.push({k:s.k,grp:'SUMMARY',tag:'SUMMARY · KIND',title:s.title,mini:String(s.list().length),icon:s.icon,label:s.title+': '+s.list().length}));
-  ns.push({k:'all',grp:'SUMMARY',tag:'SUMMARY · ALL',title:'All decisions',mini:String(DL.length),icon:OI.all,label:'All decisions: '+DL.length});return ns}
+const OCAT={all:'All decisions',gate:'Gate decisions',deal:'Deals',obligation:'Obligations'},OCI={all:OI.all,gate:OI.gate,deal:OI.deal,obligation:OI.obl};
+const kcount=k=>DL.filter(x=>k==='all'||x.kind.toLowerCase()===k).length;
+function oNodes(){return KP.map(k=>({k:k[0],grp:'DECISIONS',tag:k[1],title:OCAT[k[0]],mini:String(kcount(k[0])),icon:OCI[k[0]],label:OCAT[k[0]]+': '+kcount(k[0])+' '+k[3]}))}
 function oGeo(){const v=$('#orbitV'),T=v.offsetTop,zh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--zh'))||innerHeight;
   const H=Math.max(640,Math.floor(zh-T-24));v.style.height=H+'px';return{T,H,cx:-150,cy:Math.round(T+H/2)}}
 function oBuild(ns,G){
@@ -1008,7 +1011,7 @@ function oBuild(ns,G){
   <nav aria-label="${OP.navLabel}">${OG.nodes.map((n,i)=>`<span class="o-dot" data-od="${i}" style="--gc:${OCOL[n.grp]};left:${Math.round(n.px)}px;top:${Math.round(n.py)}px"></span><button type="button" class="o-node fly" data-onode="${n.k}" aria-label="${esc(n.label)}" style="--gc:${OCOL[n.grp]};left:${Math.round(n.px+12)}px;top:${Math.round(n.py-22)}px;animation-delay:${(0.3+i*0.06).toFixed(2)}s"><span class="ch"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${n.icon}"/></svg></span><span class="tx"><span class="tg">${n.tag}</span><span class="tt">${n.title}</span></span><span class="mn">${n.mini}</span></button>`).join('')}</nav>`;
   st.querySelectorAll('.o-node.fly').forEach(b=>b.addEventListener('animationend',e=>{if(e.target===b)b.classList.remove('fly')}));
   // right-hand card starts exactly 88px right of the right-most capsule (stage sits at left:-24px, capsule 208px wide)
-  const maxR=Math.max(...OG.nodes.map(n=>Math.round(n.px+12)))+208-24;$('#oCard').style.left=(maxR+88)+'px';
+  
   OG.sel='';
 }
 const oRs=(i,html,tag='div',cls='')=>`<${tag} class="o-rs ${cls}" style="--d:${(i*0.05).toFixed(2)}s">${html}</${tag}>`;
@@ -1030,28 +1033,27 @@ function oSumCard(k){const s=oSum(k),all=s.list(),L=all.filter(match),hid=all.le
 function renderOrbit(){
   const ns=oNodes(),G=oGeo(),key=ns.map(n=>n.k).join()+'|'+G.T+'|'+G.H;
   if(key!==OG.key){oBuild(ns,G);OG.key=key}
-  OG.nodes.forEach((n,i)=>{const m=ns[i],b=document.querySelector(`.o-node[data-onode="${m.k}"]`);b.querySelector('.mn').textContent=m.mini;b.classList.toggle('bad',!!m.bad);b.classList.toggle('dim',!!m.dim);document.querySelector(`[data-od="${i}"]`).classList.toggle('dim',!!m.dim);b.setAttribute('aria-label',m.label)});
-  const k=oKey(),x=oDl(k),nk=x&&!OG.nodes.some(n=>n.k===k)?x.kind.toLowerCase():k,i=OG.nodes.findIndex(n=>n.k===nk),n=OG.nodes[i];
+  OG.nodes.forEach((n,i)=>{const m=ns[i],b=document.querySelector(`.o-node[data-onode="${m.k}"]`);b.querySelector('.mn').textContent=m.mini;b.setAttribute('aria-label',m.label)});
+  const k=oKey(),i=OG.nodes.findIndex(n=>n.k===k),n=OG.nodes[i];
   OG.nodes.forEach((m,j)=>{const on=j===i,b=document.querySelector(`.o-node[data-onode="${m.k}"]`);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);document.querySelector(`[data-od="${j}"]`).classList.toggle('on',on);document.querySelector(`[data-oc="${j}"]`).style.strokeOpacity=on?0:.2});
   $('#oFlow').setAttribute('d',n.fwd);document.querySelectorAll('.o-mote').forEach(m=>m.style.offsetPath=`path('${n.fwd}')`);
-  const rd=x?{tg:x.reg+' · '+(x.gate||x.kind.toUpperCase()),tt:x.title,vl:short(x.when),sb:'by '+(x.full||x.who),pct:1-DL.indexOf(x)/DL.length}:(s=>{const L=s.list();return{tg:'SUMMARY · '+s.tag,tt:s.title,vl:L.length,sb:L.length+' of '+TOTAL+' entries loaded',pct:DL.length?L.length/DL.length:0}})(oSum(k));
+  const kp=KP.find(q=>q[0]===k),cn=kcount(k),rd={tg:kp[1],tt:OCAT[k],vl:cn,sb:k==='all'?[kp[3]+',',DL.length+' of '+TOTAL+' entries']:[kp[3]],pct:DL.length?cn/DL.length:0};
   const changed=OG.sel!==k,sw=changed?(OG.rev++%2?'o-swb':'o-swa'):($('#oRead').className.match(/o-sw[ab]/)||['o-swa'])[0];
-  $('#oRead').className='o-read '+sw;$('#oRead').innerHTML=`<div class="o-rs tg">${rd.tg}</div><div class="o-rs tt" style="animation-delay:.05s">${esc(rd.tt)}</div><div class="vl">${rd.vl}</div><div class="o-rs sb" style="animation-delay:.1s">${esc(rd.sb)}</div>`;
+  $('#oRead').className='o-read '+sw;$('#oRead').innerHTML=`<div class="o-rs tg">${rd.tg}</div><div class="o-rs tt" style="animation-delay:.05s">${esc(rd.tt)}</div><div class="vl">${rd.vl}</div><div class="o-rs sb" style="animation-delay:.1s">${rd.sb.map(esc).join('<br>')}</div>`;
   requestAnimationFrame(()=>{const g=$('#oGauge');g&&(g.style.strokeDasharray=`${f1(Math.max(.06,Math.min(1,rd.pct))*621.3)} 1000`)});
   if(changed&&OG.sel){const z=$('#oZap');z.style.offsetPath=`path('${n.rev}')`;z.className='o-zap '+(OG.rev%2?'za':'zb');$('#oRip').className='o-rip '+(OG.rev%2?'ra':'rb')}
-  const c=$('#oCard');c.className='glass o-card '+sw;c.setAttribute('aria-label',rd.tt);
-  c.innerHTML=x?oDlCard(x):oSumCard(k);if(changed)c.scrollTop=0;
+  const mc=$('#mcard');if(changed&&OG.sel){mc.classList.remove('o-in');void mc.offsetWidth;mc.classList.add('o-in');mc.scrollTop=0}
   OG.sel=k}
 addEventListener('resize',()=>{if(S.page==='orbit')renderOrbit()});
 function oGo(k,view){if(view==='orbit'){S.page='orbit';S.ok=k;location.hash=k.startsWith('dl:')?'orbit-'+k.slice(3):'orbit';return}OP.apply(k);S.page='page';S.view=view;DH='';location.hash=view;render();scrollTo(0,0)}
 function syncToggles(){
   $$('.seg [data-v]').forEach(b=>{const on=b.dataset.v===S.view;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
   $$('.ivt [data-iv]').forEach(b=>{const on=b.dataset.iv===(S.page==='orbit'?'orbit':'grid');b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
-  document.body.classList.toggle('vorb',S.page==='orbit')}
-function baseHash(){if(S.page==='orbit'){const k=oKey();return k==='all'?'orbit':'orbit-'+(k.startsWith('dl:')?k.slice(3):k)}return S.view}
+  document.body.classList.toggle('vorb',S.page==='orbit');const ov=$('#orbitV'),mc=$('#mcard');if(S.page==='orbit'){if(mc.parentNode!==ov)ov.appendChild(mc)}else if(mc.parentNode===ov)$('#kpis').after(mc)}
+function baseHash(){if(S.page==='orbit'){const k=oKey();return k==='all'?'orbit':'orbit-'+k}return S.view}
 function setHash(){const h=DH||baseHash();if(decodeURIComponent(location.hash.slice(1))!==h)history.replaceState(null,'','#'+h)}
 function readOrbitHash(h){if(h!=='orbit'&&!h.startsWith('orbit-'))return false;S.page='orbit';const r=h.slice(6).toLowerCase();
-  S.ok=!r?'all':oSum(r)?r:DL.some(x=>x.id===r)?'dl:'+r:'all';return true}
+  S.ok=OCAT[r]?r:'all';S.st=S.ok;return true}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-onode],[data-pick],[data-v],[data-ogo],[data-iv],[data-oopen]');if(!t)return;
   if(t.dataset.onode){oPick(t.dataset.onode);return}
   if(t.dataset.pick){oPick('dl:'+t.dataset.pick);return}
