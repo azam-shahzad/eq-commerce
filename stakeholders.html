@@ -902,16 +902,83 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .ost .trw,.ost .th{grid-template-columns:minmax(150px,1.5fr) 90px 130px 60px 110px}
 @media (max-width:900px){.hcards{grid-template-columns:1fr}}
 </style>
+<style id="stake-v5">
+/* Stakeholders on the locked Figma v5 UI (pattern: holding.html) */
+.hd{margin-top:22px}.hd h1{font:700 32px/36px var(--display)}
+.hd p{margin-top:4px;font-size:14px}
+body:not(.vorb) .upd{flex-direction:column-reverse;align-items:flex-end;gap:26px}
+body:not(.vorb) .tcol{margin-top:1px}
+body.vorb .tcol{margin-top:17px}
+.hact{display:flex;align-items:center;gap:10px}
+.hd .pill,.hd .cta{height:36px;font-size:14px}
+body.vorb #gridV{display:none}
+#gridV{margin-top:5px}
+.h-tabs{display:inline-flex;gap:4px;padding:4px;border-radius:9px;border:1px solid var(--line);background:rgba(28, 38, 44,.6)}
+.h-tabs button{height:30px;padding:0 14px;border-radius:6px;font-size:14px;color:var(--mut);white-space:nowrap;transition:background .2s,color .2s}
+.h-tabs button:hover{color:var(--hi)}.h-tabs button.on{background:#3A454B;color:var(--hi);font-weight:700}
+#mcard.mcard{margin-top:16px;padding:0}
+.h-hd{display:flex;align-items:center;gap:12px;min-height:40px;flex-wrap:wrap}
+.h-hd h2{margin:0;font:700 18px var(--body);color:var(--hi)}
+.h-n{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 4px;border-radius:10px;border:1px solid var(--line);font:700 11px var(--body);color:var(--hi)}
+.h-hd .seg{margin-left:auto}
+.h-hd .seg button{display:inline-flex;align-items:center;gap:8px;height:29px;padding:0 10px;font-size:14px}
+.h-pill{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;border:1px solid rgba(220, 235, 242,.4);font:500 12px var(--body);color:#DCEBF2;white-space:nowrap}
+.h-pill.on{border-color:rgba(143, 230, 195,.6);background:rgba(143, 230, 195,.1);color:var(--mint)}
+.h-pill.gold{border-color:rgba(242, 201, 76,.6);background:rgba(242, 201, 76,.08);color:var(--gold)}
+.h-pill.red{border-color:rgba(242, 116, 89,.6);background:rgba(242, 116, 89,.1);color:var(--red)}
+.h-tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:8px}
+.h-tl>div{min-height:120px;padding:20px;display:flex;flex-direction:column;min-width:0}
+.h-tl small{font:700 11px var(--body);letter-spacing:.1em;color:var(--mut)}
+.h-tl b{margin-top:9px;font:600 24px/1.2 var(--body);color:var(--hi);font-variant-numeric:tabular-nums;white-space:nowrap}
+.h-tl span{margin-top:10px;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h-tb{--px:28px;margin-top:16px;overflow:hidden}
+.h-tb .th,.h-tb .trw{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.6fr) minmax(0,.9fr) minmax(0,.7fr) minmax(0,.5fr) minmax(0,.8fr) 64px;gap:0;align-items:center;padding:0 var(--px)}
+.h-tb .th{height:40px;margin:4px 8px 0;padding:0 calc(var(--px) - 8px);border:0;border-radius:8px;background:rgba(20, 27, 31,.45);font:700 11px var(--body);letter-spacing:.1em;color:#DCEBF2}
+.h-tb .trw{min-height:64px;border-radius:0;border-bottom:1px solid var(--line2);font-size:14px;color:var(--mut)}
+.h-tb .th+.anim .trw:first-child{min-height:66px}
+.h-tb .trw:hover{background:rgba(220, 235, 242,.04)}
+.h-tb .trw>span{min-width:0;padding-right:12px}
+.h-tb .trw .t{font-weight:600;color:var(--hi);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.h-tb .trw .t small{display:block;margin-top:2px;font:400 12px var(--body);color:var(--faint);overflow:hidden;text-overflow:ellipsis}
+.h-tb .trw .n{font-weight:600;color:var(--hi);font-variant-numeric:tabular-nums}.h-tb .trw .n.z{font-weight:400;color:var(--mut)}
+.h-tb .org{color:var(--mut)}
+.h-tb .gh{justify-self:end;height:30px;padding:0 12px;font-size:12px}
+.h-sh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 19px 12px;font-size:14px;color:var(--mut)}
+.h-sh .gh{height:30px;padding:0 12px;font-size:12px}
+.h-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.h-cd{padding:22px 24px 24px;display:flex;flex-direction:column;text-align:left;color:var(--text);cursor:pointer;transition:border-color .2s;min-width:0}
+.h-cd:hover{border-color:#66737A}
+.h-cd .t{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.h-cd .t b{font:700 18px var(--body);color:var(--hi);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.h-cd .d{display:block;margin-top:8px;font-size:14px;color:var(--mut)}
+.h-cd .d.nd{font-size:12px;color:var(--gold)}
+.h-bx{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px;margin-top:20px}
+.h-bx>span{min-height:84px;padding:14px 16px;border:1px solid rgba(220, 235, 242,.14);border-radius:10px;background:rgba(20, 27, 31,.25);min-width:0}
+.h-bx small{display:block;font-size:12px;color:var(--mut)}
+.h-bx b{display:block;margin-top:8px;font:600 24px/1.2 var(--body);color:var(--hi);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h-bx b.o{font-size:18px;margin-top:12px}
+.h-gsh{margin-top:4px;padding-left:0;padding-right:0}
+.h-empty{margin-top:16px;padding:36px 20px;text-align:center;color:var(--mut);font-size:14px}.h-empty b{display:block;font:700 18px var(--body);color:var(--hi);margin-bottom:6px}.h-empty button{margin-top:14px}
+/* orbit: the same panel, right of the arc */
+body.vorb #mcard.mcard{left:528px;top:0;margin:0;padding:4px 0 24px}
+body.vorb #mcard .h-tl{margin-top:16px;gap:18px}
+body.vorb #mcard .h-tl span{white-space:normal;line-height:1.35}
+body.vorb #mcard .h-tb{--px:18px;margin-top:18px}
+body.vorb #mcard .h-tb .th{margin:4px 6px 0;padding:0 12px}
+body.vorb #mcard .h-sh{padding:12px 18px}
+body.vorb #mcard .h-cards{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:18px}
+.o-read{width:170px}.o-read .tg{font-size:11px}.o-read .tt{font:500 14px/1.3 var(--body)}
+@media (max-width:1100px){.h-tl,.h-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.h-tl,.h-cards{grid-template-columns:1fr}.h-tb{overflow-x:auto}.h-tb .th,.h-tb .trw{min-width:860px}.h-tabs{flex-wrap:wrap}.hact{flex-wrap:wrap}}
+</style>
   <section class="hd">
-    <div><h1>Stakeholders <span class="live">COUNTERPARTIES</span></h1><p id="sub">Who we buy from, sell to, and pay.</p></div>
+    <div><h1>Stakeholders</h1><p id="sub">Who we buy from, sell to, and pay.</p></div>
     <div class="tcol">
-      <div class="upd"><span><i></i>Updated 14:48</span><div class="ivt" role="group" aria-label="View"><span data-iv="orbit" role="button" tabindex="0" title="Orbit view" aria-label="Orbit view"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="4.5" cy="9" r="2.6"></circle><path d="M7.1 9H13.6M6.8 7.8C9 6.6 10.6 4.9 12.6 4.1M6.8 10.2C9 11.4 10.6 13.1 12.6 13.9"></path><circle cx="14.6" cy="9" r="1.3" fill="currentColor" stroke="none"></circle><circle cx="13.8" cy="3.7" r="1.3" fill="currentColor" stroke="none"></circle><circle cx="13.8" cy="14.3" r="1.3" fill="currentColor" stroke="none"></circle></svg></span><span data-iv="grid" role="button" tabindex="0" title="Grid view" aria-label="Grid view" class="on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></span></div></div>
-      <div class="tools"><label class="pill"><span style="position:absolute;width:1px;height:1px;overflow:hidden">Status</span><select id="kdSel" aria-label="Filter by status"><option value="">All states</option><option>Active</option><option>Onboarding</option><option>Restricted</option><option>Archived</option></select></label><button class="cta" type="button" id="addBtn">+ Add a stakeholder <span aria-hidden="true">→</span></button></div>
+      <div class="upd"><span><i></i>Updated 14:48</span><div class="hact"><div class="tools"><label class="pill"><span style="position:absolute;width:1px;height:1px;overflow:hidden">Status</span><select id="kdSel" aria-label="Filter by status"><option value="">All states</option><option>Active</option><option>Onboarding</option><option>Restricted</option><option>Archived</option></select></label><button class="cta" type="button" id="addBtn">+ Add a stakeholder <span aria-hidden="true">→</span></button></div><div class="ivt" role="group" aria-label="View"><span data-iv="orbit" role="button" tabindex="0" title="Orbit view" aria-label="Orbit view"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="4.5" cy="9" r="2.6"></circle><path d="M7.1 9H13.6M6.8 7.8C9 6.6 10.6 4.9 12.6 4.1M6.8 10.2C9 11.4 10.6 13.1 12.6 13.9"></path><circle cx="14.6" cy="9" r="1.3" fill="currentColor" stroke="none"></circle><circle cx="13.8" cy="3.7" r="1.3" fill="currentColor" stroke="none"></circle><circle cx="13.8" cy="14.3" r="1.3" fill="currentColor" stroke="none"></circle></svg></span><span data-iv="grid" role="button" tabindex="0" title="Grid view" aria-label="Grid view" class="on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></span></div></div></div>
     </div>
   </section>
   <section id="orbitV" aria-label="Orbit view"><div class="o-stage" id="oStage"></div><div class="glass o-card" id="oCard" aria-live="polite"></div></section>
-  <section class="kpis" id="kpis" aria-label="Filter by state"></section>
-  <section class="glass mcard" id="mcard" aria-label="Counterparties"><div class="ph"><h2>Counterparties</h2><div class="seg" role="group" aria-label="Layout"><button type="button" data-v="list" aria-pressed="false">List</button><button type="button" data-v="grid" aria-pressed="false">Grid</button></div></div><div id="main"></div><div class="foot"><span id="showing"></span><span class="lm"><span>A counterparty the flow can reference, from lead to payment.</span><button class="gh" type="button" id="moreBtn">Load more</button></span></div></section>
+  <section id="gridV" aria-label="Counterparties"><div class="h-tabs" role="group" aria-label="Category" id="hTabs"></div><section class="mcard" id="mcard" aria-label="Counterparties"></section></section>
 </div>
 
 
@@ -981,16 +1048,24 @@ const qm=x=>!S.q||(x.name+' '+x.org.replace(/\s/g,'')+' '+x.org+' '+x.country+' 
 const tileOk=(x,k)=>k==='all'||(k==='sup'&&x.sup)||(k==='cus'&&x.cus)||(k==='needs'&&needs(x).length>0);
 const match=x=>(S.kd?x.state===S.kd:x.state!=='Archived')&&tileOk(x,S.st)&&qm(x);
 const cityH=x=>x.city?esc(x.city):'<span style="color:var(--faint)">No city yet</span>';
-function table(v){return '<div class="th"><span>NAME</span><span>ROLES</span><span>ORG NUMBER</span><span>COUNTRY</span><span class="num">DEALS</span><span>STATE</span><span></span></div><div class="anim">'+
-  v.map((x,i)=>'<div class="trw" style="--i:'+i+'"><span class="t">'+esc(x.name)+'<small>'+cityH(x)+(needs(x).length?' · <span style="color:var(--gold)">needs details</span>':'')+'</small></span><span class="rls">'+rlH(x)+'</span><span>'+orgH(x)+'</span><span>'+x.country+'</span><span class="num">'+x.deals+'</span><span>'+stH(x)+'</span><button class="gh ob2" type="button" data-sh="'+x.id+'" aria-label="Open '+esc(x.name)+'">Open</button></div>').join('')+'</div>'}
-function grid(v){return v.map((x,i)=>'<button type="button" class="hc" style="--i:'+i+'" data-sh="'+x.id+'" aria-label="Open '+esc(x.name)+'"><span class="pls">'+kdH(x)+stH(x)+'</span><span class="nm2">'+esc(x.name)+'</span><span class="y">'+x.cat+' · '+(x.city?esc(x.city)+', ':'')+x.country+'</span>'+orgH(x)+(needs(x).length?'<span class="y" style="color:var(--gold)">Contract needs: '+needs(x).join(', ')+'</span>':'')+'<span class="pl"><span>Deals</span><b>'+x.deals+'</b></span></button>').join('')}
-function empty(){return '<div class="empty2"><b>No counterparties match</b>Nothing fits this search or filter.<br><button class="gh" type="button" data-reset>Clear the filters</button></div>'}
+const STP={Active:'on',Onboarding:'gold',Restricted:'red',Archived:''};
+const pillH=x=>'<span class="h-pill '+STP[x.state]+'">'+x.state+'</span>';
+const rlP=x=>(x.sup?'<span class="h-pill">Sells or supplies us</span>':'')+(x.cus?'<span class="h-pill">Buys from us</span>':'');
+const LIST_IC='<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 4.5h10M3 8h10M3 11.5h10"/></svg>';
+const GRID_IC='<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1"/><rect x="9" y="9" width="4.5" height="4.5" rx="1"/></svg>';
+function hSeg(){return '<div class="seg" role="group" aria-label="Layout"><button type="button" data-v="list" aria-pressed="'+(S.view==='list')+'"'+(S.view==='list'?' class="on"':'')+'>'+LIST_IC+'List</button><button type="button" data-v="grid" aria-pressed="'+(S.view==='grid')+'"'+(S.view==='grid'?' class="on"':'')+'>'+GRID_IC+'Grid</button></div>'}
+function shFoot(n,of,cls){return '<div class="h-sh'+(cls?' '+cls:'')+'"><span>Showing 1-'+n+' of '+of+'</span><button class="gh" type="button" id="moreBtn">Load more</button></div>'}
+function table(v,of){return '<div class="glass h-tb"><div class="th"><span>NAME</span><span>ROLES</span><span>ORG NUMBER</span><span>COUNTRY</span><span>DEALS</span><span>STATE</span><span></span></div><div class="anim">'+
+  v.map((x,i)=>'<div class="trw" style="--i:'+i+'"><span class="t">'+esc(x.name)+'<small>'+cityH(x)+(needs(x).length?' · <span style="color:var(--gold)">needs details</span>':'')+'</small></span><span class="rls">'+rlP(x)+'</span><span>'+orgH(x)+'</span><span>'+x.country+'</span><span class="n'+(x.deals?'':' z')+'">'+x.deals+'</span><span>'+pillH(x)+'</span><button class="gh" type="button" data-sh="'+x.id+'" aria-label="Open '+esc(x.name)+'">Open</button></div>').join('')+'</div>'+shFoot(v.length,of)+'</div>'}
+function grid(v,of){return '<div class="h-cards anim">'+v.map((x,i)=>'<button type="button" class="glass h-cd" style="--i:'+i+'" data-sh="'+x.id+'" aria-label="Open '+esc(x.name)+'"><span class="t"><b>'+esc(x.name)+'</b>'+pillH(x)+'</span><span class="d">'+x.kind+' · '+x.cat+' · '+(x.city?esc(x.city)+', ':'')+x.country+'</span>'+(needs(x).length?'<span class="d nd">Contract needs: '+needs(x).join(', ')+'</span>':'')+'<span class="h-bx"><span><small>Org number</small><b class="o">'+(x.org||'—')+'</b></span><span><small>Deals</small><b>'+x.deals+'</b></span></span></button>').join('')+'</div>'+shFoot(v.length,of,'h-gsh')}
+function empty(){return '<div class="glass h-empty"><b>No counterparties match</b>Nothing fits this search or filter.<br><button class="gh" type="button" data-reset>Clear the filters</button></div>'}
 const KP=[['all','ALL','var(--mut)','counterparties'],['sup','SUPPLIERS','var(--cyan)','sell or supply us'],['cus','CUSTOMERS','var(--mint)','buy from us'],['needs','NEEDS DETAILS','var(--gold)','before a contract']];
 function render(){if(S.page==='orbit')S.st=oKey();const base=SH.filter(x=>S.kd?x.state===S.kd:x.state!=='Archived');
-  $('#kpis').innerHTML=KP.map(k=>'<button type="button" class="glass kp'+(S.st===k[0]?' on':'')+'" data-st="'+k[0]+'" aria-pressed="'+(S.st===k[0])+'"><div class="kl"><i style="--c:'+k[2]+'"></i>'+k[1]+'</div><div class="kv"><b>'+base.filter(x=>tileOk(x,k[0])).length+'</b><span>'+k[3]+'</span></div></button>').join('');
-  const v=SH.filter(match),m=$('#main'),arc=SH.filter(x=>x.state==='Archived').length;
-  if(!v.length){m.className='panel';m.innerHTML=empty()}else if(S.view==='grid'){m.className='hcards anim';m.innerHTML=grid(v)}else{m.className='panel sh';m.innerHTML=table(v)}
-  $('#showing').textContent=(v.length===base.length?'':v.length+' shown · ')+base.length+' counterparties'+(S.kd?' · '+S.kd.toLowerCase():arc?' · '+arc+' archived, hidden':'');
+  $('#hTabs').innerHTML=KP.map(k=>'<button type="button" data-st="'+k[0]+'" aria-pressed="'+(S.st===k[0])+'"'+(S.st===k[0]?' class="on"':'')+'>'+OCAT[k[0]]+'</button>').join('');
+  const v=SH.filter(match),of=base.filter(x=>tileOk(x,S.st)).length,cat=SH.filter(x=>x.state!=='Archived'&&tileOk(x,S.st));
+  const cnt=st=>cat.filter(x=>x.state===st).length,dd=cat.reduce((a,x)=>a+x.deals,0);
+  const T=[['ACTIVE',cnt('Active'),oSum('active').sub],['ONBOARDING',cnt('Onboarding'),oSum('onboarding').sub],['RESTRICTED',cnt('Restricted'),oSum('restricted').sub],['DEALS',dd,'between them']];
+  $('#mcard').innerHTML='<div class="h-hd"><h2>'+OCAT[S.st]+'</h2><span class="h-n">'+of+'</span>'+hSeg()+'</div><div class="h-tl">'+T.map(t=>'<div class="glass"><small>'+t[0]+'</small><b>'+t[1]+'</b><span title="'+esc(t[2])+'">'+esc(t[2])+'</span></div>').join('')+'</div><div id="main">'+(!v.length?empty():S.view==='grid'?grid(v,of):table(v,of))+'</div>';
   syncToggles();setHash();if(S.page==='orbit')renderOrbit()}
 const kv=(l,v)=>'<div><small>'+l+'</small>'+(v?'<b>'+esc(v)+'</b>':'<b class="mu">Not added</b>')+'</div>';
 const COUNTRIES=['Sweden','Norway','Denmark','Finland'];
@@ -1113,7 +1188,7 @@ document.addEventListener('click',e=>{const k=e.target.closest('[data-st]');if(k
 $('#kdSel').addEventListener('change',e=>{S.kd=e.target.value;render()});
 $('#q').addEventListener('input',e=>{S.q=e.target.value.trim().toLowerCase();render()});
 // orbit view
-const OI={sh:'M9 9.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3.5 15.5c.6-2.9 2.8-4.5 5.5-4.5s4.9 1.6 5.5 4.5',all:'M2.5 10.5h3.5l1 2h4l1-2h3.5M2.5 10.5L4.5 4h9l2 6.5v4h-13z',ok:'M3.5 9.5l3.5 3.5 7.5-8',wait:'M9 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11zM9 6v3.3l2.2 1.4',ban:'M9 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11zM5.1 5.1l7.8 7.8'};
+const OI={sup:'M9 2.5v8M5.5 7L9 10.5 12.5 7M3 12.5v3h12v-3',cus:'M9 10.5v-8M5.5 6L9 2.5 12.5 6M3 12.5v3h12v-3',needs:'M5 2.5h5.5l3 3v10H5zM10.5 2.5v3h3M9 8v3M9 13v.01',sh:'M9 9.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3.5 15.5c.6-2.9 2.8-4.5 5.5-4.5s4.9 1.6 5.5 4.5',all:'M9 2.5l6.5 3.5L9 9.5 2.5 6zM2.5 9.2L9 12.7l6.5-3.5M2.5 12.2L9 15.7l6.5-3.5',ok:'M3.5 9.5l3.5 3.5 7.5-8',wait:'M9 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11zM9 6v3.3l2.2 1.4',ban:'M9 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11zM5.1 5.1l7.8 7.8'};
 let DH='';
 const OP={navLabel:'Counterparties',note:'A counterparty the flow can reference, from lead to payment.',
  sums:[{k:'all',tag:'ALL',title:'All counterparties',sub:'Who we buy from, sell to, and pay.',icon:OI.all,list:()=>SH.filter(x=>x.state!=='Archived')},
@@ -1130,7 +1205,7 @@ function oKey(){const k=S.ok||'all';return OCAT[k]?k:'all'}
 function oPick(k){if(!OCAT[k])k='all';S.ok=k;S.st=k;render()}
 const OCAT={all:'All counterparties',sup:'Suppliers',cus:'Customers',needs:'Needs details'};
 function oNodes(){const base=SH.filter(x=>S.kd?x.state===S.kd:x.state!=='Archived');
-  return KP.map(k=>{const n=base.filter(x=>tileOk(x,k[0])).length;return{k:k[0],grp:'COUNTERPARTIES',tag:k[1],title:OCAT[k[0]],mini:String(n),icon:k[0]==='all'?OI.all:OI.sh,label:OCAT[k[0]]+': '+n+' '+k[3]}})}
+  return KP.map(k=>{const n=base.filter(x=>tileOk(x,k[0])).length;return{k:k[0],grp:'COUNTERPARTIES',tag:k[1],title:OCAT[k[0]],mini:String(n),icon:OI[k[0]],label:OCAT[k[0]]+': '+n+' '+k[3]}})}
 function oGeo(){const v=$('#orbitV'),T=v.offsetTop,zh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--zh'))||innerHeight;
   const H=Math.max(640,Math.floor(zh-T-24));v.style.height=H+'px';return{T,H,cx:-150,cy:Math.round(T+H/2)}}
 function oBuild(ns,G){
@@ -1205,7 +1280,7 @@ function oGo(k,view){if(view==='orbit'){S.page='orbit';S.ok=k;location.hash=k.st
 function syncToggles(){
   $$('.seg [data-v]').forEach(b=>{const on=b.dataset.v===S.view;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
   $$('.ivt [data-iv]').forEach(b=>{const on=b.dataset.iv===(S.page==='orbit'?'orbit':'grid');b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
-  document.body.classList.toggle('vorb',S.page==='orbit');const ov=$('#orbitV'),mc=$('#mcard');if(S.page==='orbit'){if(mc.parentNode!==ov)ov.appendChild(mc)}else if(mc.parentNode===ov)$('#kpis').after(mc)}
+  document.body.classList.toggle('vorb',S.page==='orbit');const ov=$('#orbitV'),mc=$('#mcard');if(S.page==='orbit'){if(mc.parentNode!==ov)ov.appendChild(mc)}else if(mc.parentNode===ov)$('#hTabs').after(mc)}
 function baseHash(){if(S.page==='orbit'){const k=oKey();return k==='all'?'orbit':'orbit-'+k}return S.view}
 function setHash(){const h=DH||baseHash();if(decodeURIComponent(location.hash.slice(1))!==h)history.replaceState(null,'','#'+h)}
 function readOrbitHash(h){if(h!=='orbit'&&!h.startsWith('orbit-'))return false;S.page='orbit';const r=h.slice(6).toLowerCase();
