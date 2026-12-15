@@ -1056,6 +1056,9 @@ body.vorb .lt-bar::after{margin-top:0}
 body.vorb #ltMain{scrollbar-width:none!important}body.vorb #ltMain::-webkit-scrollbar{display:none}
 /* never glass inside glass: buttons inside a glass card / action bar, and cards inside the (opaque) drawer, tint only */
 .lt-cd .mint,.lt-cd .gh,.lt-nbar .gh,.lt-nbar .mint,.lt-sfl .gh,.lt-sfl .mint,.drw .glass{-webkit-backdrop-filter:none;backdrop-filter:none}
+/* cards view: both cards in a row are the same height (no empty gap under the shorter one); "Open project" sits on the bottom edge */
+.lt-grid{align-items:stretch}
+.lt-grid>.lt-cd>:last-child{margin-top:auto}
 </style>
 <style id="eq-glass-lock">
 /* LOCKED project-wide glass (same as Overview Orbit). Top bar = Overview top bar. */
