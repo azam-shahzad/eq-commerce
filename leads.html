@@ -1358,6 +1358,8 @@ body:not(.vorb) #lvLeads>.lv-tw,body:not(.vorb) #lvSell>.lv-tw{margin:0;backgrou
 section.glass{background:var(--gl-bg);border-radius:16px;box-shadow:var(--gl-drop),var(--gl-in);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 section.glass:not(.lv-gate){border:1px solid rgba(255,255,255,.16);border-top-color:rgba(255,255,255,.3)}
 .lv-oi,.lv-ct,.ld-hid{background:var(--gl-bg);border:1px solid rgba(255,255,255,.16);border-top-color:rgba(255,255,255,.3);border-radius:12px;box-shadow:var(--gl-in);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+/* page height follows the zoomed viewport (same as Approvals): no false page scroll, right edge stays put */
+body{min-height:var(--zh,100vh)}
 </style>
 <style id="eq-glass-lock">
 /* LOCKED project-wide glass (same as Overview Orbit). Top bar = Overview top bar. */
