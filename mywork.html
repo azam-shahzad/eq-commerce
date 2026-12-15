@@ -1222,6 +1222,13 @@ body.vorb #mwOP{scrollbar-width:none}body.vorb #mwOP::-webkit-scrollbar{display:
 #mwOP:not(.mwo-x) #all>.trw:nth-child(n+9),#mwOP:not(.mwo-x) #all>.mwc:nth-child(n+9){display:grid}
 #mwOP:not(.mwo-x) #all>.mwc:nth-child(n+9){display:block}
 #mwOP .mw-tw #all.mw-grid{padding:12px;grid-template-columns:1fr 1fr}
+/* locked glass box (Overview Orbit) on every card; panel entrance moves without fading so the blur is never lost */
+@keyframes pnRise{from{translate:0 14px}to{translate:0 0}}
+#mwOP.o-in{animation-name:pnRise}
+.mwc,.nt,#mwOP>.mcard>.mw-empty{background:var(--gl-bg);border:1px solid rgba(255,255,255,.16);border-top-color:rgba(255,255,255,.3);box-shadow:var(--gl-drop),var(--gl-in);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-radius:16px}
+.mwc.mwup{border-color:rgba(242,201,76,.55)}
+.mwc:hover,.mw-focus .mwc:hover{border-color:rgba(255,255,255,.3)}
+#mwOP>.mcard>.mw-empty{padding:22px 20px}
 </style><script id="mywork-staging-js">
 (function(){
 const $=s=>document.querySelector(s);
