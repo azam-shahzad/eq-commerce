@@ -1360,6 +1360,16 @@ section.glass:not(.lv-gate){border:1px solid rgba(255,255,255,.16);border-top-co
 .lv-oi,.lv-ct,.ld-hid{background:var(--gl-bg);border:1px solid rgba(255,255,255,.16);border-top-color:rgba(255,255,255,.3);border-radius:12px;box-shadow:var(--gl-in);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 /* page height follows the zoomed viewport (same as Approvals): no false page scroll, right edge stays put */
 body{min-height:var(--zh,100vh)}
+/* header right column = Approvals lock: toggle 40px at top 101, 8px gap, row 2 is a 40px r12 button */
+.tcol{padding-top:14px!important;gap:8px!important}
+.ivt{height:40px;box-sizing:border-box;padding:5px!important;gap:3px!important}
+#logBtn.lv-log{height:40px;box-sizing:border-box;padding:0 14px;border-radius:12px;font-size:14px;gap:8px}
+/* Orbit: filter rows on the Approvals grid - rows at 209 and 269, 40px tall, 20px apart */
+body.vorb #lvMain{top:0}
+body.vorb .lv-chip,body.vorb .lv-seg,body.vorb .lv-srch{height:40px}
+body.vorb .lv-bar{gap:9.34px 10px}
+body.vorb .lv-bar::after{margin-top:0}
+body.vorb #lvTw{margin-top:20px}
 </style>
 <style id="eq-glass-lock">
 /* LOCKED project-wide glass (same as Overview Orbit). Top bar = Overview top bar. */
@@ -1455,7 +1465,7 @@ body{min-height:var(--zh,100vh)}
 .o-read .ol{color:#8FE6C3}.o-read .on2{color:#A9B3B8}
 /* section title row = Overview (40px row at 206, first box at 262) */
 #mwOP>.mcard:not(.mw-allw)>.ph:first-child{margin-top:26.4px!important;height:40px;min-height:40px;box-sizing:border-box;display:flex;align-items:center;margin-bottom:0!important}
-</style>
+/* page height follows the zoomed viewport: no false page scroll */body{min-height:var(--zh,100vh)}</style>
 <script id="leads-staging-js">
 (function(){
 var $=function(s){return document.querySelector(s)};
