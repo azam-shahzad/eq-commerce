@@ -1467,4 +1467,15 @@ render();orbit();
 })();
 </script>
 <script id="last-view">(function(){function s(){try{sessionStorage.setItem("eqLastView",location.pathname.split("/").pop()+location.hash)}catch(e){}}s();addEventListener("hashchange",s)})();</script>
+<style id="eq-title-lock">
+/* LOCKED page title = Overview / Figma v5: 32/35.2 Manrope, cap top 107 (1440), subtitle text at 143; right header column unchanged */
+.hd h1{font:700 32px/35.2px var(--display,Manrope),Inter,sans-serif!important;margin-top:-5.6px!important}
+.hd h1+p{margin-top:1px!important;line-height:21px!important}
+</style>
+<style id="eq-audit-fix">
+/* audit: Approvals Grid = Overview layout (as Sales): no outer glass panel, controls on the background, the table is its own glass box; no glass inside glass */
+body:not(.vorb) .glass.ap-bar{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important}
+body:not(.vorb) .ap-bar .ap-tw{margin:24px 0 0!important;border-radius:16px!important;overflow:hidden;background:var(--gl-bg)!important;border:1px solid rgba(255,255,255,.16)!important;border-top-color:rgba(255,255,255,.3)!important;box-shadow:var(--gl-drop),var(--gl-in)!important;-webkit-backdrop-filter:blur(16px)!important;backdrop-filter:blur(16px)!important}
+.ap-tw .gh,.ap-tw .mint,.drw .gh,.drw .mint,.drw .ib,.drw .glass{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+</style>
 </body></html>

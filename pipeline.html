@@ -1424,4 +1424,9 @@ document.addEventListener('click',function(e){var b=e.target.closest('.tb-menu')
  if(b){var d=document.querySelector('.tb-drop[data-for="'+b.dataset.menu+'"]');d.hidden=!d.hidden;b.setAttribute('aria-expanded',String(!d.hidden));b.style.background=d.hidden?'transparent':'#3A454B';b.style.color=d.hidden?'#A9B3B8':'#FFFFFF';return}
  var s=e.target.closest('[data-soon]');if(s){e.preventDefault();if(window.eqToast)eqToast({type:'info',title:s.dataset.soon+' is not in this prototype yet'})}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.tb-drop').forEach(function(d){d.hidden=true})});
-</script><script id="last-view">(function(){function s(){try{sessionStorage.setItem("eqLastView",location.pathname.split("/").pop()+location.hash)}catch(e){}}s();addEventListener("hashchange",s)})();</script></body></html>
+</script><script id="last-view">(function(){function s(){try{sessionStorage.setItem("eqLastView",location.pathname.split("/").pop()+location.hash)}catch(e){}}s();addEventListener("hashchange",s)})();</script><style id="eq-title-lock">
+/* LOCKED page title = Overview / Figma v5: 32/35.2 Manrope, cap top 107 (1440), subtitle text at 143; right header column unchanged */
+.hd h1{font:700 32px/35.2px var(--display,Manrope),Inter,sans-serif!important;margin-top:-5.6px!important}
+.hd h1+p{margin-top:1px!important;line-height:21px!important}
+</style>
+</body></html>

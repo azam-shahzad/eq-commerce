@@ -1804,4 +1804,17 @@ document.addEventListener('click',function(e){var b=e.target.closest('.tb-menu')
  if(b){var d=document.querySelector('.tb-drop[data-for="'+b.dataset.menu+'"]');d.hidden=!d.hidden;b.setAttribute('aria-expanded',String(!d.hidden));b.style.background=d.hidden?'transparent':'#3A454B';b.style.color=d.hidden?'#A9B3B8':'#FFFFFF';return}
  var s=e.target.closest('[data-soon]');if(s){e.preventDefault();if(window.eqToast)eqToast({type:'info',title:s.dataset.soon+' is not in this prototype yet'})}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.tb-drop').forEach(function(d){d.hidden=true})});
-</script><script id="last-view">(function(){function s(){try{sessionStorage.setItem("eqLastView",location.pathname.split("/").pop()+location.hash)}catch(e){}}s();addEventListener("hashchange",s)})();</script></body></html>
+</script><script id="last-view">(function(){function s(){try{sessionStorage.setItem("eqLastView",location.pathname.split("/").pop()+location.hash)}catch(e){}}s();addEventListener("hashchange",s)})();</script><style id="eq-title-lock">
+/* LOCKED page title = Overview / Figma v5: 32/35.2 Manrope, cap top 107 (1440), subtitle text at 143; right header column unchanged */
+.hd h1{font:700 32px/35.2px var(--display,Manrope),Inter,sans-serif!important;margin-top:-5.6px!important}
+.hd h1+p{margin-top:1px!important;line-height:21px!important}
+</style>
+<style id="eq-audit-fix">
+/* audit: Leads Grid = Overview layout (as Sales): no outer glass panel, controls on the background, the table is its own glass box; no glass inside glass */
+body:not(.vorb) #lvLeads{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important;overflow:visible!important}
+body:not(.vorb) #lvLeads .lv-bar{padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+body:not(.vorb) #lvLeads #lvTw{margin-top:24px!important;border-radius:16px!important;overflow:hidden;background:var(--gl-bg)!important;border:1px solid rgba(255,255,255,.16)!important;border-top-color:rgba(255,255,255,.3)!important;box-shadow:var(--gl-drop),var(--gl-in)!important;-webkit-backdrop-filter:blur(16px)!important;backdrop-filter:blur(16px)!important}
+#lvTw .gh,#lvTw .mint,.drw .gh,.drw .mint,.drw .ib,.drw .glass,.drw .lv-chip,.drw .seg{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.drw .lv-ct{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+</style>
+</body></html>

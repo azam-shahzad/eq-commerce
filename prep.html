@@ -1111,7 +1111,8 @@ body:not(.vorb) #slSecs .sl-sec+.sl-sec,body:not(.vorb) #slSecs:not(:empty)~#slL
 /* Orbit header column on the Approvals lock: toggle 101 */
 body.vorb .tcol{margin-top:-21px!important;gap:8px!important}
 /* Prep Orbit lives in #oCard: same Approvals rows - chips 209, search 269, table 330; no scrollbar gutter */
-body.vorb #oCard{padding-top:33.3px;scrollbar-width:none!important}body.vorb #oCard::-webkit-scrollbar{display:none}
+body.vorb .sl-tools{min-height:40px}
+body.vorb #oCard{padding-top:6px;scrollbar-width:none!important}body.vorb #oCard::-webkit-scrollbar{display:none}
 body.vorb #oCard .o-tb+.o-tb{margin-top:18.65px}
 .o-chip{height:40px;box-sizing:border-box;padding:0 14px;border-radius:12px;background:var(--gl-bg);border:1px solid rgba(255,255,255,.16);border-top-color:rgba(255,255,255,.3);box-shadow:var(--gl-in);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 .o-chip:hover{border-color:rgba(255,255,255,.3)}
@@ -1212,6 +1213,11 @@ body.vorb #oCard .o-tb+.o-tb{margin-top:18.65px}
 /* section title row = Overview (40px row at 206, first box at 262) */
 #mwOP>.mcard:not(.mw-allw)>.ph:first-child{margin-top:26.4px!important;height:40px;min-height:40px;box-sizing:border-box;display:flex;align-items:center;margin-bottom:0!important}
 /* page height follows the zoomed viewport: no false page scroll */body{min-height:var(--zh,100vh)}/* active toggle / segment = glass tint, never an opaque grey */.ivt .on,.ivt [aria-pressed=true],.seg .on,.seg [aria-pressed=true]{background:rgba(241,245,247,.12)!important}</style>
+<style id="eq-title-lock">
+/* LOCKED page title = Overview / Figma v5: 32/35.2 Manrope, cap top 107 (1440), subtitle text at 143; right header column unchanged */
+.hd h1{font:700 32px/35.2px var(--display,Manrope),Inter,sans-serif!important;margin-top:-5.6px!important}
+.hd h1+p{margin-top:1px!important;line-height:21px!important}
+</style>
 <script id="prep-staging-js">
 (function(){
 var $=function(s){return document.querySelector(s)};

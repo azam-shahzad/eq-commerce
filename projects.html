@@ -1349,7 +1349,7 @@ function oBuild(ns,G){
  <div class="o-orb" style="left:${cx-330}px;top:${cy-330}px"><i class="o-grid"></i><i class="o-radar"></i></div>
  <div class="o-wave" style="left:${cx-330}px;top:${cy-330}px"></div><div class="o-wave w2" style="left:${cx-330}px;top:${cy-330}px"></div><div class="o-rip" id="oRip" style="left:${cx-330}px;top:${cy-330}px"></div>
  <div class="o-read" id="oRead" role="status" aria-live="polite" style="top:${cy-102}px"></div>
- <nav aria-label="${S.plate?'Sections of '+S.plate:'Projects and summary'}">${OG.nodes.map((n,i)=>`<span class="o-dot" data-od="${i}" style="--gc:${OCOL[n.grp]};left:${Math.round(n.px)}px;top:${Math.round(n.py)}px"></span><button class="o-node cmp fly" data-onode="${n.k}" aria-label="${esc(n.label)}" style="--gc:${OCOL[n.grp]};left:${Math.round(n.px+9.36)}px;top:${Math.round(n.py-22)}px;animation-delay:${(0.3+i*0.06).toFixed(2)}s"><span class="ch"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${n.icon}"/></svg></span><span class="tx"><span class="tg">${n.tag}</span><span class="tt">${esc(n.title)}</span></span><span class="mn">${n.mini}</span></button>`).join('')}</nav>`;
+ <nav aria-label="${S.plate?'Sections of '+S.plate:'Projects and summary'}">${OG.nodes.map((n,i)=>`<span class="o-dot" data-od="${i}" style="--gc:${OCOL[n.grp]};left:${Math.round(n.px)}px;top:${Math.round(n.py)}px"></span><button class="o-node cmp fly" data-onode="${n.k}" aria-label="${esc(n.label)}" style="--gc:${OCOL[n.grp]};left:${Math.round(n.px+9.36)}px;top:${Math.round(n.py-25)}px;animation-delay:${(0.3+i*0.06).toFixed(2)}s"><span class="ch"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${n.icon}"/></svg></span><span class="tx"><span class="tg">${n.tag}</span><span class="tt">${esc(n.title)}</span></span><span class="mn">${n.mini}</span></button>`).join('')}</nav>`;
  st.querySelectorAll('.o-node.fly').forEach(b=>b.addEventListener('animationend',e=>{if(e.target===b)b.classList.remove('fly')}));
  /* detail card sits exactly 88px right of the right-most capsule (stage is offset -24px inside #orbitV) */
  const maxR=Math.max(...OG.nodes.map(n=>Math.round(n.px+9.36)+208))-24;OG.cardL=maxR+88;$('#oCard').style.left=OG.cardL+'px';
@@ -1577,6 +1577,11 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')document.que
 /* section title row = Overview (40px row at 206, first box at 262) */
 #mwOP>.mcard:not(.mw-allw)>.ph:first-child{margin-top:26.4px!important;height:40px;min-height:40px;box-sizing:border-box;display:flex;align-items:center;margin-bottom:0!important}
 /* page height follows the zoomed viewport: no false page scroll */body{min-height:var(--zh,100vh)}/* active toggle / segment = glass tint, never an opaque grey */.ivt .on,.ivt [aria-pressed=true],.seg .on,.seg [aria-pressed=true]{background:rgba(241,245,247,.12)!important}</style>
+<style id="eq-title-lock">
+/* LOCKED page title = Overview / Figma v5: 32/35.2 Manrope, cap top 107 (1440), subtitle text at 143; right header column unchanged */
+.hd h1{font:700 32px/35.2px var(--display,Manrope),Inter,sans-serif!important;margin-top:-5.6px!important}
+.hd h1+p{margin-top:1px!important;line-height:21px!important}
+</style>
 <style id="projects-lock">
 /* Projects locked to the shared glass + header + Orbit rows (same as Overview / Approvals / Sales) */
 :root{--gl-bg:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.04) 45%,rgba(255,255,255,.01)),rgba(19,27,30,.36);--gl-in:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 24px rgba(255,255,255,.06),inset 0 -1px 0 rgba(0,0,0,.18);--gl-drop:0 6px 18px rgba(0,0,0,.14)}
@@ -1617,6 +1622,9 @@ body.vorb #oCard{top:0}
 body.vorb #oCard .o-tb+.o-tb{margin-top:18.65px}
 /* no glass inside glass: controls inside a glass box keep the look, not a 2nd blur */
 .glass:not(.pt) .gh,.glass:not(.pt) .st,.glass:not(.pt) .cta,.glass:not(.pt) .mint,.drw .gh,.drw .cta,.drw .glass{-webkit-backdrop-filter:none;backdrop-filter:none}
+/* Orbit nodes = Overview nodes (50px) */
+#oStage .o-node.cmp{height:50px}
+#oStage .o-node.cmp .ch{width:36px;height:36px}
 </style>
 <script id="last-view">(function(){function s(){try{sessionStorage.setItem("eqLastView",location.pathname.split("/").pop()+location.hash)}catch(e){}}s();addEventListener("hashchange",s)})();</script><script id="dz-js">
 (function(){var url=null;
