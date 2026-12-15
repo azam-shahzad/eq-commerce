@@ -991,7 +991,6 @@ body.vorb .sl-kpi[data-slon]{cursor:pointer}
 body{min-height:var(--zh,100vh)}
 /* every box = one glass box (r16, drop + inset); KPI tiles r12 like My Work */
 .glass{background:var(--gl-bg);border:1px solid rgba(255,255,255,.16);border-top-color:rgba(255,255,255,.3);border-radius:16px;box-shadow:var(--gl-drop),var(--gl-in);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
-.glass.sl-kpi{border-radius:12px}
 .sl-own{background:var(--gl-bg);border:1px solid rgba(255,255,255,.16);border-top-color:rgba(255,255,255,.3);border-radius:12px;box-shadow:var(--gl-in);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 /* controls: section tabs, search, chips */
 .sl-panel .sl-tabs,.sl-srch,.sl-chip{background:var(--gl-bg);border:1px solid rgba(255,255,255,.16);border-top-color:rgba(255,255,255,.3);box-shadow:var(--gl-in);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
@@ -1020,6 +1019,21 @@ body.vorb .sl-bar::after{margin-top:0}
 .ib:hover{border-color:rgba(255,255,255,.3)}
 /* orbit panel scrolls without a scrollbar gutter, so the right edge stays at the header edge (same as Overview) */
 body.vorb #slMain{scrollbar-width:none!important}body.vorb #slMain::-webkit-scrollbar{display:none}
+/* Grid view = Overview layout: no outer panel - every table/card sits straight on the background as its own glass box,
+   section titles outside the boxes (Overview h2 18/700), 40px between sections, no divider lines */
+body:not(.vorb) .glass.sl-panel{margin-top:24px;padding:0;background:none;border:0;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+body:not(.vorb) .sl-bar{margin:0;padding:0;border:0}
+body:not(.vorb) .sl-panel .sl-sec{margin-top:24px}
+body:not(.vorb) #slSecs .sl-sec+.sl-sec,body:not(.vorb) #slSecs:not(:empty)~#slLeads{margin-top:40px;padding-top:0;border-top:0}
+.sl-sh{margin-bottom:14px;min-height:40px}
+.sl-sh h2{font:700 18px var(--display)}
+.sl-tf{font-size:12px}
+/* KPI tiles = Overview stat cards: r16, 20/24 padding, label 14/500 muted, value 32/700 Manrope */
+.glass.sl-kpi{border-radius:16px;padding:20px 22px}
+.sl-kpi small{font-size:11px;font-weight:500;color:#A9B3B8;text-transform:uppercase;letter-spacing:.88px}
+.sl-kpi b{margin-top:8px;font:700 32px/1.1 var(--display)}
+.sl-kpis{gap:16px;margin-top:24px}
+.sl-own{border-radius:16px}
 </style>
 <style id="eq-glass-lock">
 /* LOCKED project-wide glass (same as Overview Orbit). Top bar = Overview top bar. */
