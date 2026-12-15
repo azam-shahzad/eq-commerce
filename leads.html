@@ -1370,6 +1370,8 @@ body.vorb .lv-chip,body.vorb .lv-seg,body.vorb .lv-srch{height:40px}
 body.vorb .lv-bar{gap:9.34px 10px}
 body.vorb .lv-bar::after{margin-top:0}
 body.vorb #lvTw{margin-top:20px}
+/* orbit panel scrolls without a scrollbar gutter, so the right edge stays at the header edge (same as Overview) */
+body.vorb #lvMain{scrollbar-width:none!important}body.vorb #lvMain::-webkit-scrollbar{display:none}
 </style>
 <style id="eq-glass-lock">
 /* LOCKED project-wide glass (same as Overview Orbit). Top bar = Overview top bar. */
@@ -1465,7 +1467,7 @@ body.vorb #lvTw{margin-top:20px}
 .o-read .ol{color:#8FE6C3}.o-read .on2{color:#A9B3B8}
 /* section title row = Overview (40px row at 206, first box at 262) */
 #mwOP>.mcard:not(.mw-allw)>.ph:first-child{margin-top:26.4px!important;height:40px;min-height:40px;box-sizing:border-box;display:flex;align-items:center;margin-bottom:0!important}
-/* page height follows the zoomed viewport: no false page scroll */body{min-height:var(--zh,100vh)}</style>
+/* page height follows the zoomed viewport: no false page scroll */body{min-height:var(--zh,100vh)}/* active toggle / segment = glass tint, never an opaque grey */.ivt .on,.ivt [aria-pressed=true],.seg .on,.seg [aria-pressed=true]{background:rgba(241,245,247,.12)!important}</style>
 <script id="leads-staging-js">
 (function(){
 var $=function(s){return document.querySelector(s)};
