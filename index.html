@@ -1144,9 +1144,11 @@ function capV(){var p=PF.hdr,r=pfRng('hdr'),s;
   lab:p.r==='6m'?'last 6 months':p.r==='1y'?'last 12 months':pfMoY(r)}}
 function nsvIn(){var v=capV().mpw,u=capU();return '<span class="num">'+(v==null?'—':pfSek(v*u[1]))+'</span><small>per '+u[0]+', avg</small>'}
 function lpsIn(){var v=capV().mpw,f=v==null?0:v/118072,u=capU(),
- R=[['Hold',56356,'#F2C94C',10],['Upgrade one band',189491,'#F0834E',6],['Upgrade two bands',245000,'#F0834E',1]].map(function(r){return [r[0],Math.round(r[1]*f),r[2],r[3]]}),
- mx=Math.max.apply(null,R.map(function(r){return r[1]})),T=mx>248000?Math.ceil(mx/40000)*40000:248000;
- return R.map(function(r,i){var w=(r[1]/T*100).toFixed(1),t=f?pfSek(r[1]*u[1]):'—';return '<div class="lp"><span class="n">'+r[0]+'</span><span class="t"><span class="tip" style="left:'+w+'%" role="tooltip" id="lpt'+i+'"><span class="eb">'+r[0]+'</span><b>'+r[3]+(r[3]===1?' bus':' buses')+'</b><small>'+t+' per '+u[0]+'</small></span><i style="width:'+w+'%;background:'+r[2]+';animation-delay:'+(i*.1)+'s"></i><b tabindex="0" aria-describedby="lpt'+i+'" aria-label="'+r[0]+', '+t+' per '+u[0]+'" style="left:'+w+'%;background:'+r[2]+'"></b></span><span class="v num">'+t+'</span></div>'}).join('')+
+ R=[['Hold',56356,'#6FD8EC',10],['Upgrade one band',189491,'#5EE6A0',6],['Upgrade two bands',245000,'#5EE6A0',1]].map(function(r){return [r[0],Math.round(r[1]*f),r[2],r[3]]}),
+ mx=Math.max.apply(null,R.map(function(r){return r[1]})),T=mx>248000?Math.ceil(mx/40000)*40000:248000,hw=(R[0][1]/T*100).toFixed(1);
+ return '<div class="lpo" aria-hidden="true">'+[0,25,50,75,100].map(function(x){return '<i class="g'+(x?'':' z')+'" style="left:'+x+'%"></i>'}).join('')+'</div>'+
+  (f?'<div class="lpr" aria-hidden="true"><span class="ref" style="left:'+hw+'%"><span>Hold · <b>'+pfSek(R[0][1]*u[1])+'</b></span></span></div>':'')+
+  R.map(function(r,i){var w=(r[1]/T*100).toFixed(1),t=f?pfSek(r[1]*u[1]):'—';return '<div class="lp lpb"><span class="n">'+r[0]+'</span><span class="t"><span class="tip" style="left:'+w+'%" role="tooltip" id="lpt'+i+'"><span class="eb">'+r[0]+'</span><b>'+r[3]+(r[3]===1?' bus':' buses')+'</b><small>'+t+' per '+u[0]+'</small></span><i'+(f?' tabindex="0" aria-describedby="lpt'+i+'" aria-label="'+r[0]+', '+t+' per '+u[0]+'"':'')+' style="width:'+w+'%;--c:'+r[2]+';animation-delay:'+(i*.1)+'s"></i></span><span class="v num">'+t+'</span></div>'}).join('')+
   '<div class="lp lpx" aria-hidden="true"><span></span><span class="ax">'+[0,1,2,3,4].map(function(k){return '<span>'+pfSp(T/4*k*u[1]/1000)+'</span>'}).join('')+'</span><span></span></div>'}
 function t3In(i){var v=capV();
  if(i===2){var e=v.eva,n=e!=null&&Math.round(e*10)<0;if(e==null)return '<span class="num">—</span>';
@@ -1545,6 +1547,24 @@ document.addEventListener('click',function(e){if(e.target.closest&&e.target.clos
 #ovx .mfc .bars,#ovx .mfc .mx{grid-template-columns:repeat(var(--n,6),minmax(0,1fr))}
 #ovx .tot .net .num.pos{color:#5EE6A0}
 #ovx .lpx .ax span{white-space:nowrap}
+#ovx .lps{position:relative;padding-top:40px}
+#ovx .lp.lpb{position:relative;z-index:1;height:24px}
+#ovx .lp.lpb+.lp.lpb{margin-top:22px}
+#ovx .lp.lpb+.lp.lpx{margin-top:14px}
+#ovx .lp.lpb:hover,#ovx .lp.lpb:focus-within{z-index:3}
+#ovx .lp.lpb .t{height:20px;border-radius:0;background:none}
+#ovx .lp.lpb .t>i{border-radius:0 6px 6px 0;background:var(--c);cursor:default}
+#ovx .lp.lpb .t>i:focus-visible{outline:2px solid #F1F5F7;outline-offset:2px}
+#ovx .lp.lpb .tip{bottom:calc(100% + 10px)}
+#ovx .lp .t:has(>i:hover)>.tip{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .15s ease,transform .15s ease}
+#ovx .lpo,#ovx .lpr{position:absolute;left:166px;right:126px;top:30px;height:136px;pointer-events:none}
+#ovx .lpr{z-index:2}
+#ovx .lpo .g{position:absolute;top:0;bottom:0;width:1px;background:rgba(169,179,184,.08)}
+#ovx .lpo .g.z{background:#4A565C}
+#ovx .lpr .ref{position:absolute;top:0;bottom:0;width:1.5px;margin-left:-.75px;background:repeating-linear-gradient(to bottom,#A9B3B8 0 6px,transparent 6px 10px)}
+#ovx .lpr .ref>span{position:absolute;bottom:100%;left:6px;margin-bottom:-4px;font:500 12px Inter,sans-serif;color:#A9B3B8;white-space:nowrap}
+#ovx .lpr .ref b{font-weight:600;color:#F1F5F7}
+@media (prefers-reduced-motion:reduce){#ovx .lp .t:has(>i:hover)>.tip{transition:none}}
 #ovx .chp.neg{color:#F27459;background:color-mix(in srgb,#F27459 13%,transparent);border-color:color-mix(in srgb,#F27459 30%,transparent)}
 </style>
 <script src="vendor/d3-force.min.js"></script>
