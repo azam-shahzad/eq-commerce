@@ -1124,15 +1124,25 @@ var BFG_GD='#E8C35A',BFG_SL='#B8CAD3',BFG_BZ='#C7804F',BFG_GN={'#E8C35A':'Gold',
   [1,444,79.9,10.4,BFG_BZ,'','PKW653',1],[1,332.6,75,10.3,BFG_SL,'','TRP512',1],[1,279.7,122.3,8.4,BFG_BZ,BFG_SL,'JKD662',1],[1,295,226,7.9,BFG_BZ,BFG_SL,'KXB118',0],[1,347.8,279.4,7.6,BFG_BZ,BFG_GD,'LWC481',0],[1,413.6,271.7,7.2,BFG_SL,'','YDD729',0],[1,483.4,241.4,6.9,BFG_BZ,BFG_SL,'RMD742',0],[1,501.7,116.5,6.4,BFG_BZ,BFG_SL,'NRT218',0],[1,396.6,38.1,6.1,BFG_SL,BFG_GD,'VPS307',0],[1,526.6,208.6,5.8,BFG_SL,BFG_GD,'HXF530',0],[1,249.2,222,5.5,BFG_GD,'','TQB914',0],
   [2,716.7,79.1,13.3,BFG_SL,'','HNS204',1],[2,611.7,94.2,12.4,BFG_GD,'','DLM405',1],[2,716.7,260.9,11.4,BFG_GD,'','GBX330',1],[2,624.1,252.9,11.4,BFG_SL,'','PVK742',1],[2,788,170,9.8,BFG_SL,'','RSN918',1]],
  // buses that are not on page 1 of The Fleet: prototype data for the graph tooltip (days match the node size)
- BFG_X={EKR041:{v:'Setra S517 HD',ph:'Buy',st:'3/25',d:6,own:'',loc:'',nx:'Book pickup',mine:0},
-  MLN887:{v:'Scania Touring HD',ph:'Sourcing',st:'',d:0,own:'',loc:'',nx:'Send offer',mine:0},
-  YDD729:{v:'Iveco Evadys',ph:'Prepare',st:'13/25',d:14,own:'',loc:'',nx:'G2 verdict due',mine:1},
-  RMD742:{v:'Volvo 9700 S',ph:'Prepare',st:'12/25',d:13,own:'Oskar Workshop',loc:'',nx:'G2 verdict due',mine:1},
-  NRT218:{v:'Volvo 9500',ph:'Prepare',st:'11/25',d:11,own:'',loc:'',nx:'Book bodywork',mine:0},
-  VPS307:{v:'Setra S415 GT-HD',ph:'Prepare',st:'12/25',d:10,own:'Oskar Workshop',loc:'',nx:'Approve upgrade quote',mine:1},
-  HXF530:{v:'MAN Lion’s Coach C',ph:'Prepare',st:'10/25',d:9,own:'',loc:'',nx:'Order interior parts',mine:0},
-  TQB914:{v:'Scania Interlink MD',ph:'Prepare',st:'9/25',d:8,own:'',loc:'',nx:'Book inspection',mine:0}},
- BFG_YR={TRP512:'2016'},BFG_SEL='TRP512';
+ BFG_X={EKR041:{v:'Setra S517 HD',ph:'Buy',s:'Buying',st:'3/25',d:0,own:'',loc:'',nx:'Book pickup',mine:0},
+  MLN887:{v:'Scania Touring HD',ph:'Sourcing',s:'Sourcing',st:'',d:0,own:'',loc:'',nx:'Send offer',mine:0},
+  YDD729:{v:'Iveco Evadys',ph:'Prepare',s:'In prep',st:'13/25',d:14,own:'',loc:'',nx:'G2 verdict due',mine:1},
+  RMD742:{v:'Volvo 9700 S',ph:'Prepare',s:'In prep',st:'12/25',d:13,own:'Oskar Workshop',loc:'',nx:'G2 verdict due',mine:1},
+  NRT218:{v:'Volvo 9500',ph:'Prepare',s:'In prep',st:'11/25',d:11,own:'',loc:'',nx:'Book bodywork',mine:0},
+  VPS307:{v:'Setra S415 GT-HD',ph:'Prepare',s:'In prep',st:'12/25',d:10,own:'Oskar Workshop',loc:'',nx:'Approve upgrade quote',mine:1},
+  HXF530:{v:'MAN Lion’s Coach C',ph:'Prepare',s:'In prep',st:'10/25',d:9,own:'',loc:'',nx:'Order interior parts',mine:0},
+  TQB914:{v:'Scania Interlink MD',ph:'Prepare',s:'In prep',st:'9/25',d:8,own:'',loc:'',nx:'Book inspection',mine:0}},
+ BFG_YR={TRP512:'2016'},BFG_SEL='TRP512',
+ // Colour by: [key, chip label, menu hint, legend [[label, colour]]]; Days uses the Velocity card colours and limits,
+ // Status the The Fleet status colours, Next action the The Fleet next-action dot colours
+ BFG_CM=[['grade','Grade','Gold, silver, bronze',[['Gold',BFG_GD],['Silver',BFG_SL],['Bronze',BFG_BZ]]],
+  ['days','Days in stock','Fresh under 30, aging 30–90, stalled over 90 days',[['Fresh','#5EE6A0'],['Aging','#F2C94C'],['Stalled','#F27459'],['Not at depot','#66737A']]],
+  ['status','Status','Listed, in prep, buying',[['Listed','#5EE6A0'],['In prep','#6FD8EC'],['Buying','#F0834E']]],
+  ['action','Next action','Yours or someone else’s',[['Yours','#F0834E'],['Someone else','#66737A']]]];
+function bfgCol(m,d){if(m==='days')return d.ph==='Buy'?'#66737A':d.d>90?'#F27459':d.d>=30?'#F2C94C':'#5EE6A0';
+ if(m==='status')return d.s==='Listed'?'#5EE6A0':d.s==='Buying'?'#F0834E':'#6FD8EC';
+ if(m==='action')return d.mine?'#F0834E':'#66737A';return ''}
+function bfgStock(b,d){return b[5]==='src'?'sourcing':d.ph==='Buy'?'buying, not at depot yet':d.ph+', '+d.d+' days in stock'}
 function bfgInfo(b){for(var i=0;i<FLEET.length;i++)if(FLEET[i].reg===b[6])return FLEET[i];return BFG_X[b[6]]||{v:'',ph:'',st:'',d:0,own:'',loc:'',nx:'',mine:0}}
 function bfgGrade(b){return b[5]==='src'?'SOURCING':(BFG_GN[b[4]]||'').toUpperCase()+(b[5]&&b[5]!=='src'?' → '+BFG_GN[b[5]].toUpperCase():'')}
 function flowGraph(){
@@ -1151,17 +1161,18 @@ function flowGraph(){
   '<rect x="'+(x+w-32)+'" y="'+(y+3)+'" width="26" height="16" rx="4" fill="#F1F5F7" fill-opacity=".06" stroke="#F1F5F7" stroke-opacity=".14"/><text x="'+(x+w-19)+'" y="'+(y+15)+'" text-anchor="middle" font-size="11" font-weight="600" fill="#DCE4E8">'+h[6]+'</text></g>'}).join('')+
  B.map(function(b,i){var r=b[3],g=b[5],d=bfgInfo(b),o;
   if(g==='src')o=C(0,0,r,' fill="#11181C" stroke="#A9B3B8" stroke-width="1.4" stroke-dasharray="2.5 2"');
-  else{o=C(0,0,r,' fill="'+b[4]+'"');if(g)o=C(0,0,r+3.5,' fill="none" stroke="'+g+'" stroke-width="1.4" stroke-dasharray="2.5 2" stroke-opacity=".9"')+o}
+  else{o=C(0,0,r,' class="bf" fill="'+b[4]+'"');if(g)o=C(0,0,r+3.5,' class="ug" fill="none" stroke="'+g+'" stroke-width="1.4" stroke-dasharray="2.5 2" stroke-opacity=".9"')+o}
   o+=C(0,0,r+6,' class="sr" fill="none" stroke="#F1F5F7" stroke-width="1.6"')+C(0,0,r+(g&&g!=='src'?7:9),' class="fr" fill="none" stroke="#8FE6C3" stroke-width="2"');
-  return '<g class="bn'+(b[6]===BFG_SEL?' sel':'')+'" data-i="'+i+'" transform="translate('+b[1]+','+b[2]+')" tabindex="0" role="button" aria-label="'+b[6]+', '+bfgGrade(b).toLowerCase()+', '+(g==='src'?'sourcing':d.ph+', '+d.d+' days in stock')+'"><g class="bi">'+o+'</g>'+
+  return '<g class="bn'+(b[6]===BFG_SEL?' sel':'')+'" data-i="'+i+'" transform="translate('+b[1]+','+b[2]+')" tabindex="0" role="button" aria-label="'+b[6]+', '+bfgGrade(b).toLowerCase()+', '+bfgStock(b,d)+'"><g class="bi">'+o+'</g>'+
    '<text class="bl" x="0" y="'+(r+(g&&g!=='src'?16.5:13)).toFixed(1)+'" text-anchor="middle" font-size="11" font-weight="500" fill="#DCE4E8" fill-opacity="'+(b[7]?.95:.5)+'">'+b[6]+'</text></g>'}).join('')+'</g></svg>',
  Z=function(k,l,p){return '<button type="button" data-bfz="'+k+'" aria-label="'+l+'" title="'+l+'"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" '+SV+'><path d="'+p+'"/></svg></button>'};
  return '<section class="card in bfg" style="animation-delay:.12s" aria-label="Flow graph"><div class="bfg-h"><div><h3>Flow graph</h3><p>17 buses + 1 in sourcing · Buy → Prepare → Sell</p></div><div class="bfg-c">'+
-  '<button type="button" class="bfg-chip" data-bfs="Colour by">Colour <b>Grade</b><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" '+SV+'><path d="M3 4.5l3 3 3-3"/></svg></button>'+
+  '<div class="bfg-cw"><button type="button" class="bfg-chip" data-bfc aria-haspopup="menu" aria-expanded="false">Colour <b>Grade</b><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" '+SV+'><path d="M3 4.5l3 3 3-3"/></svg></button>'+
+  '<div class="bfg-cm" role="menu" aria-label="Colour buses by" hidden>'+BFG_CM.map(function(m,i){return '<button type="button" role="menuitemradio" tabindex="-1" data-cm="'+m[0]+'" aria-checked="'+!i+'"><span><b>'+m[1]+'</b><small>'+m[2]+'</small></span><svg class="ck" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" '+SV+'><path d="M3.5 8.5l3 3 6-7"/></svg></button>'}).join('')+'</div></div>'+
   '<div class="bfg-seg" role="group" aria-label="Show on graph"><button type="button" data-bfg="nolab" aria-pressed="true">Labels</button><button type="button" data-bfg="noarr" aria-pressed="true">Arrows</button></div>'+
   '<button type="button" class="bfg-chip bfg-play" data-bfz="tl" aria-pressed="false"><svg aria-hidden="true" width="10" height="10" viewBox="0 0 10 10"><path d="M2.5 1.5v7l6-3.5z" fill="currentColor"/></svg>Time-lapse</button></div></div>'+
   '<div class="bfg-g">'+s+'<div class="bfg-tip" role="status"><div class="r1"><span class="rg">TRP512</span><span class="gd">SILVER</span></div><b>MAN Lion’s Coach · 2016</b><span>Prepare · step 16/25 · 33 days</span><span>Oskar Workshop · <em>G2 verdict due</em></span></div></div>'+
-  '<div class="bfg-f"><div class="bfg-l">'+[['Gold',BFG_GD],['Silver',BFG_SL],['Bronze',BFG_BZ]].map(function(l){return '<span><i style="background:'+l[1]+'"></i>'+l[0]+'</span>'}).join('')+'<span><i class="rs"></i>Sourcing</span><span><i class="ut"></i>Upgrade target</span><span class="sz">Size = days in stock</span></div>'+
+  '<div class="bfg-f">'+BFG_CM.map(function(m,i){return '<div class="bfg-l" data-cm="'+m[0]+'"'+(i?' hidden':'')+'>'+m[3].map(function(l){return '<span><i style="background:'+l[1]+'"></i>'+l[0]+'</span>'}).join('')+'<span><i class="rs"></i>Sourcing</span>'+(i?'':'<span><i class="ut"></i>Upgrade target</span>')+'<span class="sz">Size = days in stock</span></div>'}).join('')+
   '<div class="bfg-z">'+Z('out','Zoom out','M3 7h8')+Z('in','Zoom in','M3 7h8M7 3v8')+Z('fs','Full screen','M2.5 5V2.5H5M9 2.5h2.5V5M11.5 9v2.5H9M5 11.5H2.5V9')+'</div></div></section>'}
 function bfgInit(root){
  var card=root&&root.querySelector('.bfg');if(!card||card.__bfg)return;card.__bfg=1;
@@ -1201,7 +1212,7 @@ function bfgInit(root){
    h=parseInt(c.slice(1),16);
   tx(k[0].children[0],b[6]);tx(k[0].children[1],bfgGrade(b));k[0].children[1].style.color=c;k[0].children[1].style.borderColor='rgba('+(h>>16)+','+(h>>8&255)+','+(h&255)+',.45)';
   tx(k[1],d.v+(BFG_YR[b[6]]?' · '+BFG_YR[b[6]]:''));
-  tx(k[2],b[5]==='src'?'Sourcing · not bought yet':d.ph+' · step '+d.st+' · '+d.d+(d.d===1?' day':' days'));
+  tx(k[2],b[5]==='src'?'Sourcing · not bought yet':d.ph+' · step '+d.st+' · '+(d.ph==='Buy'?'not at depot yet':d.d+(d.d===1?' day':' days')));
   k[3].firstChild.nodeValue=x?x+' · ':'';tx(em,d.nx);em.style.color=d.mine?'':'#DCE4E8'}
  // layout px (not screen px), so the card's entrance transform does not shift the tooltip; offsets match Figma for TRP512
  function place(){if(!sel||tl){tip.hidden=true;return}tip.hidden=false;
@@ -1258,6 +1269,22 @@ function bfgInit(root){
    if(!RM&&b.el.animate){b.el.querySelector('.bi').animate([{transform:'scale(0)',opacity:0},{transform:'scale(1.3)',opacity:1,offset:.55},{transform:'scale(1)',opacity:1}],{duration:460,easing:'cubic-bezier(.2,.8,.2,1)'});
     b.sp.animate([{opacity:0},{opacity:1}],{duration:320,easing:'ease-out'})}
    tl.t=setTimeout(next,RM?120:230)})()}
+ var chip=card.querySelector('[data-bfc]'),menu=card.querySelector('.bfg-cm'),items=[].slice.call(menu.querySelectorAll('[data-cm]'));
+ function cmOpen(on,back){menu.hidden=!on;chip.setAttribute('aria-expanded',String(on));
+  if(on){var c=menu.querySelector('[aria-checked="true"]');if(c)c.focus({preventScroll:true})}else if(back)chip.focus({preventScroll:true})}
+ function colour(m){var c=BFG_CM.filter(function(x){return x[0]===m})[0];if(!c)return;
+  card.setAttribute('data-cm',m);tx(chip.querySelector('b'),c[1]);
+  items.forEach(function(it){it.setAttribute('aria-checked',String(it.getAttribute('data-cm')===m))});
+  [].forEach.call(card.querySelectorAll('.bfg-l'),function(l){l.hidden=l.getAttribute('data-cm')!==m});
+  bus.forEach(function(n){var f=n.el.querySelector('.bf');if(f)f.style.fill=bfgCol(m,bfgInfo(B[n.i]))})}
+ chip.addEventListener('click',function(){cmOpen(menu.hidden)});
+ menu.addEventListener('click',function(e){var it=e.target.closest('[data-cm]');if(!it)return;colour(it.getAttribute('data-cm'));cmOpen(false,true)});
+ menu.addEventListener('keydown',function(e){var i=items.indexOf(document.activeElement);
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();items[(i+(e.key==='ArrowDown'?1:items.length-1))%items.length].focus({preventScroll:true})}
+  else if(e.key==='Home'||e.key==='End'){e.preventDefault();items[e.key==='Home'?0:items.length-1].focus({preventScroll:true})}
+  else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();cmOpen(false,true)}
+  else if(e.key==='Tab')cmOpen(false)});
+ document.addEventListener('pointerdown',function od(e){if(!card.isConnected){document.removeEventListener('pointerdown',od);return}if(!menu.hidden&&!chip.parentNode.contains(e.target))cmOpen(false)});
  card.addEventListener('click',function(e){var x=e.target.closest&&e.target.closest('[data-bfz]');if(!x)return;var z=x.getAttribute('data-bfz');
   if(z==='tl'){tlPlay();return}
   if(z==='in'||z==='out'){zoomBy(z==='in'?1.3:1/1.3,410,172,1);return}
@@ -1424,6 +1451,25 @@ document.addEventListener('click',function(e){if(e.target.closest&&e.target.clos
 #ovx .bfg:fullscreen .bfg-g{flex:1;min-height:0}
 #ovx .bfg:fullscreen .bfg-g>svg{height:100%}
 #ovx .bfg::backdrop{background:#0A1216}
+/* Flow graph: Colour by menu */
+#ovx .bfg-cw{position:relative}
+#ovx .bfg-chip[aria-expanded=true]{border-color:rgba(143,230,195,.45);color:#F1F5F7}
+#ovx .bfg-chip svg{transition:transform .15s ease}
+#ovx .bfg-chip[aria-expanded=true] svg{transform:rotate(180deg)}
+#ovx .bfg-cm{position:absolute;top:calc(100% + 6px);left:0;z-index:30;width:264px;box-sizing:border-box;padding:6px;border-radius:12px;display:flex;flex-direction:column;gap:2px;background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.03) 45%,rgba(255,255,255,.01)),rgba(20,27,31,.95);border:1px solid rgba(255,255,255,.16);border-top-color:rgba(255,255,255,.3);box-shadow:var(--gl-in);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);animation:pfp-in .18s ease-out both}
+#ovx .bfg-cm[hidden]{display:none}
+#ovx .bfg .bfg-cm button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:8px 10px;border:0;border-radius:8px;background:transparent;text-align:left;color:#F1F5F7}
+#ovx .bfg .bfg-cm button:hover{background:rgba(241,245,247,.06)}
+#ovx .bfg .bfg-cm button[aria-checked=true]{background:rgba(143,230,195,.08)}
+#ovx .bfg .bfg-cm button:focus-visible{outline:2px solid #8FE6C3;outline-offset:-2px}
+#ovx .bfg-cm b{display:block;font:600 14px/1.3 Inter,sans-serif;color:#F1F5F7}
+#ovx .bfg-cm small{display:block;margin-top:2px;font:500 12px/1.35 Inter,sans-serif;color:#A9B3B8}
+#ovx .bfg-cm .ck{flex:none;color:#8FE6C3;visibility:hidden}
+#ovx .bfg-cm [aria-checked=true] .ck{visibility:visible}
+#ovx .bfg-l[hidden]{display:none}
+#ovx .bfg .bf{transition:fill .3s ease}
+#ovx .bfg[data-cm]:not([data-cm=grade]) .ug{display:none}
+@media (prefers-reduced-motion:reduce){#ovx .bfg .bf,#ovx .bfg-chip svg{transition:none}#ovx .bfg-cm{animation:none}}
 @media (prefers-reduced-motion:reduce){#ovx .bfg .bn,#ovx .bfg .hb,#ovx .bfg .sp,#ovx .bfg .ar{transition:none}}
 @media (prefers-reduced-motion:reduce){.pfp{animation:none}.pf>button,.pfp-m button{transition:none}}
 </style>
