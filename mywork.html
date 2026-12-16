@@ -834,6 +834,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div class="mw-frow"><div class="chips" role="group" aria-label="Filter today's focus"><button type="button" data-ff="all" class="on" aria-pressed="true">All 19</button><button type="button" data-ff="blocked" aria-pressed="false">Blocked 1</button><button type="button" data-ff="others" aria-pressed="false">Others 18</button></div>
         <label class="mw-srch"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" id="fq" placeholder="Search by bus number" aria-label="Search by bus number"></label><div class="seg" role="group" aria-label="Focus view"><button type="button" data-fv="list" class="on" aria-pressed="true">List</button><button type="button" data-fv="grid" aria-pressed="false">Grid</button></div></div>
       <div class="mw-focus" id="focus"></div>
+      <div class="mw-tf mw-ftf"><span id="mwFShow">Showing 1-4 of 19</span><span class="mw-pg"><button type="button" aria-label="Previous page" data-fpg="-1" disabled><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><span id="mwFPage">Page 1 of 5</span><button type="button" aria-label="Next page" data-fpg="1"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></span></div>
     </section>
     <section class="glass mcard" aria-label="Follow-ups">
       <div class="ph"><h2>Follow-ups</h2></div>
@@ -1360,7 +1361,7 @@ let NOTES=[
  {reg:'YDD729',t:'G2 verdict due',p:'Received at depot. Target SILVER, prep budget 40 000. · 22 Jul 2026, 09:15',h:'prep.html'},
  {reg:'HNS204',t:'Buyer payment reconciled',p:'The buyer’s money has landed; the final invoice may now be issued. · 22 Jul 2026, 08:55',h:'finance.html'},
  {reg:'GBX330',t:'Buyer inquiry to answer',p:'A qualified buyer is waiting on a reply. · 22 Jul 2026, 08:30',h:'sales.html'}];
-let S={ff:'all',fv:'list',fq:'',av:'list',aq:'',sk:'',sd:1,unread:6,ty:'',own:'',ph:'',so:'blocked',pg:0};const PG=10;
+let S={ff:'all',fv:'list',fq:'',av:'list',aq:'',sk:'',sd:1,unread:6,ty:'',own:'',ph:'',so:'blocked',pg:0,fp:0};const PG=10,FPG=4;
 const dd=(a,b)=>(!a.due)-(!b.due)||(a.due&&b.due?Date.parse(a.due)-Date.parse(b.due):0);
 const stepN=x=>parseInt(x.st)||0;
 function card(x){return `<div class="mwc${x.up?' mwup':''}" data-go="journey.html" role="link" tabindex="0">${x.up?'<span class="upf">UP FIRST</span>':''}<div class="mwt"><span class="reg">${x.reg}</span><span class="stp">Step ${stepN(x)}</span>${x.gr?`<span class="gr ${x.gr}">${x.gr}</span>`:''}${x.b?'<span class="tag blk">Blocking</span>':''}<span class="chev" aria-hidden="true">›</span></div><h3>${x.w}</h3>${x.due?`<div class="d"><span>${x.asg?x.asg+' · ':''}Due ${x.due}</span><span class="ok2">${OK}On track</span></div>`:''}${x.fl?`<div class="mw-fl"><span class="mw-flag${x.fk?' ok':''}">${x.fl}</span></div>`:''}<div class="mw-cf"><a class="lnk2" href="journey.html">${TL}Timeline</a></div></div>`}
@@ -1368,7 +1369,11 @@ function focus(){
   const q=S.fq.toLowerCase();
   let L=ALL.filter(x=>(S.ff==='all'||(S.ff==='blocked')===!!x.b)&&(!q||x.reg.toLowerCase().includes(q))).slice().sort((a,b)=>(!a.b)-(!b.b)||dd(a,b));
   const el=$('#focus');el.classList.toggle('grid',S.fv==='grid');
-  el.innerHTML=L.length?L.map(card).join(''):'<div class="empty2"><b>No buses match</b><p>Clear the search or pick another filter.</p></div>';
+  const n=L.length,pn=Math.max(1,Math.ceil(n/FPG));if(S.fp>=pn)S.fp=pn-1;if(S.fp<0)S.fp=0;
+  const s0=S.fp*FPG,s1=Math.min(n,s0+FPG),tf=document.querySelector('.mw-ftf');
+  tf.hidden=!n;$('#mwFShow').textContent='Showing '+(n?s0+1:0)+'-'+s1+' of '+n;$('#mwFPage').textContent='Page '+(S.fp+1)+' of '+pn;
+  tf.querySelector('[data-fpg="-1"]').disabled=S.fp<=0;tf.querySelector('[data-fpg="1"]').disabled=S.fp>=pn-1;
+  el.innerHTML=n?L.slice(s0,s1).map(card).join(''):'<div class="empty2"><b>No buses match</b><p>Clear the search or pick another filter.</p></div>';
 }
 function notes(){
   $('#ncnt').textContent=S.unread;
@@ -1385,7 +1390,7 @@ function all(){
     &&(!S.ph||x.ph.toLowerCase()===S.ph));
   if(!S.sk){if(S.so==='blocked')L=L.slice().sort((a,b)=>(!a.b)-(!b.b));else if(S.so==='due')L=L.slice().sort(dd);else if(S.so==='step')L=L.slice().sort((a,b)=>stepN(a)-stepN(b));}
   else L=L.slice().sort((a,b)=>{const A=a[S.sk],B=b[S.sk];if(S.sk==='due'){if(!A||!B)return (!A)-(!B);return (Date.parse(A)-Date.parse(B))*S.sd}if(S.sk==='st')return (stepN(a)-stepN(b))*S.sd;return String(A||'').localeCompare(String(B||''))*S.sd});
-  const el=$('#all'),tf=document.querySelector('.mw-tf'),n=L.length,pn=Math.max(1,Math.ceil(n/PG));if(S.pg>=pn)S.pg=pn-1;
+  const el=$('#all'),tf=document.querySelector('.mw-tf:not(.mw-ftf)'),n=L.length,pn=Math.max(1,Math.ceil(n/PG));if(S.pg>=pn)S.pg=pn-1;
   $('.mw-allw .mw-items').textContent=n+(n===1?' item':' items');tf.hidden=S.av==='grid'||!n;
   const s0=S.pg*PG,s1=Math.min(n,s0+PG);$('#mwShow').textContent='Showing '+(n?s0+1:0)+'-'+s1+' of '+n;$('#mwPage').textContent='Page '+(S.pg+1)+' of '+pn;
   tf.querySelector('[data-pg="-1"]').disabled=S.pg<=0;tf.querySelector('[data-pg="1"]').disabled=S.pg>=pn-1;
@@ -1401,7 +1406,8 @@ function render(){focus();notes();all();seg('[data-ff]',S.ff);seg('[data-fv]',S.
 document.addEventListener('click',e=>{
   const c=e.target.closest('.mwc[data-go],.trw[data-go]');if(c&&!e.target.closest('a,button')){location.href=c.dataset.go;return}
   const t=e.target.closest('button,a');if(!t)return;
-  if(t.dataset.ff){S.ff=t.dataset.ff;focus();seg('[data-ff]',S.ff);return}
+  if(t.dataset.fpg){S.fp+=+t.dataset.fpg;focus();return}
+  if(t.dataset.ff){S.ff=t.dataset.ff;S.fp=0;focus();seg('[data-ff]',S.ff);return}
   if(t.dataset.fv){S.fv=t.dataset.fv;focus();seg('[data-fv]',S.fv);return}
   if(t.dataset.pg){S.pg+=+t.dataset.pg;all();if(document.body.classList.contains('vorb'))orbit();return}
   if(t.dataset.mpf){document.querySelectorAll('[data-mpf]').forEach(x=>x.setAttribute('aria-pressed',String(x===t)));return}
@@ -1411,7 +1417,7 @@ document.addEventListener('click',e=>{
   if(t.hasAttribute('data-seenall')){S.unread-=NOTES.length;NOTES=[];notes();orbit();return}
 });
 document.addEventListener('keydown',e=>{const c=e.target.closest&&e.target.closest('.mwc[data-go]');if(c&&e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();location.href=c.dataset.go}});
-$('#fq').addEventListener('input',e=>{S.fq=e.target.value.trim();focus()});
+$('#fq').addEventListener('input',e=>{S.fq=e.target.value.trim();S.fp=0;focus()});
 $('#aq').addEventListener('input',e=>{S.aq=e.target.value.trim();S.pg=0;all()});
 $('#ftype').addEventListener('change',e=>{S.ty=e.target.value;S.pg=0;all()});
 $('#fown').addEventListener('change',e=>{S.own=e.target.value;S.pg=0;all()});
@@ -1536,5 +1542,11 @@ body.vorb section.glass.mcard{backdrop-filter:none!important;-webkit-backdrop-fi
 body.vorb .mw-frow .chips,body.vorb .mw-frow .seg,body.vorb .mw-srch{height:40px!important;min-height:0!important;box-sizing:border-box}
 body.vorb .mw-frow{margin-top:26.07px!important}
 body.vorb .mw-frow .mw-srch{margin-top:-13.38px!important}
+
+/* Today's focus: 4 per page with the All work pager */
+.mw-focus{-webkit-mask-image:none;mask-image:none;overflow:visible;flex:none;padding-bottom:16px}
+.mw-left > .mcard:first-child .mw-ftf{margin:auto -20px 0;min-height:60px;padding:0 20px;font-size:14px;border-radius:0 0 16px 16px}
+.mw-ftf .mw-pg{gap:12px;font-size:14px}.mw-ftf .mw-pg button{width:34px;height:34px;border-radius:8px}
+#mwOP .mw-ftf{display:flex;order:5;flex:none;margin:0;border-radius:12px}
 </style>
 </body></html>
