@@ -888,7 +888,7 @@ body.vorb #mwOP{position:absolute;left:528px;right:0;top:-6px;bottom:0;z-index:1
 #mwOP .mw-tw{order:4}
 #mwOP .mw-tb .th>span:nth-child(5),#mwOP .mw-tb .trw>span:nth-child(5){display:none}
 #mwOP .mw-tb .th,#mwOP .mw-tb .trw{grid-template-columns:100px 96px minmax(0,1fr) 170px 110px}
-#mwOP:not(.mwo-x) #focus:not(.grid)>.mwc:nth-child(n+4),#mwOP:not(.mwo-x) #focus.grid>.mwc:nth-child(n+5),#mwOP:not(.mwo-x) #all>.trw:nth-child(n+9),#mwOP:not(.mwo-x) #all>.mwc:nth-child(n+9){display:none}
+#mwOP:not(.mwo-x) #all>.trw:nth-child(n+9),#mwOP:not(.mwo-x) #all>.mwc:nth-child(n+9){display:none}
 #mwOP #notes{order:3;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
 #mwOP #notes .nt{margin:0;grid-template-columns:1fr}#mwOP #notes .acts{justify-content:flex-start}
 #mwOP .mw-nt>.ph,#mwOP section[aria-label="Follow-ups"]>.ph{margin-top:36px}#mwOP #notes .mw-seen{grid-column:1/-1;justify-self:start;margin:0}
@@ -1166,9 +1166,9 @@ body:not(.vorb) .mw-allw{margin-top:67px;padding:20px 20px 0}
 .mw-srch{height:44px;border-radius:12px;font-size:14px}.mw-srch input{font-size:14px}
 .mw-frow .mw-srch{max-width:299px;width:299px;flex:none}
 .seg{height:44px;box-sizing:border-box;padding:4px;border-radius:12px}.seg button{height:36px;min-width:51px;font-size:14px}
-body:not(.vorb) #focus{flex:none;margin-top:6.5px;padding:10px 6px 0 0;gap:12px;height:681px;max-height:none}
-body:not(.vorb) #focus.grid{margin-top:15.5px;height:599px;grid-auto-rows:max-content}
-body:not(.vorb) .mw-left>.mcard:first-child{flex:none;min-height:0;display:block;padding-bottom:0}
+body:not(.vorb) #focus{flex:none;margin-top:6.5px;padding:18px 6px 12px 0;gap:12px;height:auto;max-height:none}
+body:not(.vorb) #focus.grid{margin-top:6.5px;height:auto;grid-auto-rows:max-content}
+body:not(.vorb) .mw-left>.mcard:first-child{flex:1 0 auto;min-height:0;display:flex;flex-direction:column;padding-bottom:0}
 /* focus card, Figma: 945 x 144 */
 .mwc,.mwc.mwup{padding:18px 21px 12px;border-radius:12px}
 .mwc .mwt{height:25px;gap:8px}
