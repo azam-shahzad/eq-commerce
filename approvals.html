@@ -814,7 +814,7 @@ function applyHash(){const h=decodeURIComponent(location.hash.slice(1));
 addEventListener('hashchange',applyHash);
 function render(){
   const P=S.pending,safe=P.filter(x=>x.safe),per=P.filter(x=>!x.safe),old=P.slice().sort((a,b)=>b.ageH-a.ageH)[0];
-  $('#navCount').textContent=P.length;
+  {const nc=$('#navCount');if(nc)nc.textContent=P.length;}
   $('#sub').innerHTML='Gates raised by someone else, waiting for your second signature.';
   $('#bigN').textContent=P.length;const bt=$('#bigTag');bt.className='up'+(per.length?'':' ok');bt.textContent=per.length?`▲ ${per.length} over budget`:'✓ all clear';
   $('#sN').textContent=safe.length;$('#pN').textContent=per.length;$('#oN').textContent=old?old.age:'—';
