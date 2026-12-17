@@ -563,7 +563,7 @@ var COS=[{n:'Truxco AB',h:'Laryan Holding AB',r:'Tenant admin',p:'eQ Business'},
 var IC={dmg:'<path d="M12 3.5l9 16H3z"/><path d="M12 10v4M12 17v.1"/>',gate:'<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/>',doc:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',user:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/>',ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',sh:'<circle cx="9" cy="9" r="3"/><circle cx="17" cy="11" r="2.5"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5M14.5 19c.4-2 1.6-3 3.2-3s2.6 1 2.8 3"/>'};
 var N=[
  {id:'n1',ic:'dmg',c:'#F27459',t:'Damage reported on GRH482',s:'Arrived at the depot not signed for. Work it first.',m:'Depot Manager · 2 h ago',h:'depot.html#bus-GRH482'},
- {id:'n2',ic:'gate',c:'#F0834E',t:'RKM340 waits for your second signature',s:'Upgrade over the prep budget by 40 000 kr.',m:'Approvals · 3 h ago',h:'approvals.html'},
+ {id:'n2',ic:'gate',c:'#F0834E',t:'RKM340 waits for your second signature',s:'Upgrade over the prep budget by 40 000 SEK.',m:'Approvals · 3 h ago',h:'approvals.html'},
  {id:'n3',ic:'doc',c:'#F2C94C',t:'Obligation raised on NOT119',s:'Registry transfer could not be confirmed.',m:'Decision Log · 12 Sept, 09:14',h:'decisions.html#dl-d42'},
  {id:'n4',ic:'user',c:'#6FD8EC',t:'Nils Förare has not joined yet',s:'Invited as Driver. The invite is still open.',m:'Administration · yesterday',h:'admin.html#edit-nils'},
  {id:'n5',ic:'ok',c:'#8FE6C3',t:'TRN067 passed G4',s:'Gold confirmed, dossier complete.',m:'Decision Log · 28 Aug, 16:30',h:'decisions.html#dl-d39',rd:1},
@@ -917,7 +917,7 @@ body.vorb #fnO{display:block;position:absolute;left:528px;right:0;top:-6px;botto
 .fn-chip.on{background:rgba(143,230,195,.12);border-color:rgba(143,230,195,.6);color:#8FE6C3}.fn-chip.on small{color:#8FE6C3}
 #fnO .sl-panel{margin:20px 0 0;padding:0;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
 #fnO .sl-panel .sl-sec{margin-top:0}
-#fnO .sl-th,#fnO .sl-tr{min-width:0;grid-template-columns:76px minmax(0,1.4fr) minmax(0,1.1fr) 110px 140px 112px 16px;gap:10px}
+#fnO .sl-th,#fnO .sl-tr{min-width:0;grid-template-columns:76px minmax(0,1.4fr) minmax(0,1.1fr) 110px 156px 112px 16px;gap:10px}
 #fnO .sl-grid{grid-template-columns:1fr 1fr}
 #fnO.rec .fn-or1,#fnO.rec .fn-or2,#fnO.rec .sl-panel{display:none}
 .fn-ot{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:20px}
@@ -998,8 +998,8 @@ body.vorb #fnO{display:block;position:absolute;left:528px;right:0;top:-6px;botto
 
   <div id="slMain">
   <section class="fn-tot" aria-label="Totals">
-    <div class="glass fn-t"><small>Capital tied up</small><b>20,3 Mkr<em>booked</em></b><span>incl. VAT</span></div>
-    <div class="glass fn-t"><small>Expected margin</small><b>3,8 Mkr<em>expected</em></b><span>excl. VAT</span></div>
+    <div class="glass fn-t"><small>Capital tied up</small><b>20,3 MSEK<em>booked</em></b><span>incl. VAT</span></div>
+    <div class="glass fn-t"><small>Expected margin</small><b>3,8 MSEK<em>expected</em></b><span>excl. VAT</span></div>
     <div class="glass fn-t"><small>Buses bought, not closed</small><b>17</b></div>
     <div class="glass fn-t"><small>In stock</small><b>16</b></div>
     <div class="glass fn-t"><small>Bought, not received</small><b>1</b></div>
@@ -1240,16 +1240,16 @@ function match(b){var q=S.q.trim().toLowerCase();return!q||(b.reg+' '+b.veh).toL
 function kr(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f')}
 function grades(b){return'<span class="sl-g '+b.g+'">'+b.g+'</span>'+(b.t?'<span class="sl-ar" aria-label="to">→</span><span class="sl-g '+b.t+'">'+b.t+'</span>':'')}
 function play(b){return'<span class="sl-pl'+(b.play==='HOLD'?'':' up')+'">'+(b.play==='HOLD'?'':I.upa)+b.play+'</span>'}
-function mgTxt(b){return kr(b.mg)+' kr, '+b.pct+' %'}
+function mgTxt(b){return kr(b.mg)+' SEK, '+b.pct+' %'}
 function pays(b){return'<div class="fn-pay">'+PAYL.map(function(p,i){return'<span class="fn-p'+(b.pay[i]?' ok':'')+'">'+p[0]+': '+(b.pay[i]?p[1]:p[2])+'</span>'}).join('')+'</div>'}
 var SK={reg:function(b){return b.reg},veh:function(b){return b.veh},st:function(b){return b.st},pu:function(b){return b.pu==null?-1:b.pu},mg:function(b){return b.mg==null?-1:b.mg},dy:function(b){return b.days}};
 function sorted(sec){var o=S.sort[sec.k]||{k:'reg',d:-1};var L=sec.rows.filter(match).slice();L.sort(function(a,b){var va=SK[o.k](a),vb=SK[o.k](b);return(va<vb?-1:va>vb?1:0)*o.d});return L}
 function hb(sec,k,label,cls){var o=S.sort[sec.k]||{k:'reg',d:-1},on=o.k===k,ic=on?(o.d>0?I.up:I.down):I.sort;return'<button type="button" class="'+(cls||'')+'" data-sls="'+sec.k+':'+k+'"'+(on?' aria-sort="'+(o.d>0?'ascending':'descending')+'"':'')+'>'+(cls==='r'?ic+' '+label:label+' '+ic)+'</button>'}
 function row(b,sec){return'<div class="sl-tr" role="button" tabindex="0" data-slrow="'+b.reg+'" data-slsec="'+sec.k+'" aria-label="Open '+b.reg+'"><span class="reg">'+b.reg+'</span><span class="sl-v">'+esc(b.veh)+'</span><span class="sl-v">'+b.st+'</span>'
- +(b.pu!=null?'<span class="fn-m"><b>'+kr(b.pu)+' kr</b><small>'+b.src+' · excl. VAT</small></span>':'<span class="sl-d r">—</span>')
+ +(b.pu!=null?'<span class="fn-m"><b>'+kr(b.pu)+' SEK</b><small>'+b.src+' · excl. VAT</small></span>':'<span class="sl-d r">—</span>')
  +(b.mg!=null?'<span class="fn-m"><b>'+mgTxt(b)+'</b><small>expected</small></span>':'<span class="sl-d r">—</span>')
  +'<span class="fn-dy">'+b.days+' days in stock</span><span class="sl-go" aria-hidden="true">'+I.arr+'</span></div>'}
-function money(b){if(b.pu==null)return'';var kv=[['Purchase',kr(b.pu)+' kr'],['Prep',kr(b.prep)+' kr']];if(b.sale!=null)kv.push(['Sale',kr(b.sale)+' kr']);kv.push(['Margin',mgTxt(b),1]);
+function money(b){if(b.pu==null)return'';var kv=[['Purchase',kr(b.pu)+' SEK'],['Prep',kr(b.prep)+' SEK']];if(b.sale!=null)kv.push(['Sale',kr(b.sale)+' SEK']);kv.push(['Margin',mgTxt(b),1]);
  return'<dl class="fn-kv">'+kv.map(function(k){return'<div><dt>'+k[0]+'</dt><dd'+(k[2]?' class="b"':'')+'>'+k[1]+'</dd></div>'}).join('')+'</dl>'}
 function card(b,sec){var up=b.play!=='HOLD';return'<div class="glass sl-cd" role="button" tabindex="0" data-slrow="'+b.reg+'" data-slsec="'+sec.k+'" aria-label="Open '+b.reg+'"><span class="chev">'+I.chev+'</span><div class="top"><span class="reg">'+b.reg+'</span>'+grades(b)+(up?'':play(b)+'<span class="sl-days">'+b.days+' days in stock</span>')+'</div>'
  +(up?'<div class="top">'+play(b)+'<span class="sl-days">'+b.days+' days in stock</span></div>':'')
@@ -1293,7 +1293,7 @@ function find(reg){return PNL.concat([PVK]).filter(function(b){return b.reg===re
 var XB='<button class="ib" type="button" data-close aria-label="Close" title="Close (Esc)">'+I.x+'</button>';
 function rowPanel(reg,sk){var b=find(reg);if(!b)return;var sec=SECS.filter(function(s){return s.k===sk})[0]||SECS[3];
  var kv=[['Vehicle',esc(b.veh)+' '+b.yr],['Status',b.st],['Days',b.days+' days in stock']];
- var mv=b.pu!=null?[['Purchase',kr(b.pu)+' kr'],['Prep',kr(b.prep)+' kr']].concat(b.sale!=null?[['Sale',kr(b.sale)+' kr']]:[]).concat([['Margin',mgTxt(b)]]):[];
+ var mv=b.pu!=null?[['Purchase',kr(b.pu)+' SEK'],['Prep',kr(b.prep)+' SEK']].concat(b.sale!=null?[['Sale',kr(b.sale)+' SEK']]:[]).concat([['Margin',mgTxt(b)]]):[];
  dOpen('<div class="dh"><div style="flex:1"><div class="sl-ph"><span class="reg">'+b.reg+'</span>'+grades(b)+play(b)+'</div><p class="sl-sub" id="dTitle">'+sec.t+'</p></div><div class="hb">'+XB+'</div></div>'
  +'<div class="db"><div class="sl-cap">The bus</div><dl class="sl-kv">'+kv.map(function(k){return'<div><dt>'+k[0]+'</dt><dd>'+k[1]+'</dd></div>'}).join('')+'</dl>'
   +(mv.length?'<div class="sl-cap">The money</div><dl class="sl-kv">'+mv.map(function(k){return'<div><dt>'+k[0]+'</dt><dd style="font-variant-numeric:tabular-nums">'+k[1]+'</dd></div>'}).join('')+'</dl>':'')
@@ -1303,13 +1303,13 @@ var AGREED=EKR.pu;
 function bookInvoice(){
  dOpen('<div class="dh"><span class="sl-n5" aria-hidden="true">10</span><div style="flex:1"><h3 id="dTitle">Record the purchase invoice</h3><p>Finance owns this step</p></div><div class="hb">'+XB+'</div></div>'
  +'<div class="db"><div class="f"><label for="biBus">Which bus?</label><select id="biBus"><option value="EKR041" selected>EKR041 · Volvo 9700</option></select></div>'
- +'<div class="sl-wa"><i style="background:#8FE6C3"></i><div><b>Agreed '+kr(AGREED)+' kr</b><small>excl. VAT. The invoice is checked against it.</small></div></div>'
+ +'<div class="sl-wa"><i style="background:#8FE6C3"></i><div><b>Agreed '+kr(AGREED)+' SEK</b><small>excl. VAT. The invoice is checked against it.</small></div></div>'
  +'<div class="sl-cap">The invoice</div><div class="sl-kv" style="gap:14px"><div class="f"><label for="biNo">Invoice number<em>*</em></label><input id="biNo" autocomplete="off"></div><div class="f"><label for="biAmt">Amount<em>*</em></label><input id="biAmt" inputmode="numeric" autocomplete="off"></div><div class="f"><label for="biDate">Invoice date</label><input id="biDate" autocomplete="off"></div><div class="f"><label for="biDue">Due date<em>*</em></label><input id="biDue" autocomplete="off"></div></div>'
  +'<div class="sl-wa" id="biOver" hidden><i style="background:#F27459"></i><div><b></b><small>Booking it raises a blocking obligation until somebody records why.</small></div></div>'
  +'<div class="f" id="biWhyF" hidden><label for="biWhy">Why the difference<em>*</em></label><textarea id="biWhy" rows="3"></textarea><span class="err2" hidden id="biErr">Write down why the invoice is above the agreed price.</span></div></div>'
  +'<div class="df" style="justify-content:flex-end"><button class="gh" type="button" data-close>Cancel</button><button class="mint" type="button" id="biGo" disabled>Book the invoice</button></div>');
  var dig=function(){return+($('#biAmt').value.replace(/[^\d]/g,''))||0};
- var sync=function(){var a=dig(),over=a>AGREED;$('#biOver').hidden=!over;$('#biWhyF').hidden=!over;if(over)$('#biOver b').textContent='This is '+kr(a-AGREED)+' kr above the agreed price';$('#biGo').disabled=!$('#biNo').value.trim()||!a||!$('#biDue').value.trim()};
+ var sync=function(){var a=dig(),over=a>AGREED;$('#biOver').hidden=!over;$('#biWhyF').hidden=!over;if(over)$('#biOver b').textContent='This is '+kr(a-AGREED)+' SEK above the agreed price';$('#biGo').disabled=!$('#biNo').value.trim()||!a||!$('#biDue').value.trim()};
  ['#biNo','#biDue','#biWhy'].forEach(function(s){$(s).addEventListener('input',function(){sync();if(s==='#biWhy'&&this.value.trim()){$('#biErr').hidden=true;$('#biWhyF').classList.remove('bad')}})});
  $('#biAmt').addEventListener('input',function(){var v=this.value.replace(/[^\d]/g,'');this.value=v?v.replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f'):'';sync()});
 }
@@ -1345,7 +1345,7 @@ var OCOL={QUEUES:'#8FE6C3',FIGURES:'#6FD8EC',SUMMARY:'#6FD8EC'};
 var O={k:'pnl',key:'',sel:'',rev:0,nodes:[],ids:[]};
 function f1(v){return v.toFixed(1)}
 function cnt(rows){return rows.filter(match).length}
-function nodes(){var ns=[{k:'cap',grp:'SUMMARY',tag:'SUMMARY',title:'Summary',mini:'20,3 Mkr',icon:OI.sum,label:'Summary: 20,3 Mkr'},
+function nodes(){var ns=[{k:'cap',grp:'SUMMARY',tag:'SUMMARY',title:'Summary',mini:'20,3 MSEK',icon:OI.sum,label:'Summary: 20,3 MSEK'},
  {k:'rec',grp:'SUMMARY',tag:'FORTNOX',title:'Daily reconciliation',mini:'16',icon:OI.rec,label:'Daily reconciliation: 16 matched'}].concat(SECS.map(function(s){return{k:s.k,grp:'QUEUES',tag:s.k==='inv'||s.k==='pay'?'QUEUE · BUY SIDE':'QUEUE',title:NT[s.k],mini:String(s.rows.length),icon:OI[s.k],dim:!cnt(s.rows),label:s.t+': '+s.rows.length}}));O.ids=ns.map(function(n){return n.k});return ns}
 function geo(){var v=$('#orbitV'),T=v.offsetTop,zh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--zh'))||innerHeight;
  var H=Math.max(600,Math.floor(zh-T-24));v.style.height=H+'px';return{T:T,H:H,cx:-150,cy:528}}
@@ -1385,13 +1385,13 @@ function build(ns,G){
 function rs(i,html,tag,cls){tag=tag||'div';return'<'+tag+' class="o-rs '+(cls||'')+'" style="--d:'+(i*0.05).toFixed(2)+'s">'+html+'</'+tag+'>'}
 function readout(k){var sec=SECS.filter(function(s){return s.k===k})[0];
  if(sec&&k!=='pnl'){var b=sec.rows[0],n=sec.rows.length,lo=function(t){return t.charAt(0).toLowerCase()+t.slice(1)};
-  return{tg:{inv:'BUY SIDE',pay:'BUY SIDE',pro:'DUE'}[k],tt:NT[k],vl:n,sb:[{inv:'invoice to book,',pay:'seller to pay,',pro:'proforma due,'}[k],b.reg+' · '+b.veh+',',lo(b.st)],ol:b.pu!=null?kr(b.pu)+' kr '+b.src:b.days+' days in stock',pct:n/17}}
- if(k==='pnl')return{tg:'IN STOCK',tt:NT.pnl,vl:PNL.length,sb:['buses with a P&L,','capital tied up 20,3 Mkr,','margin 3,8 Mkr expected'],ol:'Fortnox: 16 matched',pct:PNL.length/17};
+  return{tg:{inv:'BUY SIDE',pay:'BUY SIDE',pro:'DUE'}[k],tt:NT[k],vl:n,sb:[{inv:'invoice to book,',pay:'seller to pay,',pro:'proforma due,'}[k],b.reg+' · '+b.veh+',',lo(b.st)],ol:b.pu!=null?kr(b.pu)+' SEK '+b.src:b.days+' days in stock',pct:n/17}}
+ if(k==='pnl')return{tg:'IN STOCK',tt:NT.pnl,vl:PNL.length,sb:['buses with a P&L,','capital tied up 20,3 MSEK,','margin 3,8 MSEK expected'],ol:'Fortnox: 16 matched',pct:PNL.length/17};
  var top=PNL.slice().sort(function(a,b){return b.mg-a.mg})[0],ss=sumSec();
- return{cap:{tg:'SUMMARY · BOOKED',tt:'Capital tied up',vl:'20,3',sb:['Mkr booked, incl. VAT,',ss.all.length+' buses bought,','not yet closed'],ol:ss.stock.length+' in stock · '+ss.nrec.length+' not received',pct:1},
-  mg:{tg:'SUMMARY · EXPECTED',tt:'Expected margin',vl:'3,8',sb:['Mkr expected, excl. VAT,','an expected figure','is an estimate'],ol:top.reg+' leads at '+top.pct+' %',pct:3.8/20.3},
+ return{cap:{tg:'SUMMARY · BOOKED',tt:'Capital tied up',vl:'20,3',sb:['MSEK booked, incl. VAT,',ss.all.length+' buses bought,','not yet closed'],ol:ss.stock.length+' in stock · '+ss.nrec.length+' not received',pct:1},
+  mg:{tg:'SUMMARY · EXPECTED',tt:'Expected margin',vl:'3,8',sb:['MSEK expected, excl. VAT,','an expected figure','is an estimate'],ol:top.reg+' leads at '+top.pct+' %',pct:3.8/20.3},
   rec:{tg:'FORTNOX',tt:'Reconciliation',vl:16,sb:['matched with Fortnox,','0 awaiting,','0 discrepancies'],ol:'Last run 22 Jul, 08:00',pct:1}}[k]}
-function oRow(b,sk,rt){return'<div class="sl-or" data-slrow="'+b.reg+'" data-slsec="'+sk+'" role="button" tabindex="0" aria-label="Open '+b.reg+'"><span class="reg">'+b.reg+'</span><span class="sl-v" style="font-size:14px">'+esc(b.veh)+' <span class="sl-d" data-yr="'+b.yr+'"></span><small style="display:block;font-size:12.5px;color:var(--mut)">'+b.st+' · '+b.days+' days in stock'+(b.pu!=null?' · '+kr(b.pu)+' kr '+b.src:'')+'</small></span><span class="gs">'+grades(b)+'</span><span class="gs" style="justify-content:flex-end;font:600 13px var(--body);color:var(--hi);white-space:nowrap">'+(rt==='pu'?kr(b.pu)+' kr':b.mg!=null?mgTxt(b):'<span class="sl-d">—</span>')+'</span></div>'}
+function oRow(b,sk,rt){return'<div class="sl-or" data-slrow="'+b.reg+'" data-slsec="'+sk+'" role="button" tabindex="0" aria-label="Open '+b.reg+'"><span class="reg">'+b.reg+'</span><span class="sl-v" style="font-size:14px">'+esc(b.veh)+' <span class="sl-d" data-yr="'+b.yr+'"></span><small style="display:block;font-size:12.5px;color:var(--mut)">'+b.st+' · '+b.days+' days in stock'+(b.pu!=null?' · '+kr(b.pu)+' SEK '+b.src:'')+'</small></span><span class="gs">'+grades(b)+'</span><span class="gs" style="justify-content:flex-end;font:600 13px var(--body);color:var(--hi);white-space:nowrap">'+(rt==='pu'?kr(b.pu)+' SEK':b.mg!=null?mgTxt(b):'<span class="sl-d">—</span>')+'</span></div>'}
 function card2(k){
  var ft='<span>Finance owns booking, payment and reconciliation. Every amount names its source.</span><button type="button" class="mint" data-fnbook>Book an invoice</button>';
  var sec=SECS.filter(function(s){return s.k===k})[0];
@@ -1401,7 +1401,7 @@ function card2(k){
  if(k==='rec')return'<div class="o-ch"><div style="min-width:0">'+rs(0,'FORTNOX','div','o-k')+rs(1,'Daily reconciliation','h2')+rs(2,'last run 22 Jul 2026, 08:00','p','ps')+'</div>'+rs(2,'<small>MATCHED</small><p>16</p>','div','o-ins')+'</div>'
   +'<div class="o-sec">'+rs(4,'<div class="tiles"><div class="tile"><small>Matched</small><b>16</b><i style="--g:var(--gm);width:100%"></i></div><div class="tile"><small>Awaiting</small><b>0</b><i style="--g:var(--gm);width:3%"></i></div><div class="tile"><small>Discrepancies</small><b>0</b><i style="--g:var(--gm);width:3%"></i></div></div>')+'</div>'+rs(6,ft,'div','o-ft');
  var cap=k==='cap';
- return'<div class="o-ch"><div style="min-width:0">'+rs(0,'TOTAL','div','o-k')+rs(1,cap?'Capital tied up':'Expected margin','h2')+rs(2,cap?'Booked, incl. VAT.':'Expected, excl. VAT. An expected figure is an estimate and says so.','p','ps')+'</div>'+rs(2,'<small>NOW</small><p>'+(cap?'20,3 Mkr':'3,8 Mkr')+'</p>','div','o-ins')+'</div>'
+ return'<div class="o-ch"><div style="min-width:0">'+rs(0,'TOTAL','div','o-k')+rs(1,cap?'Capital tied up':'Expected margin','h2')+rs(2,cap?'Booked, incl. VAT.':'Expected, excl. VAT. An expected figure is an estimate and says so.','p','ps')+'</div>'+rs(2,'<small>NOW</small><p>'+(cap?'20,3 MSEK':'3,8 MSEK')+'</p>','div','o-ins')+'</div>'
   +(cap?'<div class="o-sec">'+rs(3,'<div class="tiles"><div class="tile"><small>Buses bought, not closed</small><b>17</b><i style="--g:var(--gm);width:100%"></i></div><div class="tile"><small>In stock</small><b>16</b><i style="--g:var(--gm);width:94%"></i></div><div class="tile"><small>Bought, not received</small><b>1</b><i style="--g:var(--gm);width:6%"></i></div></div>')+'</div>':'')
   +'<div class="o-sec fn-osl">'+rs(4,'<div class="fn-oh">'+(cap?'Purchase per bus, highest first':'Expected margin per bus, highest first')+'</div><div class="sl-ol">'+PNL.filter(match).slice().sort(function(a,b){return cap?b.pu-a.pu:b.mg-a.mg}).map(function(b){return oRow(b,'pnl',cap?'pu':'')}).join('')+'</div>')+'</div>'+rs(6,ft,'div','o-ft')}
 function orbit(){

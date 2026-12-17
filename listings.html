@@ -562,7 +562,7 @@ var COS=[{n:'Truxco AB',h:'Laryan Holding AB',r:'Tenant admin',p:'eQ Business'},
 var IC={dmg:'<path d="M12 3.5l9 16H3z"/><path d="M12 10v4M12 17v.1"/>',gate:'<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/>',doc:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',user:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/>',ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',sh:'<circle cx="9" cy="9" r="3"/><circle cx="17" cy="11" r="2.5"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5M14.5 19c.4-2 1.6-3 3.2-3s2.6 1 2.8 3"/>'};
 var N=[
  {id:'n1',ic:'dmg',c:'#F27459',t:'Damage reported on GRH482',s:'Arrived at the depot not signed for. Work it first.',m:'Depot Manager · 2 h ago',h:'depot.html#bus-GRH482'},
- {id:'n2',ic:'gate',c:'#F0834E',t:'RKM340 waits for your second signature',s:'Upgrade over the prep budget by 40 000 kr.',m:'Approvals · 3 h ago',h:'approvals.html'},
+ {id:'n2',ic:'gate',c:'#F0834E',t:'RKM340 waits for your second signature',s:'Upgrade over the prep budget by 40 000 SEK.',m:'Approvals · 3 h ago',h:'approvals.html'},
  {id:'n3',ic:'doc',c:'#F2C94C',t:'Obligation raised on NOT119',s:'Registry transfer could not be confirmed.',m:'Decision Log · 12 Sept, 09:14',h:'decisions.html#dl-d42'},
  {id:'n4',ic:'user',c:'#6FD8EC',t:'Nils Förare has not joined yet',s:'Invited as Driver. The invite is still open.',m:'Administration · yesterday',h:'admin.html#edit-nils'},
  {id:'n5',ic:'ok',c:'#8FE6C3',t:'TRN067 passed G4',s:'Gold confirmed, dossier complete.',m:'Decision Log · 28 Aug, 16:30',h:'decisions.html#dl-d39',rd:1},
@@ -1207,7 +1207,7 @@ function card(l,mode){
  return'<article class="'+(mode==='orbit'?'lt-cd flat':'glass lt-cd')+'"'+(mode==='grid'?' data-ltcard="'+l.reg+'"':'')+'>'
   +(mode==='orbit'?'':'<div class="lt-top"><span class="reg">'+l.reg+'</span>'+gPill(l.grade)+stPill(l)+'</div>'
   +'<div class="lt-h"><b>'+esc(l.mm)+'</b><span data-yr="'+l.year+'"></span><p>'+esc(l.desc)+'</p></div>')
-  +'<div class="lt-kv"><div><small>Target price</small><b class="num">'+kr(l.price)+' kr</b><p>Asking. Not agreed, and not what a buyer has paid.</p></div><div><small>Photos</small><b class="'+(l.noPhoto?'ph':'')+'">'+esc(l.photos)+'</b></div></div>'
+  +'<div class="lt-kv"><div><small>Target price</small><b class="num">'+kr(l.price)+' SEK</b><p>Asking. Not agreed, and not what a buyer has paid.</p></div><div><small>Photos</small><b class="'+(l.noPhoto?'ph':'')+'">'+esc(l.photos)+'</b></div></div>'
   +(l.lock?'<div class="lt-warn">'+I.lock+'<span>'+LOCKMSG+'</span></div>':'')+(l.warn?'<div class="lt-warn">'+I.lock+'<span>'+esc(l.warn)+'</span></div>':'')
   +'<div class="lt-cap">Channels<span>'+l.of+' published</span></div>'+ch+pub+foot+'</article>'}
 /* ---------- list + grid ---------- */
@@ -1358,7 +1358,7 @@ function card2(k){
   +'<div class="o-sec lt-scroll">'+rs(3,'<div class="lt-ol">'+R.map(function(l){return oRow(l,'Price on request · '+DEPOT,'<span class="lt-m" style="white-space:nowrap"><b style="color:#F2C94C">?</b> Not confirmed yet</span>')}).join('')+'</div>')+'</div>'+rs(6,'<span>Every row reads “Not confirmed yet” until the publishing backend answers.</span><a class="lt-op" href="#storefront">Open truxco.se <span aria-hidden="true">→</span></a>','div','o-ft')}
  var V=k==='all'?L:L.filter(function(l){return l.life===k}),t=k==='all'?'All listings':LIFE[k];
  return'<div class="o-ch"><div style="min-width:0">'+rs(0,k==='all'?'SUMMARY · ALL':'SUMMARY · STATUS','div','o-k')+rs(1,t,'h2')+rs(2,'What is advertised, where, and at what price.','p','ps')+'</div>'+rs(2,'<small>SHOWING</small><p>'+V.length+' of '+L.length+'</p>','div','o-ins')+'</div>'
- +'<div class="o-sec lt-scroll">'+rs(3,V.length?'<div class="lt-ol">'+V.map(function(l){return oRow(l,(l.live.length?l.of+' published · '+l.live.map(function(c){return c.n}).join(', '):'Not published')+' · '+kr(l.price)+' kr',stPill(l))}).join('')+'</div>':'<div class="lt-empty">No listings.</div>')+'</div>'+rs(6,ft,'div','o-ft')}
+ +'<div class="o-sec lt-scroll">'+rs(3,V.length?'<div class="lt-ol">'+V.map(function(l){return oRow(l,(l.live.length?l.of+' published · '+l.live.map(function(c){return c.n}).join(', '):'Not published')+' · '+kr(l.price)+' SEK',stPill(l))}).join('')+'</div>':'<div class="lt-empty">No listings.</div>')+'</div>'+rs(6,ft,'div','o-ft')}
 function geo(){var v=$('#orbitV'),T=v.offsetTop,zh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--zh'))||innerHeight;
  var H=Math.max(600,Math.floor(zh-T-24));v.style.height=H+'px';return{T:T,H:H,cx:-150,cy:528}}
 function build(ns,G){
