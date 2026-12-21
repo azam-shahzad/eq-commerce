@@ -1082,8 +1082,8 @@ function bind(root){
 // Calendar: Aug 2025 (0) to Jul 2026 (11), the 12 months up to the live date (22 Jul 2026)
 var MON=[['Aug',"'25"],['Sep',''],['Oct',''],['Nov',''],['Dec',''],['Jan',"'26"],['Feb',''],['Mar',''],['Apr',''],['May',''],['Jun',''],['Jul','']];
 function mY(i){return MON[i][0]+' '+(i<5?'2025':'2026')}
-var PFD=[['12w','12 weeks'],['6m','Last 6 months'],['1y','Year'],['custom','Custom']];
-var PF={hdr:{r:'12w',a:7,b:11},flow:{r:'12w',a:7,b:11},money:{r:'6m',a:7,b:11}},PFO=null;
+var PFD=[['7d','Last 7 days'],['30d','Last 30 days'],['12w','Last 90 days'],['custom','Custom']];
+var PF={hdr:{r:'12w',a:7,b:11},flow:{r:'12w',a:7,b:11},money:{r:'12w',a:7,b:11}},PFO=null;
 var CAL='<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" '+SV+'><rect x="2.5" y="3.5" width="11" height="10" rx="2"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg>';
 function pfBtns(k){var p=PF[k];return PFD.map(function(d){var on=p.r===d[0],cu=d[0]==='custom';return '<button type="button" data-pfr="'+d[0]+'" aria-pressed="'+on+'"'+(cu?' aria-haspopup="dialog" aria-expanded="false"':'')+'>'+(cu?CAL:'')+(cu&&on?MON[p.a][0]+' – '+MON[p.b][0]:d[1])+'</button>'}).join('')}
 function pfInner(k){var p=PF[k];return '<div class="pf ovh-gl" role="group" aria-label="Period">'+pfBtns(k)+'</div>'+pfPop({a:p.a,b:p.b},1)}
@@ -1138,9 +1138,9 @@ function pfKr(v){return pfSp(v)+' SEK'}
 // amounts from a million up read in MSEK, as elsewhere on the page
 function pfSek(v){return v>=1e6?pf1(v/1e6)+' MSEK':pfKr(v)}
 // Capital & margin reads per week, per month or per year with the header filter (custom ranges per month)
-function capU(){var r=PF.hdr.r;return r==='12w'?['week',1]:r==='1y'?['year',52]:['month',52/12]}
+function capU(){var r=PF.hdr.r;return r==='12w'||r==='7d'?['week',1]:r==='1y'?['year',52]:['month',52/12]}
 function pfAvg(a,x,y){var s=0,n=0;for(var i=x;i<=y;i++)if(a[i]!=null){s+=a[i];n++}return n?s/n:null}
-function pfRng(k){var p=PF[k];return p.r==='12w'?[9,11]:p.r==='6m'?[6,11]:p.r==='1y'?[0,11]:[p.a,p.b]}
+function pfRng(k){var p=PF[k];return p.r==='12w'?[9,11]:p.r==='30d'||p.r==='7d'?[11,11]:p.r==='1y'?[0,11]:[p.a,p.b]}
 function pfMo(r){return r[0]===r[1]?MON[r[0]][0]:MON[r[0]][0]+' – '+MON[r[1]][0]}
 function pfMoY(r){return r[0]===r[1]?mY(r[0]):(r[0]<5)===(r[1]<5)?MON[r[0]][0]+' – '+mY(r[1]):mY(r[0])+' – '+mY(r[1])}
 // Capital & margin. 12 weeks keeps the Figma figures (7-week sparklines).
@@ -1148,9 +1148,9 @@ function capV(){var p=PF.hdr,r=pfRng('hdr'),s;
  if(p.r==='12w')return {mpw:118072,eva:3.1,cap:[13.65,14.89,15.92,16.94,18.18,19.62,20.6],pipe:[17.1,18.67,19.95,21.24,22.79,24.59,25.9],span:'over 7 weeks',now:1,tag:'LIVE',lab:''};
  s=function(a){var o=a.slice(r[0]?r[0]-1:0,r[1]+1);if(o.length<2)o.unshift(o[0]);return o};
  return {mpw:pfAvg(PD.mpw,r[0],r[1]),eva:pfAvg(PD.eva,r[0],r[1]),cap:s(PD.cap),pipe:s(PD.pipe),now:r[1]===11,
-  span:p.r==='6m'?'over 6 months':p.r==='1y'?'over 12 months':r[0]===r[1]?'in '+mY(r[0]):'from '+mY(r[0])+' to '+mY(r[1]),
+  span:p.r==='7d'?'over 7 days':p.r==='30d'?'over 30 days':p.r==='1y'?'over 12 months':r[0]===r[1]?'in '+mY(r[0]):'from '+mY(r[0])+' to '+mY(r[1]),
   tag:'',
-  lab:p.r==='6m'?'last 6 months':p.r==='1y'?'last 12 months':pfMoY(r)}}
+  lab:p.r==='7d'?'last 7 days':p.r==='30d'?'last 30 days':p.r==='1y'?'last 12 months':pfMoY(r)}}
 function nsvIn(){var v=capV().mpw,u=capU();return '<span class="num">'+(v==null?'—':pfSek(v*u[1]))+'</span><small>per '+u[0]+', avg</small>'}
 function lpsIn(){var v=capV().mpw,f=v==null?0:v/118072,u=capU(),
  R=[['Hold',56356,'#6FD8EC',10],['Upgrade one band',189491,'#5EE6A0',6],['Upgrade two bands',245000,'#5EE6A0',1]].map(function(r){return [r[0],Math.round(r[1]*f),r[2],r[3]]}),
@@ -1177,10 +1177,11 @@ function ppIn(){var r=pfRng('flow'),G=function(g){var a=0,b=0;for(var i=r[0];i<=
 // In the Orbit view Money flow has no filter of its own: it follows the header filter.
 function mfK(){var x=document.getElementById('ovx');return x&&x.classList.contains('orbx')?'hdr':'money'}
 function mfV(){var p=PF[mfK()],r=pfRng(mfK()),o={pur:[],sal:[],lab:[],full:[]},i,n;
- if(p.r==='12w'){for(i=0;i<12;i++){o.lab.push('W'+(19+i));o.full.push('week '+(19+i))}o.pur=PD.wpur;o.sal=PD.wsal;o.unit='week';o.sub='Trailing 12 weeks';o.net='Net, 12 wk';o.tag='12 WEEKS';o.span='12 weeks'}
+ if(p.r==='12w'){for(i=0;i<12;i++){o.lab.push('W'+(19+i));o.full.push('week '+(19+i))}o.pur=PD.wpur;o.sal=PD.wsal;o.unit='week';o.sub='Trailing 90 days';o.net='Net, 90 days';o.tag='90 DAYS';o.span='90 days'}
+ else if(p.r==='7d'){o.lab=['W30'];o.full=['week 30'];o.pur=PD.wpur.slice(11);o.sal=PD.wsal.slice(11);o.unit='week';o.sub='Trailing 7 days';o.net='Net, 7 days';o.tag='7 DAYS';o.span='7 days'}
+ else if(p.r==='30d'){for(i=8;i<12;i++){o.lab.push('W'+(19+i));o.full.push('week '+(19+i))}o.pur=PD.wpur.slice(8);o.sal=PD.wsal.slice(8);o.unit='week';o.sub='Trailing 30 days';o.net='Net, 30 days';o.tag='30 DAYS';o.span='30 days'}
  else{for(i=r[0];i<=r[1];i++){o.lab.push(MON[i][0]);o.full.push(MONF[i]);o.pur.push(PD.pur[i]);o.sal.push(PD.sal[i])}n=r[1]-r[0]+1;o.unit='month';
-  if(p.r==='6m'){o.sub='Trailing 6 months';o.net='Net, 6 mo';o.tag='6 MONTHS';o.span='6 months'}
-  else if(p.r==='1y'){o.sub='Trailing 12 months';o.net='Net, 12 mo';o.tag='12 MONTHS';o.span='12 months'}
+  if(p.r==='1y'){o.sub='Trailing 12 months';o.net='Net, 12 mo';o.tag='12 MONTHS';o.span='12 months'}
   else{o.sub=pfMoY(r);o.net='Net, '+n+' mo';o.tag=pfMo(r).toUpperCase();o.span=pfMo(r)}}
  o.P=o.pur.reduce(function(a,b){return a+b},0);o.S=o.sal.reduce(function(a,b){return a+b},0);o.N=o.S-o.P;return o}
 function mfSub(){var v=mfV();return 'Money paid for buses vs money from sales, '+(v.sub.indexOf('Trailing')===0?'last '+v.span:v.sub)+' (excl. VAT)'}
@@ -1226,8 +1227,8 @@ function flAll(){if(flAll.c)return flAll.c;var G={},M={};BFG_B.forEach(function(
  R.forEach(function(x){var m=M[x.reg];x.b=m[1];x.x=m[2];x.p=m[3];x.pl=m[4];x.pd=m[5]==null?-1:m[5]});return flAll.c=R}
 function pfFleet(){var r=pfRng('hdr');return flAll().filter(function(x){return x.b<=r[1]&&(x.x<0||x.x>=r[0])})}
 // "in the last 12 months", "in Sep – Nov 2025"; node tags as Money flow's
-function pfIn(){var p=PF.hdr.r;return p==='6m'?'in the last 6 months':p==='1y'?'in the last 12 months':'in '+pfMoY(pfRng('hdr'))}
-function pfTag(){var p=PF.hdr.r;return p==='12w'?'LIVE':p==='6m'?'6 MONTHS':p==='1y'?'12 MONTHS':pfMo(pfRng('hdr')).toUpperCase()}
+function pfIn(){var p=PF.hdr.r;return p==='7d'?'in the last 7 days':p==='30d'?'in the last 30 days':p==='1y'?'in the last 12 months':'in '+pfMoY(pfRng('hdr'))}
+function pfTag(){var p=PF.hdr.r;return p==='12w'?'LIVE':p==='7d'?'7 DAYS':p==='30d'?'30 DAYS':p==='1y'?'12 MONTHS':pfMo(pfRng('hdr')).toUpperCase()}
 function invV(){var L=pfFleet(),n=function(f){return L.filter(f).length},sm=function(a){return a.reduce(function(s,x){return s+x.p},0)},
  D=L.filter(function(x){return x.ph!=='Buy'}),B=[[0,30],[30,91],[91,1e4]].map(function(b){var a=D.filter(function(x){return x.d>=b[0]&&x.d<b[1]});return [a.length,sm(a)]});
  return {L:L,N:L.length,live:PF.hdr.r==='12w',
