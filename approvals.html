@@ -1322,7 +1322,7 @@ function list(){
 function dec(r){
   var st=S.done[r.i];
   if(st)return '<span class="ap-pl '+(st==='ok'?'ok':'no')+'">'+(st==='ok'?'Approved':'Declined')+'</span>';
-  if(r.later)return '<span class="ap-pl">Later phase</span>';
+  if(r.later)return '<span class="ap-pl">Coming later</span>';
   return '<button type="button" class="gh ap-ok" data-apok="'+r.i+'">'+CK+'Approve</button><button type="button" class="gh ap-no" data-apno="'+r.i+'">'+XX+'Decline</button>';
 }
 function what(r){return '<div class="ap-w"><div class="t"><span title="'+esc(r.t)+'">'+esc(r.t)+'</span>'+(r.amt?'<b>'+esc(r.amt)+'</b>':'')+'</div><small>'+esc(r.sub)+(r.amt?'<b class="ap-amt2">'+esc(r.amt)+'</b>':'')+'</small></div>'}
@@ -1422,13 +1422,13 @@ function build(ns,G){
 }
 function rs(i,html,tag,cls){tag=tag||'div';return'<'+tag+' class="o-rs '+(cls||'')+'" style="--d:'+(i*0.05).toFixed(2)+'s">'+html+'</'+tag+'>'}
 function readout(k){
-  var you=ROWS.filter(function(r){return !r.later}),oth=ROWS.filter(function(r){return r.later}),od=oldest(),mx=oldest().h;
-  if(k.charAt(0)==='a'&&k!=='all'){var r=ROWS[+k.slice(1)];return{tg:'APPROVALS · '+r.sub.toUpperCase(),tt:r.reg,vl:r.h+' h',sb:r.later?'waiting · later phase':'waiting on you',pct:r.h/mx}}
+  var you=ROWS.filter(function(r){return !r.later&&!S.done[r.i]}),oth=ROWS.filter(function(r){return r.later&&!S.done[r.i]}),od=oldest(),mx=oldest().h;
+  if(k.charAt(0)==='a'&&k!=='all'){var r=ROWS[+k.slice(1)];return{tg:'APPROVALS · '+r.sub.toUpperCase(),tt:r.reg,vl:r.h+' h',sb:r.later?'waiting · coming later':'waiting on you',pct:r.h/mx}}
   if(k==='you')return{tg:'APPROVALS · ON YOU',tt:'Waiting on you',vl:you.length,sb:'approve or decline',pct:you.length/ROWS.length}
   if(k==='oth')return{tg:'APPROVALS · ON OTHERS',tt:'Waiting on others',vl:oth.length,sb:'later phase',pct:oth.length/ROWS.length}
   if(k==='old')return{tg:'APPROVALS · OLDEST',tt:od.reg+' · '+od.sub,vl:od.h+' h',sb:'waiting the longest',pct:1}
   var sm=$('#apSum').textContent,om=sm.match(/oldest waiting ([^·]+?)\s*·/),nm=sm.match(/none of these[^·]*$/);
-  return{tg:'WAITING',tt:'Approvals',vl:ROWS.length,sb:['decisions waiting,',you.length+' on you, '+oth.length+' on others'],ol:om?'Oldest '+om[1]:'',nt:nm?nm[0].charAt(0).toUpperCase()+nm[0].slice(1)+'.':'',pct:ROWS.length?you.length/ROWS.length:0}}
+  return{tg:'WAITING',tt:'Approvals',vl:you.length+oth.length,sb:['decisions waiting,',you.length+' on you, '+oth.length+' coming later'],ol:om?'Oldest '+om[1]:'',nt:nm?nm[0].charAt(0).toUpperCase()+nm[0].slice(1)+'.':'',pct:ROWS.length?you.length/ROWS.length:0}}
 /* orbit right panel = the grid's own controls and table, moved in (Figma) */
 var PAN=['.ap-note','.ap-bar','#apSum'].map(function(q){var el=$(q),c=document.createComment('apo');el.parentNode.insertBefore(c,el);return[el,c]});
 function oPanel(on){var P=$('#apOP');PAN.forEach(function(x){if(on){if(x[0].parentNode!==P)P.appendChild(x[0])}else if(x[0].parentNode===P)x[1].parentNode.insertBefore(x[0],x[1].nextSibling)})}
@@ -1436,7 +1436,7 @@ function itemCard(r,isOld){
   var tiles='<div class="tiles"><div class="tile"><small>Waiting</small><b>'+r.h+' h</b><i style="--g:var(--gm);width:'+Math.max(8,r.h/oldest().h*100)+'%"></i></div><div class="tile"><small>Raised by</small><b>'+(r.by?esc(r.by):'—')+'</b><i style="--g:var(--gm);width:100%;opacity:.35"></i></div>'+(r.amt?'<div class="tile"><small>Amount</small><b>'+esc(r.amt)+'</b><i style="--g:var(--gm);width:100%;opacity:.35"></i></div>':'<div class="tile"><small>Asked</small><b>'+esc(r.sub)+'</b><i style="--g:var(--gm);width:100%;opacity:.35"></i></div>')+'</div>';
   return '<div class="o-ch"><div style="min-width:0">'+rs(0,(isOld?'OLDEST · ':'')+esc(r.sub.toUpperCase()),'div','o-k')+rs(1,esc(r.t)+(r.amt?' <span class="ap-amt">'+esc(r.amt)+'</span>':''),'h2')
    +rs(2,'<span class="reg">'+r.reg+'</span>'+(r.by?'<span class="av">'+r.ini+'</span>'+esc(r.by):'')+'<span class="agec">◷ waiting '+r.h+' h</span>','div','ml')+'</div>'
-   +rs(2,'<small>DECISION</small><p>'+(S.done[r.i]?(S.done[r.i]==='ok'?'Approved':'Declined'):r.later?'Later phase':'Waiting on you')+'</p>','div','o-ins')+'</div>'
+   +rs(2,'<small>DECISION</small><p>'+(S.done[r.i]?(S.done[r.i]==='ok'?'Approved':'Declined'):r.later?'Coming later':'Waiting on you')+'</p>','div','o-ins')+'</div>'
    +'<div class="o-sec">'+rs(4,tiles)+'</div>'
    +rs(6,'<span>Approving is recorded against you, by name, with the time.</span><div class="ap-dc">'+dec(r)+'</div>','div','o-ft');
 }
