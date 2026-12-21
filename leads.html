@@ -730,7 +730,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script src="pagefx.js"></script><script src="countup.js" defer></script><script src="glow.js" defer></script>
 <style id="eq-viewas">.eqtb-r .eqtb-view .eqtb-sel{width:auto;min-width:160px;white-space:nowrap;gap:16px;height:40px;padding:0 12px 0 14px;background:var(--gl-bg)!important;border:1px solid rgba(255,255,255,.16)!important;border-top-color:rgba(255,255,255,.3)!important;box-shadow:var(--gl-in);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}.eqtb-r .eqtb-view .eqtb-sel:hover,.eqtb-r .eqtb-view .eqtb-sel[aria-expanded=true]{border-color:rgba(143,230,195,.45)!important}.eqtb-r .eqtb-view .eqtb-cv{stroke:#DCEBF2}</style>
 <style id="eq-navmenu">.eqtb-nav .eqtb-drop{min-width:248px;padding:8px}.eqtb-nav .eqtb-drop a{justify-content:flex-start;gap:12px;padding:10px 12px;font-weight:600}.eqtb-nav .eqtb-drop a>span{flex:1;min-width:0}.eqtb-mi{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.eqtb-nav .eqtb-drop small:not(:empty){padding:2px 7px;border-radius:6px;background:rgba(241,245,247,.08);color:#F1F5F7;font-size:12px;line-height:16px}.eqtb-nav .eqtb-drop [aria-current=page] small:empty{width:6px;height:6px;border-radius:50%;background:#F0834E;margin-right:4px}</style>
-<style id="leads-flow-css">
+<style id="leads-flow-css">.ng-log{display:flex;flex-direction:column;margin-top:8px;border:1px solid var(--line);border-radius:12px;overflow:hidden}.ng-e{padding:10px 12px}.ng-e+.ng-e{border-top:1px solid var(--line2)}.ng-e .t{font-size:12px;color:var(--mut)}.ng-e .p{margin-top:3px;font:600 13px var(--body);color:var(--hi);font-variant-numeric:tabular-nums}.ng-e p{margin:3px 0 0;font-size:12.5px;line-height:1.45;color:var(--mut)}
+
 .bvm{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
 .bvm[hidden]{display:none}
 .bvp{width:min(620px,calc(100vw - 32px));max-height:calc(100vh - 48px);display:flex;flex-direction:column;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(40,50,56,.98),rgba(20,27,31,.99));overflow:hidden;animation:bvIn .3s cubic-bezier(.2,.8,.2,1)}
@@ -1580,9 +1581,9 @@ var CAND={};
 function mkCand(b,from,comm){CAND[b.reg]={reg:b.reg,mm:b.mm,photo:b.photo,from:from,sub:b.year+' · '+b.ctry+' · '+b.km+' · '+b.emis+' · '+b.seats+' seats · '+b.vin,vid:vidOf(b),contact:ctHtml(from),comm:comm||{er:0,pb:0,wa:0},ob:{},g1:null};return CAND[b.reg]}
 mkCand(BV.MLN887,'Skånetrafiken Partner AB',{er:1450000,pb:85000,wa:980000});
 /* the journey is kept in this browser, so the same bus carries on across pages */
-var FLOW=(function(){try{return JSON.parse(localStorage.getItem('eqFlow')||'{}')}catch(e){return{}}})();FLOW.leads=FLOW.leads||{};
+var FLOW=(function(){try{return JSON.parse(localStorage.getItem('eqFlow')||'{}')}catch(e){return{}}})();FLOW.leads=FLOW.leads||{};FLOW.sellers=FLOW.sellers||{};Object.keys(FLOW.sellers).forEach(function(k){if(!SELLER[k])SELLER[k]=FLOW.sellers[k]});
 function saveFlow(){try{localStorage.setItem('eqFlow',JSON.stringify(FLOW))}catch(e){}}
-function keep(x){FLOW.leads[x.id]={id:x.id,bus:x.bus,reg:x.reg,mm:x.mm,title:x.title,from:x.from,status:x.status,next:x.next,loud:x.loud,photo:x.photo,age:x.age,h:x.h,g1:x.reg&&CAND[x.reg]?CAND[x.reg].g1:null,ob:x.reg&&CAND[x.reg]?CAND[x.reg].ob:null};if(x.reg&&CAND[x.reg]&&CAND[x.reg].g1&&x.reg===FLOW.reg){FLOW.step=5}saveFlow()}
+function keep(x){if(x.from&&SELLER[x.from])FLOW.sellers[x.from]=SELLER[x.from];FLOW.leads[x.id]={id:x.id,bus:x.bus,reg:x.reg,mm:x.mm,title:x.title,from:x.from,status:x.status,next:x.next,loud:x.loud,photo:x.photo,age:x.age,h:x.h,g1:x.reg&&CAND[x.reg]?CAND[x.reg].g1:null,ob:x.reg&&CAND[x.reg]?CAND[x.reg].ob:null};if(x.reg&&CAND[x.reg]&&CAND[x.reg].g1&&x.reg===FLOW.reg){FLOW.step=5}saveFlow()}
 function restore(){Object.keys(FLOW.leads).forEach(function(id){var f=FLOW.leads[id],x=LEADS.filter(function(l){return l.id===id})[0];if(!x){x={id:id};LEADS.push(x)}
  ['bus','reg','mm','title','from','status','next','loud','photo','age','h'].forEach(function(k){if(f[k]!==undefined&&f[k]!==null)x[k]=f[k]});
  if(x.reg&&BV[x.reg]){var c=CAND[x.reg]||mkCand(BV[x.reg],x.from);if(f.g1)c.g1=f.g1;if(f.ob)c.ob=f.ob}});LEADS.forEach(function(x,i){x.i=i})}
@@ -1671,7 +1672,8 @@ var kv=function(a,cls){return'<dl class="ld-kv '+(cls||'')+'">'+a.map(function(k
 var OBS=[['photos','Upload inspection photos (input to G1)',0],['g1','Set G1 grade + commercial terms before purchase (no G1 ⇒ no purchase)',1]];
 function obOpen(C){return OBS.filter(function(o){return!C.ob[o[0]]}).length}
 function money(v){return v?'<span class="lv-mono">'+nf(v)+' kr</span>':'<span class="lv-mono" style="color:var(--faint)">Set at G1</span>'}
-function negBody(C){var w=C.g1?C.g1.wa:C.comm.wa;return'<div class="ld-wa" style="border-color:rgba(242,201,76,.5);box-shadow:inset 3px 0 0 #F2C94C"><dt>MAX WALK-AWAY PRICE</dt><dd class="lv-mono">'+(w?nf(w)+' kr':'Set at G1')+'</dd><p>The most we pay: set at G1.</p></div><b class="ld-dl">Deal log</b><p class="ld-mu">No notes or offers logged yet.</p>'}
+function negBody(C){var w=C.g1?C.g1.wa:C.comm.wa;return'<div class="ld-wa" style="border-color:rgba(242,201,76,.5);box-shadow:inset 3px 0 0 #F2C94C"><dt>MAX WALK-AWAY PRICE</dt><dd class="lv-mono">'+(w?nf(w)+' kr':'Set at G1')+'</dd><p>The most we pay: set at G1.</p></div><b class="ld-dl">Deal log</b>'+dealLog(C.reg)}
+function dealLog(reg){var L=(FLOW.deals&&FLOW.deals[reg]&&FLOW.deals[reg].log)||[];if(!L.length)return'<p class="ld-mu">No notes or offers logged yet.</p>';return'<div class="ng-log">'+L.slice().reverse().map(function(e){var pr=[];if(e.ours)pr.push('We offered '+nf(e.ours)+' kr');if(e.theirs)pr.push('They asked '+nf(e.theirs)+' kr');return'<div class="ng-e"><div class="t">'+esc(e.at)+' · '+esc(e.by)+' · '+esc(e.ch)+'</div>'+(pr.length?'<div class="p">'+pr.join(' · ')+'</div>':'')+'<p>'+esc(e.sub)+'</p></div>'}).join('')+'</div><a class="ld-mu" style="color:#8FE6C3" href="sales.html#offer-'+reg+'">Open the negotiation in Sales →</a>'}
 var BLK='<p class="lv-blk">Blocked until this is done: Set G1 grade + commercial terms before purchase (no G1 ⇒ no purchase). Actions here are unavailable; snoozing defers the reminder, not the requirement.</p>';
 function attBox(){return'<section class="glass ld-att" id="ld-att"><h3>'+I.clip+'Attachments</h3><div class="ld-ab"><button type="button" class="gh" data-attach="*">'+I.upl+'Add attachment</button><span>Files are recorded with your name, the time, and the step they belong to.</span></div><p class="ld-mu">Nothing attached yet.</p></section>'}
 function renderCand(sub){
@@ -1830,8 +1832,8 @@ function lgErr(f,on){var c=f.closest('.cpf'),er=c&&c.querySelector(':scope>.cper
 $('#lgForm').addEventListener('submit',function(e){e.preventDefault();var co=$('#lgCo'),wh=$('#lgWh'),reach=$('#lgPh').value.trim()||$('#lgEm').value.trim(),bad=null;
  if(!co.value.trim()){lgErr(co,true);bad=bad||co}if(!reach){$('#lgReachE').hidden=false;bad=bad||$('#lgPh')}if(!wh.value.trim()){lgErr(wh,true);bad=bad||wh}if(bad){bad.focus();return}
  var reg=$('#lgReg').value.trim().toUpperCase(),id='new'+Date.now(),b=LG.bv&&LG.bv.reg===reg?LG.bv:null,nx;
- if(b){if(!SELLER[co.value.trim()])SELLER[co.value.trim()]=[($('#lgPh').value.trim()?$('#lgCc').value.replace(/^.*\s/,'')+' '+$('#lgPh').value.trim():'—'),$('#lgEm').value.trim()||'—','—'];
-  mkCand(b,co.value.trim());nx={id:id,i:LEADS.length,bus:1,reg:b.reg,title:b.reg,mm:b.mm,photo:b.photo,from:co.value.trim(),status:'Sourcing',next:'Set G1',loud:1,age:'just now',h:0}}
+ if(!SELLER[co.value.trim()])SELLER[co.value.trim()]=[($('#lgPh').value.trim()?$('#lgCc').value.replace(/^.*\s/,'')+' '+$('#lgPh').value.trim():'—'),$('#lgEm').value.trim()||'—','—'];
+ if(b){mkCand(b,co.value.trim());nx={id:id,i:LEADS.length,bus:1,reg:b.reg,title:b.reg,mm:b.mm,photo:b.photo,from:co.value.trim(),status:'Sourcing',next:'Set G1',loud:1,age:'just now',h:0}}
  else nx={id:id,i:LEADS.length,title:wh.value.trim(),from:co.value.trim(),status:'New',next:'Find the bus',age:'just now',h:0,reg:reg||undefined};
  LEADS.push(nx);if(b){FLOW.reg=b.reg;FLOW.step=4}keep(nx);
  ['#lgCo','#lgPh','#lgEm','#lgWh','#lgReg'].forEach(function(q){$(q).value=''});$('#lgNote').hidden=false;LG.bv=null;$('#lgBv').hidden=true;LF=[];lgFiles();
