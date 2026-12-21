@@ -1004,9 +1004,10 @@ body.vorb #fnO{display:block;position:absolute;left:528px;right:0;top:-6px;botto
     <div class="glass fn-t"><small>In stock</small><b>16</b></div>
     <div class="glass fn-t"><small>Bought, not received</small><b>1</b></div>
   </section>
-  <section class="glass fn-rec" aria-label="Daily reconciliation">
-    <div class="fn-rh"><div><div class="fn-src"><i></i>Fortnox</div><h2>Daily reconciliation</h2></div><span class="fn-run">last run 22 Jul 2026, 08:00</span></div>
-    <div class="fn-rg"><div><small>Matched</small><b class="m">16</b></div><div><small>Awaiting</small><b>0</b></div><div><small>Discrepancies</small><b>0</b></div></div>
+  <section class="glass fn-rec fn-rec5" aria-label="Daily reconciliation">
+    <span class="r5-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l3 3-3 3M19 7H8M8 20l-3-3 3-3M5 17h11"/></svg></span>
+    <div class="r5-h"><div class="r5-src">Fortnox</div><h2>Daily reconciliation</h2><p>last run 22 Jul 2026, 08:00</p></div>
+    <dl class="r5-k"><div><dt>Matched</dt><dd class="m">16</dd></div><div><dt>Awaiting</dt><dd>0</dd></div><div><dt>Discrepancies</dt><dd>0</dd></div><div><dt>Fortnox refused a cost</dt><dd>0</dd></div><div><dt>Books differ from Fortnox</dt><dd>0</dd></div></dl>
   </section>
   <section class="sl-kpis" aria-label="Finance figures">
     <div class="glass sl-kpi"><small>Awaiting invoice</small><b class="r">1</b></div>
@@ -1097,6 +1098,19 @@ body.vorb .fn-or1 .seg,body.vorb .fn-or2 .sl-srch{height:40px;box-sizing:border-
 .fn-t b{font-size:32px;margin-top:8px}
 .fn-tot{gap:16px}
 .glass.fn-rec{border-radius:16px}
+/* Daily reconciliation: icon, source, title, last run, five Fortnox counts (count > 0: awaiting gold, the other three red) */
+.glass.fn-rec5{display:flex;align-items:center;gap:18px;padding:18px 24px}
+.r5-ic{flex:none;width:44px;height:44px;box-sizing:border-box;border-radius:12px;border:1px solid rgba(241,245,247,.16);background:rgba(241,245,247,.04);display:grid;place-items:center;color:var(--mut)}
+.r5-h{min-width:0}.r5-src{font:700 11px var(--body);letter-spacing:.12em;text-transform:uppercase;color:#8FE6C3}
+.r5-h h2{margin:4px 0 0;font:700 18px var(--display);color:var(--hi)}.r5-h p{margin:4px 0 0;font-size:12px;color:var(--mut)}
+.r5-k{margin:0 0 0 auto;display:flex;gap:40px}.r5-k div{text-align:right;min-width:0}
+.r5-k dt{font:700 11px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+.r5-k dd{margin:8px 0 0;font:700 32px var(--display);line-height:1;color:var(--hi);font-variant-numeric:tabular-nums}
+.r5-k dd.m{color:#8FE6C3}.r5-k dd.a{color:#F2C94C}.r5-k dd.d{color:#F27459}
+.fn-orec .fn-oin{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+.fn-orec .r5-k{margin:16px 0 0;width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}.fn-orec .r5-k div{text-align:left;display:flex;flex-direction:column;justify-content:space-between}.fn-orec .r5-k dt{white-space:normal}.fn-orec .r5-k dd{font-size:24px}
+@media (max-width:1100px){.glass.fn-rec5{flex-wrap:wrap}.fn-rec5 .r5-k{margin:8px 0 0;width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}.r5-k div{text-align:left}.r5-k dt{white-space:normal}.r5-k dd{font-size:24px}}
+@media (max-width:700px){.fn-rec5 .r5-k,.fn-orec .r5-k{grid-template-columns:1fr 1fr}}
 </style>
 <style id="eq-glass-lock">
 /* LOCKED project-wide glass (same as Overview Orbit). Top bar = Overview top bar. */
@@ -1399,7 +1413,7 @@ function card2(k){
   return'<div class="o-ch"><div style="min-width:0">'+rs(0,'QUEUE · '+sec.t.toUpperCase(),'div','o-k')+rs(1,sec.t,'h2')+rs(2,ND[k],'p','ps')+'</div>'+rs(2,'<small>SHOWING</small><p>'+L.length+' of '+sec.rows.length+'</p>','div','o-ins')+'</div>'
   +'<div class="o-sec">'+rs(3,L.length?(sec.rows.length<4?'<div class="sl-ol fn-oc">'+L.map(function(b){return card(b,sec)}).join('')+'</div>':'<div class="sl-ol">'+L.map(function(b){return oRow(b,k)}).join('')+'</div>'):'<div class="sl-empty">No buses match “'+esc(S.q)+'”.</div>')+'</div>'+rs(6,ft,'div','o-ft')}
  if(k==='rec')return'<div class="o-ch"><div style="min-width:0">'+rs(0,'FORTNOX','div','o-k')+rs(1,'Daily reconciliation','h2')+rs(2,'last run 22 Jul 2026, 08:00','p','ps')+'</div>'+rs(2,'<small>MATCHED</small><p>16</p>','div','o-ins')+'</div>'
-  +'<div class="o-sec">'+rs(4,'<div class="tiles"><div class="tile"><small>Matched</small><b>16</b><i style="--g:var(--gm);width:100%"></i></div><div class="tile"><small>Awaiting</small><b>0</b><i style="--g:var(--gm);width:3%"></i></div><div class="tile"><small>Discrepancies</small><b>0</b><i style="--g:var(--gm);width:3%"></i></div></div>')+'</div>'+rs(6,ft,'div','o-ft');
+  +'<div class="o-sec">'+rs(4,'<div class="tiles" style="grid-template-columns:repeat(5,minmax(0,1fr))"><div class="tile"><small>Matched</small><b>16</b><i style="--g:var(--gm);width:100%"></i></div><div class="tile"><small>Awaiting</small><b>0</b><i style="--g:var(--gm);width:3%"></i></div><div class="tile"><small>Discrepancies</small><b>0</b><i style="--g:var(--gm);width:3%"></i></div><div class="tile"><small>Fortnox refused a cost</small><b>0</b><i style="--g:var(--gm);width:3%"></i></div><div class="tile"><small>Books differ from Fortnox</small><b>0</b><i style="--g:var(--gm);width:3%"></i></div></div>')+'</div>'+rs(6,ft,'div','o-ft');
  var cap=k==='cap';
  return'<div class="o-ch"><div style="min-width:0">'+rs(0,'TOTAL','div','o-k')+rs(1,cap?'Capital tied up':'Expected margin','h2')+rs(2,cap?'Booked, incl. VAT.':'Expected, excl. VAT. An expected figure is an estimate and says so.','p','ps')+'</div>'+rs(2,'<small>NOW</small><p>'+(cap?'20,3 MSEK':'3,8 MSEK')+'</p>','div','o-ins')+'</div>'
   +(cap?'<div class="o-sec">'+rs(3,'<div class="tiles"><div class="tile"><small>Buses bought, not closed</small><b>17</b><i style="--g:var(--gm);width:100%"></i></div><div class="tile"><small>In stock</small><b>16</b><i style="--g:var(--gm);width:94%"></i></div><div class="tile"><small>Bought, not received</small><b>1</b><i style="--g:var(--gm);width:6%"></i></div></div>')+'</div>':'')
