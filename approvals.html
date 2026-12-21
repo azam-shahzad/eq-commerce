@@ -1384,7 +1384,7 @@ function open_(){return ROWS.filter(function(r){return !S.done[r.i]})}
 function oldest(){return ROWS.slice().sort(function(a,b){return b.h-a.h||a.i-b.i})[0]}
 function match(r){var q=S.q.trim().toLowerCase();return !q||(r.reg+' '+r.t+' '+r.sub).toLowerCase().indexOf(q)>-1}
 function nodes(){
-  return [{k:'all',grp:'APPROVALS',tag:'APPROVALS',title:'Approvals',mini:String(ROWS.length),icon:OI.you,label:'Approvals: '+ROWS.length+' waiting'}]}
+  return [{k:'all',grp:'APPROVALS',tag:'APPROVALS',title:'Approvals',mini:String(open_().length),icon:OI.you,label:'Approvals: '+open_().length+' waiting'}]}
 function geo(){var v=$('#orbitV'),T=v.offsetTop,zh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--zh'))||innerHeight;
   var H=Math.max(600,Math.floor(zh-T-24));v.style.height=H+'px';return{T:T,H:H,cx:-150,cy:528}}
 function build(ns,G){
@@ -1454,7 +1454,7 @@ function orbit(){
   oPanel(true);if(!O.nodes.some(function(n){return n.k===O.k})&&O.nodes.length)O.k='all';
   var ns=nodes(),G=geo(),key=ns.map(function(n){return n.k}).join()+'|'+G.T+'|'+G.H;
   if(key!==O.key){build(ns,G);O.key=key}
-  O.nodes.forEach(function(n,i){var m=ns[i],b=document.querySelector('.o-node[data-aon="'+m.k+'"]');b.querySelector('.mn').textContent=m.mini;b.classList.toggle('dim',!!m.dim);document.querySelector('[data-aod="'+i+'"]').classList.toggle('dim',!!m.dim)});
+  O.nodes.forEach(function(n,i){var m=ns[i],b=document.querySelector('.o-node[data-aon="'+m.k+'"]');b.querySelector('.mn').textContent=m.mini;b.setAttribute('aria-label',m.label);b.classList.toggle('dim',!!m.dim);document.querySelector('[data-aod="'+i+'"]').classList.toggle('dim',!!m.dim)});
   var k=O.k,i=0;O.nodes.forEach(function(n,j){if(n.k===k)i=j});var n=O.nodes[i];
   O.nodes.forEach(function(m,j){var on=j===i,b=document.querySelector('.o-node[data-aon="'+m.k+'"]');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);document.querySelector('[data-aod="'+j+'"]').classList.toggle('on',on);document.querySelector('[data-aoc="'+j+'"]').style.strokeOpacity=on?0:.2});
   $('#oFlow').setAttribute('d',n.fwd);document.querySelectorAll('.o-mote').forEach(function(m){m.style.offsetPath="path('"+n.fwd+"')"});
