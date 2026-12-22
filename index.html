@@ -976,14 +976,14 @@ function mini(o){
  '<span class="pt" style="top:'+(y(l[1])/H*100).toFixed(1)+'%;--d:'+o.c+'"></span>'+(o.hv||[]).map(function(h){return '<span class="hp'+(h[0]>.7?' rt':h[0]<.1?' lf':'')+'" tabindex="0" style="left:'+(h[0]*100)+'%;--d:'+o.c+'" aria-label="'+o.t+', '+h[2]+', '+h[3]+'"><span class="vl"></span><span class="dt" style="top:'+(y(h[1])/H*100).toFixed(1)+'%"></span><span class="tt"><b>'+h[2]+'</b><small>'+h[3]+'</small></span></span>'}).join('')+'</div></div><div class="xl">'+(o.xd||['6 weeks ago','now']).map(function(t){return '<span>'+t+'</span>'}).join('')+'</div></div>'}
 function cap(){
  var D=['7 weeks ago','','','','','','Now'],X=[0,1/6,2/6,3/6,4/6,5/6,1],lo=10,hi=30,W=600,H=200,
- S2=[{t:'Capital tied up',v:'20,6',tag:'booked',c:'#F2C94C',desc:'Money spent on buses we bought but have not sold yet (excl. VAT)',d:[13.65,14.89,15.92,16.94,18.18,19.62,20.6],s:'Capital'},
-     {t:'Pipeline value',v:'25,9',tag:'expected',c:'#5EE6A0',desc:'What we expect to get when all these buses are sold',d:[17.1,18.67,19.95,21.24,22.79,24.59,25.9],s:'Pipeline'}],
+ S2=[{t:'Capital tied up',v:pf1(20.6+MV.cap),tag:'booked',c:'#F2C94C',desc:'Money spent on buses we bought but have not sold yet (excl. VAT)',d:MVA([13.65,14.89,15.92,16.94,18.18,19.62,20.6],MV.cap),s:'Capital'},
+     {t:'Pipeline value',v:pf1(25.9+MV.pipe),tag:'expected',c:'#5EE6A0',desc:'What we expect to get when all these buses are sold',d:MVA([17.1,18.67,19.95,21.24,22.79,24.59,25.9],MV.pipe),s:'Pipeline'}],
  y=function(v){return H-(v-lo)/(hi-lo)*H},pc=function(v){return (y(v)/H*100).toFixed(1)+'%'};
  S2.forEach(function(o){o.k=o.d.map(function(v){return v.toFixed(1).replace('.',',')+' MSEK'})});
  var svg='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="Capital tied up and pipeline value over the last 7 weeks"><defs>'+S2.map(function(o,n){return '<linearGradient id="cag'+n+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+o.c+'" stop-opacity=".18"/><stop offset="1" stop-color="'+o.c+'" stop-opacity="0"/></linearGradient>'}).join('')+'</defs>'+
   [0,.25,.5,.75,1].map(function(f){return '<path d="M0,'+(f*H)+' H'+W+'" stroke="#A9B3B8" stroke-opacity=".22" stroke-dasharray="3 5" vector-effect="non-scaling-stroke"/>'}).join('')+
   S2.slice().reverse().map(function(o){var n=S2.indexOf(o),d=o.d.map(function(v,i){return (i?'L':'M')+(X[i]*W).toFixed(1)+','+y(v).toFixed(1)}).join(' ');return '<path d="'+d+' L'+W+','+H+' L0,'+H+' Z" fill="url(#cag'+n+')"/><path class="ln" d="'+d+'" stroke="'+o.c+'" stroke-width="2.4" fill="none" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>'}).join('')+'</svg>';
- return '<div class="ca"><div class="cst">'+S2.map(function(o){return '<div class="cs"><div class="lb"><i style="--d:'+o.c+'"></i>'+o.t+'<span class="tg" style="--d:'+o.c+'">'+o.tag+'</span></div><div class="mv"><span class="num">'+o.v+'</span><small>MSEK</small></div><div class="n">'+o.desc+'</div></div>'}).join('')+'<div class="cs"><div class="lb"><i style="--d:#8FE6C3"></i>Value gap</div><div class="mv"><span class="num">5,3</span><small>MSEK</small></div><div class="n">pipeline value minus capital tied up</div></div></div>'+
+ return '<div class="ca"><div class="cst">'+S2.map(function(o){return '<div class="cs"><div class="lb"><i style="--d:'+o.c+'"></i>'+o.t+'<span class="tg" style="--d:'+o.c+'">'+o.tag+'</span></div><div class="mv"><span class="num">'+o.v+'</span><small>MSEK</small></div><div class="n">'+o.desc+'</div></div>'}).join('')+'<div class="cs"><div class="lb"><i style="--d:#8FE6C3"></i>Value gap</div><div class="mv"><span class="num">'+pf1(25.9+MV.pipe-20.6-MV.cap)+'</span><small>MSEK</small></div><div class="n">pipeline value minus capital tied up</div></div></div>'+
   '<div class="mg cag"><div class="yl">'+['30,0 MSEK','25,0 MSEK','20,0 MSEK','15,0 MSEK','10,0 MSEK'].map(function(t,i){return '<span style="top:'+(i*25)+'%">'+t+'</span>'}).join('')+'</div><div class="pa">'+svg+
   S2.map(function(o){return '<span class="pt" style="top:'+pc(o.d[6])+';--d:'+o.c+'"></span>'}).join('')+
   X.map(function(x,i){return '<span class="hp'+(x>.7?' rt':x<.1?' lf':'')+'" tabindex="0" style="left:'+(x*100)+'%;--d:#A9B3B8" aria-label="'+(D[i]||'Week '+(i+1))+': '+S2[1].s+' '+S2[1].k[i]+', '+S2[0].s+' '+S2[0].k[i]+'"><span class="vl"></span>'+S2.map(function(o){return '<span class="dt" style="top:'+pc(o.d[i])+';border-color:'+o.c+'"></span>'}).join('')+
@@ -1147,7 +1147,7 @@ function pfMo(r){var y0=pfYr(r[0]),y1=pfYr(r[1]),q=function(i){return MAB[i%12]+
 function pfMoY(r){return r[0]===r[1]?mY(r[0]):pfYr(r[0])===pfYr(r[1])?MAB[r[0]%12]+' – '+mY(r[1]):mY(r[0])+' – '+mY(r[1])}
 // Capital & margin. 12 weeks keeps the Figma figures (7-week sparklines).
 function capV(){var p=PF.hdr,r=pfRng('hdr'),s;
- if(p.r==='12w')return {mpw:118072,eva:3.1,cap:[13.65,14.89,15.92,16.94,18.18,19.62,20.6],pipe:[17.1,18.67,19.95,21.24,22.79,24.59,25.9],span:'over 7 weeks',now:1,tag:'LIVE',lab:''};
+ if(p.r==='12w')return {mpw:118072,eva:3.1,cap:MVA([13.65,14.89,15.92,16.94,18.18,19.62,20.6],MV.cap),pipe:MVA([17.1,18.67,19.95,21.24,22.79,24.59,25.9],MV.pipe),span:'over 7 weeks',now:1,tag:'LIVE',lab:''};
  s=function(a){var o=a.slice(r[0]?r[0]-1:0,r[1]+1);if(o.length<2)o.unshift(o[0]);return o};
  return {mpw:pfAvg(PD.mpw,r[0],r[1]),eva:pfAvg(PD.eva,r[0],r[1]),cap:s(PD.cap),pipe:s(PD.pipe),now:r[1]===54,
   span:p.r==='7d'?'over 7 days':p.r==='30d'?'over 30 days':p.r==='1y'?'over 12 months':r[0]===r[1]?'in '+mY(r[0]):'from '+mY(r[0])+' to '+mY(r[1]),
@@ -1191,7 +1191,7 @@ function mfV(){var p=PF[mfK()],r=pfRng(mfK()),o={pur:[],sal:[],lab:[],full:[]},i
 function mfSub(){var v=mfV();return 'Money paid for buses vs money from sales, '+(v.sub.indexOf('Trailing')===0?'last '+v.span:v.sub)+' (excl. VAT)'}
 // Last 6 months keeps the Figma bar heights
 var MF6=[[0,0],[0,0],[.144,0],[1,0],[.161,0],[0,.19]];
-function mfIn(){var o=mfV(),N=o.lab.length,R=function(v){return Math.round(v*10)/10},mx=0,a=[],i,sh=N>6||o.pur.some(function(v,k){return R(v)&&R(o.sal[k])})?'':' MSEK',six=PF[mfK()].r==='6m',
+function mfIn(){var o=mfV(),N=o.lab.length,R=function(v){return Math.round(v*10)/10},mx=0,a=[],i,sh=N>6||o.pur.some(function(v,k){return R(v)&&R(o.sal[k])})?'':' MSEK',six=PF[mfK()].r==='6m'&&!MV.pur&&!MV.sal,
  bar=function(v,c,dl,f){var h=f!=null?f:mx?R(v)/mx:0;return '<i class="'+(h?'':'z')+'" style="--c:'+c+';height:'+(h?h*84+'%':'8px')+';animation-delay:'+dl+'s">'+(h?'<b>'+pf1(v)+sh+'</b>':'')+'</i>'};
  for(i=0;i<N;i++){mx=Math.max(mx,R(o.pur[i]),R(o.sal[i]));var q=[];if(R(o.pur[i]))q.push('purchases '+pf1(o.pur[i])+' MSEK');if(R(o.sal[i]))q.push('sales '+pf1(o.sal[i])+' MSEK');if(q.length)a.push(o.lab[i]+': '+q.join(', '))}
  return '<div><div class="bars" role="img"'+(N===6?'':' style="--n:'+N+'"')+' aria-label="Purchases and sales per '+o.unit+', '+o.full[0]+' to '+o.full[N-1]+'. '+(a.length?a.join('. '):'No purchases or sales')+'">'+[.28,.56,.84].map(function(f){return '<span class="g" style="bottom:'+(f*100)+'%"></span>'}).join('')+
@@ -1269,10 +1269,15 @@ var NM=CGM.length-1,NB=(function(){var F;try{F=JSON.parse(localStorage.getItem('
  o.row={reg:'NOT119',v:'Volvo 9700 HD',ph:HAND||s>=19?'Sell':DEL?'Prepare':'Buy',g:gr,st:s+'/25',s:HAND?'Sold':DEAL?'Reserved':PUB?'Listed':DEL?'In prep':'Buying',d:d,loc:HAND?'':DEL?'Industrigatan 12, 211 20 Malmö':'',own:own,nx:nx,mine:own==='Ada Admin'?1:0};
  // [reg, month bought, month sold, purchase price MSEK (the agreed 1 200 000 SEK), play, month paid]
  o.flm=['NOT119',NM,HAND?NM:-1,1.2,Math.max(0,GB.indexOf(tg)-GB.indexOf(L.g1.grade))].concat(HAND?[NM]:[]);
+ var M=function(v){return (+v||0)/1e6},buy=J.pay?M(J.pay.amt||1200000):0,prep=M(REP&&J.rep.spent)+M(WASH&&J.wash.spent);
+ // capital: what we paid the seller plus repairs and finish, until the bus is handed over; pipeline: the expected price (G1), the agreed price once there is a deal
+ o.mv={cap:HAND?0:buy+prep,pipe:HAND?0:DEAL?M(J.deal.price):M(L.g1.er||1400000),pur:buy,sal:PAID&&DEAL?M(J.deal.price):0};
  o.rcv=!!DEL;o.sold=!!HAND;o.g2=!!J.g2;o.g4=!!J.g4;o.prof=!!(DEAL&&!SA);o.pay=!!(SA&&!PAID);return o})();
 if(NB){if(NB.g1){PD.g1[NM]=[PD.g1[NM][0]+1,PD.g1[NM][1]+1];PD.lead[NM]=[PD.lead[NM][0]+(NB.lead?0:1),PD.lead[NM][1]+1]}else PD.lead[NM]=[PD.lead[NM][0],PD.lead[NM][1]+1];
  if(NB.g2)PD.g2[NM]=[PD.g2[NM][0]+1,PD.g2[NM][1]+1];if(NB.g4)PD.g4[NM]=[PD.g4[NM][0]+1,PD.g4[NM][1]+1];
+ if(NB.mv){PD.cap[NM]+=NB.mv.cap;PD.pipe[NM]+=NB.mv.pipe;PD.pur[NM]+=NB.mv.pur;PD.sal[NM]+=NB.mv.sal;PD.wpur[11]+=NB.mv.pur;PD.wsal[11]+=NB.mv.sal}
  if(NB.row){FLEET.push(NB.row);FLM.push(NB.flm);CGM[NM]=[CGM[NM][0]+(NB.prof?1:0),CGM[NM][1]+(NB.pay?1:0),CGM[NM][2]]}}
+var MV=NB&&NB.mv||{cap:0,pipe:0,pur:0,sal:0},MVA=function(a,v){return a.slice(0,-1).concat([a[a.length-1]+v])};
 var KV=(function(){var r=NB&&NB.row,live=r&&!NB.sold,st=16+(live&&NB.rcv?1:0);
  return{st:st,pipe:17+(live?1:0),buy:1+(live&&!NB.rcv?1:0),avg:live&&NB.rcv?Math.floor((24*16+r.d)/17):24,
   ph:[4+(NB&&NB.lead?1:0),1+(live&&!NB.rcv?1:0),11+(live&&r.ph==='Prepare'?1:0),5+(live&&r.ph==='Sell'?1:0)]}})();
