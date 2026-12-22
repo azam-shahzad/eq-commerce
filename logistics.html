@@ -1271,7 +1271,7 @@ function toast(t,k){if(window.eqtAdapt)eqtAdapt(t,k);else if(window.eqToast)eqTo
 var NB=null,PLAN=[],DRIVERS0=['Juman Chacha','Lars Pettersson','Nina Bergström'];
 (function(){var J=pjOf('NOT119');if(!J||!J.pay)return;var L=flowLead('NOT119'),P=paOf('NOT119'),sel=(P&&P.seller)||(L&&L.from)||'Nettbuss Sør AS';
  NB={reg:'NOT119',veh:L&&L.mm||'Volvo 9700 HD',yr:2018,days:0,to:DEPOT,ct:sel,sg:P&&P.signer||null,note:'',clr:1,flow:1};nbSync();SECS[0].rows.unshift(NB);if(J.lg)DRV.push(NB)})();
-function nbSync(){var G=pjOf('NOT119').lg;Object.assign(NB,G?{st:'Collection planned · step 12',from:G.from,date:G.date,drv:G.drv,ast:'Planned',ph:NB.sg?NB.sg.name:'',ad:G.from,site:G.site||''}:{st:'Seller paid · step 11',from:NB.ct+', Norway',date:'Not planned',drv:'Not assigned',ast:'To plan',ph:NB.sg?NB.sg.name:'',ad:'Norway',site:''});PLAN=NB.ast==='To plan'?[NB]:[]}
+function nbSync(){var G=pjOf('NOT119').lg,V=G&&G.del;Object.assign(NB,V?{st:V.cust?'In custody · step 13':'Delivered · step 13',from:G.from,date:V.date,drv:G.drv,ast:'Completed',ph:NB.sg?NB.sg.name:'',ad:G.from,site:G.site||''}:G?{st:'Collection planned · step 12',from:G.from,date:G.date,drv:G.drv,ast:'Planned',ph:NB.sg?NB.sg.name:'',ad:G.from,site:G.site||''}:{st:'Seller paid · step 11',from:NB.ct+', Norway',date:'Not planned',drv:'Not assigned',ast:'To plan',ph:NB.sg?NB.sg.name:'',ad:'Norway',site:''});PLAN=NB.ast==='To plan'?[NB]:[]}
 var S={tab:'all',q:'',view:{move:'list',drv:'list'},sort:{},page:{drv:0}};
 var I={arr:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
  chev:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
@@ -1339,18 +1339,43 @@ function lgOpen(){var G=pjOf('NOT119').lg,P=pjOf('NOT119').pay,sg=NB.sg,h;
   +'</div><div class="df"><button class="gh" type="button" data-close>Cancel</button><span class="pa-note">The driver gets the job. The seller is told the date.</span><button class="mint" type="button" id="lgGo">Save the plan</button></div>';
   dOpen(h);setTimeout(function(){$('#lgFr').focus({preventScroll:true})},80);
   ['#lgFr','#lgDt'].forEach(function(id){$(id).addEventListener('input',function(){$(id+'F').classList.remove('bad');$(id+'E').hidden=true})});return}
+ if(G.del){lgDone();return}
  h=head+'<div class="pa-box ok"><b>'+esc(G.drv)+' collects '+NB.reg+' on '+esc(G.date)+'</b><small>Planned '+esc(G.at)+' by '+esc(G.by)+'. '+esc(G.how)+'.</small></div>'
   +'<dl class="pd-kv"><div><dt>Pickup</dt><dd>'+esc(G.from)+'</dd></div><div><dt>Delivered to</dt><dd>'+esc(DEPOT)+'</dd></div><div><dt>Driver</dt><dd>'+esc(G.drv)+'</dd></div><div><dt>Assignment status</dt><dd>Planned</dd></div>'+(sg?'<div><dt>Contact at the seller</dt><dd>'+esc(sg.name)+'</dd></div>':'')+(G.site?'<div><dt>Site instructions</dt><dd>'+esc(G.site)+'</dd></div>':'')+'</dl>'
   +'<div class="pa-box"><b>What happens next</b><small>Step 13: '+esc(G.drv)+' picks up '+NB.reg+' on '+esc(G.date)+' and brings it to '+esc(DEPOT)+'. The depot manager checks it in.</small></div></div>'
-  +'<div class="df"><button class="gh" type="button" data-close>Close</button><a class="gh" href="projects.html#NOT119" style="display:inline-flex;align-items:center;margin-left:auto;text-decoration:none;color:var(--hi)">Open the project</a></div>';
+  +'<div class="df"><button class="gh" type="button" data-close>Close</button><a class="gh" href="projects.html#NOT119" style="display:inline-flex;align-items:center;margin-left:auto;text-decoration:none;color:var(--hi)">Open the project</a><button class="mint" type="button" data-delgo>Record the delivery</button></div>';
  dOpen(h)}
+/* ---------- step 13: the driver delivers to the depot ---------- */
+var BAYS=['A1','A2','A3','B1','B2','B3'];
+function delOpen(){var G=pjOf('NOT119').lg;
+ dOpen('<div class="dh"><span class="sl-n5" aria-hidden="true">13</span><div style="flex:1"><h3 id="dTitle">Deliver to the depot</h3><p>'+esc(G.drv)+' · Driver</p></div><div class="hb">'+XB+'</div></div><div class="db">'+nbHead()
+ +'<div class="pa-box"><b>'+esc(G.from)+' to '+esc(DEPOT)+'</b><small>Pickup planned for '+esc(G.date)+'. '+esc(G.how)+'.</small></div>'
+ +'<div class="ng-2"><div class="f"><label for="dlDt">Arrived</label><input id="dlDt" readonly value="'+dstr(new Date())+'"></div><div class="f" id="dlKmF"><label for="dlKm">Odometer at arrival<em>*</em></label><input id="dlKm" inputmode="numeric" autocomplete="off"><span class="err2" hidden id="dlKmE">Enter the odometer reading in km.</span></div></div>'
+ +'<div class="f" style="margin-top:-6px"><span class="hint2" style="margin-top:0">Bilvision had 612 400 km at the seller.</span></div>'
+ +'<div class="ng-2"><div class="f"><label for="dlBy">Parked in bay</label><select id="dlBy">'+BAYS.map(function(b){return'<option>'+b+'</option>'}).join('')+'</select></div><div class="f" id="dlKyF"><label for="dlKy">Key slot<em>*</em></label><input id="dlKy" inputmode="numeric" autocomplete="off"><span class="err2" hidden id="dlKyE">Enter the key slot number.</span></div></div>'
+ +'<div class="f"><label for="dlDf">Anything the depot should know</label><textarea id="dlDf" rows="2"></textarea><span class="hint2">Damage or a fault you noticed on the way. Leave it empty if there was none.</span></div>'
+ +'</div><div class="df"><button class="gh" type="button" data-close>Cancel</button><span class="pa-note">The depot manager then signs for the bus.</span><button class="mint" type="button" id="dlGo">Record the delivery</button></div>');
+ setTimeout(function(){$('#dlKm').focus({preventScroll:true})},80);
+ $('#dlKm').addEventListener('input',function(){var v=this.value.replace(/[^\d]/g,'');this.value=v?v.replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f'):'';$('#dlKmF').classList.remove('bad');$('#dlKmE').hidden=true});
+ $('#dlKy').addEventListener('input',function(){$('#dlKyF').classList.remove('bad');$('#dlKyE').hidden=true})}
+function lgDone(){var G=pjOf('NOT119').lg,V=G.del;
+ dOpen('<div class="dh"><span class="sl-n5" aria-hidden="true">13</span><div style="flex:1"><h3 id="dTitle">Delivered to the depot</h3><p>'+esc(G.drv)+' · Driver</p></div><div class="hb">'+XB+'</div></div><div class="db">'+nbHead().replace('At the seller: '+esc(NB.ct)+', Norway','At '+esc(DEPOT))
+ +'<div class="pa-box ok"><b>'+esc(G.drv)+' delivered '+NB.reg+' on '+esc(V.date)+'</b><small>Recorded '+esc(V.at)+'. '+(V.cust?'The depot manager signed for it '+esc(V.cust.at)+'.':'Waiting for the depot manager to sign for it.')+'</small></div>'
+ +'<dl class="pd-kv"><div><dt>Odometer</dt><dd>'+esc(V.km)+' km</dd></div><div><dt>Bay and key slot</dt><dd>'+esc(V.bay)+' · key slot '+esc(V.key)+'</dd></div><div><dt>Noted by the driver</dt><dd>'+esc(V.def||'Nothing')+'</dd></div><div><dt>Custody</dt><dd>'+(V.cust?'Signed for':'Not signed for')+'</dd></div></dl>'
+ +'<div class="pa-box"><b>What happens next</b><small>'+(V.cust?'Step 14: the depot inspection (G2) before prep.':'The depot manager signs for the bus on the Depot Manager page. Then step 14, the depot inspection (G2).')+'</small></div></div>'
+ +'<div class="df"><button class="gh" type="button" data-close>Close</button><a class="gh" href="depot.html#custody-NOT119" style="display:inline-flex;align-items:center;margin-left:auto;text-decoration:none;color:var(--hi)">Open in Depot Manager</a></div>')}
+document.addEventListener('click',function(e){var t=e.target.closest('[data-delgo],#dlGo');if(!t||!NB)return;if(t.hasAttribute('data-delgo')){delOpen();return}
+ var km=$('#dlKm').value.trim(),ky=$('#dlKy').value.trim(),bad=null;
+ if(!km||+km.replace(/[^\d]/g,'')<612400){$('#dlKmE').textContent=km?'This is lower than the 612 400 km Bilvision had. Check the reading.':'Enter the odometer reading in km.';$('#dlKmF').classList.add('bad');$('#dlKmE').hidden=false;bad='#dlKm'}if(!ky){$('#dlKyF').classList.add('bad');$('#dlKyE').hidden=false;bad=bad||'#dlKy'}if(bad){$(bad).focus();return}
+ pjOf('NOT119').lg.del={date:$('#dlDt').value,km:km,bay:$('#dlBy').value,key:ky,def:$('#dlDf').value.trim(),at:stamp(),by:pjOf('NOT119').lg.drv};saveFlow();
+ nbSync();render();orbit();lgDone();toast('NOT119 delivered to '+DEPOT+' · Next: the depot manager signs for it')});
 document.addEventListener('click',function(e){var t=e.target.closest('#lgGo');if(!t||!NB)return;var fr=$('#lgFr').value.trim(),dt=$('#lgDt').value.trim(),bad=null;
  if(!fr){$('#lgFrF').classList.add('bad');$('#lgFrE').hidden=false;bad='#lgFr'}if(!dt){$('#lgDtF').classList.add('bad');$('#lgDtE').hidden=false;bad=bad||'#lgDt'}if(bad){$(bad).focus();return}
  pjOf('NOT119').lg={from:fr,date:dt,drv:$('#lgDr').value,how:$('#lgHw').value,site:$('#lgSi').value.trim(),at:stamp(),by:'Javad Asghar'};if(FLOW.reg==='NOT119')FLOW.step=13;saveFlow();
  nbSync();if(DRV.indexOf(NB)<0)DRV.push(NB);drvAdd();O.key='';render();orbit();lgOpen();toast('Collection planned · NOT119 · '+NB.drv+' on '+NB.date+' · Next: the pickup (step 13)')});
 /* ---------- routing ---------- */
 function setPage(v){document.body.classList.toggle('vorb',v==='orbit');document.querySelectorAll('.ivt [data-iv]').forEach(function(b){var on=b.dataset.iv===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
-function applyHash(){var h=decodeURIComponent(location.hash.slice(1));if(h==='orbit'||h.indexOf('orbit-')===0){setPage('orbit');nodes();var k=h.slice(6);if(k&&O.ids.indexOf(k)>-1)O.k=k}else setPage('grid');render();orbit();if(/^collect-NOT119$/i.test(h)&&NB)lgOpen()}
+function applyHash(){var h=decodeURIComponent(location.hash.slice(1));if(h==='orbit'||h.indexOf('orbit-')===0){setPage('orbit');nodes();var k=h.slice(6);if(k&&O.ids.indexOf(k)>-1)O.k=k}else setPage('grid');render();orbit();if(/^collect-NOT119$/i.test(h)&&NB)lgOpen();if(/^deliver-NOT119$/i.test(h)&&NB&&pjOf('NOT119').lg){if(pjOf('NOT119').lg.del)lgDone();else delOpen()}}
 addEventListener('hashchange',applyHash);
 document.addEventListener('click',function(e){var t=e.target.closest('button,a,[data-slrow],[data-lgon]');if(!t)return;var ds=t.dataset;
  if(t.hasAttribute('data-close')||t.id==='dim'){dClose();return}
