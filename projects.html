@@ -1021,6 +1021,14 @@ const PR=[
  {id:'NCA146',v:'VDL Futura',y:2016,g:'BRONZE',s:22,ph:'Sales',gt:'',st:['Listed','mint'],d:118,loc:'Göteborg',ini:'MP',own:'M. Persson',nx:['Price review due','r']}];
 const PHASES=[{k:'lead',n:'LEAD',a:1,b:8,c:'#A9B3B8'},{k:'buy',n:'BUY',a:9,b:11,c:'var(--gold)'},{k:'prepare',n:'PREPARE',a:12,b:18,c:'var(--or)'},{k:'sell',n:'SELL',a:19,b:25,c:'var(--mint)'}];
 const phaseOf=s=>PHASES.find(p=>s>=p.a&&s<=p.b);
+/* ---------- step 8: NOT119 opened as a project from the shared journey (eqFlow) ---------- */
+const nf=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f');
+const PJ=(()=>{let F;try{F=JSON.parse(localStorage.getItem('eqFlow')||'{}')}catch(e){return null}
+ const d=F.deals&&F.deals.NOT119,p=F.projects&&F.projects.NOT119;if(!d||!d.agreed||!d.pa||!d.pa.truxcoAt||!p)return null;
+ const L=Object.values(F.leads||{}).find(l=>l&&l.reg==='NOT119');if(!L||!L.g1)return null;
+ return{no:p.no,at:p.at,mo:p.mo,a:d.agreed,pa:d.pa,g:L.g1,log:d.log||[],from:L.from||'Nettbuss Sør AS'}})();
+if(PJ)Object.assign(PR.find(p=>p.id==='NOT119'),{g:PJ.g.grade.toUpperCase(),s:9,ph:'Finance',gt:'',st:['New project','gold'],d:0,loc:'At the seller, Norway',ini:'QA',own:'Qamar Ali',nx:['Open the Fortnox project','']});
+const NOW=PJ?9:14;
 /* ---------- NOT119 record ---------- */
 const DEPTS=[['everything','Everything'],['sales','Sales'],['finance','Finance'],['logistics','Logistics'],['workshop','Workshop'],['autowash','Autowash']];
 const SEC=[
@@ -1035,6 +1043,17 @@ const SEC=[
  {k:'counterparties',t:'Counterparties',st:'Steps 2, 22',hl:'Nettbuss Sør AS, Norway',dl:'One field short of C4 — the counterparty country.',tone:'bad',dp:['sales']},
  {k:'attachments',t:'Attachments',st:'4 files',hl:'Every file carries its step and type',dl:'One filename names a plate that is not this bus.',tone:'bad',dp:[]},
  {k:'obligations',t:'Obligations',st:'Never dropped',hl:'2 open, 1 blocking',dl:'Invoice over the agreed price; registry unconfirmed since step 12.',tone:'bad',dp:[]}];
+const PSEC=PJ?(()=>{const g=PJ.g,a=PJ.a,pa=PJ.pa,u=g.wa-a.price;return[
+ {k:'grade',t:'Grade and play',st:'Steps 4, 14, 15, 19',g:'G1',hl:g.grade+' → '+g.target+' · '+g.plan,dl:'Prep budget '+nf(g.pb)+' SEK · walk-away '+nf(g.wa)+' SEK · expected resale '+nf(g.er)+' SEK',dp:['sales','workshop'],href:'leads.html#lead-NOT119'},
+ {k:'money',t:'Money',st:'Steps 9–11, 24–25',hl:'Agreed '+nf(a.price)+' SEK',dl:'Next: the Fortnox project (step 9), the purchase invoice (step 10) and paying the seller (step 11).',now:1,dp:['finance'],href:'finance.html#grid'},
+ {k:'contracts',t:'Contracts',st:'Steps 7–8, 24',hl:'Köpeavtal signed '+pa.truxcoAt,dl:'Signed in Scrive by '+pa.signer.name+' and Qamar Ali. The säljavtal opens at step 24.',dp:['finance'],href:'finance.html#agreement-NOT119'},
+ {k:'negotiation',t:'Negotiation',st:'Steps 5–6',hl:'Agreed '+nf(a.price)+' SEK on '+a.at,dl:u>=0?nf(u)+' SEK under the walk-away set at G1.':nf(-u)+' SEK above the walk-away. Reason on record.',dp:['sales'],href:'sales.html#offer-NOT119'},
+ {k:'counterparties',t:'Counterparties',st:'Steps 2, 22',hl:PJ.from,dl:'Seller · signer '+pa.signer.name+', '+pa.signer.email+'. No buyer yet.',dp:['sales'],href:'leads.html#lead-NOT119/counterparties'},
+ {k:'logistics',t:'Logistics',st:'Steps 12–13',hl:'At the seller, Norway',dl:'Opens at step 12: Javad Asghar (Logistics) plans the collection and Juman Chacha drives it.',dp:['logistics']},
+ {k:'test-drive',t:'Test-drive report',st:'Steps 13–14',g:'G2',hl:'Opens at step 13',dl:'Filed blind: no grade and no price reach the driver.',dp:['workshop']},
+ {k:'recond',t:'Workshop and recond',st:'Steps 16–18',hl:'Opens at step 16',dl:'Saad Ali (Workshop) and Farhan Ali (Autowash) take over after G2.',dp:['workshop','autowash']},
+ {k:'attachments',t:'Attachments',st:'1 file',hl:'The signed köpeavtal',dl:'Filed at step 8 as signing evidence.',dp:[],pn:1},
+ {k:'obligations',t:'Obligations',st:'Never dropped',hl:'0 open',dl:'Nothing is holding this bus.',dp:[]}]})():null;
 // Full view (v3 Projects 07): [title, badge, steps covered, rows, panel]
 const FULL=[
  [ ['Vehicle identity','Steps 2–3',[2,3],[['Registration','NOT119'],['Make and model','Volvo 9700 HD'],['Model year','2018'],['Country of origin','Norway'],['Chassis','YV3S8P1A7EA160903'],['Mileage','612 400 km'],['Seats','51'],['Euro class','EURO 6']],''],
@@ -1069,9 +1088,17 @@ const AUDIT=[
  {mo:'AUGUST 2026',k:'decisions',l:'D',t:'Deal agreed at 1 200 000 SEK · Step 6',s:6,m:'30 000 SEK under the walk-away',w:'30 Aug, 12:08 · M. Persson'},
  {mo:'AUGUST 2026',k:'gates',l:'G',t:'G1 recorded — Silver, Hold · Step 4',s:4,m:'Expected resale 1 400 000 SEK · walk-away 1 230 000 SEK · prep budget 30 000 SEK',w:'30 Aug, 12:07 · S. Soomro',gate:'G1'}];
 const KINDS=[['all','Everything',42],['flow','Flow',24],['gates','Gates',4],['decisions','Decisions',9],['assignments','Assignments',5]];
+if(PJ){const mo=PJ.mo,pa=PJ.pa,a=PJ.a,g=PJ.g,u=g.wa-a.price;AUDIT.length=0;
+ AUDIT.push({mo,k:'flow',l:'E',t:'Project opened — köpeavtal counter-signed in Scrive · Step 8',s:8,m:'Project number '+PJ.no+' minted',w:PJ.at+' · System'},
+  {mo,k:'flow',l:'E',t:'Köpeavtal signed by both sides · Step 7',s:7,m:pa.signer.name+' for '+pa.seller+', Qamar Ali for Truxco · BankID',w:pa.truxcoAt+' · Qamar Ali'},
+  {mo,k:'flow',l:'E',t:'Purchase agreement sent in Scrive · Step 7',s:7,m:pa.kind+' · to '+pa.signer.name,w:pa.sentAt+' · Qamar Ali'},
+  {mo,k:'decisions',l:'D',t:'Deal agreed at '+nf(a.price)+' SEK · Step 6',s:6,m:u>=0?nf(u)+' SEK under the walk-away':nf(-u)+' SEK above the walk-away',w:a.at+' · '+a.by});
+ PJ.log.slice().reverse().forEach(e=>AUDIT.push({mo,k:'decisions',l:'D',t:'Offer logged · Step 5',s:5,m:[e.ours?'We offered '+nf(e.ours)+' SEK':'',e.theirs?'They asked '+nf(e.theirs)+' SEK':''].filter(Boolean).join(' · ')||e.sub,w:e.at+' · '+e.by}));
+ AUDIT.push({mo,k:'gates',l:'G',t:'G1 recorded — '+g.grade+', '+g.plan+' · Step 4',s:4,m:'Expected resale '+nf(g.er)+' SEK · walk-away '+nf(g.wa)+' SEK · prep budget '+nf(g.pb)+' SEK',w:g.at+' · '+g.by,gate:'G1'});
+ KINDS.forEach(k=>{k[2]=k[0]==='all'?AUDIT.length:AUDIT.filter(e=>e.k===k[0]).length})}
 const GATES={4:'G1',14:'G2',15:'G3',23:'G4'};
 const ROADL={4:'Step 4',7:'Sales',11:'Finance',13:'Logistics',17:'Workshop',20:'Autowash',23:'Step 23'};
-let S={page:'page',osel:'all',rsel:'grade',view:'grid',q:'',phase:'',plate:null,secView:'grid',dept:'everything',mode:'sections',step:14,panel:null,wide:false,files:FILES.slice(),obl:{inv:0,reg:0},g2:false,audit:{k:'all',s:'',g:''}};
+let S={page:'page',osel:'all',rsel:'grade',view:'grid',q:'',phase:'',plate:null,secView:'grid',dept:'everything',mode:'sections',step:14,panel:null,wide:false,files:PJ?[{n:'kopeavtal-NOT119-signed.pdf',t:'PDF',m:'Step 8 · Agreement · Qamar Ali · '+PJ.pa.truxcoAt}]:FILES.slice(),obl:{inv:0,reg:0},g2:false,audit:{k:'all',s:'',g:''}};
 const toast=(t,k)=>eqtAdapt(t,k);
 const I={
  back:'<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg>',
@@ -1140,34 +1167,35 @@ function renderList(){
 }
 function flowCard(){
  const pos=n=>((n-1)/24*100).toFixed(3)+'%';let dots='',labs='';
- for(let n=1;n<=25;n++){const g=GATES[n],cls=(n<14?'done':n===14?'now':'')+(g?' gate':'')+(S.mode==='tab'&&S.step===n?' sel':'');
-  dots+=`<button class="sd ${cls}" style="left:${pos(n)}" data-step="${n}" aria-label="Step ${n}${g?', gate '+g:''}${n<14?', done':n===14?', now':', ahead'}" title="Step ${n}">${g?`<span>${g}</span>`:''}</button>`;
+ for(let n=1;n<=25;n++){const g=GATES[n],cls=(n<NOW?'done':n===NOW?'now':'')+(g?' gate':'')+(S.mode==='tab'&&S.step===n?' sel':'');
+  dots+=`<button class="sd ${cls}" style="left:${pos(n)}"${PJ?' aria-disabled="true"':` data-step="${n}"`} aria-label="Step ${n}${g?', gate '+g:''}${n<NOW?', done':n===NOW?', now':', ahead'}" title="Step ${n}">${g?`<span>${g}</span>`:''}</button>`;
   if(ROADL[n])labs+=`<span class="lab" style="left:${pos(n)}">${ROADL[n]}</span>`}
- const obOpen=2-S.obl.inv-S.obl.reg;
- return `<section class="glass flow" aria-label="The 25 steps of NOT119"><div class="fl1"><span class="reg">NOT119</span><span class="nm2">Volvo 9700 HD</span><div class="yn"><b>${S.g2?'G2 recorded. Workshop owns steps 14 to 16.':'Yours now: record the G2 verdict. Workshop owns steps 14 to 16.'}</b><small>Pinned while this bus is open</small></div>
-  <div class="rt"><span class="grs"><span class="gr">SILVER</span>→<span class="gr">SILVER</span><span class="gr" style="color:var(--hi)">HOLD</span>14 days in stock</span><span class="lg2"><span style="--c:var(--cyan)"><i></i>Done</span><span style="--c:var(--or)"><i></i>Now</span><span style="--c:#4A565C"><i></i>Ahead</span></span>
-  <button class="gh${S.mode==='tab'?' on':''}" data-go="tab" aria-pressed="${S.mode==='tab'}">Tab view</button><button class="gh" data-panel="audit">Audit trail</button></div></div>
-  <div class="road2"><div class="ln0"></div><div class="ln1" style="width:${pos(14)}"></div><span class="nowl" style="left:${pos(14)}">Step 14</span>${dots}${labs}</div>
+ const obOpen=PJ?0:2-S.obl.inv-S.obl.reg;
+ return `<section class="glass flow" aria-label="The 25 steps of NOT119"><div class="fl1"><span class="reg">NOT119</span><span class="nm2">Volvo 9700 HD</span><div class="yn"><b>${PJ?'Project '+PJ.no+' opened. Next: step 9, Qamar Ali (Finance) opens the Fortnox project.':S.g2?'G2 recorded. Workshop owns steps 14 to 16.':'Yours now: record the G2 verdict. Workshop owns steps 14 to 16.'}</b><small>Pinned while this bus is open</small></div>
+  <div class="rt"><span class="grs">${PJ?`<span class="gr">${PJ.g.grade.toUpperCase()}</span>→<span class="gr">${PJ.g.target.toUpperCase()}</span><span class="gr" style="color:var(--hi)">${PJ.g.target===PJ.g.grade?'HOLD':'UPGRADE'}</span>Not in stock yet`:'<span class="gr">SILVER</span>→<span class="gr">SILVER</span><span class="gr" style="color:var(--hi)">HOLD</span>14 days in stock'}</span><span class="lg2"><span style="--c:var(--cyan)"><i></i>Done</span><span style="--c:var(--or)"><i></i>Now</span><span style="--c:#4A565C"><i></i>Ahead</span></span>
+  ${PJ?'':`<button class="gh${S.mode==='tab'?' on':''}" data-go="tab" aria-pressed="${S.mode==='tab'}">Tab view</button>`}<button class="gh" data-panel="audit">Audit trail</button></div></div>
+  <div class="road2"><div class="ln0"></div><div class="ln1" style="width:${pos(NOW)}"></div><span class="nowl" style="left:${pos(NOW)}">Step ${NOW}</span>${dots}${labs}</div>
   ${obOpen?`<div class="hold"><b>${obOpen===2?'Two things are holding this bus':'One thing is holding this bus'}</b><span>${[S.obl.inv?'':'The supplier invoice is 300 000 SEK over the agreed price',S.obl.reg?'':'the registry transfer is unconfirmed since step 12'].filter(Boolean).join(', and ').replace(/^t/,'T')}.</span><button class="gh" data-panel="obligations">${obOpen===2?'Open both':'Open'}</button></div>`:''}</section>`;
 }
-function gateCard(){return S.g2?`<section class="glass gatec ok"><span class="gtag">GATE 2</span><div><h2>Workshop grade approval</h2><p>G2 recorded · ${S.g2}. Step 15 is open.</p></div><button class="gh" style="margin-left:auto" data-panel="grade">View the verdict</button></section>`
+function gateCard(){if(PJ)return `<section class="glass gatec ok"><span class="gtag">PROJECT</span><div><h2>Project ${PJ.no} opened</h2><p>Köpeavtal counter-signed in Scrive ${esc(PJ.pa.truxcoAt)}. Step 8 is done. Next: step 9, Qamar Ali (Finance) opens the Fortnox project.</p></div><a class="gh" style="margin-left:auto;text-decoration:none" href="finance.html#agreement-NOT119">Open the signed agreement</a></section>`;return S.g2?`<section class="glass gatec ok"><span class="gtag">GATE 2</span><div><h2>Workshop grade approval</h2><p>G2 recorded · ${S.g2}. Step 15 is open.</p></div><button class="gh" style="margin-left:auto" data-panel="grade">View the verdict</button></section>`
  :`<section class="glass gatec"><span class="gtag">GATE 2</span><div><h2>Workshop grade approval</h2><p>Workshop owns this step. Nothing after step 14 opens until it is recorded.</p></div><button class="cta" data-panel="grade">Record G2 verdict <span aria-hidden="true">→</span></button></section>`}
-function secBtn(s){return s.href?`<a class="gh" href="${s.href}" style="text-decoration:none">Open</a>`:`<button class="gh" data-panel="${s.k}">Open</button>`}
-function secHead(s){return s.k==='attachments'?Object.assign({},s,{st:S.files.length+' files'}):s}
+function secBtn(s){if(PSEC&&!s.href&&!s.pn)return'';return s.href?`<a class="gh" href="${s.href}" style="text-decoration:none">Open</a>`:`<button class="gh" data-panel="${s.k}">Open</button>`}
+function secHead(s){return s.k==='attachments'?Object.assign({},s,{st:S.files.length+(S.files.length===1?' file':' files')}):s}
 function renderDetail(){
- $('#hdL').innerHTML=`<h1><span class="reg hreg">NOT119</span>Volvo 9700 HD <span class="live">HOLD · 14 DAYS</span></h1><p>2018 · Norway · entered by hand · YV3S8P1A7EA160903</p>`;
- $('#tools').innerHTML=`<a class="gh" href="#${S.view}" style="text-decoration:none">${I.back} All projects</a><button class="gh${S.mode==='full'?' on':''}" data-go="full" aria-pressed="${S.mode==='full'}">${I.full} Full view</button><button class="gh" data-panel="attachments" aria-label="${S.files.length} attachments" title="Attachments">${I.clip} ${S.files.length}</button><button class="cta plus" data-panel="add-attachment">${I.plus} Add attachment</button>`;
+ if(PJ)S.mode='sections';
+ $('#hdL').innerHTML=PJ?`<h1><span class="reg hreg">NOT119</span>Volvo 9700 HD <span class="live">NEW PROJECT · STEP 9</span></h1><p>2018 · Norway · Bilvision · YV3S8P1A7EA160903 · Project ${PJ.no}</p>`:`<h1><span class="reg hreg">NOT119</span>Volvo 9700 HD <span class="live">HOLD · 14 DAYS</span></h1><p>2018 · Norway · entered by hand · YV3S8P1A7EA160903</p>`;
+ $('#tools').innerHTML=`<a class="gh" href="#${S.view}" style="text-decoration:none">${I.back} All projects</a>${PJ?'':`<button class="gh${S.mode==='full'?' on':''}" data-go="full" aria-pressed="${S.mode==='full'}">${I.full} Full view</button>`}<button class="gh" data-panel="attachments" aria-label="${S.files.length} attachments" title="Attachments">${I.clip} ${S.files.length}</button><button class="cta plus" data-panel="add-attachment">${I.plus} Add attachment</button>`;
  let h=flowCard();
  if(S.mode==='tab')h+=tabView();
  else{h+=gateCard();h+=S.mode==='full'?fullView():sectionsView()}
  $('#detailView').innerHTML=h;
 }
 function sectionsView(){
- const V=SEC.map(secHead).filter(s=>S.dept==='everything'||s.dp.includes(S.dept));
+ const V=(PSEC||SEC).map(secHead).filter(s=>S.dept==='everything'||s.dp.includes(S.dept));
  const dn=DEPTS.find(d=>d[0]===S.dept)[1];
  const card=s=>`<article class="glass sc${s.now?' now':''}"><div class="h"><b>${s.t}</b><small>${s.st}</small>${s.g?`<span class="gt">${s.g}</span>`:''}</div><div class="hl">${s.hl}</div><div class="dl ${s.tone||''}">${s.dl}</div>${secBtn(s)}</article>`;
  const row=s=>`<article class="glass sl2${s.now?' now':''}"><div class="t"><b>${s.t}</b><small>${s.g?`<span class="gt">${s.g}</span>`:''}${s.st}</small></div><div class="hl">${s.hl}</div><div class="dl ${s.tone||''}">${s.dl}</div>${secBtn(s)}</article>`;
- return `<div class="showb"><span>Showing</span><div class="chips" role="group" aria-label="Department">${DEPTS.map(d=>`<button data-dept="${d[0]}" class="${S.dept===d[0]?'on':''}" aria-pressed="${S.dept===d[0]}">${d[1]}</button>`).join('')}</div><span class="cnt">${S.dept==='everything'?`${V.length} of ${SEC.length} sections · you hold Sales and Finance on this bus`:`${V.length} of ${SEC.length} sections · filtered to ${dn}`}</span></div>
+ return `<div class="showb"><span>Showing</span><div class="chips" role="group" aria-label="Department">${DEPTS.map(d=>`<button data-dept="${d[0]}" class="${S.dept===d[0]?'on':''}" aria-pressed="${S.dept===d[0]}">${d[1]}</button>`).join('')}</div><span class="cnt">${S.dept==='everything'?`${V.length} of ${(PSEC||SEC).length} sections · you hold Sales and Finance on this bus`:`${V.length} of ${(PSEC||SEC).length} sections · filtered to ${dn}`}</span></div>
  <div class="sech"><h2>Sections</h2><div class="seg" role="group" aria-label="Sections layout"><button data-sv="list" class="${S.secView==='list'?'on':''}" aria-pressed="${S.secView==='list'}">List</button><button data-sv="grid" class="${S.secView==='grid'?'on':''}" aria-pressed="${S.secView==='grid'}">Grid</button></div></div>
  ${V.length?(S.secView==='list'?`<div class="secl enter">${V.map(row).join('')}</div>`:`<div class="secg enter">${V.map(card).join('')}</div>`):`<div class="glass empty2" style="margin-top:14px"><b>No sections for ${dn}</b>Nothing on this bus belongs to ${dn} yet.<div style="margin-top:14px"><button class="gh" data-dept="everything">Show everything</button></div></div>`}`;
 }
@@ -1244,7 +1272,7 @@ const P={
   <div class="sec">BUYER</div><div class="fg">${F('Name','None yet',{ro:1})}${F('Country','',{ro:1})}</div>`,
   done:()=>'Seller country saved · C4 cleared on NOT119 · '+now()},
  attachments:{tag:['Step 13','n'],t:'Attachments',s:'NOT119 · every file carries its step and its type',note:'Documents are filtered the way fields are.',act:null,
-  body:()=>`${NT('bad','!','One filename names a plate that is not this bus','ydd729-condition.png was kept, with the warning on record.')}
+  body:()=>`${PJ?'':NT('bad','!','One filename names a plate that is not this bus','ydd729-condition.png was kept, with the warning on record.')}
   <div class="sec">FILES ON THIS BUS · ${S.files.length}</div>${fileList()}
   ${NT('','i','Documents are filtered the way fields are','A role that may not see the agreements does not receive them, so this list is shorter for them. Nothing is hidden in the browser.')}`},
  'add-attachment':{tag:['Any step','n'],t:'Add attachment',s:'NOT119 · every file carries its step and its type',note:'Logged against you, with the time.',act:'Attach the file',
@@ -1267,14 +1295,14 @@ const P={
   <div class="ob2${S.obl.reg?' done':''}"><div class="h"><b>Ownership transfer unconfirmed at the registry</b><span class="bdg g">${S.obl.reg?'RESOLVED':'OPEN'}</span></div><small>Raised step 12 · Logistics · J. Nyström · needs the Bilvision reference</small>${S.obl.reg?'':`<div class="ac"><button class="gh" data-ob="snooze">Snooze</button><button class="gh" data-ob="escalate">Escalate</button><button class="go" data-panel="logistics">Resolve</button></div>`}</div>
   ${NT('','i','Resolving asks for the evidence.','Nothing here is ever dropped, only resolved or escalated.')}
   ${NT('ok','✓','An obligation outlives the step that raised it','It travels with the bus until somebody resolves it with evidence, or escalates it.')}`},
- audit:{tag:['42 entries','n'],t:'Audit trail',s:'NOT119 · everything that has happened to this bus',note:'Kind partitions the trail; step and gate narrow it. All three combine.',act:'Export the trail',
+ audit:{tag:[(PJ?AUDIT.length:42)+' entries','n'],t:'Audit trail',s:'NOT119 · everything that has happened to this bus',note:'Kind partitions the trail; step and gate narrow it. All three combine.',act:'Export the trail',
   body:()=>auditBody(),done:()=>'Audit trail exported · 42 entries · '+now()}};
 function auditBody(){const A=S.audit,gateOf=e=>e.gate||(e.s<=4?'G1':e.s<=14?'G2':e.s<=22?'G3':'G4');
  const V=AUDIT.filter(e=>(A.k==='all'||e.k===A.k)&&(!A.s||e.s==A.s)&&(!A.g||gateOf(e)===A.g));
  const steps=[...new Set(AUDIT.map(e=>e.s))].sort((a,b)=>a-b);
  let mo='',list='';V.forEach(e=>{if(e.mo!==mo){mo=e.mo;list+=`<div class="sec">${mo}</div>`}list+=`<div class="au${e.bad?' bad':''}"><span class="lt">${e.l}</span><div><b>${e.t}</b><small>${e.m}</small></div><time>${e.w}</time></div>`});
  return `<div class="sec">KIND</div><div><div class="kch" role="group" aria-label="Kind">${KINDS.map(k=>`<button data-ak="${k[0]}" class="${A.k===k[0]?'on':''}" aria-pressed="${A.k===k[0]}">${k[1]}<em>${k[2]}</em></button>`).join('')}</div></div>
- <div class="fg"><div class="f"><label for="aStep">Step</label><select id="aStep"><option value="">All steps</option>${steps.map(s=>`<option value="${s}"${A.s==s?' selected':''}>Step ${s}</option>`).join('')}</select></div><div class="f"><label for="aGate">Gate</label><select id="aGate"><option value="">All gates</option>${['G1','G2','G3','G4'].map(g=>`<option${A.g===g?' selected':''}>${g}</option>`).join('')}</select><div class="hint">Showing ${V.length} of 42</div></div></div>
+ <div class="fg"><div class="f"><label for="aStep">Step</label><select id="aStep"><option value="">All steps</option>${steps.map(s=>`<option value="${s}"${A.s==s?' selected':''}>Step ${s}</option>`).join('')}</select></div><div class="f"><label for="aGate">Gate</label><select id="aGate"><option value="">All gates</option>${['G1','G2','G3','G4'].map(g=>`<option${A.g===g?' selected':''}>${g}</option>`).join('')}</select><div class="hint">Showing ${V.length} of ${PJ?AUDIT.length:42}</div></div></div>
  <div id="auList" style="display:flex;flex-direction:column;gap:8px">${list||`<div class="empty2" style="padding:24px"><b>No entries match</b>Clear a filter to see more of the trail.</div>`}</div>`}
 /* ---------- drawer ---------- */
 const drw=$('#drw');let lastFocus=null,curPanel=null;
