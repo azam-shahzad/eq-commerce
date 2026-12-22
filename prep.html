@@ -1289,8 +1289,8 @@ var GB=['Bronze','Silver','Gold'];
 function playOf(g,t){var u=GB.indexOf(t)-GB.indexOf(g);return u>1?'UPGRADE TWO BANDS':u>0?'UPGRADE ONE BAND':'HOLD'}
 var JP=FLOW.projects&&FLOW.projects.NOT119||null,NB=null,G1=null;
 (function(){if(!JP||!JP.lg||!JP.lg.del||!JP.lg.del.cust)return;var L=FLOW.leads||{},k=Object.keys(L);for(var i=0;i<k.length;i++)if(L[k[i]]&&L[k[i]].reg==='NOT119')G1=L[k[i]].g1;if(!G1)return;
- NB=B('NOT119','Volvo 9700 HD',2018,'','','',0,14,3,6);NB.flow=1;NB.pb=0;nbSync();ALL.NOT119=NB;if(!JP.g2)SECS[0].rows.unshift(NB);if(JP.g3&&!JP.rep)SECS[1].rows.unshift(NB);SECS[2].rows.unshift(NB)})();
-function nbSync(){var X=JP.g2?{grade:JP.g2.grade,target:JP.g3?JP.g3.target:JP.g2.target}:{grade:G1.grade,target:G1.target};var up=GB.indexOf(X.target)>GB.indexOf(X.grade);NB.g=X.grade.toUpperCase();NB.t=up?X.target.toUpperCase():'';NB.play=playOf(X.grade,X.target);NB.step=JP.rep?17:JP.g3?16:JP.g2?15:14;NB.st=JP.rep?'Repairs done · step 17':JP.g3?'In repair · step 16':'In prep · step '+NB.step;NB.tk=JP.rep?'3/3':JP.g3?'0/3':JP.g2?'1/3':'0/3'}
+ NB=B('NOT119','Volvo 9700 HD',2018,'','','',0,14,3,6);NB.flow=1;NB.pb=0;nbSync();ALL.NOT119=NB;if(!JP.g2)SECS[0].rows.unshift(NB);if(JP.g3&&!JP.rep)SECS[1].rows.unshift(NB);if(!JP.wash)SECS[2].rows.unshift(NB)})();
+function nbSync(){var X=JP.g2?{grade:JP.g2.grade,target:JP.g3?JP.g3.target:JP.g2.target}:{grade:G1.grade,target:G1.target};var up=GB.indexOf(X.target)>GB.indexOf(X.grade);NB.g=X.grade.toUpperCase();NB.t=up?X.target.toUpperCase():'';NB.play=playOf(X.grade,X.target);NB.step=JP.wash?18:JP.rep?17:JP.g3?16:JP.g2?15:14;NB.pa=JP.wash?JP.wash.photos.length:0;NB.st=JP.wash?'Washed · step 18':JP.rep?'Autowash · step 17':JP.g3?'In repair · step 16':'In prep · step '+NB.step;NB.tk=JP.rep?'3/3':JP.g3?'0/3':JP.g2?'1/3':'0/3'}
 var S={tab:'all',q:'',view:{g2:'list',rep:'list',ph:'list'},sort:{},page:{g2:0,rep:0,ph:0,o:0}};
 var I={arr:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
  chev:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
@@ -1341,7 +1341,7 @@ function dClose(){if(!D.open)return;$('#app').classList.remove('open');D.open=fa
 var XB='<button class="ib" type="button" data-close aria-label="Close" title="Close (Esc)">'+I.x+'</button>';
 function kvs(L){return'<dl class="sl-kv">'+L.map(function(k){return'<div><dt>'+k[0]+'</dt><dd>'+k[1]+'</dd></div>'}).join('')+'</dl>'}
 function find(reg){return ALL[reg]}
-function rowPanel(reg,sk){var b=find(reg);if(!b)return;if(b.flow){if(JP.g3)repOpen();else g2Open();return}var sec=SECS.filter(function(s){return s.k===sk})[0]||SECS[0];
+function rowPanel(reg,sk){var b=find(reg);if(!b)return;if(b.flow){if(JP.rep)washOpen();else if(JP.g3)repOpen();else g2Open();return}var sec=SECS.filter(function(s){return s.k===sk})[0]||SECS[0];
  dOpen('<div class="dh"><div style="flex:1"><div class="sl-ph"><span class="reg">'+b.reg+'</span>'+grades(b)+play(b)+'</div><p class="sl-sub" id="dTitle">'+sec.t+'</p></div><div class="hb">'+XB+'</div></div>'
  +'<div class="db"><div class="sl-cap">The bus</div>'+kvs([['Vehicle',esc(b.veh)+' '+b.yr],['Status',b.st],['Days','<span data-yr="'+b.days+'"></span> days in stock']])+'<div class="pr-fl pr-dfl">'+flags(b)+'</div>'
  +'<div class="sl-cap">The work</div>'+kvs([['Tasks',b.tk],['Recipe',b.rec+' recipe steps'],['Labour hours','<span data-yr="'+b.hrs+'"></span>'],['Photos',photos(b)]])+'</div>'
@@ -1390,16 +1390,40 @@ function repOpen(){var G3=JP.g3,P=JP.rep,h='<div class="dh"><span class="sl-n5" 
   +'<div class="sl-cap">The jobs in the plan</div><div class="dp-ck">'+P.jobs.map(function(j){return'<label><input type="checkbox" checked disabled>'+esc(j)+'</label>'}).join('')+'</div>'
   +(P.note?'<dl class="pd-kv"><div style="grid-column:1/-1"><dt>What was done</dt><dd>'+esc(P.note)+'</dd></div></dl>':'')
   +'<div class="pa-box"><b>What happens next</b><small>Step 17: Farhan Ali (Autowash) washes and finishes the bus. Then step 18, the workshop sign-off.</small></div></div>'
-  +'<div class="df"><button class="gh" type="button" data-close>Close</button><a class="gh" href="projects.html#NOT119" style="display:inline-flex;align-items:center;margin-left:auto;text-decoration:none;color:var(--hi)">Open the project</a></div>';
+  +'<div class="df"><button class="gh" type="button" data-close>Close</button><a class="gh" href="projects.html#NOT119" style="display:inline-flex;align-items:center;margin-left:auto;text-decoration:none;color:var(--hi)">Open the project</a>'+(JP.wash?'':'<button class="mint" type="button" data-washgo>Wash and finish</button>')+'</div>';
  dOpen(h)}
 document.addEventListener('click',function(e){if(e.target.closest('[data-repgo]')&&NB&&JP.g3){repOpen();return}
  var t=e.target.closest('#rpGo');if(!t||!NB)return;var sp=+$('#rpSp').value.replace(/[^\d]/g,''),hr=+$('#rpHr').value.replace(/[^\d]/g,''),bad=null;
  if(!sp){$('#rpSpF').classList.add('bad');$('#rpSpE').hidden=false;bad='#rpSp'}if(!hr){$('#rpHrF').classList.add('bad');$('#rpHrE').hidden=false;bad=bad||'#rpHr'}if(bad){$(bad).focus();return}
  JP.rep={jobs:JOBS.slice(),spent:sp,hrs:hr,note:$('#rpNt').value.trim(),at:stamp(),by:'Saad Ali'};if(FLOW.reg==='NOT119')FLOW.step=17;saveFlow();
  var i=SECS[1].rows.indexOf(NB);if(i>-1)SECS[1].rows.splice(i,1);nbSync();render();orbit();repOpen();toast('Repairs done on NOT119 · '+kr(sp)+' SEK · Step 17 is open')});
+/* ---------- step 17: Autowash washes and finishes the bus ---------- */
+var FIN=['Exterior washed and polished','Interior deep cleaned','Seats and floors shampooed'];
+var SHOTS=['Front','Rear','Left side','Right side','Interior, front','Interior, rear','Driver’s seat and dashboard','Engine bay'];
+function washOpen(){var P=JP.rep,W=JP.wash,h='<div class="dh"><span class="sl-n5" aria-hidden="true">17</span><div style="flex:1"><h3 id="dTitle">'+(W?'Washed and finished':'Wash and finish')+'</h3><p>Farhan Ali · Autowash owns this step</p></div><div class="hb">'+XB+'</div></div><div class="db">'+g2Head()
+  +'<div class="pa-box"><b>Repairs done · '+esc(P.at)+' by '+esc(P.by)+'</b><small>'+esc(P.jobs.join(', '))+'</small></div>';
+ if(!W){h+='<div class="sl-cap">The finish</div><div class="dp-ck">'+FIN.map(function(j,i){return'<label><input type="checkbox" data-wsf="'+i+'">'+esc(j)+'</label>'}).join('')+'</div>'
+  +'<div class="sl-cap" id="wsPhC">After photographs · 0 of '+SHOTS.length+'</div><div class="dp-ck" style="display:grid;grid-template-columns:1fr 1fr">'+SHOTS.map(function(j,i){return'<label><input type="checkbox" data-wsp="'+i+'">'+esc(j)+'</label>'}).join('')+'</div>'
+  +'<div class="ng-2"><div class="f" id="wsSpF"><label for="wsSp">Spent<em>*</em></label><input id="wsSp" inputmode="numeric" autocomplete="off" placeholder="SEK"><span class="err2" hidden id="wsSpE">Enter what the finish cost in SEK.</span></div><div class="f" id="wsHrF"><label for="wsHr">Hours<em>*</em></label><input id="wsHr" inputmode="numeric" autocomplete="off"><span class="err2" hidden id="wsHrE">Enter the hours.</span></div></div>'
+  +'</div><div class="df"><button class="gh" type="button" data-close>Cancel</button><span class="pa-note" id="wsNote">Tick the finish and all '+SHOTS.length+' photographs.</span><button class="mint" type="button" id="wsGo" disabled>Finish done</button></div>';
+  dOpen(h);var upd=function(){var f=[].every.call(document.querySelectorAll('[data-wsf]'),function(c){return c.checked}),n=document.querySelectorAll('[data-wsp]:checked').length,ok=f&&n===SHOTS.length;$('#wsPhC').textContent='After photographs · '+n+' of '+SHOTS.length;$('#wsGo').disabled=!ok;$('#wsNote').textContent=ok?'Then Saad Ali signs off the workshop.':'Tick the finish and all '+SHOTS.length+' photographs.'};
+  document.querySelectorAll('[data-wsf],[data-wsp]').forEach(function(c){c.addEventListener('change',upd)});
+  $('#wsSp').addEventListener('input',function(){var v=this.value.replace(/[^\d]/g,'');this.value=v?v.replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f'):'';$('#wsSpF').classList.remove('bad');$('#wsSpE').hidden=true});
+  $('#wsHr').addEventListener('input',function(){this.value=this.value.replace(/[^\d]/g,'');$('#wsHrF').classList.remove('bad');$('#wsHrE').hidden=true});return}
+ h+='<div class="pa-box ok"><b>Washed and finished · '+esc(W.at)+' by '+esc(W.by)+'</b><small>'+kr(W.spent)+' SEK · '+W.hrs+' hours · '+W.photos.length+' after photographs</small></div>'
+  +'<div class="sl-cap">The finish</div><div class="dp-ck">'+W.fin.map(function(j){return'<label><input type="checkbox" checked disabled>'+esc(j)+'</label>'}).join('')+'</div>'
+  +'<div class="sl-cap">After photographs · '+W.photos.length+'</div><div class="dp-ck" style="display:grid;grid-template-columns:1fr 1fr">'+W.photos.map(function(j){return'<label><input type="checkbox" checked disabled>'+esc(j)+'</label>'}).join('')+'</div>'
+  +'<div class="pa-box"><b>What happens next</b><small>Step 18: Saad Ali (Workshop) signs off the bus. Then step 19, the listing.</small></div></div>'
+  +'<div class="df"><button class="gh" type="button" data-close>Close</button><a class="gh" href="projects.html#NOT119" style="display:inline-flex;align-items:center;margin-left:auto;text-decoration:none;color:var(--hi)">Open the project</a></div>';
+ dOpen(h)}
+document.addEventListener('click',function(e){if(e.target.closest('[data-washgo]')&&NB&&JP.rep){washOpen();return}
+ var t=e.target.closest('#wsGo');if(!t||!NB)return;var sp=+$('#wsSp').value.replace(/[^\d]/g,''),hr=+$('#wsHr').value.replace(/[^\d]/g,''),bad=null;
+ if(!sp){$('#wsSpF').classList.add('bad');$('#wsSpE').hidden=false;bad='#wsSp'}if(!hr){$('#wsHrF').classList.add('bad');$('#wsHrE').hidden=false;bad=bad||'#wsHr'}if(bad){$(bad).focus();return}
+ JP.wash={fin:FIN.slice(),photos:SHOTS.slice(),spent:sp,hrs:hr,at:stamp(),by:'Farhan Ali'};if(FLOW.reg==='NOT119')FLOW.step=18;saveFlow();
+ var i=SECS[2].rows.indexOf(NB);if(i>-1)SECS[2].rows.splice(i,1);nbSync();render();orbit();washOpen();toast('NOT119 washed and finished · '+SHOTS.length+' after photographs · Step 18 is open')});
 /* ---------- routing ---------- */
 function setPage(v){document.body.classList.toggle('vorb',v==='orbit');document.querySelectorAll('.ivt [data-iv]').forEach(function(b){var on=b.dataset.iv===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
-function applyHash(){var h=decodeURIComponent(location.hash.slice(1));if(h==='orbit'||h.indexOf('orbit-')===0){setPage('orbit');nodes();var k=h.slice(6);if(k&&O.ids.indexOf(k)>-1)O.k=k}else setPage('grid');render();orbit();if(/^g2-NOT119$/i.test(h)&&NB)g2Open();if(/^repair-NOT119$/i.test(h)&&NB&&JP.g3)repOpen()}
+function applyHash(){var h=decodeURIComponent(location.hash.slice(1));if(h==='orbit'||h.indexOf('orbit-')===0){setPage('orbit');nodes();var k=h.slice(6);if(k&&O.ids.indexOf(k)>-1)O.k=k}else setPage('grid');render();orbit();if(/^g2-NOT119$/i.test(h)&&NB)g2Open();if(/^repair-NOT119$/i.test(h)&&NB&&JP.g3)repOpen();if(/^wash-NOT119$/i.test(h)&&NB&&JP.rep)washOpen()}
 addEventListener('hashchange',applyHash);
 document.addEventListener('click',function(e){var t=e.target.closest('button,a,[data-slrow],[data-pron]');if(!t)return;var ds=t.dataset;
  if(t.hasAttribute('data-close')||t.id==='dim'){dClose();return}
