@@ -1203,7 +1203,7 @@ function secBtn(s){if(PSEC&&!s.href&&!s.pn)return'';return s.href?`<a class="gh"
 function secHead(s){return s.k==='attachments'?Object.assign({},s,{st:S.files.length+(S.files.length===1?' file':' files')}):s}
 function renderDetail(){
  if(PJ)S.mode='sections';
- $('#hdL').innerHTML=PJ?`<h1><span class="reg hreg">NOT119</span>Volvo 9700 HD <span class="live">NEW PROJECT · STEP ${NOW}</span></h1><p>2018 · Norway · Bilvision · YV3S8P1A7EA160903 · Project ${PJ.no}</p>`:`<h1><span class="reg hreg">NOT119</span>Volvo 9700 HD <span class="live">HOLD · 14 DAYS</span></h1><p>2018 · Norway · entered by hand · YV3S8P1A7EA160903</p>`;
+ $('#hdL').innerHTML=PJ?`<h1><span class="reg hreg">NOT119</span>Volvo 9700 HD <span class="live">${HAND?'CLOSED · ALL 25 STEPS':'NEW PROJECT · STEP '+NOW}</span></h1><p>2018 · Norway · Bilvision · YV3S8P1A7EA160903 · Project ${PJ.no}</p>`:`<h1><span class="reg hreg">NOT119</span>Volvo 9700 HD <span class="live">HOLD · 14 DAYS</span></h1><p>2018 · Norway · entered by hand · YV3S8P1A7EA160903</p>`;
  $('#tools').innerHTML=`<a class="gh" href="#${S.view}" style="text-decoration:none">${I.back} All projects</a>${PJ?'':`<button class="gh${S.mode==='full'?' on':''}" data-go="full" aria-pressed="${S.mode==='full'}">${I.full} Full view</button>`}<button class="gh" data-panel="attachments" aria-label="${S.files.length} attachments" title="Attachments">${I.clip} ${S.files.length}</button><button class="cta plus" data-panel="add-attachment">${I.plus} Add attachment</button>`;
  let h=flowCard();
  if(S.mode==='tab')h+=tabView();
