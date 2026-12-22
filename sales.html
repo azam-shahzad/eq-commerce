@@ -1283,7 +1283,7 @@ function negOpen(reg){var d=DEALS.filter(function(b){return b.reg===reg})[0];if(
  +'<div class="sl-cap">Deal log'+(log.length?' · '+log.length:'')+'</div>'+lg
  +'<div class="sl-cap">Log this exchange</div>'
  +'<div class="ng-2"><div class="f"><label for="ngOurs">Our offer</label><input id="ngOurs" inputmode="numeric" autocomplete="off"><span class="hint2">SEK. Leave empty if we made no offer.</span></div><div class="f"><label for="ngTheirs">Their answer</label><input id="ngTheirs" inputmode="numeric" autocomplete="off"><span class="hint2">Their price now, if they named one.</span></div></div>'
- +'<div class="f"><label for="ngCh">How</label><select id="ngCh"><option>Phone</option><option>Email</option><option>Meeting</option></select></div>'
+ +'<div class="f"><label for="ngCh">How</label><select id="ngCh"><option>Phone</option><option>Email</option><option>Meeting</option><option>Video call</option><option>SMS / WhatsApp</option><option>Site visit</option></select></div>'
  +'<div class="f" id="ngWhyF" hidden><label for="ngWhy">Why go over the walk-away?<em>*</em></label><textarea id="ngWhy" rows="2"></textarea><span class="err2" hidden id="ngWhyE">Write down why. It is kept with the offer.</span></div>'
  +'<div class="f" id="ngSubF"><label for="ngSub">What was said<em>*</em></label><textarea id="ngSub" rows="3"></textarea><span class="hint2">The substance, not the pleasantries.</span><span class="err2" hidden id="ngErr">Write down what was said.</span></div></div>'
  +'<div class="df" style="justify-content:flex-end"><button class="gh" type="button" id="ngAg" style="margin-right:auto"'+(ours?'':' disabled title="Log an offer first"')+'>Agree the price</button><button class="gh" type="button" data-close>Cancel</button><button class="mint" type="button" id="ngGo">Log the exchange</button></div>');
@@ -1299,7 +1299,9 @@ function negSave(){var reg=S.neg,d=DEALS.filter(function(b){return b.reg===reg})
  if(bad){(!sub?$('#ngSub'):$('#ngWhy')).focus();return}
  var F=FLOW.deals[reg]=FLOW.deals[reg]||{log:[]};F.log=F.log||[];F.log.push({at:stamp(),by:'Omer Duranni',ch:$('#ngCh').value,ours:o,theirs:t,sub:sub,why:over?why:''});saveFlow();
  if(d.stage==='sent'){d.stage='neg';d.st=STL.neg[1]+' · step 5'}
- render();orbit();negOpen(reg);toast('Exchange logged on '+reg+(o?' · our offer '+kr(o)+' SEK':'')+' · '+now())}
+ render();orbit();negOpen(reg);toast('Exchange logged on '+reg+(o?' · our offer '+kr(o)+' SEK':'')+' · '+now());
+ if(o&&t&&o===t){agOpen(reg);return}
+ var ne=document.querySelector('.ng-log .ng-e');if(ne){ne.scrollIntoView({block:'center'});if(window.eqGlow)eqGlow(ne)}}
 /* ---------- step 6: deal agreed ---------- */
 function agState(reg){var log=(FLOW.deals[reg]&&FLOW.deals[reg].log)||[],o=null,t=null;log.forEach(function(e){if(e.ours)o=e.ours;if(e.theirs)t=e.theirs});return{o:o,t:t,p:(o&&t&&t<=o)?t:o}}
 function agOpen(reg){var d=DEALS.filter(function(b){return b.reg===reg})[0];if(!d)return;S.ag=reg;var L=flowLead(reg),g=L&&L.g1,st=agState(reg),mm=(L&&L.mm)||d.veh;
@@ -1309,7 +1311,7 @@ function agOpen(reg){var d=DEALS.filter(function(b){return b.reg===reg})[0];if(!
  +'<div class="f" id="agPF"><label for="agP">Agreed price<em>*</em></label><input id="agP" inputmode="numeric" autocomplete="off" value="'+(st.p?kr(st.p):'')+'"><span class="hint2">SEK. The price you and the seller agreed.</span><span class="err2" hidden id="agPE">Enter the agreed price.</span></div>'
  +'<div id="agChk"></div>'
  +'<div class="f" id="agWhyF" hidden><label for="agWhy">Why agree above the walk-away?<em>*</em></label><textarea id="agWhy" rows="2"></textarea><span class="err2" hidden id="agWhyE">Write down why. It is kept with the deal.</span></div>'
- +'<div class="f"><label for="agCh">How did the seller confirm?</label><select id="agCh"><option>Phone</option><option>Email</option><option>Meeting</option></select></div>'
+ +'<div class="f"><label for="agCh">How did the seller confirm?</label><select id="agCh">'+['Phone','Email','Meeting','Video call','SMS / WhatsApp','Site visit'].map(function(c){var lg=(FLOW.deals[reg]&&FLOW.deals[reg].log)||[],lc=lg.length?lg[lg.length-1].ch:'Phone';return'<option'+(c===lc?' selected':'')+'>'+c+'</option>'}).join('')+'</select></div>'
  +'<div class="sl-cap">What happens next</div><ol class="ag-nx"><li><span>06</span><div><b>The price is locked on '+reg+'.</b> Changing it later needs a new agreement.</div></li><li><span>07</span><div><b>Qamar Ali (Finance) sends the purchase agreement in Scrive.</b> The seller signs it online.</div></li><li><span>08</span><div><b>When the seller signs, '+reg+' becomes a Project.</b> Then Finance pays the seller and Logistics collects the bus.</div></li></ol></div>'
  +'<div class="df" style="justify-content:flex-end"><button class="gh" type="button" data-agx>Cancel</button><button class="mint" type="button" id="agGo">Agree the price</button></div></div>';
  m.hidden=false;var inp=$('#agP');
