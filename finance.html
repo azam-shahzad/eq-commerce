@@ -1071,16 +1071,16 @@ body.vorb #fnO{display:block;position:absolute;left:528px;right:0;top:-6px;botto
     <div class="glass fn-t"><small>In stock</small><b>16</b></div>
     <div class="glass fn-t"><small>Bought, not received</small><b>1</b></div>
   </section>
-  <section class="glass fn-rec fn-rec5" aria-label="Daily reconciliation">
-    <span class="r5-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l3 3-3 3M19 7H8M8 20l-3-3 3-3M5 17h11"/></svg></span>
-    <div class="r5-h"><div class="r5-src">Fortnox</div><h2>Daily reconciliation</h2><p>last run 22 Jul 2026, 08:00</p><button type="button" class="fn-va" data-fnva="rec">View all <span aria-hidden="true">→</span></button></div>
-    <dl class="r5-k"><div><dt>Matched</dt><dd class="m">16</dd></div><div><dt>Awaiting</dt><dd>0</dd></div><div><dt>Discrepancies</dt><dd>0</dd></div><div><dt>Fortnox refused a cost</dt><dd>0</dd></div><div><dt>Books differ from Fortnox</dt><dd>0</dd></div></dl>
+  <div class="fn-r5w">
+  <section class="glass fn-rec fn-rec5" aria-label="Daily reconciliation" data-r5="rec">
+    <div class="r5-top"><span class="r5-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l3 3-3 3M19 7H8M8 20l-3-3 3-3M5 17h11"/></svg></span><div class="r5-h"><div class="r5-src">Fortnox</div><h2>Daily reconciliation</h2><p>last run 22 Jul 2026, 08:00</p></div><button type="button" class="fn-va" data-fnva="rec">View all <span aria-hidden="true">→</span></button></div>
+    <div class="r5-bd"><span class="r5-rg" aria-hidden="true"></span><dl class="r5-k"><div><dt><i class="r5-dot"></i>Matched</dt><dd class="m">16</dd></div><div><dt><i class="r5-dot"></i>Awaiting</dt><dd>0</dd></div><div><dt><i class="r5-dot"></i>Discrepancies</dt><dd>0</dd></div><div><dt><i class="r5-dot"></i>Fortnox refused a cost</dt><dd>0</dd></div><div><dt><i class="r5-dot"></i>Books differ from Fortnox</dt><dd>0</dd></div></dl></div>
   </section>
-  <section class="glass fn-rec5 fn-scr" aria-label="Contracts in Scrive">
-    <span class="r5-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 16.5c1.2-1.6 2-1.6 2.6 0 .5 1.3 1.3 1.3 2.4-.4.6-.9 1.2-.9 2 .2"/></svg></span>
-    <div class="r5-h"><div class="r5-src">Scrive</div><h2>Contracts</h2><p>last update 22 Jul 2026, 08:00</p><button type="button" class="fn-va" data-fnva="scr">View all <span aria-hidden="true">→</span></button></div>
-    <dl class="r5-k"><div><dt>Sent for signing</dt><dd>2</dd></div><div><dt>Signed</dt><dd class="m">16</dd></div><div><dt>Awaiting counter-signature</dt><dd class="a">1</dd></div><div><dt>Expired</dt><dd>0</dd></div></dl>
+  <section class="glass fn-rec5 fn-scr" aria-label="Contracts in Scrive" data-r5="scr">
+    <div class="r5-top"><span class="r5-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 16.5c1.2-1.6 2-1.6 2.6 0 .5 1.3 1.3 1.3 2.4-.4.6-.9 1.2-.9 2 .2"/></svg></span><div class="r5-h"><div class="r5-src">Scrive</div><h2>Contracts</h2><p>last update 22 Jul 2026, 08:00</p></div><button type="button" class="fn-va" data-fnva="scr">View all <span aria-hidden="true">→</span></button></div>
+    <div class="r5-bd"><span class="r5-rg" aria-hidden="true"></span><dl class="r5-k"><div><dt><i class="r5-dot"></i>Sent for signing</dt><dd>2</dd></div><div><dt><i class="r5-dot"></i>Signed</dt><dd class="m">16</dd></div><div><dt><i class="r5-dot"></i>Awaiting counter-signature</dt><dd class="a">1</dd></div><div><dt><i class="r5-dot"></i>Expired</dt><dd>0</dd></div></dl></div>
   </section>
+  </div>
   <section class="sl-kpis" aria-label="Finance figures">
     <div class="glass sl-kpi"><small>Awaiting invoice</small><b class="r">1</b></div>
     <div class="glass sl-kpi"><small>Awaiting payment</small><b class="r">1</b></div>
@@ -1170,24 +1170,26 @@ body.vorb .fn-or1 .seg,body.vorb .fn-or2 .sl-srch{height:40px;box-sizing:border-
 .fn-t b{font-size:32px;margin-top:8px}
 .fn-tot{gap:16px}
 .glass.fn-rec{border-radius:16px}
-/* Scrive contracts: same box as the Fortnox reconciliation, right under it */
-.glass.fn-scr{border-radius:16px;margin-top:16px}
-.fn-orec .fn-scr-in .r5-k{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media (max-width:1100px){.fn-scr .r5-k{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media (max-width:700px){.fn-scr .r5-k{grid-template-columns:1fr 1fr}}
-/* Daily reconciliation: icon, source, title, last run, five Fortnox counts (count > 0: awaiting gold, the other three red) */
-.glass.fn-rec5{display:flex;align-items:center;gap:18px;padding:18px 24px}
+/* Fortnox and Scrive: two cards side by side. Header (icon, source, title, last run, View all), then a ring with the share done and one row per count (count 0: row muted) */
+.fn-r5w{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.fn-r5w .glass.fn-rec5{margin:0;padding:20px 22px;border-radius:16px}
+.r5-top{display:flex;align-items:center;gap:14px}
 .r5-ic{flex:none;width:44px;height:44px;box-sizing:border-box;border-radius:12px;border:1px solid rgba(241,245,247,.16);background:rgba(241,245,247,.04);display:grid;place-items:center;color:var(--mut)}
-.r5-h{min-width:0}.r5-src{font:700 11px var(--body);letter-spacing:.12em;text-transform:uppercase;color:#8FE6C3}
+.r5-h{min-width:0;flex:1}.r5-src{font:700 11px var(--body);letter-spacing:.12em;text-transform:uppercase;color:#8FE6C3}
 .r5-h h2{margin:4px 0 0;font:700 18px var(--display);color:var(--hi)}.r5-h p{margin:4px 0 0;font-size:12px;color:var(--mut)}
-.r5-k{margin:0 0 0 auto;display:flex;gap:40px}.r5-k div{text-align:right;min-width:0}
-.r5-k dt{font:700 11px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
-.r5-k dd{margin:8px 0 0;font:700 32px var(--display);line-height:1;color:var(--hi);font-variant-numeric:tabular-nums}
+.r5-top .fn-va{margin:0;flex:none;align-self:flex-start;margin-top:4px}
+.r5-bd{display:flex;align-items:center;gap:26px;margin-top:16px}
+.r5-rg{position:relative;flex:none;width:132px;height:132px}.r5-rg svg{display:block;transform:rotate(-90deg)}
+.r5-pc{position:absolute;inset:0;display:grid;place-items:center;text-align:center}.r5-pc b{display:block;font:700 24px var(--display);color:var(--hi);line-height:1;font-variant-numeric:tabular-nums}.r5-pc small{display:block;margin-top:2px;font-size:11px;color:var(--mut)}.r5-pc [data-pc]::before{content:attr(data-pc)}
+.r5-k{margin:0;flex:1;min-width:0}.r5-k div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 2px;border-top:1px solid rgba(241,245,247,.08)}.r5-k div:first-child{border-top:0}
+.r5-k dt{display:flex;align-items:center;gap:8px;min-width:0;font-size:14px;color:var(--hi)}
+.r5-dot{flex:none;width:8px;height:8px;border-radius:50%;background:rgba(241,245,247,.2)}
+.r5-k dd{margin:0;font:700 20px var(--display);line-height:1;color:var(--hi);font-variant-numeric:tabular-nums}
 .r5-k dd.m{color:#8FE6C3}.r5-k dd.a{color:#F2C94C}.r5-k dd.d{color:#F27459}
-.fn-orec .fn-oin{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
-.fn-orec .r5-k{margin:16px 0 0;width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}.fn-orec .r5-k div{text-align:left;display:flex;flex-direction:column;justify-content:space-between}.fn-orec .r5-k dt{white-space:normal}.fn-orec .r5-k dd{font-size:24px}
-@media (max-width:1100px){.glass.fn-rec5{flex-wrap:wrap}.fn-rec5 .r5-k{margin:8px 0 0;width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}.r5-k div{text-align:left}.r5-k dt{white-space:normal}.r5-k dd{font-size:24px}}
-@media (max-width:700px){.fn-rec5 .r5-k,.fn-orec .r5-k{grid-template-columns:1fr 1fr}}
+.r5-k div.z dt,.r5-k div.z dd{color:var(--mut);opacity:.7}
+.fn-orec .fn-oin{display:block}
+@media (max-width:1100px){.fn-r5w{grid-template-columns:1fr}}
+@media (max-width:700px){.r5-bd{flex-direction:column;align-items:stretch}.r5-rg{align-self:center}}
 </style>
 <style id="eq-glass-lock">
 /* LOCKED project-wide glass (same as Overview Orbit). Top bar = Overview top bar. */
@@ -1734,4 +1736,23 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')document.que
 .hd h1{font:700 32px/35.2px var(--display,Manrope),Inter,sans-serif!important;margin-top:-5.6px!important}
 .hd h1+p{margin-top:1px!important;line-height:21px!important}
 </style>
+<script>
+/* Fortnox and Scrive cards: ring, dots and muted zero rows follow the counts on the page.
+   The percent is drawn from an attribute (CSS content), so the shared count-up never restarts it. */
+(function(){var COL={rec:['#8FE6C3','#F2C94C','#F27459','#F27459','#F27459'],scr:['rgba(241,245,247,.45)','#8FE6C3','#F2C94C','#F27459']},LEAD={rec:0,scr:1},WORD={rec:'matched',scr:'signed'},KEY={};
+function paint(box,k,v){var rows=box.querySelectorAll('.r5-k div'),c=COL[k],t=0,i;for(i=0;i<v.length;i++)t+=v[i];
+ for(i=0;i<rows.length;i++){rows[i].classList.toggle('z',!v[i]);var d=rows[i].querySelector('.r5-dot');if(d)d.style.background=v[i]?c[i]:'';var dd=rows[i].querySelector('dd');if(dd&&i>LEAD[k]&&(k==='rec'||i>1))dd.classList.toggle(c[i]==='#F2C94C'?'a':'d',v[i]>0)}
+ var R=52,L=2*Math.PI*R,o=0,svg='<svg width="132" height="132" viewBox="0 0 132 132"><circle cx="66" cy="66" r="'+R+'" fill="none" stroke="rgba(241,245,247,.08)" stroke-width="10"/>';
+ if(t)for(i=0;i<v.length;i++){if(!v[i])continue;var l=v[i]/t*L;svg+='<circle cx="66" cy="66" r="'+R+'" fill="none" stroke="'+c[i]+'" stroke-width="10" stroke-dasharray="'+Math.max(l-3,1).toFixed(2)+' '+L.toFixed(2)+'" stroke-dashoffset="'+(-o).toFixed(2)+'"/>';o+=l}
+ svg+='</svg><span class="r5-pc"><span><b data-pc="'+(t?Math.round(v[LEAD[k]]/t*100)+' %':'—')+'"></b><small data-pc="'+WORD[k]+'"></small></span></span>';
+ var g=box.querySelector('.r5-rg');if(g&&g.innerHTML!==svg)g.innerHTML=svg}
+function vals(sec){return[].map.call(sec.querySelectorAll('.r5-k dd'),function(d){return parseInt((live(d)).replace(/[^0-9]/g,''),10)||0})}
+function live(d){return d.getAttribute('data-n')||d.textContent}
+function draw(sec){var k=sec.getAttribute('data-r5'),v=vals(sec),key=v.join();if(KEY[k]===key)return;KEY[k]=key;paint(sec,k,v);sync()}
+function sync(){document.querySelectorAll('.fn-orec').forEach(function(c){var k=c.querySelector('.fn-scr-in')?'scr':'rec',m=document.querySelector('#slMain [data-r5="'+k+'"]');if(m&&c.querySelector('.r5-rg'))paint(c,k,vals(m))})}
+function settle(sec){var q=0;return function(){if(q)return;q=1;setTimeout(function(){q=0;draw(sec)},950)}}
+function init(){var top=document.getElementById('fnOTop');if(top)new MutationObserver(sync).observe(top,{childList:true});
+ document.querySelectorAll('#slMain [data-r5]').forEach(function(sec){setTimeout(function(){draw(sec)},950);new MutationObserver(settle(sec)).observe(sec.querySelector('.r5-k'),{childList:true,characterData:true,subtree:true})})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();
+</script>
 </body></html>
