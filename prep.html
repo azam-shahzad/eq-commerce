@@ -1290,7 +1290,7 @@ function playOf(g,t){var u=GB.indexOf(t)-GB.indexOf(g);return u>1?'UPGRADE TWO B
 var JP=FLOW.projects&&FLOW.projects.NOT119||null,NB=null,G1=null;
 (function(){if(!JP||!JP.lg||!JP.lg.del||!JP.lg.del.cust)return;var L=FLOW.leads||{},k=Object.keys(L);for(var i=0;i<k.length;i++)if(L[k[i]]&&L[k[i]].reg==='NOT119')G1=L[k[i]].g1;if(!G1)return;
  NB=B('NOT119','Volvo 9700 HD',2018,'','','',0,14,3,6);NB.flow=1;NB.pb=0;nbSync();ALL.NOT119=NB;if(!JP.g2)SECS[0].rows.unshift(NB);if(JP.g3&&!JP.rep)SECS[1].rows.unshift(NB);if(!JP.wash)SECS[2].rows.unshift(NB)})();
-function nbSync(){var X=JP.g2?{grade:JP.g2.grade,target:JP.g3?JP.g3.target:JP.g2.target}:{grade:G1.grade,target:G1.target};var up=GB.indexOf(X.target)>GB.indexOf(X.grade);NB.g=X.grade.toUpperCase();NB.t=up?X.target.toUpperCase():'';NB.play=playOf(X.grade,X.target);NB.step=JP.wash?18:JP.rep?17:JP.g3?16:JP.g2?15:14;NB.pa=JP.wash?JP.wash.photos.length:0;NB.st=JP.wash?'Washed · step 18':JP.rep?'Autowash · step 17':JP.g3?'In repair · step 16':'In prep · step '+NB.step;NB.tk=JP.rep?'3/3':JP.g3?'0/3':JP.g2?'1/3':'0/3'}
+function nbSync(){var X=JP.g2?{grade:JP.g2.grade,target:JP.g3?JP.g3.target:JP.g2.target}:{grade:G1.grade,target:G1.target};var up=GB.indexOf(X.target)>GB.indexOf(X.grade);NB.g=X.grade.toUpperCase();NB.t=up?X.target.toUpperCase():'';NB.play=playOf(X.grade,X.target);NB.step=JP.so?19:JP.wash?18:JP.rep?17:JP.g3?16:JP.g2?15:14;NB.pa=JP.wash?JP.wash.photos.length:0;NB.st=JP.so?'Signed off · step 19':JP.wash?'Washed · step 18':JP.rep?'Autowash · step 17':JP.g3?'In repair · step 16':'In prep · step '+NB.step;NB.tk=JP.rep?'3/3':JP.g3?'0/3':JP.g2?'1/3':'0/3'}
 var S={tab:'all',q:'',view:{g2:'list',rep:'list',ph:'list'},sort:{},page:{g2:0,rep:0,ph:0,o:0}};
 var I={arr:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
  chev:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
@@ -1341,7 +1341,7 @@ function dClose(){if(!D.open)return;$('#app').classList.remove('open');D.open=fa
 var XB='<button class="ib" type="button" data-close aria-label="Close" title="Close (Esc)">'+I.x+'</button>';
 function kvs(L){return'<dl class="sl-kv">'+L.map(function(k){return'<div><dt>'+k[0]+'</dt><dd>'+k[1]+'</dd></div>'}).join('')+'</dl>'}
 function find(reg){return ALL[reg]}
-function rowPanel(reg,sk){var b=find(reg);if(!b)return;if(b.flow){if(JP.rep)washOpen();else if(JP.g3)repOpen();else g2Open();return}var sec=SECS.filter(function(s){return s.k===sk})[0]||SECS[0];
+function rowPanel(reg,sk){var b=find(reg);if(!b)return;if(b.flow){if(JP.wash)soOpen();else if(JP.rep)washOpen();else if(JP.g3)repOpen();else g2Open();return}var sec=SECS.filter(function(s){return s.k===sk})[0]||SECS[0];
  dOpen('<div class="dh"><div style="flex:1"><div class="sl-ph"><span class="reg">'+b.reg+'</span>'+grades(b)+play(b)+'</div><p class="sl-sub" id="dTitle">'+sec.t+'</p></div><div class="hb">'+XB+'</div></div>'
  +'<div class="db"><div class="sl-cap">The bus</div>'+kvs([['Vehicle',esc(b.veh)+' '+b.yr],['Status',b.st],['Days','<span data-yr="'+b.days+'"></span> days in stock']])+'<div class="pr-fl pr-dfl">'+flags(b)+'</div>'
  +'<div class="sl-cap">The work</div>'+kvs([['Tasks',b.tk],['Recipe',b.rec+' recipe steps'],['Labour hours','<span data-yr="'+b.hrs+'"></span>'],['Photos',photos(b)]])+'</div>'
@@ -1414,16 +1414,50 @@ function washOpen(){var P=JP.rep,W=JP.wash,h='<div class="dh"><span class="sl-n5
   +'<div class="sl-cap">The finish</div><div class="dp-ck">'+W.fin.map(function(j){return'<label><input type="checkbox" checked disabled>'+esc(j)+'</label>'}).join('')+'</div>'
   +'<div class="sl-cap">After photographs · '+W.photos.length+'</div><div class="dp-ck" style="display:grid;grid-template-columns:1fr 1fr">'+W.photos.map(function(j){return'<label><input type="checkbox" checked disabled>'+esc(j)+'</label>'}).join('')+'</div>'
   +'<div class="pa-box"><b>What happens next</b><small>Step 18: Saad Ali (Workshop) signs off the bus. Then step 19, the listing.</small></div></div>'
-  +'<div class="df"><button class="gh" type="button" data-close>Close</button><a class="gh" href="projects.html#NOT119" style="display:inline-flex;align-items:center;margin-left:auto;text-decoration:none;color:var(--hi)">Open the project</a></div>';
+  +'<div class="df"><button class="gh" type="button" data-close>Close</button><a class="gh" href="projects.html#NOT119" style="display:inline-flex;align-items:center;margin-left:auto;text-decoration:none;color:var(--hi)">Open the project</a>'+(JP.so?'':'<button class="mint" type="button" data-sogo>Sign off the workshop</button>')+'</div>';
  dOpen(h)}
 document.addEventListener('click',function(e){if(e.target.closest('[data-washgo]')&&NB&&JP.rep){washOpen();return}
  var t=e.target.closest('#wsGo');if(!t||!NB)return;var sp=+$('#wsSp').value.replace(/[^\d]/g,''),hr=+$('#wsHr').value.replace(/[^\d]/g,''),bad=null;
  if(!sp){$('#wsSpF').classList.add('bad');$('#wsSpE').hidden=false;bad='#wsSp'}if(!hr){$('#wsHrF').classList.add('bad');$('#wsHrE').hidden=false;bad=bad||'#wsHr'}if(bad){$(bad).focus();return}
  JP.wash={fin:FIN.slice(),photos:SHOTS.slice(),spent:sp,hrs:hr,at:stamp(),by:'Farhan Ali'};if(FLOW.reg==='NOT119')FLOW.step=18;saveFlow();
  var i=SECS[2].rows.indexOf(NB);if(i>-1)SECS[2].rows.splice(i,1);nbSync();render();orbit();washOpen();toast('NOT119 washed and finished · '+SHOTS.length+' after photographs · Step 18 is open')});
+/* ---------- step 18: Saad Ali signs off the workshop ---------- */
+var SOEQ=[['Safety and assistance',['Safety features','Brakes ABS','EBS','Brakes retarder','ASR (anti-slip)','AEBS (emergency braking)','Lane departure warning','Hill descent control','Cruise control','Speed limiter','Parking assistance','Reverse camera','Seat belts','Airbag']],
+ ['Comfort',['Air conditioning','Interior heating','Parking heater','Auxiliary heater','Soft seats','Headrests','Armrests','Individual lighting','Individual air cooling','Luggage rack','Tables','Sunroof','Sun visor','Tinted windows','Power windows']],
+ ['Access and on board',['Toilet','Low entry','High entry','Equipment for disabled passengers','Wheelchair ramp','Kneeling (lowering)','Stop request button','Pram space','Seat for guide','Kitchen','Refrigerator','Bar','Coffee machine','Cool box','Luggage compartment','Ski box']],
+ ['Media',['Auto radio','TV / video','DVD','Monitor','Microphone','Destination display']],
+ ["Driver's area",['Right-hand drive','Power steering','Tachograph','Electronic dashboard','Rev counter','Multifunction steering wheel','Adjustable steering wheel',"Driver's air conditioning",'Electric mirrors','Heated mirrors','Heated windscreen']],
+ ['Lights',['Headlights','Auxiliary lamps','Fog lights','Daytime running lights','Headlight washers']],
+ ['Engine and chassis',['Particulate filter','EEV','AdBlue tank','Central lubrication','Differential lock','Trailer coupling','Twin tyres','Solar panel']]];
+var SOCK=['Every job in the plan is done','Road test after the repairs passed','Ready to list as the G3 grade'];
+function soSel(id,o){return'<select id="'+id+'">'+o.map(function(x){return'<option>'+x+'</option>'}).join('')+'</select>'}
+function soOpen(){var W=JP.wash,P=JP.rep,X=JP.so,tot=P.spent+W.spent,ov=tot-JP.g3.budget,h='<div class="dh"><span class="sl-n5" aria-hidden="true">18</span><div style="flex:1"><h3 id="dTitle">'+(X?'Workshop signed off':'Sign off the workshop')+'</h3><p>Saad Ali · Workshop owns this step</p></div><div class="hb">'+XB+'</div></div><div class="db">'+g2Head()
+  +'<div class="pa-box"><b>Repairs and finish · '+kr(tot)+' SEK of the '+kr(JP.g3.budget)+' SEK budget</b><small>Repairs '+kr(P.spent)+' SEK by '+esc(P.by)+' · finish '+kr(W.spent)+' SEK by '+esc(W.by)+' · '+W.photos.length+' after photographs</small></div>'
+  +(ov>0?'<div class="pa-box bad"><b>'+kr(ov)+' SEK over the prep budget</b><small>Over budget goes to a second approver. Qamar Ali (Finance) is told.</small></div>':'');
+ if(!X){h+='<div class="sl-cap">Specs for the listing</div><div class="ng-2"><div class="f"><label for="soTu">Turbo</label>'+soSel('soTu',['Not stated','Yes','No'])+'</div><div class="f"><label for="soIc">Inter-cooler</label>'+soSel('soIc',['Not stated','Yes','No'])+'</div><div class="f"><label for="soSu">Suspension</label>'+soSel('soSu',['Not stated','Air','Mechanical'])+'</div><div class="f"><label for="soDo">Doors</label><input id="soDo" inputmode="numeric" autocomplete="off"></div></div>'
+  +'<div class="f"><label for="soGb">Gearbox note</label><input id="soGb" autocomplete="off"></div>'
+  +'<div class="sl-cap" id="soEqC">Equipment and features · 0 ticked</div><div class="f"><span class="hint2" style="margin-top:0">Tick what the bus has. Whatever is left unticked never shows on the listing.</span></div>'
+  +SOEQ.map(function(g){return'<div class="g2-g"><small>'+esc(g[0])+'</small></div><div class="dp-ck" style="display:grid;grid-template-columns:1fr 1fr">'+g[1].map(function(x){return'<label><input type="checkbox" data-soeq value="'+esc(x)+'">'+esc(x)+'</label>'}).join('')+'</div>'}).join('')
+  +'<div class="sl-cap">The sign-off</div><div class="dp-ck">'+SOCK.map(function(x,i){return'<label><input type="checkbox" data-sock="'+i+'">'+esc(i===2?'Ready to list as '+JP.g3.target:x)+'</label>'}).join('')+'</div>'
+  +'</div><div class="df"><button class="gh" type="button" data-close>Cancel</button><span class="pa-note" id="soNote">Tick the three sign-off checks.</span><button class="mint" type="button" id="soGo" disabled>Sign off</button></div>';
+  dOpen(h);var upd=function(){var n=document.querySelectorAll('[data-soeq]:checked').length,ok=document.querySelectorAll('[data-sock]:checked').length===SOCK.length;$('#soEqC').textContent='Equipment and features · '+n+' ticked';$('#soGo').disabled=!ok;$('#soNote').textContent=ok?'Then Omer Duranni (Sales) makes the listing.':'Tick the three sign-off checks.'};
+  document.querySelectorAll('[data-soeq],[data-sock]').forEach(function(c){c.addEventListener('change',upd)});
+  $('#soDo').addEventListener('input',function(){this.value=this.value.replace(/[^\d]/g,'').slice(0,1)});return}
+ var sp=X.specs,kv=[['Turbo',sp.turbo],['Inter-cooler',sp.ic],['Suspension',sp.susp],['Doors',sp.doors||'Not stated']];
+ h+='<div class="pa-box ok"><b>Signed off · '+esc(X.at)+' by '+esc(X.by)+'</b><small>'+JP.g3.target+' · '+X.eq.length+' features and the specs go to the listing</small></div>'
+  +'<div class="sl-cap">Specs for the listing</div><dl class="pd-kv">'+kv.map(function(x){return'<div><dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd></div>'}).join('')+(sp.gear?'<div style="grid-column:1/-1"><dt>Gearbox note</dt><dd>'+esc(sp.gear)+'</dd></div>':'')+'</dl>'
+  +'<div class="sl-cap">Equipment and features · '+X.eq.length+'</div>'
+  +SOEQ.map(function(g){var t=g[1].filter(function(x){return X.eq.indexOf(x)>-1});return t.length?'<dl class="pd-kv"><div style="grid-column:1/-1"><dt>'+esc(g[0])+'</dt><dd>'+esc(t.join(', '))+'</dd></div></dl>':''}).join('')
+  +'<div class="pa-box"><b>What happens next</b><small>Step 19: Omer Duranni (Sales) makes the listing. The specs, the features and the '+W.photos.length+' after photographs are already in it.</small></div></div>'
+  +'<div class="df"><button class="gh" type="button" data-close>Close</button><a class="gh" href="projects.html#NOT119" style="display:inline-flex;align-items:center;margin-left:auto;text-decoration:none;color:var(--hi)">Open the project</a></div>';
+ dOpen(h)}
+document.addEventListener('click',function(e){if(e.target.closest('[data-sogo]')&&NB&&JP.wash){soOpen();return}
+ var t=e.target.closest('#soGo');if(!t||!NB||t.disabled)return;
+ JP.so={specs:{turbo:$('#soTu').value,ic:$('#soIc').value,susp:$('#soSu').value,doors:$('#soDo').value,gear:$('#soGb').value.trim()},eq:[].map.call(document.querySelectorAll('[data-soeq]:checked'),function(c){return c.value}),at:stamp(),by:'Saad Ali'};
+ if(FLOW.reg==='NOT119')FLOW.step=19;saveFlow();nbSync();render();orbit();soOpen();toast('NOT119 signed off · '+JP.so.eq.length+' features for the listing · Step 19 is open')});
 /* ---------- routing ---------- */
 function setPage(v){document.body.classList.toggle('vorb',v==='orbit');document.querySelectorAll('.ivt [data-iv]').forEach(function(b){var on=b.dataset.iv===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
-function applyHash(){var h=decodeURIComponent(location.hash.slice(1));if(h==='orbit'||h.indexOf('orbit-')===0){setPage('orbit');nodes();var k=h.slice(6);if(k&&O.ids.indexOf(k)>-1)O.k=k}else setPage('grid');render();orbit();if(/^g2-NOT119$/i.test(h)&&NB)g2Open();if(/^repair-NOT119$/i.test(h)&&NB&&JP.g3)repOpen();if(/^wash-NOT119$/i.test(h)&&NB&&JP.rep)washOpen()}
+function applyHash(){var h=decodeURIComponent(location.hash.slice(1));if(h==='orbit'||h.indexOf('orbit-')===0){setPage('orbit');nodes();var k=h.slice(6);if(k&&O.ids.indexOf(k)>-1)O.k=k}else setPage('grid');render();orbit();if(/^g2-NOT119$/i.test(h)&&NB)g2Open();if(/^repair-NOT119$/i.test(h)&&NB&&JP.g3)repOpen();if(/^wash-NOT119$/i.test(h)&&NB&&JP.rep)washOpen();if(/^signoff-NOT119$/i.test(h)&&NB&&JP.wash)soOpen()}
 addEventListener('hashchange',applyHash);
 document.addEventListener('click',function(e){var t=e.target.closest('button,a,[data-slrow],[data-pron]');if(!t)return;var ds=t.dataset;
  if(t.hasAttribute('data-close')||t.id==='dim'){dClose();return}
