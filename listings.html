@@ -1202,7 +1202,7 @@ function card(l,mode){
  if(l.ch.length)ch='<div class="lt-chl">'+l.ch.map(function(c){return'<div class="lt-chr"><b>'+chName(c.n)+'</b>'+(c.s==='pub'?'<small>'+SYNC+'</small><span class="lt-cs pub">PUBLISHED</span><button type="button" class="lt-x" data-soon="Withdraw from '+c.n+'" aria-label="Withdraw from '+c.n+'" title="Withdraw from '+c.n+'">'+I.x+'</button>':c.s==='lock'?'<span class="lt-cs lock">LOCKED</span>':'<span class="lt-cs con">TO CONNECT</span>')+'</div>'}).join('')+'</div>';
  else ch='<div class="lt-none">Not on any channel yet.</div>';
  var pub=l.pub?'<div class="lt-pub"><div class="lt-cap">Publish to channels</div><p>Pick the marketplaces to advertise on, then publish once: we syndicate to each.</p><div class="lt-opts">'+PUBTO.map(function(p){return'<label class="lt-opt"><input type="checkbox" data-ltpub="'+l.reg+'" value="'+p[0]+'">'+p[0]+(p[1]?'<small>'+p[1]+'</small>':'')+'</label>'}).join('')+'</div><button type="button" class="mint" style="margin-top:12px" data-ltgo="'+l.reg+'" disabled>'+I.send+'Publish / syndicate</button></div>':'';
- var foot=l.life==='DRAFT'?'<div class="lt-ft"><div><button type="button" class="mint" disabled>'+I.send+'Publish</button><p>Opens after G4. A bus is advertised only once the verdict is recorded.</p></div><a class="lt-op" href="journey.html">Open project <span aria-hidden="true">→</span></a></div>'
+ var foot=l.flow?'<div class="lt-ft"><div><button type="button" class="mint" disabled>'+I.send+'Publish</button><p>G4 passed. Step 21: choose the channels, then publish.</p></div><a class="lt-op" href="projects.html#NOT119">Open project <span aria-hidden="true">→</span></a></div>':l.life==='DRAFT'?'<div class="lt-ft"><div><button type="button" class="mint" disabled>'+I.send+'Publish</button><p>Opens after G4. A bus is advertised only once the verdict is recorded.</p></div><a class="lt-op" href="journey.html">Open project <span aria-hidden="true">→</span></a></div>'
   :'<div class="lt-ft"><span></span><a class="lt-op" href="journey.html">Open project <span aria-hidden="true">→</span></a></div>';
  return'<article class="'+(mode==='orbit'?'lt-cd flat':'glass lt-cd')+'"'+(mode==='grid'?' data-ltcard="'+l.reg+'"':'')+'>'
   +(mode==='orbit'?'':'<div class="lt-top"><span class="reg">'+l.reg+'</span>'+gPill(l.grade)+stPill(l)+'</div>'
@@ -1276,6 +1276,42 @@ function newPage(){FID=0;
  +'<div class="glass lt-sb"><h4>Never leaves eQ Business</h4><p class="lt-never">Walk-away price · Prep budget · Margin and cost · Supplier and country of origin · VIN · Grade notes · Every attachment</p><p>None of it has a field above, so none of it can reach the public page by accident.</p></div>'
  +'</aside></div>'
  +'<div class="glass lt-nbar"><a class="gh" href="#list" style="display:inline-flex;align-items:center;text-decoration:none">Cancel</a><button type="button" class="gh" disabled style="opacity:.5;cursor:not-allowed">Save draft</button><button type="button" class="gh" data-soon="Preview the page">Preview the page</button><button type="button" class="mint" disabled>Save and choose channels</button></div>'}
+/* ---------- the NOT119 journey: step 20, Omer Duranni makes the listing ---------- */
+var FLOW=(function(){try{return JSON.parse(localStorage.getItem('eqFlow')||'{}')}catch(e){return{}}})();
+function saveFlow(){try{localStorage.setItem('eqFlow',JSON.stringify(FLOW))}catch(e){}}
+var MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function stamp(){var d=new Date();return d.getDate()+' '+MN[d.getMonth()]+', '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+var JP=FLOW.projects&&FLOW.projects.NOT119||null,G1=null;
+if(JP){var LD=FLOW.leads||{};Object.keys(LD).forEach(function(k){if(LD[k]&&LD[k].reg==='NOT119')G1=LD[k].g1})}
+var FJ=JP&&JP.g4&&G1?JP:null;
+function nbL(){var x=FJ.lst;return{reg:'NOT119',make:'Volvo',model:'9700 HD',year:2018,grade:FJ.g4.grade.toUpperCase(),life:'DRAFT',desc:'Volvo 9700 HD (2018), 51 seats, EURO 6. '+(x.v&&x.v.den||x.hl.en),price:+x.price,photos:FJ.wash.photos.length+' after-photographs',ch:[],flow:1}}
+function nbAdd(){if(!FJ||!FJ.lst||find('NOT119'))return;var l=nbL();l.mm=l.make+' '+l.model;l.title=l.mm+' '+l.year;l.live=[];l.of='0 of 0';L.unshift(l)}
+var NBF=[['Headline · Swedish','hlsv'],['Headline · English','hlen'],['Asking price','price'],['Location shown','loc'],['Category','cat'],['Swedish','dsv'],['English','den'],['Make','make'],['Model','model'],['Year','year'],['Condition','cond'],['Reference','ref'],['Engine make','eng'],['Engine volume','vol'],['Top speed','top'],['Euro standard','euro'],['Transmission','trans'],['Turbo','turbo'],['Inter-cooler','ic'],['Suspension','susp'],['Gearbox note','gear'],['Length','len'],['Height','hgt'],['Seats','seats'],['Doors','doors']];
+function nbFld(lb){var ls=document.querySelectorAll('#ltNew .lt-fd > label');for(var i=0;i<ls.length;i++){var t=ls[i].firstChild&&ls[i].firstChild.nodeType===3?ls[i].firstChild.nodeValue:'';if(t===lb)return document.getElementById(ls[i].getAttribute('for'))}return null}
+function nbOpts(el,o,v){el.innerHTML=o.map(function(x){return'<option'+(x===v?' selected':'')+'>'+esc(x)+'</option>'}).join('')}
+function nbFill(){var D=FJ.lst||{},sp=FJ.so.specs,V=D.v||{hlsv:'',hlen:'',price:kr(G1.er),loc:'Truxco depot, Malmö',cat:'Choose a category',dsv:'',den:'',make:'Volvo',model:'9700 HD',year:'2018',cond:FJ.g4.grade,ref:FJ.no,eng:'',vol:'',top:'',euro:'EURO 6',trans:'Not stated',turbo:sp.turbo,ic:sp.ic,susp:sp.susp,gear:sp.gear,len:'',hgt:'',seats:'51',doors:sp.doors};
+ var bs=nbFld('Choose the bus');if(bs){nbOpts(bs,['Choose a bus','NOT119 · Volvo 9700 HD · '+FJ.g4.grade+' · G4 passed'],'NOT119 · Volvo 9700 HD · '+FJ.g4.grade+' · G4 passed')}
+ var OP={cat:['Choose a category','Coach','Intercity bus','City bus','Minibus'],cond:['Not stated','Gold','Silver','Bronze'],trans:['Not stated','Automatic','Manual'],turbo:['Not stated','Yes','No'],ic:['Not stated','Yes','No'],susp:['Not stated','Air','Mechanical']};
+ NBF.forEach(function(f){var el=nbFld(f[0]);if(!el)return;if(el.tagName==='SELECT')nbOpts(el,OP[f[1]]||['Not stated'],V[f[1]]);else el.value=V[f[1]]||''});
+ var eq=D.eq||FJ.so.eq;document.querySelectorAll('#ltNew [data-eq]').forEach(function(c){c.checked=eq.indexOf(c.parentNode.textContent)>-1});tick();
+ var hc=document.querySelector('#ltNew .lt-nh p');if(hc)hc.textContent='Omer Duranni · Sales owns this step.';
+ var box=document.querySelector('#ltNew .lt-box');if(box&&!$('#nbSrc'))box.insertAdjacentHTML('beforeend','<p class="ds" id="nbSrc">From eQ Business: Bilvision (step 3), G1 by '+esc(G1.by)+' (step 4), the workshop sign-off by '+esc(FJ.so.by)+' (step 18) and G4 by '+esc(FJ.g4.by)+' (step 19). '+FJ.wash.photos.length+' after-photographs go with it.</p>');
+ var bt=document.querySelectorAll('#ltNew .lt-nbar button');bt[0].disabled=false;bt[0].removeAttribute('style');bt[0].id='nbDraft';bt[2].id='nbGo';nbNeed()}
+function nbVal(k){var f=NBF.filter(function(x){return x[1]===k})[0],el=f&&nbFld(f[0]);return el?el.value.trim():''}
+function nbNeed(){var ok=function(v){return!!v},c=nbVal('cat')!=='Choose a category';
+ var N=[[ok(nbVal('hlsv'))&&ok(nbVal('hlen')),'Headline, both languages'],[ok(nbVal('price')),'Asking price'],[ok(nbVal('dsv')),'Description, Swedish'],[ok(nbVal('den')),'Description, English'],['wt','Channels chosen','at step 21'],[true,'At least one photo',FJ.wash.photos.length+' after'],[true,'Sales contact','Omer Duranni'],[ok(nbVal('year'))&&ok(nbVal('seats'))&&ok(nbVal('loc')),'Year, seats, location'],[ok(nbVal('make')),'Make'],[c,'Category'],[ok(nbVal('ref')),'Reference'],[ok(nbVal('eng')),'Engine make'],[ok(nbVal('len')),'Length']];
+ var ni={no:'!',ok:'✓',wt:'◷'},sb=document.querySelector('#ltNew .lt-sb'),miss=N.filter(function(n){return n[0]===false}).length;
+ sb.innerHTML='<h4>Before it can publish</h4>'+N.map(function(n){var k=n[0]==='wt'?'wt':n[0]?'ok':'no';return'<div class="lt-need '+k+'"><i aria-hidden="true">'+ni[k]+'</i><span>'+n[1]+'</span>'+(k==='no'?'<small>empty</small>':n[2]?'<small>'+esc(n[2])+'</small>':'')+'</div>'}).join('')+'<p>'+(miss?miss+' still needed before the channels can be chosen. Save draft keeps what is typed.':'Everything is in. Save it, then choose the channels at step 21.')+'</p>';
+ $('#nbGo').disabled=!!miss;return miss}
+function nbData(){var v={};NBF.forEach(function(f){v[f[1]]=nbVal(f[1])});return{v:v,eq:[].map.call(document.querySelectorAll('#ltNew [data-eq]:checked'),function(c){return c.parentNode.textContent})}}
+function nbSave(done){var d=nbData();FJ.lst={v:d.v,eq:d.eq,hl:{sv:d.v.hlsv,en:d.v.hlen},price:d.v.price.replace(/[^\d]/g,''),cat:d.v.cat,done:!!done,at:stamp(),by:'Omer Duranni'};
+ if(done&&FLOW.reg==='NOT119')FLOW.step=21;saveFlow();
+ if(done){nbAdd();var l=find('NOT119');if(l){var n=nbL();l.desc=n.desc;l.price=n.price}toast('Listing saved for NOT119 · '+d.eq.length+' features · Step 21: choose the channels');location.hash='list';setTimeout(function(){dOpen('NOT119')},350)}
+ else toast('Draft saved for NOT119 · '+stamp())}
+nbAdd();
+document.addEventListener('click',function(e){if(!FJ||VIEW!=='new')return;var t=e.target.closest('#nbDraft,#nbGo');if(!t||t.disabled)return;if(t.id==='nbGo'&&nbNeed())return;nbSave(t.id==='nbGo')});
+document.addEventListener('input',function(e){if(FJ&&VIEW==='new'&&e.target.closest&&e.target.closest('#ltNew .lt-fd'))nbNeed()});
+document.addEventListener('change',function(e){if(FJ&&VIEW==='new'&&e.target.closest&&e.target.closest('#ltNew .lt-fd'))nbNeed()});
 function tick(){var n=document.querySelectorAll('#ltNew [data-eq]:checked').length;$('#ltTick').innerHTML='<span data-yr="'+n+'"></span> ticked. Searching hides the rest, it never unticks them.'}
 /* ---------- truxco.se storefront ---------- */
 function storeRows(){var st=S.sf.st;return STORE.map(find).filter(function(l){return(!st||st==='Not confirmed yet')&&(!S.sf.dp||S.sf.dp===DEPOT)})}
@@ -1297,7 +1333,7 @@ document.querySelectorAll('.ivt [data-iv]').forEach(function(b){var on=b.dataset
 function applyHash(){var h=decodeURIComponent(location.hash.slice(1));dClose();
  if(h==='orbit'||h.indexOf('orbit-')===0){show('main');setPage('orbit');nodes();O.k='all';if(h==='orbit-store'){S.f.ch='truxco.se storefront';$('#fCh').value=S.f.ch}render();orbit();if(h.indexOf('orbit-l-')===0&&find(h.slice(8)))dOpen(h.slice(8));return}
  setPage('grid');
- if(h==='new'){show('new');if(!$('#ltNew').firstChild)$('#ltNew').innerHTML=newPage();scrollTo(0,0);return}
+ if(h==='new'||h==='new-NOT119'){show('new');if(FJ&&!(FJ.lst&&FJ.lst.done)){$('#ltNew').innerHTML=newPage();nbFill()}else if(!$('#ltNew').firstChild)$('#ltNew').innerHTML=newPage();scrollTo(0,0);return}
  if(h==='storefront'){show('store');if(!$('#ltStore').firstChild){$('#ltStore').innerHTML=storePage()}storeList();scrollTo(0,0);return}
  if(h==='list'||h==='grid-list'){S.view='list'}
  show('main');render()}
