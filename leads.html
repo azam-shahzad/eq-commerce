@@ -1214,6 +1214,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .lv-aud{align-self:flex-start;height:39px;gap:8px;padding:0 14px;font-weight:700;flex:none}
 .lv-aud[aria-expanded="true"] svg:last-child{transform:rotate(180deg)}
 .lv-al{display:flex;flex-direction:column;gap:8px}
+.lv-add{display:flex;flex-direction:column;gap:14px}.lv-add[hidden],.lv-aw[hidden]{display:none}
+#lgMore[aria-expanded="true"] svg{transform:rotate(180deg)}
+.lv-sec{display:flex;flex-direction:column;gap:12px;padding:16px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(20,27,31,.35)}
+.lv-pin{position:relative}.lv-pin input{width:100%;padding-right:38px}.lv-pin svg{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--mut);pointer-events:none}
+.lv-co{align-self:flex-start;background:none;border:0;padding:0;font:600 12.5px var(--body);color:#6FD8EC;cursor:pointer}
+.lv-aw{display:flex;flex-direction:column;gap:10px}
+.lv-fn{margin-right:auto;font-size:12.5px;color:var(--mut)}
 .lv-au{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:rgba(36, 45, 50,.85)}
 .lv-au .lt{width:28px;height:28px;border-radius:7px;border:1px solid var(--line);background:#1C262C;display:grid;place-items:center;font:700 11px var(--body);color:var(--hi)}
 .lv-au b{display:block;font-size:13.5px;color:var(--hi);font-weight:600}
@@ -1344,10 +1351,6 @@ body.vdet #detailView{position:absolute;left:528px;right:0;top:-6px;z-index:1;pa
   <div class="db" id="srB"></div>
   <div class="atf" id="srF"><button type="button" class="gh cpx" id="srNo">Decline</button><button type="button" class="mint atu" id="srOk">Convert to lead</button></div>
 </div>
-<div class="drw atd gd lvd" id="lfd" role="dialog" aria-modal="true" aria-labelledby="lfT" inert>
-  <div class="dh"><div><h3 id="lfT">Found the bus: add the reg</h3><p class="lv-sub" id="lfS"></p><p class="lv-cr" id="lfC"></p></div><div class="ibs"><span class="lv-st new" style="align-self:center">New</span><button class="ib" type="button" data-gclose aria-label="Close" title="Close (Esc)">✕</button></div></div>
-  <div class="db" id="lfB"></div>
-</div>
 <div class="drw atd gd lvd" id="lgd" role="dialog" aria-modal="true" aria-labelledby="lgT" inert>
   <div class="dh"><span class="lv-step" aria-hidden="true">01</span><div><h3 id="lgT">Add a lead</h3><p>System owns this step</p></div><div class="ibs"><button class="ib" type="button" data-gclose aria-label="Close" title="Close (Esc)">✕</button></div></div>
   <form class="db cpb" id="lgForm" novalidate>
@@ -1362,11 +1365,19 @@ body.vdet #detailView{position:absolute;left:528px;right:0;top:-6px;z-index:1;pa
     <div class="cpf"><label for="lgReg">Registration number, if you have it</label><div class="lv-reg"><input id="lgReg" placeholder="ABC12A" autocomplete="off" spellcheck="false"><button type="button" class="gh" data-bv="lg"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>Look up</button></div><small>Enter a Swedish plate and we'll look it up in Bilvision.</small><div class="bv-pick" id="lgBv" hidden></div></div>
     <div class="lv-note" id="lgNote"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>This will be saved as an enquiry. No plate yet, so no vehicle facts. Add the registration later and it becomes an identified bus without losing anything you typed.</span></div>
     <div class="lv-hr"></div>
-    <button type="button" class="lv-more" data-soon="Add now or later">Add now or later<span>0 of 12 filled <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
+    <button type="button" class="lv-more" id="lgMore" aria-expanded="true" aria-controls="lgAdd">Add now or later<span><b id="lgCnt" style="font-weight:400">0 of 12 filled</b> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
+    <div class="lv-add" id="lgAdd">
+     <div class="lv-g2"><div class="cpf"><label for="lgSrc">Lead</label><select id="lgSrc"><option>Not specified</option><option>Blocket</option><option>Dealer network</option><option>Other</option></select></div><div class="cpf"><label for="lgRep">Representative</label><input id="lgRep" autocomplete="off"></div></div>
+     <section class="lv-sec"><h4 class="lv-h4" style="margin:0">How promising is this?</h4><p class="lv-p">Your judgement, not a calculation. Optional here, and it moves as the conversation does, so change it whenever it changes.</p><div class="lv-tmp" role="group" aria-label="Temperature"><button type="button" data-lgtemp="Hot" aria-pressed="false"><i style="width:7px;height:7px;border-radius:50%;background:#F27459"></i>Hot</button><button type="button" data-lgtemp="Warm" aria-pressed="false"><i style="width:7px;height:7px;border-radius:50%;background:#F2C94C"></i>Warm</button><button type="button" data-lgtemp="Cold" aria-pressed="false"><i style="width:7px;height:7px;border-radius:50%;background:#6FD8EC"></i>Cold</button></div><div class="cpf"><label for="lgCb">Call back on</label><input type="date" id="lgCb"><small>Set this when a seller asks you to come back to them. Overdue call-backs are filterable on the board.</small></div></section>
+     <section class="lv-sec"><h4 class="lv-h4" style="margin:0">Needed before the purchase agreement</h4><p class="lv-p">Not required to save. The agreement cannot be sent at step 7 without these, and the bus will list what is missing.</p><div class="lv-g2"><div class="cpf"><label for="lgLoc">Location</label><div class="lv-pin"><input id="lgLoc" autocomplete="off"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></div></div><div class="cpf"><label for="lgPc">Postcode</label><input id="lgPc" autocomplete="off"><small>Street, postcode and city are all required before the purchase agreement can be sent.</small></div><div class="cpf"><label for="lgCity">City</label><input id="lgCity" autocomplete="off"></div><div class="cpf"><label for="lgOrg">Org. no.</label><input id="lgOrg" autocomplete="off"></div><div class="cpf"><label for="lgVat">VAT no.</label><input id="lgVat" autocomplete="off"></div><div class="cpf"><label for="lgCus">Customer no.</label><input id="lgCus" autocomplete="off"></div></div></section>
+     <section class="lv-sec"><h4 class="lv-h4" style="margin:0">Addresses</h4><p class="lv-p">Where we collect the bus and where it is delivered / parked. The pickup date is scheduled later by Logistics. Typing suggests known addresses.</p><div class="lv-g2"><div class="cpf"><label for="lgCol">Collection point</label><div class="lv-pin"><input id="lgCol" autocomplete="off" list="lgAdr"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></div><button type="button" class="lv-co" data-lgco="lgCol">No street address? Enter coordinates</button></div><div class="cpf"><label for="lgDel">Delivery / parking point</label><div class="lv-pin"><input id="lgDel" autocomplete="off" list="lgAdr"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></div><button type="button" class="lv-co" data-lgco="lgDel">No street address? Enter coordinates</button></div></div><datalist id="lgAdr"><option value="Truxco depot, Malmö"><option value="Nettbuss Sør AS bus yard, Kristiansand, Norway"></datalist></section>
+     <div class="cpf"><label for="lgNt">Note</label><textarea id="lgNt" rows="3"></textarea></div>
+    </div>
     <div class="cpf"><label>Condition proof</label><small style="margin-top:-2px">Optional here: there is no confirmed vehicle yet. Anything you attach carries forward to the bus.</small></div>
     <div class="lv-drop" id="lgDrop"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.5 1.6A3.8 3.8 0 0 1 17.5 18M12 12v8M9 15l3-3 3 3"/></svg><button type="button" class="gh" id="lgPick">Choose files</button><span id="lgFiles">or drag them here</span><input type="file" id="lgIn" multiple hidden></div>
+    <div class="lv-aw" id="lgAudW" hidden><button type="button" class="gh lv-aud" id="lfAudB" aria-expanded="false" aria-controls="lfAud"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 10h7M9 14h7M9 18h4"/></svg>Audit trail <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="lv-al" id="lfAud" hidden></div></div>
   </form>
-  <div class="atf"><button type="button" class="gh cpx" data-gclose>Cancel</button><button type="submit" form="lgForm" class="mint atu">Save lead</button></div>
+  <div class="atf"><span class="lv-fn">Logged against you, with the time.</span><button type="button" class="gh cpx" data-gclose>Cancel</button><button type="submit" form="lgForm" class="mint atu">Save lead</button></div>
 </div>
 <div class="drw atd gd lvd" id="bsd" role="dialog" aria-modal="true" aria-labelledby="bsT" inert>
   <div class="dh"><div><p class="lv-cap" style="margin:0 0 6px">MLN887 · SCANIA INTERLINK HD 2017</p><h3 id="bsT">Vehicle and price</h3><p>Only what you change is sent. The original value is kept, with your name and the time, so the record reads as a history rather than a current guess.</p></div><div class="ibs"><button class="ib" type="button" data-gclose aria-label="Close" title="Close (Esc)">✕</button></div></div>
@@ -1600,9 +1611,9 @@ function audHtml(x){var d=x.d||{},L=(FLOW.aud[x.id]||[]).slice(),ini=function(s)
  if(!L.some(function(e){return e.t==='Lead logged'}))L.push({t:'Lead logged',m:(d.src?d.src+' · ':'')+'from '+x.from,w:'',l:ini(x.from),at:d.created||(x.age==='just now'?'just now':x.age+' ago')});
  return L.map(function(e){return'<div class="lv-au"><span class="lt">'+esc(e.l)+'</span><div><b>'+esc(e.t)+'</b><small>'+[esc(e.m),e.w?'by '+esc(e.w):''].filter(Boolean).join(' · ')+'</small></div><time>'+esc(e.at)+'</time></div>'}).join('')}
 function audR(){var b=document.getElementById('lfAud');if(b&&!b.hidden&&D.lf)b.innerHTML=audHtml(D.lf)}
-function keep(x){if(x.from&&SELLER[x.from])FLOW.sellers[x.from]=SELLER[x.from];FLOW.leads[x.id]={id:x.id,bus:x.bus,reg:x.reg,mm:x.mm,title:x.title,from:x.from,status:x.status,next:x.next,loud:x.loud,photo:x.photo,age:x.age,h:x.h,g1:x.reg&&CAND[x.reg]?CAND[x.reg].g1:null,ob:x.reg&&CAND[x.reg]?CAND[x.reg].ob:null};if(x.reg&&CAND[x.reg]&&CAND[x.reg].g1&&x.reg===FLOW.reg){FLOW.step=5}saveFlow()}
+function keep(x){if(x.from&&SELLER[x.from])FLOW.sellers[x.from]=SELLER[x.from];FLOW.leads[x.id]={id:x.id,bus:x.bus,reg:x.reg,mm:x.mm,title:x.title,from:x.from,status:x.status,next:x.next,loud:x.loud,photo:x.photo,age:x.age,h:x.h,d:x.d,temp:x.temp,cb:x.cb,g1:x.reg&&CAND[x.reg]?CAND[x.reg].g1:null,ob:x.reg&&CAND[x.reg]?CAND[x.reg].ob:null};if(x.reg&&CAND[x.reg]&&CAND[x.reg].g1&&x.reg===FLOW.reg){FLOW.step=5}saveFlow()}
 function restore(){Object.keys(FLOW.leads).forEach(function(id){var f=FLOW.leads[id],x=LEADS.filter(function(l){return l.id===id})[0];if(!x){x={id:id};LEADS.push(x)}
- ['bus','reg','mm','title','from','status','next','loud','photo','age','h'].forEach(function(k){if(f[k]!==undefined&&f[k]!==null)x[k]=f[k]});
+ ['bus','reg','mm','title','from','status','next','loud','photo','age','h','d','temp','cb'].forEach(function(k){if(f[k]!==undefined&&f[k]!==null)x[k]=f[k]});
  if(x.reg&&BV[x.reg]){var c=CAND[x.reg]||mkCand(BV[x.reg],x.from);if(f.g1)c.g1=f.g1;if(f.ob)c.ob=f.ob}
  if(x.reg&&FLOW.deals&&FLOW.deals[x.reg]&&FLOW.deals[x.reg].agreed){var pa=FLOW.deals[x.reg].pa;x.status=!pa?'Agreed':pa.truxcoAt?'Signed':'Signing';x.next=!pa?'Purchase agreement':pa.truxcoAt?'Make it a Project':'Seller signature';if(pjOf(x.reg)){x.status='Project';x.next='Open the project'}}});LEADS.forEach(function(x,i){x.i=i})}
 restore();
@@ -1660,24 +1671,6 @@ function srOpen(reg){var r=SR.filter(function(x){return x.reg===reg})[0];if(!r)r
  var h='<h4 class="lv-h4">The bus <span class="lv-st '+r.st+'">'+{new:'New',conv:'Converted',dec:'Declined'}[r.st]+'</span></h4><dl class="lv-kv">'+kv.map(function(k){return'<div><dt>'+k[0]+'</dt><dd>'+k[1]+'</dd></div>'}).join('')+'</dl>';
  if(r.owner)h+='<h4 class="lv-h4" style="margin-top:10px">The owner</h4><dl class="lv-kv"><div><dt>Name</dt><dd>'+r.owner.n+'</dd></div><div><dt>Phone</dt><dd class="lv-mono">'+r.owner.ph+'</dd></div><div><dt>Email</dt><dd>'+r.owner.em+'</dd></div></dl><div class="lv-wr"><small>What they wrote</small><p>'+r.owner.wrote+'</p></div>';
  $('#srB').innerHTML=h;$('#srF').hidden=r.st!=='new';dOpen('srd')}
-function lfOpen(id){var x=LEADS.filter(function(l){return l.id===id})[0];if(!x||x.bus)return;D.lf=x;var d=x.d||{};
- $('#lfS').textContent=x.title;$('#lfC').textContent=d.created?'Created: '+d.created:'';$('#lfC').hidden=!d.created;
- var inp=function(id,l,v,t){return'<div class="cpf"><label for="'+id+'">'+l+'</label><input id="'+id+'"'+(t?' type="'+t+'"':'')+' value="'+esc(v||'')+'" autocomplete="off"></div>'};
- var h=(d.src||d.note?'<dl class="lv-kv one">'+(d.src?'<div><dt>Lead</dt><dd>'+d.src+'</dd></div>':'')+(d.note?'<div><dt>Note</dt><dd>'+d.note+'</dd></div>':'')+'</dl><div class="lv-hr"></div>':'<dl class="lv-kv one"><div><dt>From</dt><dd>'+esc(x.from)+'</dd></div></dl><div class="lv-hr"></div>')
-  +'<h4 class="lv-h4">How promising is this?</h4><p class="lv-p">Your judgement, not a calculation. It moves as the conversation does, so change it whenever it changes.</p>'
-  +'<div class="cpf"><span class="lv-lbl">Temperature</span><div class="lv-tmp" role="group" aria-label="Temperature">'+[['Hot','#F27459'],['Warm','#F2C94C'],['Cold','#6FD8EC']].map(function(t){return'<button type="button" data-lvtemp="'+t[0]+'" aria-pressed="'+(x.temp===t[0])+'"><i style="width:7px;height:7px;border-radius:50%;background:'+t[1]+'"></i>'+t[0]+'</button>'}).join('')+'</div></div>'
-  +'<div class="cpf"><label for="lfCb" style="font:600 12.5px var(--body);color:var(--mut)">Call back on</label><input type="date" id="lfCb" value="'+(x.cb||'')+'"><small>Set this when a seller asks you to come back to them. Overdue call-backs are filterable on the board.</small></div><div class="lv-hr"></div>'
-  +'<span class="lv-cap">CONTACT DETAILS</span><p class="lv-p">Not needed to keep this lead. The purchase agreement cannot be sent at step 7 without an email, a phone number and the full address.</p>'
-  +'<div class="lv-g2">'+inp('lfRep','Representative',d.rep)+inp('lfPh','Phone',d.ph,'tel')+inp('lfEm','Email',d.em,'email')+'</div>'
-  +'<div class="cpf"><label for="lfWh">What are we looking for?</label><textarea id="lfWh" rows="3">'+esc(x.title)+'</textarea></div><div class="lv-hr"></div>'
-  +'<div class="lv-time"><div class="h">'+I.clock+'Time on this lead<span>Still open</span></div><b>'+(d.time||x.age)+'</b>'+(d.since?'<small>Since '+d.since+'</small>':'')+'</div>'
-  +'<div class="lv-tip">'+I.info+'<span>A lead has no workflow steps yet: it becomes a project when the contract is signed at step 8, and the per-step breakdown starts there.</span></div>'
-  +'<button type="button" class="gh lv-aud" id="lfAudB" aria-expanded="false" aria-controls="lfAud">'+I.audit+'Audit trail <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="lv-al" id="lfAud" hidden></div>'
-  +'<section class="lv-box"><h4>'+I.clip+'Attachments</h4><div class="lv-att"><button type="button" class="gh" data-attach="*">'+I.upl+'Add attachment</button><span>Files are recorded with your name, the time, and the step they belong to.</span></div><p class="lv-none">Nothing attached yet.</p></section><div class="lv-hr"></div>'
-  +'<p class="lv-p" style="font-size:14px">Enter the registration to look it up in Bilvision and convert this prospect into a Project.</p>'
-  +'<div class="cpf"><div class="lv-reg"><input id="lfReg" placeholder="ABC12A" aria-label="Registration number" autocomplete="off" spellcheck="false"><button type="button" class="gh" id="lfLook"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>Look up</button></div></div>'
-  +'<p class="lv-p" style="font-size:14px">Start with who you are talking to. Add the registration number if you have it; everything else can wait until the contract.</p>';
- $('#lfB').innerHTML=h;dOpen('lfd')}
 /* ---------- candidate detail (MLN887) ---------- */
 var LDV='list';
 function road(cur){cur=cur||4;var G={4:'G1',14:'G2',15:'G3',19:'G4'},h='';for(var i=1;i<=25;i++){var c=i<cur?'done':i===cur?'now':'';h+='<span class="ld-seg '+c+'">'+(G[i]?'<em>'+G[i]+'</em>':'')+'</span>'}
@@ -1744,7 +1737,6 @@ function bvOpen(ctx,reg){BVS.ctx=ctx;BVS.hit=null;BVS.last=document.activeElemen
 function bvClose(){var m=$('#bvm');if(m.hidden)return;m.hidden=true;if(BVS.last&&BVS.last.focus)BVS.last.focus()}
 function bvUse(){var b=BVS.hit;if(!b)return;bvClose();
  if(BVS.ctx==='lg'){LG.bv=b;var p=$('#lgBv');p.innerHTML='<img src="'+b.photo+'" alt=""><div><b>'+b.reg+' · '+esc(b.mm)+' · '+b.year+'</b><small>✓ Checked in Bilvision · '+b.km+' · '+b.seats+' seats · '+b.emis+'</small></div>';p.hidden=false;$('#lgNote').hidden=true;toast(b.reg+' found in Bilvision · it will be saved as an identified bus');return}
- if(BVS.ctx==='lf'){var x=D.lf;if(!x)return;mkCand(b,x.from);x.bus=1;x.reg=b.reg;x.mm=b.mm;x.photo=b.photo;x.status='Sourcing';x.next='Set G1';x.loud=1;FLOW.reg=b.reg;FLOW.step=4;aud(x.id,'Converted to an identified bus',b.reg+' · '+b.mm+' · '+b.year);keep(x);dClose(true);O.key='';render();orbit();toast(b.reg+' added: the enquiry is now an identified bus · next, G1');return}
  if(BVS.ctx==='bs'){toast(b.reg+' matches Bilvision · nothing changed');return}}
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('#bvm').hidden){e.preventDefault();e.stopImmediatePropagation();bvClose()}},true);
 /* ---------- step 4: G1, grade and price limits ---------- */
@@ -1792,7 +1784,7 @@ function applyHash(){var h=decodeURIComponent(location.hash.slice(1));dClose(tru
   crumb(sub?[[S.detail,'#lead-'+S.detail],[sub==='attachments'?'Attachments':'Counterparties']]:[[S.detail]]);document.title='eQ Business Leads · '+S.detail;scrollTo(0,0);return}
  S.detail=null;$('#listView').hidden=false;$('#detailView').hidden=true;crumb([]);document.title='eQ Business Leads';
  if(h==='orbit'||h.indexOf('orbit-')===0){setPage('orbit');nodes();var k=h.slice(6);if(k&&O.ids.indexOf(k)>-1)O.k=k}else setPage('grid');
- render();orbit();if(h==='log')dOpen('lgd');}
+ render();orbit();if(h==='log'){lgFill(null);dOpen('lgd')}}
 addEventListener('hashchange',applyHash);
 function go(h){if(location.hash.slice(1)===h)applyHash();else location.hash=h}
 /* ---------- clicks ---------- */
@@ -1807,16 +1799,18 @@ document.addEventListener('click',function(e){var t=e.target.closest('button,a,[
  if(ds.lvsort){var k=ds.lvsort;if(S.sort===k)S.dir=-S.dir;else{S.sort=k;S.dir=k==='h'?-1:1}render();return}
  if(t.id==='lvClr'){S.q='';S.kind='';$('#lvQ').value='';render();orbit();return}
  if(t.id==='logBtn'){go('log');return}
- if(ds.lvnext){e.stopPropagation();var xn=byId(ds.lvnext);if(xn&&xn.bus){if(gOf(xn)){location.href=pjOf(xn.reg)?'projects.html#'+xn.reg:agOf(xn.reg)?'finance.html#agreement-'+xn.reg:'sales.html#offer-'+xn.reg;return}go(S.page==='orbit'?'orbit/lead-'+xn.reg:'lead-'+xn.reg)}else lfOpen(ds.lvnext);return}
- if(ds.lvedit){e.stopPropagation();var xe=byId(ds.lvedit);if(ds.lvedit==='MLN887')dOpen('bsd');else if(xe&&xe.bus)go('lead-'+xe.reg);else lfOpen(ds.lvedit);return}
+ if(ds.lvnext){e.stopPropagation();var xn=byId(ds.lvnext);if(xn&&xn.bus){if(gOf(xn)){location.href=pjOf(xn.reg)?'projects.html#'+xn.reg:agOf(xn.reg)?'finance.html#agreement-'+xn.reg:'sales.html#offer-'+xn.reg;return}go(S.page==='orbit'?'orbit/lead-'+xn.reg:'lead-'+xn.reg)}else lgEdit(ds.lvnext);return}
+ if(ds.lvedit){e.stopPropagation();var xe=byId(ds.lvedit);if(ds.lvedit==='MLN887')dOpen('bsd');else if(xe&&xe.bus)go('lead-'+xe.reg);else lgEdit(ds.lvedit);return}
  if(t.hasAttribute('data-lvbs')){dOpen('bsd');return}
- if(ds.lvopen){var xo=byId(ds.lvopen);if(xo&&xo.bus)go(S.page==='orbit'?'orbit/lead-'+xo.reg:'lead-'+xo.reg);else lfOpen(ds.lvopen);return}
+ if(ds.lvopen){var xo=byId(ds.lvopen);if(xo&&xo.bus)go(S.page==='orbit'?'orbit/lead-'+xo.reg:'lead-'+xo.reg);else lgEdit(ds.lvopen);return}
  if(ds.lvsr){srOpen(ds.lvsr);return}
  if(t.id==='srOk'||t.id==='srNo'){var r=D.sr,ok=t.id==='srOk';r.st=ok?'conv':'dec';dClose(true);renderSell();orbit();toast(r.reg+(ok?' converted to a lead':' declined')+' · recorded against you, '+now(),ok?'success':'info');return}
- if(ds.lvtemp){var x=D.lf;x.temp=x.temp===ds.lvtemp?'':ds.lvtemp;document.querySelectorAll('[data-lvtemp]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lvtemp===x.temp)});aud(x.id,x.temp?'Temperature set to '+x.temp:'Temperature cleared');if(x.temp)toast('Temperature set to '+x.temp+' · '+now());return}
- if(t.id==='lfLook'){var v=$('#lfReg').value.trim().toUpperCase();if(!v){$('#lfReg').focus();toast('Enter the registration first','warning');return}bvOpen('lf',v);if(D.lf)aud(D.lf.id,'Bilvision look-up',v+(BV[v]?' found · '+BV[v].mm:' not in Bilvision'));return}
+ if(ds.lgtemp){LG.temp=LG.temp===ds.lgtemp?'':ds.lgtemp;document.querySelectorAll('[data-lgtemp]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lgtemp===LG.temp)});lgCount();return}
+ if(ds.lgco){var ci=$('#'+ds.lgco),on=!ci.dataset.co;ci.dataset.co=on?'1':'';ci.placeholder=on?'Latitude, longitude, e.g. 55.6050, 13.0038':'';t.textContent=on?'Use a street address':'No street address? Enter coordinates';ci.focus();return}
+ if(t.id==='lgMore'){var ad=$('#lgAdd'),sh=ad.hidden;ad.hidden=!sh;t.setAttribute('aria-expanded',sh);return}
  if(t.id==='lfAudB'){var ab=$('#lfAud'),op=ab.hidden;ab.hidden=!op;t.setAttribute('aria-expanded',op);audR();return}
- if(ds.bv){var src=ds.bv==='lg'?$('#lgReg'):$('#bsReg'),rv=src.value.trim().toUpperCase();if(!rv){src.focus();toast('Enter the registration first','warning');return}bvOpen(ds.bv,rv);return}
+ if(t.id==='lfAudB'){var ab=$('#lfAud'),op=ab.hidden;ab.hidden=!op;t.setAttribute('aria-expanded',op);audR();return}
+ if(ds.bv){var src=ds.bv==='lg'?$('#lgReg'):$('#bsReg'),rv=src.value.trim().toUpperCase();if(!rv){src.focus();toast('Enter the registration first','warning');return}bvOpen(ds.bv,rv);if(ds.bv==='lg'&&D.lf)aud(D.lf.id,'Bilvision look-up',rv+(BV[rv]?' found · '+BV[rv].mm:' not in Bilvision'));return}
  if(t.hasAttribute('data-bvclose')||t.id==='bvNo'){bvClose();return}
  if(t.id==='bvUse'){bvUse();return}
  if(t.hasAttribute('data-g1open')){g1Open();return}
@@ -1840,13 +1834,6 @@ document.addEventListener('keydown',function(e){
   if(!D.cur.contains(document.activeElement)){e.preventDefault();a.focus()}else if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
 });
 $('#lvQ').addEventListener('input',function(){S.q=this.value;render();orbit()});
-/* edits in the enquiry drawer go into its audit trail */
-document.addEventListener('change',function(e){var f=e.target,x=D.lf,lb={lfRep:'Representative',lfPh:'Phone',lfEm:'Email',lfWh:'What are we looking for?',lfCb:'Call back'}[f.id];if(!lb||!x)return;
- var o=f.defaultValue.trim(),v=f.value.trim();if(o===v)return;f.defaultValue=f.value;x.d=x.d||{};
- var dt=function(s){if(!s)return'none';var p=s.split('-');return+p[2]+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+p[1]-1]+' '+p[0]};
- if(f.id==='lfCb'){x.cb=v;aud(x.id,v?'Call back set to '+dt(v):'Call back cleared',v&&o?'was '+dt(o):'');return}
- if(f.id==='lfWh')x.title=v;else x.d[{lfRep:'rep',lfPh:'ph',lfEm:'em'}[f.id]]=v;
- aud(x.id,lb+' changed',(o||'empty')+' → '+(v||'empty'))});
 $('#wkR').addEventListener('input',function(){if(this.value.trim()){$('#wkE').hidden=true;$('#wkH').hidden=false}});
 ['#rsO','#rsR'].forEach(function(q){['input','change'].forEach(function(ev){$(q).addEventListener(ev,function(){var f=$(q);if(f.value.trim()){f.classList.remove('bad');f.closest('.cpf').querySelector('.cperr').hidden=true}})})});
 /* log a lead */
@@ -1858,14 +1845,39 @@ $('#lgReg').addEventListener('input',function(){this.value=this.value.toUpperCas
 function lgErr(f,on){var c=f.closest('.cpf'),er=c&&c.querySelector(':scope>.cperr');f.classList.toggle('bad',on);if(er)er.hidden=!on}
 ['#lgCo','#lgWh'].forEach(function(q){$(q).addEventListener('input',function(){if(this.value.trim())lgErr(this,false)});$(q).addEventListener('blur',function(){if(!this.value.trim())lgErr(this,true)})});
 ['#lgPh','#lgEm'].forEach(function(q){$(q).addEventListener('input',function(){if($('#lgPh').value.trim()||$('#lgEm').value.trim())$('#lgReachE').hidden=true})});
+/* 01 Add a lead: a new lead, or an enquiry opened again with what we know filled in */
+var LGF=[['lgCo','Company / dealer'],['lgPh','Phone'],['lgEm','Email'],['lgWh','What are we looking for?'],['lgSrc','Lead'],['lgRep','Representative'],['lgCb','Call back'],['lgLoc','Location'],['lgPc','Postcode'],['lgCity','City'],['lgOrg','Org. no.'],['lgVat','VAT no.'],['lgCus','Customer no.'],['lgCol','Collection point'],['lgDel','Delivery / parking point'],['lgNt','Note']];
+var LGK={lgSrc:'src',lgRep:'rep',lgLoc:'loc',lgPc:'pc',lgCity:'city',lgOrg:'org',lgVat:'vat',lgCus:'cus',lgCol:'col',lgDel:'del',lgNt:'note'};
+function lgVals(){var o={temp:LG.temp||''};LGF.forEach(function(f){o[f[0]]=$('#'+f[0]).value.trim()});if(o.lgSrc==='Not specified')o.lgSrc='';return o}
+function lgCount(){var v=lgVals(),n=['lgSrc','lgRep','temp','lgCb','lgLoc','lgPc','lgCity','lgOrg','lgVat','lgCus','lgCol','lgDel'].filter(function(k){return v[k]}).length;$('#lgCnt').textContent=n+' of 12 filled'}
+function lgFill(x){var d=x?x.d||{}:{},sl=x?SELLER[x.from]||[]:[],ph=x?(d.ph||(sl[0]&&sl[0]!=='—'?sl[0]:'')):'',v={lgCo:x?x.from:'',lgPh:ph.replace(/^\+46\s*/,''),lgEm:x?d.em||(sl[1]&&sl[1]!=='—'?sl[1]:''):'',lgWh:x?x.title:'',lgReg:x&&x.reg?x.reg:'',lgCb:x&&x.cb||''};
+ Object.keys(LGK).forEach(function(k){v[k]=d[LGK[k]]||''});var so=$('#lgSrc');so.value=v.lgSrc&&[].some.call(so.options,function(o){return o.value===v.lgSrc})?v.lgSrc:v.lgSrc?'Other':'Not specified';delete v.lgSrc;
+ Object.keys(v).forEach(function(k){var f=$('#'+k);f.value=v[k];f.classList.remove('bad');var er=f.closest('.cpf')&&f.closest('.cpf').querySelector(':scope>.cperr');if(er)er.hidden=true});$('#lgReachE').hidden=true;
+ ['lgCol','lgDel'].forEach(function(k){var f=$('#'+k);f.dataset.co='';f.placeholder='';document.querySelector('[data-lgco="'+k+'"]').textContent='No street address? Enter coordinates'});
+ LG.temp=x&&x.temp||'';document.querySelectorAll('[data-lgtemp]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lgtemp===LG.temp)});
+ LG.bv=null;$('#lgBv').hidden=true;$('#lgNote').hidden=false;LF=[];lgFiles();$('#lgAdd').hidden=false;$('#lgMore').setAttribute('aria-expanded','true');
+ D.lf=x||null;$('#lgAudW').hidden=!x;$('#lfAud').hidden=true;$('#lfAudB').setAttribute('aria-expanded','false');LG.o=lgVals();lgCount()}
+function lgEdit(id){var x=LEADS.filter(function(l){return l.id===id})[0];if(!x||x.bus)return;lgFill(x);dOpen('lgd')}
+$('#lgForm').addEventListener('input',lgCount);$('#lgForm').addEventListener('change',lgCount);
 $('#lgForm').addEventListener('submit',function(e){e.preventDefault();var co=$('#lgCo'),wh=$('#lgWh'),reach=$('#lgPh').value.trim()||$('#lgEm').value.trim(),bad=null;
  if(!co.value.trim()){lgErr(co,true);bad=bad||co}if(!reach){$('#lgReachE').hidden=false;bad=bad||$('#lgPh')}if(!wh.value.trim()){lgErr(wh,true);bad=bad||wh}if(bad){bad.focus();return}
- var reg=$('#lgReg').value.trim().toUpperCase(),id='new'+Date.now(),b=LG.bv&&LG.bv.reg===reg?LG.bv:null,nx;
+ var reg=$('#lgReg').value.trim().toUpperCase(),id='new'+Date.now(),b=LG.bv&&LG.bv.reg===reg?LG.bv:null,nx,V=lgVals(),dd={};
+ Object.keys(LGK).forEach(function(k){if(V[k])dd[LGK[k]]=V[k]});if(V.lgPh)dd.ph=$('#lgCc').value.replace(/^.*\s/,'')+' '+V.lgPh;if(V.lgEm)dd.em=V.lgEm;
+ if(D.lf){var x=D.lf,O0=LG.o,ch=0,dt=function(s){if(!s)return'none';var q=s.split('-');return+q[2]+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+q[1]-1]+' '+q[0]};
+  LGF.forEach(function(f){var a=O0[f[0]],c=V[f[0]];if(a===c)return;ch++;if(f[0]==='lgCb')aud(x.id,c?'Call back set to '+dt(c):'Call back cleared',a&&c?'was '+dt(a):'');else aud(x.id,f[1]+' changed',(a||'empty')+' → '+(c||'empty'))});
+  if(O0.temp!==V.temp){ch++;aud(x.id,V.temp?'Temperature set to '+V.temp:'Temperature cleared')}
+  if(LF.length){ch++;aud(x.id,'Attachment added',LF.map(function(f){return f.name}).join(', '))}
+  x.d=Object.assign({},x.d||{},dd);Object.keys(LGK).forEach(function(k){if(!V[k])delete x.d[LGK[k]]});if(!V.lgPh)delete x.d.ph;if(!V.lgEm)delete x.d.em;
+  x.from=co.value.trim();x.title=wh.value.trim();x.temp=V.temp;x.cb=V.lgCb;if(!b)x.reg=reg||undefined;
+  if(b){mkCand(b,x.from);x.bus=1;x.reg=b.reg;x.mm=b.mm;x.photo=b.photo;x.status='Sourcing';x.next='Set G1';x.loud=1;FLOW.reg=b.reg;FLOW.step=4;aud(x.id,'Converted to an identified bus',b.reg+' · '+b.mm+' · '+b.year)}
+  keep(x);LF=[];lgFiles();D.lf=null;dClose(true);O.key='';render();orbit();if(location.hash==='#log')history.replaceState(null,'','#'+(S.page==='orbit'?'orbit':'grid'));
+  toast(b?b.reg+' added: the enquiry is now an identified bus · next, G1':ch?ch+' change'+(ch===1?'':'s')+' saved on the lead · recorded against you, '+now():'Nothing changed on the lead',b||ch?'success':'info');return}
  if(!SELLER[co.value.trim()])SELLER[co.value.trim()]=[($('#lgPh').value.trim()?$('#lgCc').value.replace(/^.*\s/,'')+' '+$('#lgPh').value.trim():'—'),$('#lgEm').value.trim()||'—','—'];
  if(b){mkCand(b,co.value.trim());nx={id:id,i:LEADS.length,bus:1,reg:b.reg,title:b.reg,mm:b.mm,photo:b.photo,from:co.value.trim(),status:'Sourcing',next:'Set G1',loud:1,age:'just now',h:0}}
  else nx={id:id,i:LEADS.length,title:wh.value.trim(),from:co.value.trim(),status:'New',next:'Find the bus',age:'just now',h:0,reg:reg||undefined};
+ nx.d=dd;nx.temp=V.temp;nx.cb=V.lgCb;
  LEADS.push(nx);if(b){FLOW.reg=b.reg;FLOW.step=4}aud(id,'Lead logged','from '+nx.from+(b?' · '+b.reg+' checked in Bilvision':reg?' · plate '+reg+' not checked yet':''));keep(nx);
- ['#lgCo','#lgPh','#lgEm','#lgWh','#lgReg'].forEach(function(q){$(q).value=''});$('#lgNote').hidden=false;LG.bv=null;$('#lgBv').hidden=true;LF=[];lgFiles();
+ if(LF.length)aud(id,'Attachment added',LF.map(function(f){return f.name}).join(', '));lgFill(null);
  dClose(true);O.key='';go(S.page==='orbit'?'orbit':'grid');toast(b?b.reg+' saved as an identified bus · checked in Bilvision, '+now():'Lead saved as an enquiry'+(reg?' with the plate '+reg+' (not checked yet)':'')+' · recorded against you, '+now());});
 /* ---------- Orbit view: the same 4 leads and the summary ---------- */
 var OI={bus:'M4 3h10a2 2 0 0 1 2 2v7H2V5a2 2 0 0 1 2-2zM2 9h14M5.5 15v-3M12.5 15v-3',brief:'M3 5h12v9H3zM3 6l6 4 6-4',all:'M2.5 10.5h3.5l1 2h4l1-2h3.5M2.5 10.5L4.5 4h9l2 6.5v4h-13z',sell:'M3 6h12l-1 9H4zM6 6a3 3 0 0 1 6 0'};
@@ -1964,7 +1976,7 @@ addEventListener('resize',function(){if(document.body.classList.contains('vorb')
   if(t.dataset.atrm!==undefined){F.splice(+t.dataset.atrm,1);upd();return}
   if(t.dataset.atmv){var p=t.dataset.atmv.split(',').map(Number),i=p[0],j=i+p[1];if(j<0||j>=F.length)return;var x=F[i];F[i]=F[j];F[j]=x;upd();return}
   if(t.id==='atWide'){A.classList.toggle('wide');return}
-  if(t.id==='atUp'&&F.length){if(D.cur&&D.cur.id==='lfd'&&D.lf)aud(D.lf.id,'Attachment added',F.map(function(f){return f.name}).join(', '));var n=F.length,st=M==='all'?+$('#atStep').value:4,w=M==='all'?(S.detail?'the bus':'the lead'):A.dataset.to;close();toast(n+' file'+(n===1?'':'s')+' attached to '+w+' · step '+st+' · '+now())}},true);
+  if(t.id==='atUp'&&F.length){var n=F.length,st=M==='all'?+$('#atStep').value:4,w=M==='all'?(S.detail?'the bus':'the lead'):A.dataset.to;close();toast(n+' file'+(n===1?'':'s')+' attached to '+w+' · step '+st+' · '+now())}},true);
  IN.addEventListener('change',function(){F=F.concat([].slice.call(IN.files));IN.value='';upd()});
  var z=$('#atz');z.tabIndex=0;z.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();IN.click()}});
  ['dragenter','dragover'].forEach(function(k){z.addEventListener(k,function(e){e.preventDefault();z.classList.add('on')})});
