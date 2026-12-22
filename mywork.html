@@ -1356,6 +1356,43 @@ const ALL=[
  {due:'',reg:'JKD662',w:'Workshop check (G2) due: confirm the grade, change it, or reject the upgrade',st:'14/25',ph:'Prepare',g:'G2',gr:'BRONZE',fl:'Driver test-drive report, missing'},
  {due:'',reg:'VPS307',w:'Workshop check (G2) due: confirm the grade, change it, or reject the upgrade',st:'14/25',ph:'Prepare',g:'G2',gr:'SILVER',fl:'Driver test-drive report, missing'},
  {due:'',reg:'LWC481',w:'Workshop check (G2) due: confirm the grade, change it, or reject the upgrade',st:'14/25',ph:'Prepare',g:'G2',gr:'BRONZE',fl:'Driver test-drive report, missing'}];
+
+/* ---------- NOT119 from the shared journey (eqFlow): the task that is open now, and who holds it ---------- */
+const NBW=(()=>{let F;try{F=JSON.parse(localStorage.getItem('eqFlow')||'{}')}catch(e){return null}
+ const L=F.leads&&Object.values(F.leads).find(l=>l&&l.reg==='NOT119');if(!L)return null;
+ const J=F.projects&&F.projects.NOT119;if(J&&J.hand)return null;
+ let t;
+ if(!J){const s=Math.min(8,F.step||1);
+  t=s<4?[s,'Work the lead: call the seller and check the bus in Bilvision','Omer Duranni','Sales','leads.html#lead-NOT119']
+   :s===4?[4,'Record the G1 grade and the prep budget','Omer Duranni','Sales','leads.html#lead-NOT119']
+   :s<7?[s,'Agree the price with the seller','Omer Duranni','Sales','sales.html#offer-NOT119']
+   :s===7?[7,'Get the köpeavtal signed in Scrive','Qamar Ali','Finance','finance.html#agreement-NOT119']
+   :[8,'Open the Fortnox project','Qamar Ali','Finance','finance.html#fortnox-NOT119']}
+ else{const LG=J.lg,DEL=LG&&LG.del,CUS=DEL&&DEL.cust,G2=CUS&&J.g2,G3=G2&&J.g3,REP=G3&&J.rep,WASH=REP&&J.wash,SO=WASH&&(J.so||J.g4),G4=SO&&J.g4,LST=G4&&J.lst&&J.lst.done,PUB=LST&&J.lst.pub,INQ=PUB&&J.inq,DEAL=INQ&&J.deal,SA=DEAL&&J.sa,PAID=SA&&SA.paidAt;
+  const ov=WASH?REP.spent+WASH.spent-G3.budget:0,kr=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f');
+  t=PAID?[25,'Hand the bus over to '+DEAL.buyer,'Omer Duranni','Sales','listings.html#handover-NOT119']
+   :SA&&SA.truxcoAt?[24,'Check the buyer’s payment for the säljavtal','Qamar Ali','Finance','finance.html#salj-NOT119']
+   :SA?[24,'Get the säljavtal signed in Scrive','Qamar Ali','Finance','finance.html#salj-NOT119']
+   :DEAL?[24,'Send the säljavtal and the proforma','Qamar Ali','Finance','finance.html#salj-NOT119']
+   :INQ?[23,'Agree the deal with '+J.inq.buyer,'Omer Duranni','Sales','listings.html#inquiry-NOT119']
+   :PUB?[22,'Answer the buyer inquiry','Omer Duranni','Sales','listings.html#inquiry-NOT119']
+   :LST?[21,'Publish the listing to the sales sites','Omer Duranni','Sales','listings.html']
+   :G4?[20,'Make the listing','Omer Duranni','Sales','listings.html#new-NOT119']
+   :SO?[19,'Approve the listing gate (G4)','Ada Admin','Approvals','approvals.html']
+   :WASH?(ov>0&&!J.ovb?(J.ovr?[18,'Approve the extra prep cost, '+kr(ov)+' SEK over the budget','Ada Admin','Approvals','approvals.html']:[18,'Ask Ada Admin to approve the extra prep cost, '+kr(ov)+' SEK','Saad Ali','Workshop','prep.html#signoff-NOT119']):[18,'Sign off the workshop','Saad Ali','Workshop','prep.html#signoff-NOT119'])
+   :REP?[17,'Wash and finish the bus','Farhan Ali','Autowash','prep.html#wash-NOT119']
+   :G3?[16,'Do the repairs in the plan','Saad Ali','Workshop','prep.html#repair-NOT119']
+   :G2?[15,'Decide on the upgrade (G3)','Ada Admin','Approvals','approvals.html']
+   :CUS?[14,'Workshop check (G2) due: confirm the grade, change it, or reject the upgrade','Saad Ali','Workshop','prep.html#g2-NOT119']
+   :DEL?[13,'Accept custody of the bus at the depot','Depot manager','Depot','depot.html#custody-NOT119']
+   :LG?[13,'Deliver the bus to the depot','Juman Chacha','Driver','logistics.html#deliver-NOT119']
+   :J.pay?[12,'Plan the collection from the seller','Javad Asghar','Logistics','logistics.html#collect-NOT119']
+   :J.inv?[11,'Pay the seller','Qamar Ali','Finance','finance.html']
+   :J.fx?[10,'Book the purchase invoice','Qamar Ali','Finance','finance.html']
+   :[9,'Open the Fortnox project','Qamar Ali','Finance','finance.html#fortnox-NOT119']}
+ const s=t[0],gr=((J&&J.g4&&J.g4.grade)||(J&&J.g2&&J.g2.grade)||(L.g1&&L.g1.grade)||'').toUpperCase();
+ return{due:'',reg:'NOT119',w:t[1],st:s+'/25',ph:s<=11?'Buy':s<=18?'Prepare':'Sell',g:s<14?'G1':s<15?'G2':s<19?'G3':'G4',gr:gr,fl:t[2]+' · '+t[3],fk:'ok',href:t[4],pay:!!(J&&J.sa&&J.sa.truxcoAt&&!J.sa.paidAt)}})();
+if(NBW)ALL.unshift(NBW);
 let NOTES=[
  {reg:'VBK951',t:'Ready to leave the depot: Yes',p:'Payment confirmed by Finance. This alert carries the flag and nothing else: no amount, no invoice. · 22 Jul 2026, 10:10',h:''},
  {reg:'EKR041',t:'Supplier invoice to book',p:'Köpeavtal signed; the purchase lane opened on the same transaction. · 22 Jul 2026, 09:40',h:'finance.html'},
@@ -1365,7 +1402,7 @@ let NOTES=[
 let S={ff:'all',fv:'list',fq:'',av:'list',aq:'',sk:'',sd:1,unread:NOTES.length,ty:'',pf:'12w',own:'',ph:'',so:'blocked',pg:0,fp:0};const PG=10,FPG=4;
 const dd=(a,b)=>(!a.due)-(!b.due)||(a.due&&b.due?Date.parse(a.due)-Date.parse(b.due):0);
 const stepN=x=>parseInt(x.st)||0;
-const MOD={buy:'finance.html',prepare:'prep.html',sell:'sales.html'},goTo=x=>MOD[x.ph.toLowerCase()]||'';
+const MOD={buy:'finance.html',prepare:'prep.html',sell:'sales.html'},goTo=x=>x.href||MOD[x.ph.toLowerCase()]||'';
 /* period filter: due date inside the chosen period (from today); no due date or Custom = always shown */
 const TODAY=Date.parse((NOTES[0].p.match(/\d+ \w{3} \d{4}/)||[''])[0]);
 function inPf(x){if(!x.due||S.pf==='custom'||isNaN(TODAY))return true;const e=new Date(TODAY);e.setDate(e.getDate()+(S.pf==='7d'?7:S.pf==='30d'?30:90));return Date.parse(x.due)<=e.getTime()}
@@ -1430,7 +1467,9 @@ $('#fphase').addEventListener('change',e=>{S.ph=e.target.value;S.pg=0;all()});
 $('#fsort').addEventListener('change',e=>{S.so=e.target.value;S.sk='';S.pg=0;all()});
 $('#fclr').addEventListener('click',()=>{Object.assign(S,{aq:'',ty:'',own:'',ph:'',so:'blocked',sk:'',sd:1});$('#aq').value='';$('#ftype').value='';$('#fown').value='';$('#fphase').value='';$('#fsort').value='blocked';all()});
 /* ---------- Orbit view: same data as the grid, Overview-style orbit ---------- */
-const KPI=[['today','Today items',19],['open','Open items',17],['pay','Awaiting payment',1],['blk','Blocked on parts',1]];
+const KPI=[['today','Today items',ALL.length],['open','Open items',17+(NBW?1:0)],['pay','Awaiting payment',1+(NBW&&NBW.pay?1:0)],['blk','Blocked on parts',1]];
+if(NBW){const bl=ALL.filter(x=>x.b).length,ff={all:'All '+ALL.length,blocked:'Blocked '+bl,others:'Others '+(ALL.length-bl)};document.querySelectorAll('[data-ff]').forEach(b=>{if(ff[b.dataset.ff])b.textContent=ff[b.dataset.ff]})}
+if(NBW)document.querySelectorAll('.mw-kpis .kv b').forEach((b,i)=>{if(b.textContent!==String(KPI[i][2]))b.textContent=KPI[i][2]});
 const OI={q:'M3 4h12v10H3zM3 8h12M7 4v10',focus:'M9 2.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM9 6a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',bell:'M5 13V8.5a4 4 0 0 1 8 0V13l1.5 1.5h-11zM7.5 16h3',list:'M6 4.5h9M6 9h9M6 13.5h9M3 4.5h.01M3 9h.01M3 13.5h.01',fu:'M3.5 4.5h11v10h-11zM3.5 8h11M6.5 2.5v3M11.5 2.5v3'};
 const OCOL={TODAY:'#6FD8EC',INBOX:'#8FE6C3',FOLLOW:'#C3CBCF',QUEUE:'#F2C94C'};
 const O={k:'focus',key:'',sel:'',rev:0,nodes:[]};
