@@ -780,7 +780,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (function(){
 const $=s=>document.querySelector(s);
 const SEED=[
- {id:'RKM340',g:3,gate:'Upgrade gate',title:'Upgrade · Bronze to Silver',full:'Upgrade request · Bronze to Silver, 40 000 SEK',who:'M. Persson',ini:'MP',age:'5 d',ageH:120,safe:false,cta:'Decide',kind:'decide',checks:[['x','40 000 SEK over the prep budget'],['ok','Upgrade beats Hold on margin'],['ok','Workshop quote attached']]},
+ {id:'RKM340',g:3,gate:'Upgrade gate',title:'Upgrade · Bronze to Silver',full:'Upgrade request · Bronze to Silver, 40 000 SEK',who:'M. Persson',ini:'MP',age:'5 d',ageH:120,safe:false,cta:'Decide',kind:'decide',fr:'Bronze',to:'Silver',over:40000,up:1,checks:[['x','40 000 SEK over the prep budget'],['ok','Upgrade beats Hold on margin'],['ok','Workshop quote attached']]},
  {id:'HGS204',g:2,gate:'Workshop gate',title:'Workshop grade approval',full:'Workshop grade approval · confirm, correct or reject',who:'S. Ahmed',ini:'SA',age:'2 d',ageH:48,safe:true,cta:'Record G2',kind:'g2',checks:[['ok','Verdict recorded'],['ok','Matches the target grade'],['n','No test-drive report yet']],pn:'Verdict recorded by S. Ahmed, matches the target grade'},
  {id:'VJP881',g:4,gate:'Listing gate',title:'Grade verification and dossier',full:'Grade verification and dossier before listing',who:'K. Berg',ini:'KB',age:'1 d',ageH:24,safe:true,cta:'Approve',kind:'approve',checks:[['ok','Dossier complete'],['ok','After-photos filed']],pn:'Dossier complete, after-photos filed'},
  {id:'EKC922',g:1,gate:'Pre-purchase gate',title:'Pre-purchase grade and terms',full:'Pre-purchase grade and terms before the offer',who:'J. Nyström',ini:'JN',age:'6 h',ageH:6,safe:true,cta:'Approve',kind:'approve',checks:[['ok','Inside the walk-away price'],['ok','Reason recorded']],pn:'Inside the walk-away price, reason recorded'}];
@@ -788,6 +788,37 @@ const GN={1:'Pre-purchase',2:'Workshop',3:'Upgrade',4:'Listing'};
 const BTN={decide:'cta strong',g2:'cta',approve:'go row'};
 const HINT={decide:'Your call · over budget',g2:'Short form · verdict + figures',approve:'1 click · all checks met'};
 let S={pending:SEED.map(x=>({...x})),cleared:[],sel:'RKM340',filter:'all',view:'grid',page:'page',q:'',gate:'',ok:'all'};
+const kSep=n=>String(Math.round(n||0)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f');window.apK=kSep;
+/* ---------- the NOT119 journey: step 15, the upgrade gate (G3) ---------- */
+const FLOW=(()=>{try{return JSON.parse(localStorage.getItem('eqFlow')||'{}')}catch(e){return{}}})();
+const saveFlow=()=>{try{localStorage.setItem('eqFlow',JSON.stringify(FLOW))}catch(e){}};
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const stamp=()=>{const d=new Date();return d.getDate()+' '+MN[d.getMonth()]+', '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const JP=FLOW.projects&&FLOW.projects.NOT119||null;let G1=null;
+if(JP){const L=FLOW.leads||{};Object.keys(L).forEach(k=>{if(L[k]&&L[k].reg==='NOT119')G1=L[k].g1})}
+const GBs=['Bronze','Silver','Gold'];
+function flowItem(){const X=JP.g2,over=X.est-G1.pb,up=GBs.indexOf(X.target)>GBs.indexOf(X.grade);
+ const base={id:'NOT119',g:3,gate:'Upgrade gate',who:'Saad Ali',ini:'SA',age:'today',ageH:0,agoT:'today',flow:1,fr:X.grade,to:X.target,over:Math.max(0,over),up:up?1:0};
+ if(over>0)return{...base,title:up?`Upgrade · ${X.grade} to ${X.target}`:'Prep over the budget',full:(up?`Upgrade request · ${X.grade} to ${X.target}, `:'Prep budget request, ')+kSep(over)+' SEK',safe:false,cta:'Decide',kind:'decide',why2:'G2 by Saad Ali · prep estimate '+kSep(X.est)+' SEK against the G1 budget of '+kSep(G1.pb)+' SEK',checks:[['x',kSep(over)+' SEK over the prep budget'],['ok','G2 recorded by Saad Ali'],['ok','Reason recorded']]};
+ return{...base,title:up?`Upgrade · ${X.grade} to ${X.target}`:'Prep plan inside the budget',full:(up?`Upgrade · ${X.grade} to ${X.target}`:'Prep plan')+', inside the prep budget',safe:true,cta:'Approve',kind:'approve',checks:[['ok','Inside the G1 prep budget'],['ok','G2 recorded by Saad Ali']],pn:'Inside the G1 prep budget, G2 recorded by Saad Ali'}}
+function flowInject(){if(!JP||!G1||!JP.g2)return;
+ if(JP.g3){if(!S.cleared.some(c=>c.id==='NOT119'))S.cleared.unshift({id:'NOT119',g:3,item:flowItem(),outcome:JP.g3.dec,back:false,at:JP.g3.at.split(', ')[1]||JP.g3.at});return}
+ if(!S.pending.some(p=>p.id==='NOT119')&&!S.cleared.some(c=>c.id==='NOT119')){S.pending.unshift(flowItem());S.sel='NOT119'}}
+function flowRec(id,o,k,note){if(id!=='NOT119'||!JP||!JP.g2||!G1)return;const X=JP.g2;
+ if(k==='back'){JP.g2back={why:note,at:stamp(),by:'Ada Admin',was:X};delete JP.g2;if(FLOW.reg==='NOT119')FLOW.step=14;saveFlow();window.apStageSync&&window.apStageSync();return}
+ const keep=/^kept|rejected/i.test(o);JP.g3={dec:o.charAt(0).toUpperCase()+o.slice(1),target:keep?X.grade:X.target,budget:keep?G1.pb:X.est,note:note||'',at:stamp(),by:'Ada Admin'};
+ if(FLOW.reg==='NOT119')FLOW.step=16;saveFlow();window.apStageSync&&window.apStageSync();}
+function flowUndo(id){if(id!=='NOT119'||!JP)return;if(JP.g2back&&!JP.g2){JP.g2=JP.g2back.was;delete JP.g2back}delete JP.g3;if(FLOW.reg==='NOT119')FLOW.step=15;saveFlow();window.apStageSync&&window.apStageSync();}
+flowInject();
+window.apFlow={
+ info(){if(!JP||!G1||!JP.g2)return null;const it=flowItem(),o=JP.g3?JP.g3.dec:null;
+  return{out:o?(/^kept|rejected/i.test(o)?'no':'ok'):null,row:{reg:'NOT119',t:it.safe?(it.up?`G2 takes the bus from ${it.fr} to ${it.to}, inside the prep budget. Approve the upgrade (G3).`:'The prep plan is inside the G1 budget. Approve it (G3).'):(it.up?`G2 asks to take the bus from ${it.fr} to ${it.to}. The prep estimate is over the G1 budget. Approve the upgrade (G3).`:'The prep estimate is over the G1 budget. Approve the extra cost (G3).'),amt:it.safe?'':kSep(it.over)+' SEK',sub:'Upgrade gate (G3) · '+(it.safe?'inside the prep budget':'over the prep budget'),by:'Saad Ali',ini:'SA',h:0,tag:it.safe?'upgrade':'over budget',routine:!!it.safe,out:it.safe?'':'Upgrade over the prep budget. Decide it on its own.',flow:1}}},
+ open(no){const x=S.pending.find(p=>p.id==='NOT119');if(!x)return;
+  if(x.kind!=='decide'){if(no)this.rec('upgrade rejected');else openDrawer(x.kind,'NOT119');return}
+  openDrawer('decide','NOT119');if(no){const r=document.querySelector('#drw input[name=dec][value="Upgrade rejected"]');if(r)r.checked=true}},
+ rec(o){const i=S.pending.findIndex(p=>p.id==='NOT119');if(i<0)return;const it=S.pending.splice(i,1)[0];S.cleared.unshift({id:'NOT119',g:3,item:it,outcome:o,back:false,at:now()});flowRec('NOT119',o,'approve','');render();
+  eqToast({type:'success',title:'NOT119 '+o,msg:`Recorded against Ada Admin, ${now()}`,action:{label:'Undo',fn:()=>undoIds(['NOT119'])}})}};
+
 const now=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
 const pct=g=>[0,33.3,66.6,100][g-1];
 const track=g=>`<div class="gtl"><div class="br"><i style="width:${pct(g)}%"></i><s style="left:33.3%"></s><s style="left:66.6%"></s><u style="left:${pct(g)}%"></u></div><div class="lb"><span>G1</span><span>G2</span><span>G3</span><span>G4</span></div></div>`;
@@ -856,11 +887,11 @@ function renderFocus(){
 function focusHTML(x,nm){return `
    <div class="fc bad"${S.sel===x.id?' style="box-shadow:0 0 0 3px rgba(240, 131, 78,.18)"':''}><div style="display:flex;gap:8px;align-items:center"><span class="ob">Over budget</span><span class="nm">${x.title}</span></div>
    <div class="ml"><span class="reg">${x.id}</span>G${x.g} · ${x.gate}<span class="av">${x.ini}</span>${x.who} · waiting ${x.age}</div>
-   <div class="bud"><div class="h3"><span>Prep budget</span><span class="r">+40 000 SEK over</span></div><div class="bb"><i></i><s></s><b></b></div><div class="lg"><span>Budget</span><span>Upgrade request</span></div></div>
+   <div class="bud"><div class="h3"><span>Prep budget</span><span class="r">+${window.apK(x.over)} SEK over</span></div><div class="bb"><i></i><s></s><b></b></div><div class="lg"><span>Budget</span><span>Upgrade request</span></div></div>
    ${ck(x.checks.filter(c=>c[0]!=='x'))}
    <div class="sec" style="margin-top:16px">YOUR DECISION</div>
-   <div class="opts" style="margin-top:8px"><label class="opt"><input type="radio" name="${nm}" value="upgrade approved" checked><div><b>Approve the upgrade</b><small>Raise the prep budget by 40 000 SEK. The bus aims for Silver.</small></div></label>
-   <label class="opt"><input type="radio" name="${nm}" value="kept at Bronze"><div><b>Keep it Bronze</b><small>Stay inside the budget and sell as Bronze.</small></div></label></div>
+   <div class="opts" style="margin-top:8px"><label class="opt"><input type="radio" name="${nm}" value="${x.up?'upgrade approved':'extra budget approved'}" checked><div><b>${x.up?'Approve the upgrade':'Approve the extra budget'}</b><small>Raise the prep budget by ${kSep(x.over)} SEK.${x.up?' The bus aims for '+x.to+'.':''}</small></div></label>
+   <label class="opt"><input type="radio" name="${nm}" value="kept at ${x.fr}"><div><b>Keep it ${x.fr}</b><small>Stay inside the budget and sell as ${x.fr}.</small></div></label></div>
    <div class="fa"><button class="cta strong" data-pdecide="${x.id}">Record decision <span aria-hidden="true">→</span></button><button class="gh" data-back="${x.id}">Send back</button></div></div>`;
 }
 // orbit view
@@ -927,7 +958,7 @@ function oGateCard(x,oldest){
   const okN=x.checks.filter(c=>c[0]==='ok').length;
   const tiles=`<div class="tiles"><div class="tile"><small>Waiting</small><b>${x.age}</b><i style="--g:${x.safe?'var(--gm)':'var(--gr)'};width:${Math.max(8,Math.min(100,x.ageH/120*100))}%"></i></div><div class="tile"><small>Raised by</small><b>${x.who}</b><i style="--g:var(--gm);width:100%;opacity:.35"></i></div><div class="tile"><small>Checks met</small><b>${okN} of ${x.checks.length}</b><i style="--g:${x.safe?'var(--gm)':'var(--gr)'};width:${okN/x.checks.length*100}%"></i></div></div>`;
   const cks=`<div class="o-cks">${x.checks.map(([t,c])=>`<div class="it${t==='x'?' out':t==='n'?' na':''}"><span class="okc">${t==='x'?'✕':t==='n'?'·':'✓'}</span><div><b>${c}</b></div></div>`).join('')}</div>`;
-  const bud=x.kind==='decide'?`<div class="o-sec">${oRs(5,`<div class="sec">PREP BUDGET</div><div class="bud"><div class="h3"><span>Prep budget</span><span class="r">+40 000 SEK over</span></div><div class="bb"><i></i><s></s><b></b></div><div class="lg"><span>Budget</span><span>Upgrade request</span></div></div>`)}</div>`:'';
+  const bud=x.kind==='decide'?`<div class="o-sec">${oRs(5,`<div class="sec">PREP BUDGET</div><div class="bud"><div class="h3"><span>Prep budget</span><span class="r">+${window.apK(x.over)} SEK over</span></div><div class="bb"><i></i><s></s><b></b></div><div class="lg"><span>Budget</span><span>Upgrade request</span></div></div>`)}</div>`:'';
   return `<div class="o-ch"><div style="min-width:0">${oRs(0,`${oldest?'OLDEST · ':''}G${x.g} · ${x.gate.toUpperCase()}`,'div','o-k')}${oRs(1,`${x.safe?'':'<span class="ob">Over budget</span>'}${x.full}`,'h2')}
     ${oRs(2,`<span class="reg">${x.id}</span><span class="av">${x.ini}</span>${x.who}<span class="agec${x.safe?'':' r'}">◷ waiting ${x.age}</span>`,'div','ml')}</div>
     ${oRs(2,`<small>YOUR PART</small><p>${HINT[x.kind]}</p>${x.pn?`<p>${x.pn}</p>`:''}`,'div','o-ins')}</div>
@@ -958,11 +989,11 @@ document.addEventListener('click',e=>{
   if(t.dataset.v){S.view=t.dataset.v;render();return}
   if(t.dataset.act){e.stopPropagation();openDrawer(S.pending.find(p=>p.id===t.dataset.act).kind,t.dataset.act);return}
   if(t.dataset.back){openDrawer('back',t.dataset.back);return}
-  if(t.dataset.pdecide){const id=t.dataset.pdecide,o=t.closest('.fc').querySelector('input[type=radio]:checked').value,i=S.pending.findIndex(p=>p.id===id),it=S.pending.splice(i,1)[0];S.cleared.unshift({id,g:it.g,item:it,outcome:o,back:false,at:now()});render();(/upgrade/i.test(o)&&eqToast({type:'warning',title:'Prep budget raised by 40 000 SEK',msg:`${id} goes over its original budget. Finance is told automatically.`}),eqToast({type:'success',title:`${id} ${o}`,msg:`Recorded against Ada Admin, ${now()}`,action:{label:'Undo',fn:()=>undoIds([id])}}));return}
+  if(t.dataset.pdecide){const id=t.dataset.pdecide,o=t.closest('.fc').querySelector('input[type=radio]:checked').value,i=S.pending.findIndex(p=>p.id===id),it=S.pending.splice(i,1)[0];S.cleared.unshift({id,g:it.g,item:it,outcome:o,back:false,at:now()});flowRec(id,o,'decide','');render();(/approved/i.test(o)&&eqToast({type:'warning',title:'Prep budget raised by '+kSep(it.over)+' SEK',msg:`${id} goes over its original budget. Finance is told automatically.`}),eqToast({type:'success',title:`${id} ${o}`,msg:`Recorded against Ada Admin, ${now()}`,action:{label:'Undo',fn:()=>undoIds([id])}}));return}
   if(t.hasAttribute('data-pass')||t.id==='passTop'){openDrawer('pass');return}
-  if(t.dataset.undo!==undefined){const c=S.cleared.splice(+t.dataset.undo,1)[0];S.pending.push(c.item);S.pending.sort((a,b)=>b.ageH-a.ageH);S.sel=c.id;render();eqToast({type:'info',title:`${c.id} is back in your queue`,msg:'Nothing was recorded.'});return}
+  if(t.dataset.undo!==undefined){const c=S.cleared.splice(+t.dataset.undo,1)[0];flowUndo(c.id);S.pending.push(c.item);S.pending.sort((a,b)=>b.ageH-a.ageH);S.sel=c.id;render();eqToast({type:'info',title:`${c.id} is back in your queue`,msg:'Nothing was recorded.'});return}
   if(t.id==='clr'||t.hasAttribute('data-clr')){S.filter='all';S.gate='';S.q='';$('#q').value='';$('#gateSel').value='';render();return}
-  if(t.id==='rst'||t.hasAttribute('data-rst')){S={pending:SEED.map(x=>({...x})),cleared:[],sel:'RKM340',filter:'all',view:S.view,q:'',gate:'',ok:'all'};render();return}
+  if(t.id==='rst'||t.hasAttribute('data-rst')){S={pending:SEED.map(x=>({...x})),cleared:[],sel:'RKM340',filter:'all',view:S.view,q:'',gate:'',ok:'all'};flowInject();render();return}
   if(t.id==='aiBtn'){location.href='assistant.html';return}
   if(t.dataset.id){S.sel=t.dataset.id;render()}
 });
@@ -978,17 +1009,17 @@ function openDrawer(kind,id){
   const head=(tag,title,sub)=>`<div class="dh">${tag?`<span class="gtag">${tag}</span>`:''}<div><h3 id="dTitle">${title}</h3><p>${sub}</p></div><button class="ib" data-close aria-label="Close">✕</button></div>`;
   const foot=(note,btn)=>`<div class="df"><span>${note}</span><button class="gh" data-close>Cancel</button>${btn}</div>`;
   if(kind==='pass'){h=head('',`Review ${safe.length} safe gate${safe.length>1?'s':''}`,'Nothing is approved until you confirm below.')+`<div class="db"><div class="sec">WILL PASS · ${safe.length}</div>${safe.map(p=>`<div class="it"><span class="okc">✓</span><div><b><span class="reg" style="margin-right:8px">${p.id}</span>G${p.g} · ${p.title}</b><small>${p.pn||p.checks.filter(c=>c[0]==='ok').map(c=>c[1]).join(', ')}</small></div></div>`).join('')}
-    ${out.length?`<div class="sec">LEFT OUT · ${out.length}</div>${out.map(p=>`<div class="it out"><span class="okc">✕</span><div><b><span class="reg" style="margin-right:8px">${p.id}</span>G${p.g} · ${p.title}</b><small>Excluded: 40 000 SEK is over the prep budget</small></div></div>`).join('')}`:''}</div>`+foot('Recorded as Ada Admin, second approver',`<button class="go" data-confirm="pass">✓ Pass ${safe.length} gate${safe.length>1?'s':''}</button>`)}
+    ${out.length?`<div class="sec">LEFT OUT · ${out.length}</div>${out.map(p=>`<div class="it out"><span class="okc">✕</span><div><b><span class="reg" style="margin-right:8px">${p.id}</span>G${p.g} · ${p.title}</b><small>Excluded: ${kSep(p.over)} SEK is over the prep budget</small></div></div>`).join('')}`:''}</div>`+foot('Recorded as Ada Admin, second approver',`<button class="go" data-confirm="pass">✓ Pass ${safe.length} gate${safe.length>1?'s':''}</button>`)}
   if(kind==='g2'){h=head('G2','Record the workshop verdict',`<span class="reg" style="font-size:11px;padding:2px 6px">${x.id}</span> · step 14 · Workshop owns this · Sales cannot overrule it`)+`<div class="db"><div class="warn"><span style="color:var(--gold)">!</span><div><b>No driver test-drive report yet</b>A soft input, not a blocker.</div></div>
     <div class="sec">YOUR VERDICT</div><div class="fg"><div class="f"><label for="v1">Verdict<em>required</em></label><select id="v1"><option>Confirm</option><option>Correct</option><option>Reject</option></select></div><div class="f"><label for="v2">Corrected grade</label><select id="v2"><option>Silver · unchanged</option><option>Gold</option><option>Bronze</option></select></div></div>
     <div class="sec">THE BUDGET</div><div class="fg"><div class="f"><label for="v3">Proposed prep budget (SEK)</label><input id="v3" value="30 000" inputmode="numeric"></div><div class="f"><label for="v4">Hours</label><input id="v4" value="14" inputmode="numeric"></div></div>
     <div class="sec">THE FIGURES</div><div class="f" id="fM"><label for="v5">What you measured<em>required</em></label><textarea id="v5" placeholder="Tyre depth, brake wear, panel gaps…"></textarea><div class="err">Add what you measured, so the verdict can be checked later.</div></div></div>`+foot('Recorded against step 14, with your name and the time.',`<button class="cta" data-confirm="g2" data-id2="${x.id}">Record G2 →</button>`)}
-  if(kind==='decide'){h=head('G3','Decide on the upgrade',`<span class="reg" style="font-size:11px;padding:2px 6px">${x.id}</span> · raised by M. Persson · 5 days ago`)+`<div class="db"><div class="it out"><span class="okc">!</span><div><b>40 000 SEK over the prep budget</b><small style="color:var(--mut)">Upgrade beats Hold on margin · workshop quote attached</small></div></div>
+  if(kind==='decide'){h=head('G3','Decide on the upgrade',`<span class="reg" style="font-size:11px;padding:2px 6px">${x.id}</span> · raised by ${x.who} · ${x.agoT||'5 days ago'}`)+`<div class="db"><div class="it out"><span class="okc">!</span><div><b>${kSep(x.over)} SEK over the prep budget</b><small style="color:var(--mut)">${x.why2||'Upgrade beats Hold on margin · workshop quote attached'}</small></div></div>
     <div class="sec">YOUR DECISION</div><div class="opts">
-    <label class="opt"><input type="radio" name="dec" value="Upgrade approved" checked><div><b>Approve the upgrade</b><small>Raise the prep budget by 40 000 SEK. The bus aims for Silver.</small></div></label>
-    <label class="opt"><input type="radio" name="dec" value="Kept at Bronze"><div><b>Keep it Bronze</b><small>Stay inside the budget and sell as Bronze.</small></div></label>
-    <label class="opt"><input type="radio" name="dec" value="Upgrade rejected"><div><b>Reject the request</b><small>M. Persson gets your reason and can raise it again.</small></div></label></div>
-    <div class="f"><label for="dn">Note to M. Persson</label><textarea id="dn" placeholder="Optional"></textarea></div></div>`+foot('Recorded against G3, with your name and the time.',`<button class="cta" data-confirm="decide" data-id2="${x.id}">Record decision →</button>`)}
+    <label class="opt"><input type="radio" name="dec" value="${x.up?'Upgrade approved':'Extra budget approved'}" checked><div><b>${x.up?'Approve the upgrade':'Approve the extra budget'}</b><small>Raise the prep budget by ${kSep(x.over)} SEK.${x.up?' The bus aims for '+x.to+'.':''}</small></div></label>
+    <label class="opt"><input type="radio" name="dec" value="Kept at ${x.fr}"><div><b>Keep it ${x.fr}</b><small>Stay inside the budget and sell as ${x.fr}.</small></div></label>
+    <label class="opt"><input type="radio" name="dec" value="Upgrade rejected"><div><b>Reject the request</b><small>${x.who} gets your reason and can raise it again.</small></div></label></div>
+    <div class="f"><label for="dn">Note to ${x.who}</label><textarea id="dn" placeholder="Optional"></textarea></div></div>`+foot('Recorded against G3, with your name and the time.',`<button class="cta" data-confirm="decide" data-id2="${x.id}">Record decision →</button>`)}
   if(kind==='approve'){h=head(`G${x.g}`,`Approve ${x.id}`,`${x.full} · raised by ${x.who} · ${x.age} ago`)+`<div class="db"><div class="sec">CHECKS</div>${x.checks.map(c=>`<div class="it"><span class="okc">✓</span><div><b>${c[1]}</b></div></div>`).join('')}<p style="font-size:13px;color:var(--mut);margin:6px 0 0">All checks are met. The bus moves past G${x.g} as soon as you approve.</p></div>`+foot('Recorded as Ada Admin, second approver',`<button class="cta" data-confirm="approve" data-id2="${x.id}">Approve →</button>`)}
   if(kind==='back'){h=head(`G${x.g}`,`Send ${x.id} back`,`Returns the gate to ${x.who} with your reason.`)+`<div class="db"><div class="f" id="fB"><label for="br">Reason<em>required</em></label><textarea id="br" placeholder="What needs to change before you can sign?"></textarea><div class="err">Add a reason so ${x.who} knows what to fix.</div></div></div>`+foot('They are notified straight away.',`<button class="cta" data-confirm="back" data-id2="${x.id}">Send back →</button>`)}
   DH=kind==='pass'?'pass':kind==='g2'?'g2-'+id:kind==='back'?'':'gate-'+id;setHash();
@@ -1002,18 +1033,19 @@ $('#drw').addEventListener('click',e=>{
   if(k==='g2'){const f=$('#fM');if(!$('#v5').value.trim()){f.classList.add('bad');$('#v5').focus();$('#v5').oninput=()=>f.classList.remove('bad');eqToast({type:'error',title:'Can’t record the verdict yet',msg:'The field marked in red is required.',action:{label:'Go to the field',fn:()=>$('#v5').focus()}});return}}
   if(k==='back'){const f=$('#fB');if(!$('#br').value.trim()){f.classList.add('bad');$('#br').focus();$('#br').oninput=()=>f.classList.remove('bad');eqToast({type:'error',title:'Can’t send it back yet',msg:'Add a reason so they know what to fix.',action:{label:'Go to the field',fn:()=>$('#br').focus()}});return}}
   const ids=k==='pass'?S.pending.filter(p=>p.safe).map(p=>p.id):[b.dataset.id2];
+  const note=(document.querySelector('#dn')||{}).value||'',breason=(document.querySelector('#br')||{}).value||'';
   const outcome=k==='pass'?'passed':k==='g2'?'G2 recorded':k==='decide'?document.querySelector('input[name=dec]:checked').value:k==='back'?'sent back':'approved';
   eqSaving(b,700,()=>{
   closeDrawer();
   ids.forEach(id=>{const el=document.querySelector(`.rw[data-id="${id}"]`);el&&el.classList.add('leaving');const on=document.querySelector(`.o-node[data-onode="gate:${id}"]`);on&&on.classList.add('gone')});
-  setTimeout(()=>{ids.forEach(id=>{const i=S.pending.findIndex(p=>p.id===id);const it=S.pending.splice(i,1)[0];S.cleared.unshift({id,g:it.g,item:it,outcome,back:k==='back',at:now()})});
+  setTimeout(()=>{ids.forEach(id=>{const i=S.pending.findIndex(p=>p.id===id);const it=S.pending.splice(i,1)[0];S.cleared.unshift({id,g:it.g,item:it,outcome,back:k==='back',at:now()});flowRec(id,outcome,k,k==='back'?breason:note)});
     S.sel=(S.pending.find(p=>!p.safe)||S.pending[0]||{}).id;render();
-    if(k==='decide'&&/upgrade/i.test(outcome))eqToast({type:'warning',title:'Prep budget raised by 40 000 SEK',msg:`${ids[0]} goes over its original budget. Finance is told automatically.`});
+    if(k==='decide'&&/approved/i.test(outcome))eqToast({type:'warning',title:'Prep budget raised by '+kSep(((S.cleared.find(c=>c.id===ids[0])||{}).item||{}).over)+' SEK',msg:`${ids[0]} goes over its original budget. Finance is told automatically.`});
     eqToast({type:k==='back'?'info':'success',title:ids.length>1?`${ids.length} gates passed`:k==='back'?`${ids[0]} sent back`:`${ids[0]} ${outcome}`,msg:`Recorded against Ada Admin, ${now()}`,action:{label:'Undo',fn:()=>undoIds(ids)}})},320);
   });
 });
 function toast(t,type){eqToast({type:type||'info',title:t})}
-function undoIds(ids){let n=0;ids.forEach(id=>{const i=S.cleared.findIndex(c=>c.id===id);if(i<0)return;const c=S.cleared.splice(i,1)[0];S.pending.push(c.item);n++});if(!n)return;S.pending.sort((a,b)=>b.ageH-a.ageH);render();eqToast({type:'info',title:n>1?`${n} gates are back in your queue`:`${ids[0]} is back in your queue`,msg:'Nothing was recorded.'})}
+function undoIds(ids){let n=0;ids.forEach(id=>{const i=S.cleared.findIndex(c=>c.id===id);if(i<0)return;const c=S.cleared.splice(i,1)[0];flowUndo(id);S.pending.push(c.item);n++});if(!n)return;S.pending.sort((a,b)=>b.ageH-a.ageH);render();eqToast({type:'info',title:n>1?`${n} gates are back in your queue`:`${ids[0]} is back in your queue`,msg:'Nothing was recorded.'})}
 if(location.hash.length>1)applyHash();else render();
 })();
 </script>
@@ -1303,8 +1335,11 @@ var ROWS=[
  {reg:'GBX330',t:'This offer earns less than the minimum for the bus’s grade. A second person must approve it.',sub:'Offer below the margin band',by:'Mikael Sales',ini:'MS',h:2,tag:'below minimum price',out:'Price is below this grade’s minimum. Decide it on its own.'},
  {reg:'TRP512',t:'Pay the parts supplier. Someone other than the requester must approve the payment.',amt:'185 000 SEK',sub:'Payment release',by:'Eva Finance',ini:'EF',h:1,tag:'second approver',out:'Payment of 185 000 SEK. Decide it on its own.'}
 ];
+var FI=window.apFlow&&window.apFlow.info();if(FI)ROWS.unshift(FI.row);
 ROWS.forEach(function(r,i){r.i=i});
 var S={view:'list',q:'',sort:'h',dir:-1,done:{},pf:'12w'};
+if(FI&&FI.out)S.done[0]=FI.out;
+window.apStageSync=function(){var r=ROWS.filter(function(x){return x.flow})[0];if(!r)return;var f=window.apFlow.info();if(f&&f.out)S.done[r.i]=f.out;else delete S.done[r.i];render();window.apOrbit&&window.apOrbit()};
 /* period = when the request was raised (waiting hours back from now); Custom shows all */
 function inPf(r){var d=S.pf==='7d'?7:S.pf==='30d'?30:S.pf==='12w'?90:0;return !d||r.h<=d*24}
 var $=function(x){return document.querySelector(x)};
@@ -1348,6 +1383,7 @@ function render(){
   $('#apShow').hidden=S.view==='grid'&&!!a.length;$('#apShow').textContent=a.length?'Showing 1-'+a.length+' of '+a.length:'Showing 0 of 4';
 }
 function act(i,ok){
+  if(ROWS[i].flow&&window.apFlow){window.apFlow.open(!ok);return}
   var r=ROWS[i];S.done[i]=ok?'ok':'no';render();window.apOrbit&&window.apOrbit();
   if(window.eqToast)eqToast({type:ok?'success':'info',title:(ok?'Approved · ':'Declined · ')+r.reg,msg:'Recorded against you, by name, with the time.'});
 }
@@ -1372,7 +1408,7 @@ document.addEventListener('click',function(e){
   var t=e.target.closest('[data-apf]');if(t){document.querySelectorAll('[data-apf]').forEach(function(x){x.setAttribute('aria-pressed',String(x===t))});S.pf=t.dataset.apf;render();window.apOrbit&&window.apOrbit();return}
   if(e.target.closest('[data-aprv]')){drOpen();return}
   if(e.target.closest('[data-apclose]')||e.target.id==='apDim'){drClose();return}
-  if(e.target.closest('#apDrOk')){var w=ROWS.filter(function(r){return r.routine&&!S.done[r.i]});w.forEach(function(r){S.done[r.i]='ok'});render();window.apOrbit&&window.apOrbit();drClose();
+  if(e.target.closest('#apDrOk')){var w=ROWS.filter(function(r){return r.routine&&!S.done[r.i]});w.forEach(function(r){if(r.flow&&window.apFlow)window.apFlow.rec('approved');S.done[r.i]='ok'});render();window.apOrbit&&window.apOrbit();drClose();
     if(window.eqToast)eqToast({type:'success',title:'Approved · '+w.map(function(r){return r.reg}).join(', '),msg:'Recorded against you, by name, with the time.'});return}
 });
 document.addEventListener('keydown',function(e){if($('#apDr').hidden)return;if(e.key==='Escape'){e.preventDefault();drClose();return}
