@@ -1321,7 +1321,7 @@ function gp(b){return b.g?'<span class="sl-g '+b.g+'">'+b.g+'</span>':DASH}
 function stp(b){return'<span class="pl-step"><b>'+b.step+'/25</b> '+b.dep+(b.gate?' <i>·</i> <em>'+b.gate+'</em>':'')+'</span>'}
 function stc(b){return'<span class="pl-st'+(b.st==='Listed'?' ok':'')+'">'+b.st+'</span>'}
 function dd(b){return b.days==null?DASH:'<span class="pl-dy'+(b.days>45?' old':'')+'">'+b.days+' d</span>'}
-function own(b){return b.own?'<span class="pl-own"><b>OW</b><span>'+esc(b.own)+'</span></span>':DASH}
+function own(b){return b.own?'<span class="pl-own"><b>'+b.own.split(' ').map(function(w){return w.charAt(0)}).join('').slice(0,2).toUpperCase()+'</b><span>'+esc(b.own)+'</span></span>':DASH}
 var HOT={'G2 verdict due':1,'Create listing':1};
 function nx(b){return'<span class="pl-nx'+(HOT[b.nx]?' hot':'')+'"><i></i>'+b.nx+'</span>'}
 var GO={BRONZE:1,SILVER:2,GOLD:3},SO={Sourcing:0,Purchased:1,'In prep':2,Listed:3,Reserved:4};
