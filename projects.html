@@ -1117,7 +1117,7 @@ if(PJ){const mo=PJ.mo,pa=PJ.pa,a=PJ.a,g=PJ.g,u=g.wa-a.price;AUDIT.length=0;
  AUDIT.push({mo,k:'gates',l:'G',t:'G1 recorded — '+g.grade+', '+g.plan+' · Step 4',s:4,m:'Expected resale '+nf(g.er)+' SEK · walk-away '+nf(g.wa)+' SEK · prep budget '+nf(g.pb)+' SEK',w:g.at+' · '+g.by,gate:'G1'});
  KINDS.forEach(k=>{k[2]=k[0]==='all'?AUDIT.length:AUDIT.filter(e=>e.k===k[0]).length})}
 const GATES=PJ?{4:'G1',14:'G2',15:'G3',19:'G4'}:{4:'G1',14:'G2',15:'G3',23:'G4'};
-const ROADL={4:'Step 4',7:'Sales',11:'Finance',13:'Logistics',17:'Workshop',20:'Autowash',23:'Step 23'};
+const ROADL={4:'Sales',9:'Finance',12:'Logistics',14:'Workshop',17:'Autowash',20:'Sales',24:'Finance'};
 let S={page:'page',osel:'all',rsel:'grade',view:'grid',q:'',phase:'',plate:null,secView:'grid',dept:'everything',mode:'sections',step:14,panel:null,wide:false,files:PJ?[{n:'kopeavtal-NOT119-signed.pdf',t:'PDF',m:'Step 8 · Agreement · Qamar Ali · '+PJ.pa.truxcoAt}]:FILES.slice(),obl:{inv:0,reg:0},g2:false,audit:{k:'all',s:'',g:''}};
 const toast=(t,k)=>eqtAdapt(t,k);
 const I={
