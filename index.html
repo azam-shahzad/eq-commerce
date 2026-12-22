@@ -1146,15 +1146,15 @@ function pfRng(k){var p=PF[k];return p.r==='12w'?[52,54]:p.r==='30d'||p.r==='7d'
 function pfMo(r){var y0=pfYr(r[0]),y1=pfYr(r[1]),q=function(i){return MAB[i%12]+(y0===y1&&y1===2026?'':" '"+String(pfYr(i)).slice(2))};return r[0]===r[1]?q(r[0]):y0===y1&&y1===2026?MAB[r[0]%12]+' – '+MAB[r[1]%12]:y0===y1?MAB[r[0]%12]+' – '+q(r[1]):q(r[0])+' – '+q(r[1])}
 function pfMoY(r){return r[0]===r[1]?mY(r[0]):pfYr(r[0])===pfYr(r[1])?MAB[r[0]%12]+' – '+mY(r[1]):mY(r[0])+' – '+mY(r[1])}
 // Capital & margin. 12 weeks keeps the Figma figures (7-week sparklines).
-function capV(){var p=PF.hdr,r=pfRng('hdr'),s;
- if(p.r==='12w')return {mpw:118072,eva:3.1,cap:MVA([13.65,14.89,15.92,16.94,18.18,19.62,20.6],MV.cap),pipe:MVA([17.1,18.67,19.95,21.24,22.79,24.59,25.9],MV.pipe),span:'over 7 weeks',now:1,tag:'LIVE',lab:''};
+function capV(base){var p=PF.hdr,r=pfRng('hdr'),s;
+ if(p.r==='12w')return {mpw:base?118072:MG12.mpw,eva:MG12.eva,cap:MVA([13.65,14.89,15.92,16.94,18.18,19.62,20.6],MV.cap),pipe:MVA([17.1,18.67,19.95,21.24,22.79,24.59,25.9],MV.pipe),span:'over 7 weeks',now:1,tag:'LIVE',lab:''};
  s=function(a){var o=a.slice(r[0]?r[0]-1:0,r[1]+1);if(o.length<2)o.unshift(o[0]);return o};
- return {mpw:pfAvg(PD.mpw,r[0],r[1]),eva:pfAvg(PD.eva,r[0],r[1]),cap:s(PD.cap),pipe:s(PD.pipe),now:r[1]===54,
+ return {mpw:pfAvg(base&&PD.mpw0||PD.mpw,r[0],r[1]),eva:pfAvg(PD.eva,r[0],r[1]),cap:s(PD.cap),pipe:s(PD.pipe),now:r[1]===54,
   span:p.r==='7d'?'over 7 days':p.r==='30d'?'over 30 days':p.r==='1y'?'over 12 months':r[0]===r[1]?'in '+mY(r[0]):'from '+mY(r[0])+' to '+mY(r[1]),
   tag:'',
   lab:p.r==='7d'?'last 7 days':p.r==='30d'?'last 30 days':p.r==='1y'?'last 12 months':pfMoY(r)}}
 function nsvIn(){var v=capV().mpw,u=capU();return '<span class="num">'+(v==null?'—':pfSek(v*u[1]))+'</span><small>per '+u[0]+', avg</small>'}
-function lpsIn(){var v=capV().mpw,f=v==null?0:v/118072,u=capU(),
+function lpsIn(){var v=capV(true).mpw,f=v==null?0:v/118072,u=capU(),
  R=[['Hold',56356,'#6FD8EC',10],['Upgrade one band',189491,'#5EE6A0',6],['Upgrade two bands',245000,'#5EE6A0',1]].map(function(r){return [r[0],Math.round(r[1]*f),r[2],r[3]]}),
  mx=Math.max.apply(null,R.map(function(r){return r[1]})),T=mx>248000?Math.ceil(mx/40000)*40000:248000,hw=(R[0][1]/T*100).toFixed(1);
  return '<div class="lpo" aria-hidden="true">'+[0,25,50,75,100].map(function(x){return '<i class="g'+(x?'':' z')+'" style="left:'+x+'%"></i>'}).join('')+'</div>'+
@@ -1272,12 +1272,17 @@ var NM=CGM.length-1,NB=(function(){var F;try{F=JSON.parse(localStorage.getItem('
  var M=function(v){return (+v||0)/1e6},buy=J.pay?M(J.pay.amt||1200000):0,prep=M(REP&&J.rep.spent)+M(WASH&&J.wash.spent);
  // capital: what we paid the seller plus repairs and finish, until the bus is handed over; pipeline: the expected price (G1), the agreed price once there is a deal
  o.mv={cap:HAND?0:buy+prep,pipe:HAND?0:DEAL?M(J.deal.price):M(L.g1.er||1400000),pur:buy,sal:PAID&&DEAL?M(J.deal.price):0};
+ // margin, final once the buyer has paid: profit = sale - purchase - repairs - finish; G1 estimate = expected resale - walk-away - prep budget, both in % of the price
+ o.mg=PAID&&DEAL&&J.pay?(function(){var pr=M(J.deal.price),pf=pr-buy-prep,g=L.g1,er=M(g.er),ep=er?(er-M(g.wa)-M(g.pb))/er*100:0;return {p:pf*1e6,d:pf/pr*100-ep}})():null;
  o.rcv=!!DEL;o.sold=!!HAND;o.g2=!!J.g2;o.g4=!!J.g4;o.prof=!!(DEAL&&!SA);o.pay=!!(SA&&!PAID);return o})();
 if(NB){if(NB.g1){PD.g1[NM]=[PD.g1[NM][0]+1,PD.g1[NM][1]+1];PD.lead[NM]=[PD.lead[NM][0]+(NB.lead?0:1),PD.lead[NM][1]+1]}else PD.lead[NM]=[PD.lead[NM][0],PD.lead[NM][1]+1];
  if(NB.g2)PD.g2[NM]=[PD.g2[NM][0]+1,PD.g2[NM][1]+1];if(NB.g4)PD.g4[NM]=[PD.g4[NM][0]+1,PD.g4[NM][1]+1];
+ PD.mpw0=PD.mpw.slice();
+ if(NB.mg){var MN=FLM.filter(function(x){return x[2]===NM}).length||1;PD.mpw[NM]=(PD.mpw[NM]||0)+NB.mg.p/(52/12);PD.eva[NM]=PD.eva[NM]==null?NB.mg.d:(PD.eva[NM]*MN+NB.mg.d)/(MN+1)}
  if(NB.mv){PD.cap[NM]+=NB.mv.cap;PD.pipe[NM]+=NB.mv.pipe;PD.pur[NM]+=NB.mv.pur;PD.sal[NM]+=NB.mv.sal;PD.wpur[11]+=NB.mv.pur;PD.wsal[11]+=NB.mv.sal}
  if(NB.row){FLEET.push(NB.row);FLM.push(NB.flm);CGM[NM]=[CGM[NM][0]+(NB.prof?1:0),CGM[NM][1]+(NB.pay?1:0),CGM[NM][2]]}}
-var MV=NB&&NB.mv||{cap:0,pipe:0,pur:0,sal:0},MVA=function(a,v){return a.slice(0,-1).concat([a[a.length-1]+v])};
+var MG=NB&&NB.mg,MGN=FLM.filter(function(x){return x[0]!=='NOT119'&&x[2]>=52}).length||1,MG12=MG?{mpw:118072+MG.p/13,eva:(3.1*MGN+MG.d)/(MGN+1)}:{mpw:118072,eva:3.1},
+ MV=NB&&NB.mv||{cap:0,pipe:0,pur:0,sal:0},MVA=function(a,v){return a.slice(0,-1).concat([a[a.length-1]+v])};
 var KV=(function(){var r=NB&&NB.row,live=r&&!NB.sold,st=16+(live&&NB.rcv?1:0);
  return{st:st,pipe:17+(live?1:0),buy:1+(live&&!NB.rcv?1:0),avg:live&&NB.rcv?Math.floor((24*16+r.d)/17):24,
   ph:[4+(NB&&NB.lead?1:0),1+(live&&!NB.rcv?1:0),11+(live&&r.ph==='Prepare'?1:0),5+(live&&r.ph==='Sell'?1:0)]}})();
