@@ -1211,7 +1211,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .lv-att .gh{height:39px;gap:8px;padding:0 14px;font-weight:700}
 .lv-att span{font-size:12px;color:var(--mut)}
 .lv-none{margin:12px 0 0;font-size:12px;color:var(--mut)}
-.lv-aud{align-self:flex-start;height:39px;gap:8px;padding:0 14px;font-weight:700}
+.lv-aud{align-self:flex-start;height:39px;gap:8px;padding:0 14px;font-weight:700;flex:none}
+.lv-aud[aria-expanded="true"] svg:last-child{transform:rotate(180deg)}
+.lv-al{display:flex;flex-direction:column;gap:8px}
+.lv-au{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:rgba(36, 45, 50,.85)}
+.lv-au .lt{width:28px;height:28px;border-radius:7px;border:1px solid var(--line);background:#1C262C;display:grid;place-items:center;font:700 11px var(--body);color:var(--hi)}
+.lv-au b{display:block;font-size:13.5px;color:var(--hi);font-weight:600}
+.lv-au small{display:block;font-size:12px;color:var(--faint);margin-top:3px;overflow-wrap:anywhere}
+.lv-au time{font-size:12px;color:var(--mut);white-space:nowrap}
 .lv-reg{display:flex;gap:8px}
 .lv-reg input{font-family:'JetBrains Mono',ui-monospace,monospace!important;letter-spacing:.06em}
 .lv-reg .gh{height:40px;flex:none;gap:7px;padding:0 14px;font-weight:700}
@@ -1585,6 +1592,14 @@ mkCand(BV.MLN887,'Skånetrafiken Partner AB',{er:1450000,pb:85000,wa:980000});
 /* the journey is kept in this browser, so the same bus carries on across pages */
 var FLOW=(function(){try{return JSON.parse(localStorage.getItem('eqFlow')||'{}')}catch(e){return{}}})();FLOW.leads=FLOW.leads||{};FLOW.sellers=FLOW.sellers||{};Object.keys(FLOW.sellers).forEach(function(k){if(!SELLER[k])SELLER[k]=FLOW.sellers[k]});
 function saveFlow(){try{localStorage.setItem('eqFlow',JSON.stringify(FLOW))}catch(e){}}
+/* audit trail of a lead: newest first, kept in this browser */
+FLOW.aud=FLOW.aud||{};
+function stamp(){var d=new Date();return d.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]+' '+d.getFullYear()+', '+now()}
+function aud(id,t,m){if(!id)return;(FLOW.aud[id]=FLOW.aud[id]||[]).unshift({t:t,m:m||'',w:'Ada Admin',l:'AA',at:stamp()});saveFlow();audR()}
+function audHtml(x){var d=x.d||{},L=(FLOW.aud[x.id]||[]).slice(),ini=function(s){return String(s||'').split(/\s+/).filter(Boolean).slice(0,2).map(function(w){return w[0]}).join('').toUpperCase()};
+ if(!L.some(function(e){return e.t==='Lead logged'}))L.push({t:'Lead logged',m:(d.src?d.src+' · ':'')+'from '+x.from,w:'',l:ini(x.from),at:d.created||(x.age==='just now'?'just now':x.age+' ago')});
+ return L.map(function(e){return'<div class="lv-au"><span class="lt">'+esc(e.l)+'</span><div><b>'+esc(e.t)+'</b><small>'+[esc(e.m),e.w?'by '+esc(e.w):''].filter(Boolean).join(' · ')+'</small></div><time>'+esc(e.at)+'</time></div>'}).join('')}
+function audR(){var b=document.getElementById('lfAud');if(b&&!b.hidden&&D.lf)b.innerHTML=audHtml(D.lf)}
 function keep(x){if(x.from&&SELLER[x.from])FLOW.sellers[x.from]=SELLER[x.from];FLOW.leads[x.id]={id:x.id,bus:x.bus,reg:x.reg,mm:x.mm,title:x.title,from:x.from,status:x.status,next:x.next,loud:x.loud,photo:x.photo,age:x.age,h:x.h,g1:x.reg&&CAND[x.reg]?CAND[x.reg].g1:null,ob:x.reg&&CAND[x.reg]?CAND[x.reg].ob:null};if(x.reg&&CAND[x.reg]&&CAND[x.reg].g1&&x.reg===FLOW.reg){FLOW.step=5}saveFlow()}
 function restore(){Object.keys(FLOW.leads).forEach(function(id){var f=FLOW.leads[id],x=LEADS.filter(function(l){return l.id===id})[0];if(!x){x={id:id};LEADS.push(x)}
  ['bus','reg','mm','title','from','status','next','loud','photo','age','h'].forEach(function(k){if(f[k]!==undefined&&f[k]!==null)x[k]=f[k]});
@@ -1657,7 +1672,7 @@ function lfOpen(id){var x=LEADS.filter(function(l){return l.id===id})[0];if(!x||
   +'<div class="cpf"><label for="lfWh">What are we looking for?</label><textarea id="lfWh" rows="3">'+esc(x.title)+'</textarea></div><div class="lv-hr"></div>'
   +'<div class="lv-time"><div class="h">'+I.clock+'Time on this lead<span>Still open</span></div><b>'+(d.time||x.age)+'</b>'+(d.since?'<small>Since '+d.since+'</small>':'')+'</div>'
   +'<div class="lv-tip">'+I.info+'<span>A lead has no workflow steps yet: it becomes a project when the contract is signed at step 8, and the per-step breakdown starts there.</span></div>'
-  +'<button type="button" class="gh lv-aud" data-soon="Audit trail">'+I.audit+'Audit trail <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'
+  +'<button type="button" class="gh lv-aud" id="lfAudB" aria-expanded="false" aria-controls="lfAud">'+I.audit+'Audit trail <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="lv-al" id="lfAud" hidden></div>'
   +'<section class="lv-box"><h4>'+I.clip+'Attachments</h4><div class="lv-att"><button type="button" class="gh" data-attach="*">'+I.upl+'Add attachment</button><span>Files are recorded with your name, the time, and the step they belong to.</span></div><p class="lv-none">Nothing attached yet.</p></section><div class="lv-hr"></div>'
   +'<p class="lv-p" style="font-size:14px">Enter the registration to look it up in Bilvision and convert this prospect into a Project.</p>'
   +'<div class="cpf"><div class="lv-reg"><input id="lfReg" placeholder="ABC12A" aria-label="Registration number" autocomplete="off" spellcheck="false"><button type="button" class="gh" id="lfLook"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>Look up</button></div></div>'
@@ -1729,7 +1744,7 @@ function bvOpen(ctx,reg){BVS.ctx=ctx;BVS.hit=null;BVS.last=document.activeElemen
 function bvClose(){var m=$('#bvm');if(m.hidden)return;m.hidden=true;if(BVS.last&&BVS.last.focus)BVS.last.focus()}
 function bvUse(){var b=BVS.hit;if(!b)return;bvClose();
  if(BVS.ctx==='lg'){LG.bv=b;var p=$('#lgBv');p.innerHTML='<img src="'+b.photo+'" alt=""><div><b>'+b.reg+' · '+esc(b.mm)+' · '+b.year+'</b><small>✓ Checked in Bilvision · '+b.km+' · '+b.seats+' seats · '+b.emis+'</small></div>';p.hidden=false;$('#lgNote').hidden=true;toast(b.reg+' found in Bilvision · it will be saved as an identified bus');return}
- if(BVS.ctx==='lf'){var x=D.lf;if(!x)return;mkCand(b,x.from);x.bus=1;x.reg=b.reg;x.mm=b.mm;x.photo=b.photo;x.status='Sourcing';x.next='Set G1';x.loud=1;FLOW.reg=b.reg;FLOW.step=4;keep(x);dClose(true);O.key='';render();orbit();toast(b.reg+' added: the enquiry is now an identified bus · next, G1');return}
+ if(BVS.ctx==='lf'){var x=D.lf;if(!x)return;mkCand(b,x.from);x.bus=1;x.reg=b.reg;x.mm=b.mm;x.photo=b.photo;x.status='Sourcing';x.next='Set G1';x.loud=1;FLOW.reg=b.reg;FLOW.step=4;aud(x.id,'Converted to an identified bus',b.reg+' · '+b.mm+' · '+b.year);keep(x);dClose(true);O.key='';render();orbit();toast(b.reg+' added: the enquiry is now an identified bus · next, G1');return}
  if(BVS.ctx==='bs'){toast(b.reg+' matches Bilvision · nothing changed');return}}
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('#bvm').hidden){e.preventDefault();e.stopImmediatePropagation();bvClose()}},true);
 /* ---------- step 4: G1, grade and price limits ---------- */
@@ -1798,8 +1813,9 @@ document.addEventListener('click',function(e){var t=e.target.closest('button,a,[
  if(ds.lvopen){var xo=byId(ds.lvopen);if(xo&&xo.bus)go(S.page==='orbit'?'orbit/lead-'+xo.reg:'lead-'+xo.reg);else lfOpen(ds.lvopen);return}
  if(ds.lvsr){srOpen(ds.lvsr);return}
  if(t.id==='srOk'||t.id==='srNo'){var r=D.sr,ok=t.id==='srOk';r.st=ok?'conv':'dec';dClose(true);renderSell();orbit();toast(r.reg+(ok?' converted to a lead':' declined')+' · recorded against you, '+now(),ok?'success':'info');return}
- if(ds.lvtemp){var x=D.lf;x.temp=x.temp===ds.lvtemp?'':ds.lvtemp;document.querySelectorAll('[data-lvtemp]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lvtemp===x.temp)});if(x.temp)toast('Temperature set to '+x.temp+' · '+now());return}
- if(t.id==='lfLook'){var v=$('#lfReg').value.trim().toUpperCase();if(!v){$('#lfReg').focus();toast('Enter the registration first','warning');return}bvOpen('lf',v);return}
+ if(ds.lvtemp){var x=D.lf;x.temp=x.temp===ds.lvtemp?'':ds.lvtemp;document.querySelectorAll('[data-lvtemp]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lvtemp===x.temp)});aud(x.id,x.temp?'Temperature set to '+x.temp:'Temperature cleared');if(x.temp)toast('Temperature set to '+x.temp+' · '+now());return}
+ if(t.id==='lfLook'){var v=$('#lfReg').value.trim().toUpperCase();if(!v){$('#lfReg').focus();toast('Enter the registration first','warning');return}bvOpen('lf',v);if(D.lf)aud(D.lf.id,'Bilvision look-up',v+(BV[v]?' found · '+BV[v].mm:' not in Bilvision'));return}
+ if(t.id==='lfAudB'){var ab=$('#lfAud'),op=ab.hidden;ab.hidden=!op;t.setAttribute('aria-expanded',op);audR();return}
  if(ds.bv){var src=ds.bv==='lg'?$('#lgReg'):$('#bsReg'),rv=src.value.trim().toUpperCase();if(!rv){src.focus();toast('Enter the registration first','warning');return}bvOpen(ds.bv,rv);return}
  if(t.hasAttribute('data-bvclose')||t.id==='bvNo'){bvClose();return}
  if(t.id==='bvUse'){bvUse();return}
@@ -1824,6 +1840,13 @@ document.addEventListener('keydown',function(e){
   if(!D.cur.contains(document.activeElement)){e.preventDefault();a.focus()}else if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
 });
 $('#lvQ').addEventListener('input',function(){S.q=this.value;render();orbit()});
+/* edits in the enquiry drawer go into its audit trail */
+document.addEventListener('change',function(e){var f=e.target,x=D.lf,lb={lfRep:'Representative',lfPh:'Phone',lfEm:'Email',lfWh:'What are we looking for?',lfCb:'Call back'}[f.id];if(!lb||!x)return;
+ var o=f.defaultValue.trim(),v=f.value.trim();if(o===v)return;f.defaultValue=f.value;x.d=x.d||{};
+ var dt=function(s){if(!s)return'none';var p=s.split('-');return+p[2]+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+p[1]-1]+' '+p[0]};
+ if(f.id==='lfCb'){x.cb=v;aud(x.id,v?'Call back set to '+dt(v):'Call back cleared',v&&o?'was '+dt(o):'');return}
+ if(f.id==='lfWh')x.title=v;else x.d[{lfRep:'rep',lfPh:'ph',lfEm:'em'}[f.id]]=v;
+ aud(x.id,lb+' changed',(o||'empty')+' → '+(v||'empty'))});
 $('#wkR').addEventListener('input',function(){if(this.value.trim()){$('#wkE').hidden=true;$('#wkH').hidden=false}});
 ['#rsO','#rsR'].forEach(function(q){['input','change'].forEach(function(ev){$(q).addEventListener(ev,function(){var f=$(q);if(f.value.trim()){f.classList.remove('bad');f.closest('.cpf').querySelector('.cperr').hidden=true}})})});
 /* log a lead */
@@ -1841,7 +1864,7 @@ $('#lgForm').addEventListener('submit',function(e){e.preventDefault();var co=$('
  if(!SELLER[co.value.trim()])SELLER[co.value.trim()]=[($('#lgPh').value.trim()?$('#lgCc').value.replace(/^.*\s/,'')+' '+$('#lgPh').value.trim():'—'),$('#lgEm').value.trim()||'—','—'];
  if(b){mkCand(b,co.value.trim());nx={id:id,i:LEADS.length,bus:1,reg:b.reg,title:b.reg,mm:b.mm,photo:b.photo,from:co.value.trim(),status:'Sourcing',next:'Set G1',loud:1,age:'just now',h:0}}
  else nx={id:id,i:LEADS.length,title:wh.value.trim(),from:co.value.trim(),status:'New',next:'Find the bus',age:'just now',h:0,reg:reg||undefined};
- LEADS.push(nx);if(b){FLOW.reg=b.reg;FLOW.step=4}keep(nx);
+ LEADS.push(nx);if(b){FLOW.reg=b.reg;FLOW.step=4}aud(id,'Lead logged','from '+nx.from+(b?' · '+b.reg+' checked in Bilvision':reg?' · plate '+reg+' not checked yet':''));keep(nx);
  ['#lgCo','#lgPh','#lgEm','#lgWh','#lgReg'].forEach(function(q){$(q).value=''});$('#lgNote').hidden=false;LG.bv=null;$('#lgBv').hidden=true;LF=[];lgFiles();
  dClose(true);O.key='';go(S.page==='orbit'?'orbit':'grid');toast(b?b.reg+' saved as an identified bus · checked in Bilvision, '+now():'Lead saved as an enquiry'+(reg?' with the plate '+reg+' (not checked yet)':'')+' · recorded against you, '+now());});
 /* ---------- Orbit view: the same 4 leads and the summary ---------- */
@@ -1941,7 +1964,7 @@ addEventListener('resize',function(){if(document.body.classList.contains('vorb')
   if(t.dataset.atrm!==undefined){F.splice(+t.dataset.atrm,1);upd();return}
   if(t.dataset.atmv){var p=t.dataset.atmv.split(',').map(Number),i=p[0],j=i+p[1];if(j<0||j>=F.length)return;var x=F[i];F[i]=F[j];F[j]=x;upd();return}
   if(t.id==='atWide'){A.classList.toggle('wide');return}
-  if(t.id==='atUp'&&F.length){var n=F.length,st=M==='all'?+$('#atStep').value:4,w=M==='all'?(S.detail?'the bus':'the lead'):A.dataset.to;close();toast(n+' file'+(n===1?'':'s')+' attached to '+w+' · step '+st+' · '+now())}},true);
+  if(t.id==='atUp'&&F.length){if(D.cur&&D.cur.id==='lfd'&&D.lf)aud(D.lf.id,'Attachment added',F.map(function(f){return f.name}).join(', '));var n=F.length,st=M==='all'?+$('#atStep').value:4,w=M==='all'?(S.detail?'the bus':'the lead'):A.dataset.to;close();toast(n+' file'+(n===1?'':'s')+' attached to '+w+' · step '+st+' · '+now())}},true);
  IN.addEventListener('change',function(){F=F.concat([].slice.call(IN.files));IN.value='';upd()});
  var z=$('#atz');z.tabIndex=0;z.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();IN.click()}});
  ['dragenter','dragover'].forEach(function(k){z.addEventListener(k,function(e){e.preventDefault();z.classList.add('on')})});
