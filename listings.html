@@ -845,6 +845,8 @@ a.lt-chip:hover{border-color:rgba(143,230,195,.5);color:#8FE6C3}
 .lt-st.LISTED{border-color:rgba(143,230,195,.6);background:rgba(143,230,195,.12);color:#8FE6C3}
 .lt-st.RESERVED{border-color:#66737A;background:rgba(220,235,242,.06);color:#DCEBF2}
 .lt-st.RESERVED i{display:none}
+.lt-st.SOLD{border-color:#66737A;background:rgba(220,235,242,.06);color:#DCEBF2}
+.lt-st.SOLD i{display:none}
 .lt-st.DRAFT{border-color:var(--line);background:transparent;color:var(--mut)}
 .lt-g{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;border:1px solid;font:700 10.5px var(--body);letter-spacing:.08em;white-space:nowrap}
 .lt-g.GOLD{border-color:rgba(242,201,76,.5);background:rgba(242,201,76,.08);color:#F2C94C}
@@ -1174,7 +1176,7 @@ var L=[
  {reg:'PVK742',make:'Setra',model:'S515 HD',year:2018,grade:'SILVER',life:'RESERVED',desc:'Setra S515 HD (2018), 51 seats, EURO 6. Silver: reserved, sale in progress.',price:1420000,photos:'1 after-photograph',lock:true,
   ch:[{n:'Mascus',s:'lock'},{n:'truxco.se storefront',s:'lock'}]}];
 L.forEach(function(l){l.mm=l.make+' '+l.model;l.title=l.mm+' '+l.year;l.live=l.ch.filter(function(c){return c.s==='pub'});l.of=l.live.length+' of '+l.ch.length});
-var LIFE={LISTED:'Listed',RESERVED:'Reserved',DRAFT:'Draft'};
+var LIFE={LISTED:'Listed',RESERVED:'Reserved',DRAFT:'Draft',SOLD:'Sold'};
 var PUBTO=[['Private Garage'],['Mascus'],['mobile.de'],['Blocket.se'],['finn.no'],['OTOMOTO.pl'],['BusHandel.pl','MANUAL']];
 var STORE=['GBX330','HNS204','PVK742'],DEPOT='Truxco depot, Malmö';
 var S={view:'list',sort:{k:'st',d:-1},sel:{},f:{st:'',q:'',ch:'',mk:'',md:'',yr:''},sf:{st:'',dp:''}};
@@ -1199,10 +1201,10 @@ function chName(n){return n==='truxco.se storefront'?'<a href="#storefront">'+n+
 /* ---------- the listing card: one function for the grid, the drawer and Orbit ---------- */
 function card(l,mode){
  var ch='';
- if(l.ch.length)ch='<div class="lt-chl">'+l.ch.map(function(c){return'<div class="lt-chr"><b>'+chName(c.n)+'</b>'+(c.s==='pub'?'<small>'+(c.at?'published '+esc(c.at):SYNC)+'</small><span class="lt-cs pub">PUBLISHED</span><button type="button" class="lt-x" data-soon="Withdraw from '+c.n+'" aria-label="Withdraw from '+c.n+'" title="Withdraw from '+c.n+'">'+I.x+'</button>':c.s==='lock'?'<span class="lt-cs lock">LOCKED</span>':'<span class="lt-cs con">TO CONNECT</span>')+'</div>'}).join('')+'</div>';
+ if(l.ch.length)ch='<div class="lt-chl">'+l.ch.map(function(c){return'<div class="lt-chr"><b>'+chName(c.n)+'</b>'+(c.s==='pub'?'<small>'+(c.at?'published '+esc(c.at):SYNC)+'</small><span class="lt-cs pub">PUBLISHED</span><button type="button" class="lt-x" data-soon="Withdraw from '+c.n+'" aria-label="Withdraw from '+c.n+'" title="Withdraw from '+c.n+'">'+I.x+'</button>':c.s==='off'?'<small>withdrawn '+esc(c.off)+'</small><span class="lt-cs con">WITHDRAWN</span>':c.s==='lock'?'<span class="lt-cs lock">LOCKED</span>':'<span class="lt-cs con">TO CONNECT</span>')+'</div>'}).join('')+'</div>';
  else ch='<div class="lt-none">Not on any channel yet.</div>';
  var pub=l.pub?'<div class="lt-pub"><div class="lt-cap">Publish to channels</div><p>Pick the marketplaces to advertise on, then publish once: we syndicate to each.</p><div class="lt-opts">'+PUBTO.map(function(p){return'<label class="lt-opt"><input type="checkbox" data-ltpub="'+l.reg+'" value="'+p[0]+'">'+p[0]+(p[1]?'<small>'+p[1]+'</small>':'')+'</label>'}).join('')+'</div><button type="button" class="mint" style="margin-top:12px" data-ltgo="'+l.reg+'" disabled>'+I.send+'Publish / syndicate</button></div>':'';
- var foot=l.flow?(mode==='drawer'&&FJ.lst.pub?inqBlock()+(FJ.inq?dealBlock():''):'')+'<div class="lt-ft"><div><p>'+(FJ.deal?'Agreed '+esc(FJ.deal.at)+' with '+esc(FJ.deal.buyer)+' at '+kr(FJ.deal.price)+' SEK. Step 24: Qamar Ali sends the säljavtal through Scrive and the proforma from Fortnox.':FJ.inq?'Replied '+esc(FJ.inq.at)+' to '+esc(FJ.inq.who)+' at '+esc(FJ.inq.buyer)+'. Step 23: agree the deal.':FJ.lst.pub?'Published '+esc(FJ.lst.pub.at)+' by '+esc(FJ.lst.pub.by)+'. Step 22: a buyer has asked. Answer above.':'G4 passed. Step 21: pick the channels above, then publish.')+'</p></div><a class="lt-op" href="projects.html#NOT119">Open project <span aria-hidden="true">→</span></a></div>':l.life==='DRAFT'?'<div class="lt-ft"><div><button type="button" class="mint" disabled>'+I.send+'Publish</button><p>Opens after G4. A bus is advertised only once the verdict is recorded.</p></div><a class="lt-op" href="journey.html">Open project <span aria-hidden="true">→</span></a></div>'
+ var foot=l.flow?(mode==='drawer'&&FJ.lst.pub?inqBlock()+(FJ.inq?dealBlock():'')+(FJ.deal?handBlock():''):'')+'<div class="lt-ft"><div><p>'+(FJ.hand?'Handed over to '+esc(FJ.deal.buyer)+' on '+esc(FJ.hand.date)+'. Final invoice '+esc(FJ.hand.fin)+'. Project P-2026-0188 is closed. All 25 steps are done.':FJ.sa&&FJ.sa.paidAt?'Paid in full. Step 25: hand the bus over and close the project.':FJ.deal?'Agreed '+esc(FJ.deal.at)+' with '+esc(FJ.deal.buyer)+' at '+kr(FJ.deal.price)+' SEK. Step 24: Qamar Ali sends the säljavtal through Scrive and the proforma from Fortnox.':FJ.inq?'Replied '+esc(FJ.inq.at)+' to '+esc(FJ.inq.who)+' at '+esc(FJ.inq.buyer)+'. Step 23: agree the deal.':FJ.lst.pub?'Published '+esc(FJ.lst.pub.at)+' by '+esc(FJ.lst.pub.by)+'. Step 22: a buyer has asked. Answer above.':'G4 passed. Step 21: pick the channels above, then publish.')+'</p></div><a class="lt-op" href="projects.html#NOT119">Open project <span aria-hidden="true">→</span></a></div>':l.life==='DRAFT'?'<div class="lt-ft"><div><button type="button" class="mint" disabled>'+I.send+'Publish</button><p>Opens after G4. A bus is advertised only once the verdict is recorded.</p></div><a class="lt-op" href="journey.html">Open project <span aria-hidden="true">→</span></a></div>'
   :'<div class="lt-ft"><span></span><a class="lt-op" href="journey.html">Open project <span aria-hidden="true">→</span></a></div>';
  return'<article class="'+(mode==='orbit'?'lt-cd flat':'glass lt-cd')+'"'+(mode==='grid'?' data-ltcard="'+l.reg+'"':'')+'>'
   +(mode==='orbit'?'':'<div class="lt-top"><span class="reg">'+l.reg+'</span>'+gPill(l.grade)+stPill(l)+'</div>'
@@ -1318,7 +1320,27 @@ function dealBlock(){var Q=FJ.inq,D=FJ.deal;
   +'<button type="button" class="mint" data-dealgo disabled>'+I.send+'Agree the deal</button></div>'}
 function dealOk(){var b=document.querySelector('[data-dealgo]');if(b)b.disabled=!($('#dlPr').value.replace(/\D/g,'')&&$('#dlHd').value.trim())}
 document.addEventListener('input',function(e){if(e.target.id==='dlPr'||e.target.id==='dlHd')dealOk()});
-function nbCh(l){var P=FJ.lst.pub;l.ch=P?P.ch.map(function(n){return{n:n,s:n==='BusHandel.pl'?'con':'pub',at:P.at}}):[];l.live=l.ch.filter(function(c){return c.s==='pub'});l.of=l.live.length+' of '+l.ch.length;l.life=FJ.deal?'RESERVED':P?'LISTED':'DRAFT';l.pub=!P}
+
+var HCK=['Both sets of keys','Registration papers and the service book','Change of owner sent to Transportstyrelsen'];
+function handBlock(){var D=FJ.deal,A=FJ.sa,H=FJ.hand;if(!A||!A.paidAt)return'';
+ if(H)return'<div class="lt-pub"><div class="lt-cap">Handover<span>Project closed</span></div><div class="lt-chl" style="margin-top:10px">'
+  +'<div class="lt-chr"><b>Handed over</b><small>'+esc(H.date)+'</small><span class="lt-cs pub">DONE</span></div>'
+  +'<div class="lt-chr"><b>Received by</b><small>'+esc(H.who)+' · '+esc(D.buyer)+'</small></div>'
+  +'<div class="lt-chr"><b>Odometer</b><small class="num">'+kr(H.km)+' km</small></div>'
+  +HCK.map(function(c){return'<div class="lt-chr"><b>'+c+'</b><small>Checked</small></div>'}).join('')
+  +'<div class="lt-chr"><b>Final invoice</b><small>'+esc(H.fin)+' · Fortnox · Qamar Ali</small></div>'
+  +'<div class="lt-chr"><b>Closed</b><small>'+esc(H.at)+' by '+esc(H.by)+'</small></div></div></div>';
+ return'<div class="lt-pub" id="nbHand"><div class="lt-cap">Hand over and close<span>Step 25</span></div><p>'+esc(D.buyer)+' paid '+kr(A.tot)+' SEK on '+esc(A.paidAt)+' (proforma '+esc(A.pf)+'). Planned handover: '+esc(D.hand)+'.</p>'
+  +'<div class="lt-fd"><label for="hdDt">Handed over on <em>*</em></label><input id="hdDt" value=""></div>'
+  +'<div class="lt-fd" style="margin-top:12px"><label for="hdWho">Received by <em>*</em></label><input id="hdWho" value="'+esc(D.who)+'"></div>'
+  +'<div class="lt-fd" style="margin-top:12px"><label for="hdKm">Odometer at handover, km <em>*</em></label><input id="hdKm" inputmode="numeric" value=""></div>'
+  +'<div class="lt-opts" style="margin-top:14px">'+HCK.map(function(c,i){return'<label class="lt-opt"><input type="checkbox" data-hck="'+i+'">'+c+'</label>'}).join('')+'</div>'
+  +'<p style="margin-top:12px">When you close, Fortnox books the final invoice, the listing comes off every channel and project P-2026-0188 closes.</p>'
+  +'<button type="button" class="mint" data-handgo disabled>'+I.send+'Hand over and close the project</button></div>'}
+function handOk(){var b=document.querySelector('[data-handgo]');if(!b)return;b.disabled=!($('#hdDt').value.trim()&&$('#hdWho').value.trim()&&$('#hdKm').value.replace(/\D/g,'')&&document.querySelectorAll('[data-hck]:checked').length===HCK.length)}
+document.addEventListener('input',function(e){if(/^hd/.test(e.target.id||''))handOk()});
+document.addEventListener('change',function(e){if(e.target.hasAttribute&&e.target.hasAttribute('data-hck'))handOk()});
+function nbCh(l){var P=FJ.lst.pub;l.ch=P?P.ch.map(function(n){return{n:n,s:n==='BusHandel.pl'?'con':'pub',at:P.at}}):[];if(FJ.hand)l.ch.forEach(function(c){if(c.s==='pub'){c.s='off';c.off=FJ.hand.at}});l.live=l.ch.filter(function(c){return c.s==='pub'});l.of=l.live.length+' of '+l.ch.length;l.life=FJ.hand?'SOLD':FJ.deal?'RESERVED':P?'LISTED':'DRAFT';l.pub=!P}
 var NBF=[['Headline · Swedish','hlsv'],['Headline · English','hlen'],['Asking price','price'],['Location shown','loc'],['Category','cat'],['Swedish','dsv'],['English','den'],['Make','make'],['Model','model'],['Year','year'],['Condition','cond'],['Reference','ref'],['Engine make','eng'],['Engine volume','vol'],['Top speed','top'],['Euro standard','euro'],['Transmission','trans'],['Turbo','turbo'],['Inter-cooler','ic'],['Suspension','susp'],['Gearbox note','gear'],['Length','len'],['Height','hgt'],['Seats','seats'],['Doors','doors']];
 function nbFld(lb){var ls=document.querySelectorAll('#ltNew .lt-fd > label');for(var i=0;i<ls.length;i++){var t=ls[i].firstChild&&ls[i].firstChild.nodeType===3?ls[i].firstChild.nodeValue:'';if(t===lb)return document.getElementById(ls[i].getAttribute('for'))}return null}
 function nbOpts(el,o,v){el.innerHTML=o.map(function(x){return'<option'+(x===v?' selected':'')+'>'+esc(x)+'</option>'}).join('')}
@@ -1367,6 +1389,7 @@ function applyHash(){var h=decodeURIComponent(location.hash.slice(1));dClose();
  if(h==='orbit'||h.indexOf('orbit-')===0){show('main');setPage('orbit');nodes();O.k='all';if(h==='orbit-store'){S.f.ch='truxco.se storefront';$('#fCh').value=S.f.ch}render();orbit();if(h.indexOf('orbit-l-')===0&&find(h.slice(8)))dOpen(h.slice(8));return}
  setPage('grid');
  if(h==='new'||h==='new-NOT119'){show('new');if(FJ&&!(FJ.lst&&FJ.lst.done)){$('#ltNew').innerHTML=newPage();nbFill()}else if(!$('#ltNew').firstChild)$('#ltNew').innerHTML=newPage();scrollTo(0,0);return}
+ if(h==='handover-NOT119'&&find('NOT119')){show('main');render();dOpen('NOT119');var hq=$('#nbHand');if(hq)setTimeout(function(){hq.scrollIntoView({block:'start'})},80);return}
  if(h==='inquiry-NOT119'&&find('NOT119')){show('main');render();dOpen('NOT119');var q=$('#nbDeal')||$('#nbInq');if(q)setTimeout(function(){q.scrollIntoView({block:'start'})},80);return}
  if(h==='storefront'){show('store');if(!$('#ltStore').firstChild){$('#ltStore').innerHTML=storePage()}storeList();scrollTo(0,0);return}
  if(h==='list'||h==='grid-list'){S.view='list'}
@@ -1381,6 +1404,7 @@ document.addEventListener('click',function(e){
  if(t.hasAttribute('data-ltall')){var V=rows(),on=t.checked;V.forEach(function(l){S.sel[l.reg]=on});render();return}
  if(ds.ltck){S.sel[ds.ltck]=t.checked;render();return}
  if(ds.ltgo==='NOT119'&&FJ&&FJ.lst&&!FJ.lst.pub){var pk=[].slice.call(document.querySelectorAll('[data-ltpub="NOT119"]:checked')).map(function(x){return x.value});if(!pk.length)return;FJ.lst.pub={ch:pk,at:stamp(),by:'Omer Duranni'};FJ.lst.pub.inq=FJ.lst.pub.at;if(FLOW.reg==='NOT119')FLOW.step=22;saveFlow();var nl=find('NOT119');nbCh(nl);render();dOpen('NOT119');toast('NOT119 published to '+nl.live.length+' channel'+(nl.live.length===1?'':'s')+(nl.ch.length>nl.live.length?' · BusHandel.pl is sent by hand':'')+' · Step 22 is open');return}
+ if(t.hasAttribute('data-handgo')&&FJ&&FJ.sa&&FJ.sa.paidAt&&!FJ.hand){var km=+$('#hdKm').value.replace(/\D/g,''),dt=$('#hdDt').value.trim(),wh=$('#hdWho').value.trim();if(!km||!dt||!wh||document.querySelectorAll('[data-hck]:checked').length<HCK.length)return;FJ.hand={date:dt,who:wh,km:km,fin:'F-'+String(Date.now()).slice(-5),at:stamp(),by:'Omer Duranni'};FLOW.done=1;saveFlow();var hl=find('NOT119');nbCh(hl);render();dOpen('NOT119');toast('NOT119 handed over to '+FJ.deal.buyer+' · final invoice '+FJ.hand.fin+' booked in Fortnox · project closed');return}
  if(t.hasAttribute('data-dealgo')&&FJ&&FJ.inq&&!FJ.deal){var pr=+$('#dlPr').value.replace(/\D/g,''),hd=$('#dlHd').value.trim();if(!pr||!hd)return;FJ.deal={buyer:FJ.inq.buyer,who:FJ.inq.who,mail:FJ.inq.mail,price:pr,hand:hd,note:$('#dlNo').value.trim(),at:stamp(),by:'Omer Duranni'};if(FLOW.reg==='NOT119')FLOW.step=24;saveFlow();var dl=find('NOT119');nbCh(dl);render();dOpen('NOT119');toast('Deal agreed with '+FJ.deal.buyer+' at '+kr(pr)+' SEK · NOT119 is reserved · Step 24 is open');return}
  if(t.hasAttribute('data-inqgo')&&FJ&&FJ.lst&&FJ.lst.pub&&!FJ.inq){var re=$('#inqRe').value.trim();if(!re)return;var num=function(id){var v=$(id).value.replace(/\D/g,'');return v?+v:0};FJ.inq={buyer:INQ0.buyer,who:INQ0.who,mail:INQ0.mail,ch:inqCh(),in:FJ.lst.pub.inq||FJ.lst.pub.at,msg:INQ0.msg,offer:num('#inqOf')||INQ0.offer,counter:num('#inqCo'),reply:re,at:stamp(),by:'Omer Duranni'};if(FLOW.reg==='NOT119')FLOW.step=23;saveFlow();render();dOpen('NOT119');toast('Reply sent to '+INQ0.who+' at '+INQ0.buyer+' · Step 23: agree the deal');return}
  if(ds.ltgo){var picked=[].slice.call(document.querySelectorAll('[data-ltpub="'+ds.ltgo+'"]:checked')).map(function(x){return x.value});if(picked.length){toast('Publishing '+ds.ltgo+' to '+picked.join(', '));document.querySelectorAll('[data-ltpub="'+ds.ltgo+'"]').forEach(function(x){x.checked=false});document.querySelectorAll('[data-ltgo="'+ds.ltgo+'"]').forEach(function(b){b.disabled=true})}return}
