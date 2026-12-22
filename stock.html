@@ -1266,21 +1266,21 @@ function B(reg,veh,yr,g,step,dep,gate,st,days,loc,own,nx){return{reg:reg,veh:veh
 var ALL={};[
  B('YDD729','Setra S418 LE Business',2016,'SILVER',14,'Workshop','G2','In prep',14,IND,'','G2 verdict due'),
  B('VPS307','Mercedes-Benz Intouro M',2020,'SILVER',14,'Workshop','G2','In prep',7,IND,'','G2 verdict due'),
- B('TRP512',"MAN Lion's Coach",2016,'SILVER',16,'Workshop','','In prep',33,'','Oskar Workshop','G2 verdict due'),
+ B('TRP512',"MAN Lion's Coach",2016,'SILVER',16,'Workshop','','In prep',33,'','Oskar Workshop','Do the repairs'),
  B('TQB914','Scania Interlink LD',2019,'GOLD',14,'Workshop','G2','In prep',3,IND,'','G2 verdict due'),
- B('RSN918','Scania Interlink HD',2018,'SILVER',19,'Sales','G4','In prep',30,'','','Create listing'),
- B('RMD742','Volvo 8900 LE',2016,'BRONZE',15,'Workshop','G3','In prep',12,IND,'','G2 verdict due'),
- B('PVK742','Setra S515 HD',2018,'SILVER',23,'Sales','','Listed',40,'','','Publish to Blocket'),
+ B('RSN918','Scania Interlink HD',2018,'SILVER',19,'Sales','G4','In prep',30,'','','G4 check due'),
+ B('RMD742','Volvo 8900 LE',2016,'BRONZE',15,'Workshop','G3','In prep',12,IND,'','G3 decision due'),
+ B('PVK742','Setra S515 HD',2018,'SILVER',23,'Sales','','Listed',40,'','','Agree the deal'),
  B('PKW653','MAN Lion’s Regio',2011,'BRONZE',14,'Workshop','G2','In prep',34,IND,'','G2 verdict due'),
  B('NRT218','Volvo 8900 LE',2015,'BRONZE',14,'Workshop','G2','In prep',9,IND,'','G2 verdict due'),
  B('LWC481','Volvo 9700 HD',2014,'BRONZE',14,'Workshop','G2','In prep',16,IND,'','G2 verdict due'),
- B('KXB118','Iveco Crossway LE',2014,'BRONZE',16,'Workshop','','In prep',18,'','Oskar Workshop','G2 verdict due'),
+ B('KXB118','Iveco Crossway LE',2014,'BRONZE',16,'Workshop','','In prep',18,'','Oskar Workshop','Do the repairs'),
  B('JKD662','Scania OmniExpress 320',2013,'BRONZE',14,'Workshop','G2','In prep',21,IND,'','G2 verdict due'),
  B('HXF530','Mercedes-Benz Tourismo RHD',2018,'SILVER',14,'Workshop','G2','In prep',5,IND,'','G2 verdict due'),
- B('HNS204','Volvo 9900',2017,'SILVER',24,'Finance','','Listed',52,'','','Close the sale'),
- B('GBX330','Setra S516 HD',2019,'GOLD',21,'Sales','','Listed',40,'','','Publish to Blocket'),
+ B('HNS204','Volvo 9900',2017,'SILVER',24,'Finance','','Reserved',52,'','','Close the sale'),
+ B('GBX330','Setra S516 HD',2019,'GOLD',21,'Sales','','In prep',40,'','','Publish to Blocket'),
  B('EKR041','Volvo 9700',2018,'GOLD',10,'Finance','','Purchased',0,'','','Book the invoice'),
- B('DLM405','Setra S515 HD',2018,'GOLD',22,'Sales','','Listed',46,'','','Publish to Blocket')].forEach(function(b,i){b.i=i;ALL[b.reg]=b});
+ B('DLM405','Setra S515 HD',2018,'GOLD',22,'Sales','','Listed',46,'','','Answer the buyer')].forEach(function(b,i){b.i=i;ALL[b.reg]=b});
 
 /* ---------- NOT119 from the shared journey (eqFlow): in the list from the project (step 8) until it closes at step 25 ---------- */
 var NB=(function(){var F;try{F=JSON.parse(localStorage.getItem('eqFlow')||'{}')}catch(e){return null}
@@ -1328,8 +1328,9 @@ var GO={BRONZE:1,SILVER:2,GOLD:3},SO={Sourcing:0,Purchased:1,'In prep':2,Listed:
 var SK={reg:function(b){return b.reg},veh:function(b){return b.veh},gr:function(b){return GO[b.g]||0},step:function(b){return b.step},st:function(b){return SO[b.st]},dy:function(b){return b.days==null?-1:b.days},loc:function(b){return b.loc},own:function(b){return b.own},nx:function(b){return b.nx}};
 function sorted(){var o=S.sort;var L=LIST.filter(match).slice();L.sort(function(a,b){var va=SK[o.k](a),vb=SK[o.k](b);return(va<vb?-1:va>vb?1:0)*o.d||(a.reg<b.reg?1:-1)});return L}
 function hb(k,label,r){var o=S.sort,on=o.k===k,ic=on?(o.d>0?I.up:I.down):I.sort;return'<button type="button"'+(r?' class="r"':'')+' data-sls="'+k+'"'+(on?' aria-sort="'+(o.d>0?'ascending':'descending')+'"':'')+'>'+(r?ic+' '+label:label+' '+ic)+'</button>'}
-function row(b){return'<a class="sl-tr" href="'+(b.href||'journey.html')+'" aria-label="Open '+b.reg+'"><span class="reg">'+b.reg+'</span><span class="pl-vh"><b>'+esc(b.veh)+'</b><small>'+b.yr+'</small></span><span>'+gp(b)+'</span>'+stp(b)+'<span>'+stc(b)+'</span><span class="pr-n">'+dd(b)+'</span>'+(b.loc?'<span class="sl-v pl-tr" title="'+esc(b.loc)+'">'+esc(b.loc)+'</span>':DASH)+own(b)+nx(b)+'<span class="sl-go" aria-hidden="true">'+I.arr+'</span></a>'}
-function card(b){var sub=[b.yr].concat(b.loc?[b.loc]:[]).concat([b.nx]).join(' · ');return'<a class="glass sl-cd pl-cd" href="'+(b.href||'journey.html')+'" aria-label="Open '+b.reg+'"><div class="top"><span class="reg">'+b.reg+'</span>'+(b.g?gp(b):'')+stc(b)+'</div><div class="veh">'+esc(b.veh)+'</div><div class="pl-sub" title="'+esc(sub)+'">'+esc(sub)+'</div>'+stp(b)+'<div class="pl-ft">'+own(b)+dd(b)+'</div></a>'}
+function lk(b){return b.href||(b.step<=8?'leads.html#lead-'+b.reg:b.step<=11||b.step===24?'finance.html':b.step<=18?'prep.html':'listings.html')}
+function row(b){return'<a class="sl-tr" href="'+lk(b)+'" aria-label="Open '+b.reg+'"><span class="reg">'+b.reg+'</span><span class="pl-vh"><b>'+esc(b.veh)+'</b><small>'+b.yr+'</small></span><span>'+gp(b)+'</span>'+stp(b)+'<span>'+stc(b)+'</span><span class="pr-n">'+dd(b)+'</span>'+(b.loc?'<span class="sl-v pl-tr" title="'+esc(b.loc)+'">'+esc(b.loc)+'</span>':DASH)+own(b)+nx(b)+'<span class="sl-go" aria-hidden="true">'+I.arr+'</span></a>'}
+function card(b){var sub=[b.yr].concat(b.loc?[b.loc]:[]).concat([b.nx]).join(' · ');return'<a class="glass sl-cd pl-cd" href="'+lk(b)+'" aria-label="Open '+b.reg+'"><div class="top"><span class="reg">'+b.reg+'</span>'+(b.g?gp(b):'')+stc(b)+'</div><div class="veh">'+esc(b.veh)+'</div><div class="pl-sub" title="'+esc(sub)+'">'+esc(sub)+'</div>'+stp(b)+'<div class="pl-ft">'+own(b)+dd(b)+'</div></a>'}
 function render(){
  var n=LIST.filter(match).length,body;if($('#stAllN').textContent!==String(LIST.length))$('#stAllN').textContent=LIST.length;
  if(!n)body='<div class="glass sl-tw"><div class="sl-empty">No buses match.</div></div>';
@@ -1410,9 +1411,9 @@ function build(ns,G){
 function rs(i,html,tag,cls){tag=tag||'div';return'<'+tag+' class="o-rs '+(cls||'')+'" style="--d:'+(i*0.05).toFixed(2)+'s">'+html+'</'+tag+'>'}
 function readout(k){if(k==='all'){var c=function(v){return LIST.filter(function(b){return sst(b)===v}).length};return{tg:'STOCK',tt:'Stock',vl:LIST.length,sb:['buses we own,',c('in')+' in stock,',c('bought')+' not received'],ol:PH.map(function(p){return inPh(p.k).length+' '+p.t.toLowerCase()}).join(', '),pct:1}}
  var p=one(PH,k),n=setOf(k).length,x=one(SSN,k)||one(GRN,k);
- if(p)return{tg:'PHASE',tt:p.t,vl:n,sb:'steps '+p.r,pct:n/17};
- return{tg:one(SSN,k)?'STOCK STATE':'GRADE',tt:x.t,vl:n,sb:n===1?'bus':'buses',pct:n/17}}
-function oRow(b){return'<a class="sl-or pl-or" href="journey.html" aria-label="Open '+b.reg+'"><span class="reg">'+b.reg+'</span><span class="sl-v" style="font-size:14px">'+esc(b.veh)+' <span class="sl-d" data-yr="'+b.yr+'"></span><small style="display:block;font-size:12.5px;color:var(--mut)">'+b.step+'/25 '+b.dep+(b.gate?' · '+b.gate:'')+(b.days!=null?' · '+b.days+' d in stock':'')+'</small></span><span class="gs">'+(b.g?gp(b):'')+stc(b)+'</span>'+nx(b)+'</a>'}
+ if(p)return{tg:'PHASE',tt:p.t,vl:n,sb:'steps '+p.r,pct:n/LIST.length};
+ return{tg:one(SSN,k)?'STOCK STATE':'GRADE',tt:x.t,vl:n,sb:n===1?'bus':'buses',pct:n/LIST.length}}
+function oRow(b){return'<a class="sl-or pl-or" href="'+lk(b)+'" aria-label="Open '+b.reg+'"><span class="reg">'+b.reg+'</span><span class="sl-v" style="font-size:14px">'+esc(b.veh)+' <span class="sl-d" data-yr="'+b.yr+'"></span><small style="display:block;font-size:12.5px;color:var(--mut)">'+b.step+'/25 '+b.dep+(b.gate?' · '+b.gate:'')+(b.days!=null?' · '+b.days+' d in stock':'')+'</small></span><span class="gs">'+(b.g?gp(b):'')+stc(b)+'</span>'+nx(b)+'</a>'}
 function head(tg,tt,ps,lab,val){return'<div class="o-ch"><div style="min-width:0">'+rs(0,tg,'div','o-k')+rs(1,tt,'h2')+rs(2,ps,'p','ps')+'</div>'+rs(2,'<small>'+lab+'</small><p>'+val+'</p>','div','o-ins')+'</div>'}
 function card2(k){
  var p=one(PH,k),L,all=setOf(k),tg,tt,ps;

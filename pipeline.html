@@ -1063,7 +1063,7 @@ a.sl-tr,a.sl-cd,a.sl-or,a.pl-bc{color:inherit;text-decoration:none}
     <section class="hd">
     <div class="sl-ht"><h1>Pipeline</h1><p id="sub">Where every bus stands across buy, prepare and sell.</p></div>
     <div class="tcol">
-      <div class="upd"><span><i></i>Updated 14:48</span><div class="ivt" role="group" aria-label="View"><button type="button" data-iv="orbit" aria-pressed="false" aria-label="Orbit view" title="Orbit view"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="4.5" cy="9" r="2.6"></circle><path d="M7.1 9H13.6M6.8 7.8C9 6.6 10.6 4.9 12.6 4.1M6.8 10.2C9 11.4 10.6 13.1 12.6 13.9"></path><circle cx="14.6" cy="9" r="1.3" fill="currentColor" stroke="none"></circle><circle cx="13.8" cy="3.7" r="1.3" fill="currentColor" stroke="none"></circle><circle cx="13.8" cy="14.3" r="1.3" fill="currentColor" stroke="none"></circle></svg></button><button type="button" data-iv="grid" class="on" aria-pressed="true" aria-label="Grid view" title="Grid view"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></button></div></div>
+      <div class="upd"><span><i></i>Updated <span id="plUpd">14:48</span></span><div class="ivt" role="group" aria-label="View"><button type="button" data-iv="orbit" aria-pressed="false" aria-label="Orbit view" title="Orbit view"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="4.5" cy="9" r="2.6"></circle><path d="M7.1 9H13.6M6.8 7.8C9 6.6 10.6 4.9 12.6 4.1M6.8 10.2C9 11.4 10.6 13.1 12.6 13.9"></path><circle cx="14.6" cy="9" r="1.3" fill="currentColor" stroke="none"></circle><circle cx="13.8" cy="3.7" r="1.3" fill="currentColor" stroke="none"></circle><circle cx="13.8" cy="14.3" r="1.3" fill="currentColor" stroke="none"></circle></svg></button><button type="button" data-iv="grid" class="on" aria-pressed="true" aria-label="Grid view" title="Grid view"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></button></div></div>
       
       
       
@@ -1260,22 +1260,22 @@ function B(reg,veh,yr,g,step,dep,gate,st,days,loc,own,nx){return{reg:reg,veh:veh
 var ALL={};[
  B('YDD729','Setra S418 LE Business',2016,'SILVER',14,'Workshop','G2','In prep',14,IND,'','G2 verdict due'),
  B('VPS307','Mercedes-Benz Intouro M',2020,'SILVER',14,'Workshop','G2','In prep',7,IND,'','G2 verdict due'),
- B('TRP512',"MAN Lion's Coach",2016,'SILVER',16,'Workshop','','In prep',33,'','Oskar Workshop','G2 verdict due'),
+ B('TRP512',"MAN Lion's Coach",2016,'SILVER',16,'Workshop','','In prep',33,'','Oskar Workshop','Do the repairs'),
  B('TQB914','Scania Interlink LD',2019,'GOLD',14,'Workshop','G2','In prep',3,IND,'','G2 verdict due'),
- B('RSN918','Scania Interlink HD',2018,'SILVER',19,'Sales','G4','In prep',30,'','','Create listing'),
- B('RMD742','Volvo 8900 LE',2016,'BRONZE',15,'Workshop','G3','In prep',12,IND,'','G2 verdict due'),
- B('PVK742','Setra S515 HD',2018,'SILVER',23,'Sales','','Listed',40,'','','Publish to Blocket'),
+ B('RSN918','Scania Interlink HD',2018,'SILVER',19,'Sales','G4','In prep',30,'','','G4 check due'),
+ B('RMD742','Volvo 8900 LE',2016,'BRONZE',15,'Workshop','G3','In prep',12,IND,'','G3 decision due'),
+ B('PVK742','Setra S515 HD',2018,'SILVER',23,'Sales','','Listed',40,'','','Agree the deal'),
  B('PKW653','MAN Lion’s Regio',2011,'BRONZE',14,'Workshop','G2','In prep',34,IND,'','G2 verdict due'),
  B('NRT218','Volvo 8900 LE',2015,'BRONZE',14,'Workshop','G2','In prep',9,IND,'','G2 verdict due'),
  B('MLN887','Scania Interlink',2017,'',4,'Sales','G1','Sourcing',null,'','','Complete G1'),
  B('LWC481','Volvo 9700 HD',2014,'BRONZE',14,'Workshop','G2','In prep',16,IND,'','G2 verdict due'),
- B('KXB118','Iveco Crossway LE',2014,'BRONZE',16,'Workshop','','In prep',18,'','Oskar Workshop','G2 verdict due'),
+ B('KXB118','Iveco Crossway LE',2014,'BRONZE',16,'Workshop','','In prep',18,'','Oskar Workshop','Do the repairs'),
  B('JKD662','Scania OmniExpress 320',2013,'BRONZE',14,'Workshop','G2','In prep',21,IND,'','G2 verdict due'),
  B('HXF530','Mercedes-Benz Tourismo RHD',2018,'SILVER',14,'Workshop','G2','In prep',5,IND,'','G2 verdict due'),
- B('HNS204','Volvo 9900',2017,'SILVER',24,'Finance','','Listed',52,'','','Close the sale'),
- B('GBX330','Setra S516 HD',2019,'GOLD',21,'Sales','','Listed',40,'','','Publish to Blocket'),
+ B('HNS204','Volvo 9900',2017,'SILVER',24,'Finance','','Reserved',52,'','','Close the sale'),
+ B('GBX330','Setra S516 HD',2019,'GOLD',21,'Sales','','In prep',40,'','','Publish to Blocket'),
  B('EKR041','Volvo 9700',2018,'GOLD',10,'Finance','','Purchased',0,'','','Book the invoice'),
- B('DLM405','Setra S515 HD',2018,'GOLD',22,'Sales','','Listed',46,'','','Publish to Blocket')].forEach(function(b,i){b.i=i;ALL[b.reg]=b});
+ B('DLM405','Setra S515 HD',2018,'GOLD',22,'Sales','','Listed',46,'','','Answer the buyer')].forEach(function(b,i){b.i=i;ALL[b.reg]=b});
 /* ---------- NOT119 from the shared journey (eqFlow): in the pipeline from the lead (step 1) until it is handed over at step 25 ---------- */
 var NB=(function(){var F;try{F=JSON.parse(localStorage.getItem('eqFlow')||'{}')}catch(e){return null}
  var L=F.leads&&Object.keys(F.leads).map(function(k){return F.leads[k]}).filter(function(l){return l&&l.reg==='NOT119'})[0];if(!L)return null;
@@ -1324,9 +1324,10 @@ var GO={BRONZE:1,SILVER:2,GOLD:3},SO={Sourcing:0,Purchased:1,'In prep':2,Listed:
 var SK={reg:function(b){return b.reg},veh:function(b){return b.veh},gr:function(b){return GO[b.g]||0},step:function(b){return b.step},st:function(b){return SO[b.st]},dy:function(b){return b.days==null?-1:b.days},loc:function(b){return b.loc},own:function(b){return b.own},nx:function(b){return b.nx}};
 function sorted(){var o=S.sort;var L=LIST.filter(match).slice();L.sort(function(a,b){var va=SK[o.k](a),vb=SK[o.k](b);return(va<vb?-1:va>vb?1:0)*o.d||(a.reg<b.reg?1:-1)});return L}
 function hb(k,label,r){var o=S.sort,on=o.k===k,ic=on?(o.d>0?I.up:I.down):I.sort;return'<button type="button"'+(r?' class="r"':'')+' data-sls="'+k+'"'+(on?' aria-sort="'+(o.d>0?'ascending':'descending')+'"':'')+'>'+(r?ic+' '+label:label+' '+ic)+'</button>'}
-function row(b){return'<a class="sl-tr" href="'+(b.href||'journey.html')+'" aria-label="Open '+b.reg+'"><span class="reg">'+b.reg+'</span><span class="pl-vh"><b>'+esc(b.veh)+'</b><small>'+b.yr+'</small></span><span>'+gp(b)+'</span>'+stp(b)+'<span>'+stc(b)+'</span><span class="pr-n">'+dd(b)+'</span>'+(b.loc?'<span class="sl-v pl-tr" title="'+esc(b.loc)+'">'+esc(b.loc)+'</span>':DASH)+own(b)+nx(b)+'<span class="sl-go" aria-hidden="true">'+I.arr+'</span></a>'}
-function card(b){var sub=[b.yr].concat(b.loc?[b.loc]:[]).concat([b.nx]).join(' · ');return'<a class="glass sl-cd pl-cd" href="'+(b.href||'journey.html')+'" aria-label="Open '+b.reg+'"><div class="top"><span class="reg">'+b.reg+'</span>'+(b.g?gp(b):'')+stc(b)+'</div><div class="veh">'+esc(b.veh)+'</div><div class="pl-sub" title="'+esc(sub)+'">'+esc(sub)+'</div>'+stp(b)+'<div class="pl-ft">'+own(b)+dd(b)+'</div></a>'}
-function bcard(b){return'<a class="pl-bc" href="'+(b.href||'journey.html')+'" aria-label="Open '+b.reg+'"><div class="top"><span class="reg">'+b.reg+'</span>'+(b.g?gp(b):'')+'</div><div class="veh">'+esc(b.veh)+'</div>'+stp(b)+'</a>'}
+function lk(b){return b.href||(b.step<=8?'leads.html#lead-'+b.reg:b.step<=11||b.step===24?'finance.html':b.step<=18?'prep.html':'listings.html')}
+function row(b){return'<a class="sl-tr" href="'+lk(b)+'" aria-label="Open '+b.reg+'"><span class="reg">'+b.reg+'</span><span class="pl-vh"><b>'+esc(b.veh)+'</b><small>'+b.yr+'</small></span><span>'+gp(b)+'</span>'+stp(b)+'<span>'+stc(b)+'</span><span class="pr-n">'+dd(b)+'</span>'+(b.loc?'<span class="sl-v pl-tr" title="'+esc(b.loc)+'">'+esc(b.loc)+'</span>':DASH)+own(b)+nx(b)+'<span class="sl-go" aria-hidden="true">'+I.arr+'</span></a>'}
+function card(b){var sub=[b.yr].concat(b.loc?[b.loc]:[]).concat([b.nx]).join(' · ');return'<a class="glass sl-cd pl-cd" href="'+lk(b)+'" aria-label="Open '+b.reg+'"><div class="top"><span class="reg">'+b.reg+'</span>'+(b.g?gp(b):'')+stc(b)+'</div><div class="veh">'+esc(b.veh)+'</div><div class="pl-sub" title="'+esc(sub)+'">'+esc(sub)+'</div>'+stp(b)+'<div class="pl-ft">'+own(b)+dd(b)+'</div></a>'}
+function bcard(b){return'<a class="pl-bc" href="'+lk(b)+'" aria-label="Open '+b.reg+'"><div class="top"><span class="reg">'+b.reg+'</span>'+(b.g?gp(b):'')+'</div><div class="veh">'+esc(b.veh)+'</div>'+stp(b)+'</a>'}
 function render(){
  var n=LIST.filter(match).length,body;
  if(!n)body='<div class="glass sl-tw"><div class="sl-empty">No buses match.</div></div>';
@@ -1405,7 +1406,7 @@ function readout(k){var p=PH.filter(function(x){return x.k===k})[0],n;
  if(k==='all'){var c=function(x){return inPh(x).length};return{tg:'PIPELINE',tt:'Pipeline board',vl:LIST.length,sb:['buses in the pipeline,',c('lead')+' lead, '+c('buy')+' buy,',c('prep')+' prepare, '+c('sell')+' sell'],ol:'Grouped by phase',pct:1}}
  if(p){n=inPh(k).length;return{tg:'PHASE',tt:p.t,vl:n,sb:'steps '+p.r,pct:n/LIST.length}}
  var s=STS[+k.slice(1)];n=inSt(s).length;return{tg:'STATUS',tt:s,vl:n,sb:n===1?'bus':'buses',pct:n/LIST.length}}
-function oRow(b){return'<a class="sl-or pl-or" href="'+(b.href||'journey.html')+'" aria-label="Open '+b.reg+'"><span class="reg">'+b.reg+'</span><span class="sl-v" style="font-size:14px">'+esc(b.veh)+' <span class="sl-d" data-yr="'+b.yr+'"></span><small style="display:block;font-size:12.5px;color:var(--mut)">'+b.step+'/25 '+b.dep+(b.gate?' · '+b.gate:'')+(b.days!=null?' · '+b.days+' d in stock':'')+'</small></span><span class="gs">'+(b.g?gp(b):'')+stc(b)+'</span>'+nx(b)+'</a>'}
+function oRow(b){return'<a class="sl-or pl-or" href="'+lk(b)+'" aria-label="Open '+b.reg+'"><span class="reg">'+b.reg+'</span><span class="sl-v" style="font-size:14px">'+esc(b.veh)+' <span class="sl-d" data-yr="'+b.yr+'"></span><small style="display:block;font-size:12.5px;color:var(--mut)">'+b.step+'/25 '+b.dep+(b.gate?' · '+b.gate:'')+(b.days!=null?' · '+b.days+' d in stock':'')+'</small></span><span class="gs">'+(b.g?gp(b):'')+stc(b)+'</span>'+nx(b)+'</a>'}
 function head(tg,tt,ps,lab,val){return'<div class="o-ch"><div style="min-width:0">'+rs(0,tg,'div','o-k')+rs(1,tt,'h2')+rs(2,ps,'p','ps')+'</div>'+rs(2,'<small>'+lab+'</small><p>'+val+'</p>','div','o-ins')+'</div>'}
 function card2(k){
  var p=PH.filter(function(x){return x.k===k})[0],L,all,tg,tt,ps;
@@ -1431,7 +1432,7 @@ function orbit(){
 document.addEventListener('click',function(e){var b=e.target.closest('[data-plon]');if(!b)return;O.k=b.dataset.plon;orbit()});
 addEventListener('resize',function(){if(document.body.classList.contains('vorb')){O.key='';orbit()}});
 
-
+(function(){var u=$('#plUpd');if(u){var d=new Date();u.textContent=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}})();
 applyHash();
 
 })();
