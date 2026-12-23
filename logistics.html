@@ -1281,7 +1281,7 @@ var MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
 function dstr(d){return d.getDate()+' '+MN[d.getMonth()]+' '+d.getFullYear()}
 function stamp(){var d=new Date();return d.getDate()+' '+MN[d.getMonth()]+', '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
 function toast(t,k){if(window.eqtAdapt)eqtAdapt(t,k);else if(window.eqToast)eqToast({type:k||'success',title:t})}
-var NB=null,PLAN=[],DRIVERS0=['Juman Chacha','Lars Pettersson','Nina Bergström'];
+var NB=null,PLAN=[],DRIVERS0=['William','Lars Pettersson','Nina Bergström'];
 (function(){var J=pjOf('NOT119');if(!J||!J.pay)return;var L=flowLead('NOT119'),P=paOf('NOT119'),sel=(P&&P.seller)||(L&&L.from)||'Nettbuss Sør AS';
  NB={reg:'NOT119',veh:L&&L.mm||'Volvo 9700 HD',yr:2018,days:0,to:DEPOT,ct:sel,sg:P&&P.signer||null,note:'',clr:1,flow:1};nbSync();SECS[0].rows.unshift(NB);if(J.lg)DRV.push(NB)})();
 function nbSync(){var G=pjOf('NOT119').lg,V=G&&G.del;Object.assign(NB,V?{st:V.cust?'In custody · step 13':'Delivered · step 13',from:G.from,date:V.date,drv:G.drv,ast:'Completed',ph:NB.sg?NB.sg.name:'',ad:G.from,site:G.site||''}:G?{st:'Collection planned · step 12',from:G.from,date:G.date,drv:G.drv,ast:'Planned',ph:NB.sg?NB.sg.name:'',ad:G.from,site:G.site||''}:{st:'Seller paid · step 11',from:NB.ct+', Norway',date:'Not planned',drv:'Not assigned',ast:'To plan',ph:NB.sg?NB.sg.name:'',ad:'Norway',site:''});PLAN=NB.ast==='To plan'?[NB]:[]}

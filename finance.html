@@ -1609,7 +1609,7 @@ function payDone(reg){var Y=payOf(reg),V=invOf(reg),X=fxOf(reg);if(!Y)return;
  +'<div class="pa-box ok"><b>'+kr(Y.amt)+' SEK paid to '+esc(FB.seller)+'</b><small>Paid '+esc(Y.at)+' by '+esc(Y.by)+'. Truxco now owns '+reg+'. The bus is still at the seller in Norway.</small></div>'
  +'<dl class="pd-kv"><div><dt>Payment date</dt><dd>'+esc(Y.date)+'</dd></div><div><dt>Reference</dt><dd>'+esc(Y.ref)+'</dd></div><div><dt>Paid to IBAN</dt><dd>NO93 8601 1117 947</dd></div><div><dt>BIC</dt><dd>DNBANOKK</dd></div><div><dt>Invoice</dt><dd>'+esc(V.no)+'</dd></div><div><dt>Fortnox check</dt><dd>'+(Y.fxAt?'Matched, '+esc(Y.fxAt):'Awaiting the next run')+'</dd></div></dl>'
  +'<div class="pa-btns"><button class="gh" type="button" data-fnva="rec">View in the Fortnox reconciliation</button></div>'
- +'<div class="pa-box"><b>What happens next</b><small>Step 12: Javad Asghar (Logistics) plans the collection from '+esc(FB.seller)+'. Step 13: driver Juman Chacha brings the bus to the depot.</small></div></div>'
+ +'<div class="pa-box"><b>What happens next</b><small>Step 12: Javad Asghar (Logistics) plans the collection from '+esc(FB.seller)+'. Step 13: driver William brings the bus to the depot.</small></div></div>'
  +'<div class="df"><button class="gh" type="button" data-close>Close</button><a class="gh" href="projects.html#'+reg+'" style="display:inline-flex;align-items:center;margin-left:auto;text-decoration:none;color:var(--hi)">Open the project</a></div>')}
 document.addEventListener('click',function(e){var t=e.target.closest('button');if(!t||!FB)return;
  if(t.hasAttribute('data-paygo')){payOpen(FB.reg);return}
