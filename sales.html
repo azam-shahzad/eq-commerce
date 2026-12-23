@@ -1343,7 +1343,7 @@ function agOpen(reg){var d=DEALS.filter(function(b){return b.reg===reg})[0];if(!
 function agClose(){var m=$('#agm');if(m&&!m.hidden){m.hidden=true;var b=$('#ngAg');b&&b.focus()}}
 function agSave(){var reg=S.ag,d=DEALS.filter(function(b){return b.reg===reg})[0];if(!d)return;var v=num($('#agP').value),over=d.walk&&v&&v>d.walk,why=$('#agWhy').value.trim();
  if(!v){$('#agPE').hidden=false;$('#agPF').classList.add('bad');$('#agP').focus();return}
- if(!d.walk){$('#agP').focus();return}
+ if(!d.walk){$('#agChk').innerHTML='<div class="sl-wa"><i style="background:#F2C94C"></i><div><b>Record G1 first</b><small>'+reg+' has no walk-away yet. Record G1 in <a href="leads.html#lead-'+reg+'">Leads</a>, then agree the price here. No G1, no purchase.</small></div></div><div class="f" style="margin-top:-6px"><span class="err2" id="agG1E" role="alert">Record G1 first. The price cannot be agreed without a walk-away.</span></div>';var g1a=$('#agChk a');g1a.scrollIntoView({block:'nearest'});g1a.focus({preventScroll:true});return}
  var gap=agGap(reg,v),sub=$('#agSub').value.trim();if(gap&&!sub){$('#agSubE').hidden=false;$('#agSubF').classList.add('bad');$('#agSub').focus();return}
  if(over&&!why){$('#agWhyE').hidden=false;$('#agWhyF').classList.add('bad');$('#agWhy').focus();return}
  var F=FLOW.deals[reg]=FLOW.deals[reg]||{log:[]};if(gap)(F.log=F.log||[]).push({at:stamp(),by:'Omer Duranni',ch:$('#agCh').value,agreed:v,sub:sub,why:over?why:''});F.agreed={price:v,at:stamp(),by:'Omer Duranni',ch:$('#agCh').value,why:over?why:''};if(FLOW.reg===reg)FLOW.step=7;saveFlow();
