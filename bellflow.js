@@ -21,8 +21,9 @@ function group(F,L){
  if(conv)add('bus',3,'Sales',conv.at,'ok',MINT,reg+' found in Bilvision','Next: record the G1 grade and the price limits.',lead);
  var g=L.g1,offer='sales.html#offer-'+reg;if(!g)return out;
  add('g1',4,'Sales',g.at,'gate',OR,'G1 recorded on '+reg,g.grade+' → '+g.target+'. Next: negotiate with the seller.',offer);
- var D=F.deals&&F.deals[reg]||{},lg=(D.log||[]).filter(function(x){return!x.agreed}),e=lg[lg.length-1],G=D.agreed,P=G&&D.pa,ag='finance.html#agreement-'+reg;
+ var D=F.deals&&F.deals[reg]||{},al=(D.log||[]).filter(function(x){return!x.agreed}),bk=al[al.length-1],lg=al.filter(function(x){return!x.back}),e=lg[lg.length-1],G=D.agreed,P=G&&D.pa,ag='finance.html#agreement-'+reg;
  if(e)add('neg'+lg.length,5,'Sales',e.at,'user',CYAN,'Seller contacted about '+reg,(e.ours?'We offered '+kr(e.ours)+'. ':'')+'Next: agree the price.',offer);
+ if(bk&&bk.back)add('bk'+al.length,7,'Sales',bk.at,'dmg',CORAL,reg+' sent back to negotiation',bk.sub,offer);
  if(G)add('deal',6,'Sales',G.at,'ok',MINT,reg+' agreed at '+kr(G.price),P&&!G.fig?'Next: Finance sends the purchase agreement.':'Next: check and confirm the figures.',P?ag:lead+'/figures');
  if(G&&G.fig)add('fig',7,'Sales',G.fig.at,'doc',GOLD,'Figures confirmed on '+reg,'Next: Finance sends the purchase agreement.',ag);
  if(P){add('pa',7,'Finance',P.sentAt,'doc',GOLD,'Purchase agreement sent for '+reg,'Next: '+P.signer.name+' signs in Scrive.',ag);

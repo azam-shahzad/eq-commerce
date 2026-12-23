@@ -1420,7 +1420,7 @@ body.vdet #detailView{position:absolute;left:528px;right:0;top:-6px;z-index:1;pa
 <div class="drw atd gd lvd" id="fgd" role="dialog" aria-modal="true" aria-labelledby="fgT" inert>
   <div class="dh"><span class="lv-step" aria-hidden="true">07</span><div><h3 id="fgT">Confirm the figures</h3><p>Omer Duranni · Sales checks the draft before Finance sends it</p></div><div class="ibs"><button class="ib" type="button" data-gclose aria-label="Close" title="Close (Esc)">✕</button></div></div>
   <div class="db cpb" id="fgB"></div>
-  <div class="atf"><button type="button" class="gh cpx" data-gclose>Cancel</button><button type="button" class="mint atu" id="fgGo">Confirm figures</button></div>
+  <div class="atf"><button type="button" class="gh" id="fgBk" style="margin-right:auto">Send back</button><button type="button" class="gh cpx" data-gclose id="fgX">Cancel</button><button type="button" class="gh cpx" id="fgNo" hidden>Keep checking</button><button type="button" class="mint atu" id="fgGo">Confirm figures</button><button type="button" class="mint atu" id="fgBg" hidden>Send back to negotiation</button></div>
 </div>
 <div class="dim" id="dim"></div>
 <div class="toast" id="toast" role="status"></div>
@@ -1428,6 +1428,9 @@ body.vdet #detailView{position:absolute;left:528px;right:0;top:-6px;z-index:1;pa
 <style id="fig-css">
 /* step 7: the köpeavtal draft, shown on paper as the seller will see it */
 #fgd{width:min(760px,calc(100vw - 32px))}
+#fgd [hidden]{display:none!important}
+#fgV,#fgS{display:flex;flex-direction:column;gap:16px}
+#fgd .atf{flex-wrap:wrap}
 .fg-p{background:#FFFFFF;color:#1C262C;border-radius:8px;padding:28px 24px;font:400 12.5px/1.4 var(--body)}
 .fg-h{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:12px}
 .fg-h b{display:block;font:800 18px var(--body)}.fg-h small{font-size:11px}
@@ -1712,27 +1715,40 @@ function money(v){return v?'<span class="lv-mono">'+nf(v)+' kr</span>':'<span cl
 function agOf(reg){return FLOW.deals&&FLOW.deals[reg]&&FLOW.deals[reg].agreed||null}
 /* step 7: Sales checks the figures on the draft before Finance can send it. Kept on the agreed price, so a new price needs a new check. */
 function figOf(reg){var a=agOf(reg);return a&&a.fig||null}
+var FGS=[['loc','Street address','lgLoc'],['pc','Postcode','lgPc'],['city','City','lgCity'],['org','Org number','lgOrg']];
 function figOpen(reg){var C=CAND[reg],A=agOf(reg);if(!C||!A||paOf(reg)||figOf(reg))return;var b=BV[reg]||{},x=LEADS.filter(function(l){return l.reg===reg})[0],d=x&&x.d||{},s=SELLER[C.from]||[],ok=function(v){return v&&v!=='—'?v:''},vat=Math.round(A.price*.25),NJ='\u2060',
-  S1={loc:d.loc,pc:d.pc,city:d.city,org:d.org},miss=[['loc','street address'],['pc','postcode'],['city','city'],['org','org number']].filter(function(m){return!S1[m[0]]}).map(function(m){return m[1]}),
-  c=function(k,v,cl){return'<div class="'+(cl||'')+'"><small>'+k+'</small>'+NJ+esc(v||'—')+'</div>'},r=function(k,v,cl){return'<div class="'+(cl||'')+'"><dt>'+k+'</dt><dd>'+NJ+nf(v)+' SEK</dd></div>'};
+  c=function(k,v,cl,id){return'<div class="'+(cl||'')+'"><small>'+k+'</small><span'+(id?' data-fgc="'+id+'"':'')+'>'+NJ+esc(v||'—')+'</span></div>'},r=function(k,v,cl){return'<div class="'+(cl||'')+'"><dt>'+k+'</dt><dd>'+NJ+nf(v)+' SEK</dd></div>'};
  /* NJ: an invisible word joiner in front of a number, so the count-up never shows a wrong figure on the draft */
- $('#fgB').innerHTML='<p class="cpi" style="color:var(--mut)">Check the price, the bus and the seller. This is the draft as the seller will see it, so it is in Swedish.</p>'
-  +(miss.length?'<div class="ld-info" style="margin:0;border-color:rgba(242,201,76,.45);background:rgba(242,201,76,.05);color:var(--mut)"><b style="color:var(--hi)">Missing on the seller:</b> '+miss.join(', ')+'. They show as a dash on the draft.</div>':'')
+ $('#fgB').innerHTML='<div id="fgV"><p class="cpi" style="color:var(--mut)">Check the price, the bus and the seller. This is the draft as the seller will see it, so it is in Swedish.</p>'
+  +'<section class="lv-sec"><h4 class="lv-h4" style="margin:0">Seller details</h4><p class="lv-p" id="fgMs"></p><div class="lv-g2">'+FGS.map(function(f){return'<div class="cpf"><label for="fg-'+f[0]+'">'+f[1]+' <em>*</em></label><input id="fg-'+f[0]+'" data-fgi="'+f[0]+'" autocomplete="off" value="'+esc(d[f[0]]||'').replace(/"/g,'&quot;')+'"><small class="cperr" hidden>Add the '+f[1].toLowerCase()+'.</small></div>'}).join('')+'</div></section>'
   +'<div class="fg-p" lang="sv"><div class="fg-h"><div><b>KÖPEAVTAL</b><small>(Avser försäljning till näringsidkare)</small></div><div style="text-align:right"><b>TRUXCO</b><small>Avtalsdatum: '+new Date().toLocaleDateString('sv-SE')+'</small></div></div>'
-  +'<div class="fg-t">'+c('Köpare','Truxco AB')+c('Säljare',C.from)+c('Adress','Truxco depot')+c('Adress',d.loc)+c('Postnr.','','s3')+c('Postort','Malmö','s3')+c('Postnr.',d.pc,'s3')+c('Postort',d.city,'s3')
-  +c('Org.nr.','','s3')+c('Kontaktperson','Qamar Ali','s3')+c('Org.nr.',d.org,'s3')+c('Kontaktperson',d.rep,'s3')+c('Säljarens telefon',d.ph||ok(s[0]))+c('Säljarens e-post',d.em||ok(s[1]))
+  +'<div class="fg-t">'+c('Köpare','Truxco AB')+c('Säljare',C.from)+c('Adress','Truxco depot')+c('Adress',d.loc,'','loc')+c('Postnr.','','s3')+c('Postort','Malmö','s3')+c('Postnr.',d.pc,'s3','pc')+c('Postort',d.city,'s3','city')
+  +c('Org.nr.','','s3')+c('Kontaktperson','Qamar Ali','s3')+c('Org.nr.',d.org,'s3','org')+c('Kontaktperson',d.rep,'s3')+c('Säljarens telefon',d.ph||ok(s[0]))+c('Säljarens e-post',d.em||ok(s[1]))
   +c('Reg.nr.',reg,'s4')+c('Märke/Modell',C.mm,'s4')+c('År',String(b.year||''),'s4')+c('Chassinr.',b.vin,'s4')+c('Färdmätare',b.km,'s4')+c('Leveranspunkt',d.del,'s4')
   +'<div class="s12 cap">Prisuppställning</div><div class="s12"><dl>'+r('Pris exkl. moms',A.price)+r('Moms 25 %',vat)+r('Pris inkl. moms',A.price+vat,'tot')+'</dl></div></div></div>'
-  +'<div class="g1-mg ok"><div><small>AGREED PRICE</small><b>'+NJ+nf(A.price)+' SEK</b></div><p>Excl. VAT. Agreed '+esc(A.at)+' by '+esc(A.by)+'. The walk-away is '+nf((C.g1||{}).wa||0)+' SEK.</p></div>';
- D.fig=reg;dOpen('fgd')}
-function figSave(){var reg=D.fig,A=agOf(reg);if(!A||A.fig)return;A.fig={at:stamp(),by:'Omer Duranni'};saveFlow();var x=LEADS.filter(function(l){return l.reg===reg})[0];if(x){x.next='Purchase agreement';aud(x.id,'Figures confirmed for the purchase agreement',nf(A.price)+' SEK excl. VAT')}
+  +'<div class="g1-mg ok"><div><small>AGREED PRICE</small><b>'+NJ+nf(A.price)+' SEK</b></div><p>Excl. VAT. Agreed '+esc(A.at)+' by '+esc(A.by)+'. The walk-away is '+nf((C.g1||{}).wa||0)+' SEK.</p></div></div>'
+  +'<div id="fgS" hidden><p class="cpi" style="color:var(--mut)">The agreed price of '+nf(A.price)+' SEK is taken off '+reg+' and the bus goes back to step 5. Your reason is kept in the deal log.</p><div class="cpf"><label for="fgR">Why are you sending it back? <em>*</em></label><textarea id="fgR" rows="4"></textarea><small>For example: the price on the draft is not what the seller agreed to.</small><small class="cperr" hidden>Add a reason before you send it back.</small></div></div>';
+ $('#fgB').querySelectorAll('[data-fgi]').forEach(function(i){i.addEventListener('input',function(){var v=i.value.trim();$('#fgB [data-fgc="'+i.dataset.fgi+'"]').textContent=NJ+(v||'—');if(v)lgErr(i,false);figMiss()})});
+ $('#fgR').addEventListener('input',function(){if(this.value.trim())lgErr(this,false)});
+ figMiss();figMode(false);D.fig=reg;dOpen('fgd')}
+function figMiss(){var m=FGS.filter(function(f){return!$('#fg-'+f[0]).value.trim()}).map(function(f){return f[1].toLowerCase()});$('#fgMs').textContent=m.length?'Missing: '+m.join(', ')+'. The agreement cannot be sent without them.':'All filled in. They are saved on the lead when you confirm.'}
+/* back: the reason form replaces the draft while sending the price back */
+function figMode(back){$('#fgV').hidden=back;$('#fgS').hidden=!back;['fgBk','fgX','fgGo'].forEach(function(i){$('#'+i).hidden=back});['fgNo','fgBg'].forEach(function(i){$('#'+i).hidden=!back});$('#fgT').textContent=back?'Send back to negotiation':'Confirm the figures';$('#fgB').scrollTop=0}
+/* write what was typed about the seller to the lead, one audit line per change */
+function figKeep(x){if(!x)return;x.d=x.d||{};FGS.forEach(function(f){var v=$('#fg-'+f[0]).value.trim(),o=x.d[f[0]]||'';if(v===o)return;x.d[f[0]]=v;aud(x.id,f[1]+' changed',(o||'empty')+' → '+(v||'empty'))})}
+function figBack(){var reg=D.fig,A=agOf(reg),r=$('#fgR');if(!A||A.fig||paOf(reg))return;if(!r.value.trim()){lgErr(r,true);r.focus();return}
+ var F=FLOW.deals[reg],x=LEADS.filter(function(l){return l.reg===reg})[0];(F.log=F.log||[]).push({at:stamp(),by:'Omer Duranni',ch:'Step 7',back:A.price,sub:r.value.trim()});delete F.agreed;if(FLOW.reg===reg)FLOW.step=5;
+ if(x){figKeep(x);x.status='Negotiating';x.next='Negotiate';keep(x);aud(x.id,'Sent back to negotiation',nf(A.price)+' SEK: '+r.value.trim())}saveFlow();
+ dClose(true);renderCand('');scrollTo(0,0);render();orbit();var g=$('#lv-gate');if(g&&window.eqGlow)eqGlow(g);toast(reg+' sent back to negotiation · Next: agree a new price with the seller')}
+function figSave(){var reg=D.fig,A=agOf(reg);if(!A||A.fig)return;var bad=null;FGS.forEach(function(f){var i=$('#fg-'+f[0]),no=!i.value.trim();lgErr(i,no);if(no&&!bad)bad=i});if(bad){bad.scrollIntoView({block:'center'});bad.focus({preventScroll:true});return}
+ A.fig={at:stamp(),by:'Omer Duranni'};var x=LEADS.filter(function(l){return l.reg===reg})[0];if(x){figKeep(x);x.next='Purchase agreement';keep(x);if(FLOW.reg===reg)FLOW.step=7}saveFlow();if(x){aud(x.id,'Figures confirmed for the purchase agreement',nf(A.price)+' SEK excl. VAT')}
  dClose(true);var y=scrollY;renderCand('');scrollTo(0,y);render();orbit();var g=$('#lv-fig');if(g&&window.eqGlow)eqGlow(g);toast('Figures confirmed on '+reg+' · Next: Finance sends the purchase agreement in Scrive')}
 function figCard(reg){var A=agOf(reg),F=figOf(reg),P=paOf(reg);if(!A||pjOf(reg)||(P&&!F))return'';
  return'<section class="glass lv-gate'+(F?' ok':'')+'" id="lv-fig"><span class="k">STEP 7'+(F?' ✓':'')+'</span><div><b>'+(F?'Figures confirmed by '+esc(F.by)+' on '+esc(F.at):'Purchase agreement: confirm the figures')+'</b><small>'+(F?(P?'The agreement is out in Scrive.':'Finance can now send the agreement in Scrive.'):'Sales has not confirmed the figures yet. Finance sends the agreement once Sales has confirmed them on the draft.')+'</small></div>'+(F?'':'<button type="button" class="mint" data-figopen="'+reg+'">Check and confirm figures</button>')+'</section>'}
 function paOf(reg){return FLOW.deals&&FLOW.deals[reg]&&FLOW.deals[reg].pa||null}
 function pjOf(reg){return FLOW.projects&&FLOW.projects[reg]||null}
 function negBody(C){var w=C.g1?C.g1.wa:C.comm.wa,A=agOf(C.reg);return'<div class="ld-wa" style="border-color:rgba(242,201,76,.5);box-shadow:inset 3px 0 0 #F2C94C"><dt>MAX WALK-AWAY PRICE</dt><dd class="lv-mono">'+(w?nf(w)+' kr':'Set at G1')+'</dd><p>The most we pay: set at G1.</p></div>'+(A?'<div class="ld-wa" style="margin-top:10px;border-color:rgba(143,230,195,.5);box-shadow:inset 3px 0 0 #8FE6C3"><dt>AGREED PRICE</dt><dd class="lv-mono">'+nf(A.price)+' kr</dd><p>Agreed by '+esc(A.by)+', '+esc(A.at)+' · seller confirmed by '+esc(A.ch).toLowerCase()+'.</p></div>':'')+'<b class="ld-dl">Deal log</b>'+dealLog(C.reg)}
-function dealLog(reg){var L=(FLOW.deals&&FLOW.deals[reg]&&FLOW.deals[reg].log)||[];if(!L.length)return'<p class="ld-mu">No notes or offers logged yet.</p>';return'<div class="ng-log">'+L.slice().reverse().map(function(e){var pr=[];if(e.agreed)pr.push('Agreed at '+nf(e.agreed)+' kr');if(e.ours)pr.push('We offered '+nf(e.ours)+' kr');if(e.theirs)pr.push('They asked '+nf(e.theirs)+' kr');return'<div class="ng-e"><div class="t">'+esc(e.at)+' · '+esc(e.by)+' · '+esc(e.ch)+'</div>'+(pr.length?'<div class="p">'+pr.join(' · ')+'</div>':'')+'<p>'+esc(e.sub)+'</p></div>'}).join('')+'</div><a class="ld-mu" style="color:#8FE6C3" href="sales.html#offer-'+reg+'">'+(agOf(reg)?'See the deal in Sales':'Open the negotiation in Sales')+' →</a>'}
+function dealLog(reg){var L=(FLOW.deals&&FLOW.deals[reg]&&FLOW.deals[reg].log)||[];if(!L.length)return'<p class="ld-mu">No notes or offers logged yet.</p>';return'<div class="ng-log">'+L.slice().reverse().map(function(e){var pr=[];if(e.back)pr.push('Sent back: '+nf(e.back)+' kr no longer agreed');if(e.agreed)pr.push('Agreed at '+nf(e.agreed)+' kr');if(e.ours)pr.push('We offered '+nf(e.ours)+' kr');if(e.theirs)pr.push('They asked '+nf(e.theirs)+' kr');return'<div class="ng-e"><div class="t">'+esc(e.at)+' · '+esc(e.by)+' · '+esc(e.ch)+'</div>'+(pr.length?'<div class="p">'+pr.join(' · ')+'</div>':'')+'<p>'+esc(e.sub)+'</p></div>'}).join('')+'</div><a class="ld-mu" style="color:#8FE6C3" href="sales.html#offer-'+reg+'">'+(agOf(reg)?'See the deal in Sales':'Open the negotiation in Sales')+' →</a>'}
 var BLK='<p class="lv-blk">Blocked until this is done: Set G1 grade + commercial terms before purchase (no G1 ⇒ no purchase). Actions here are unavailable; snoozing defers the reminder, not the requirement.</p>';
 function flowFiles(reg){var A=[],PA=paOf(reg),PJ=pjOf(reg);
  if(PA&&PA.truxcoAt)A.push({t:esc(PA.truxcoAt)+' · '+esc(PA.by)+' · Step 7',p:'Signed köpeavtal (PDF) · '+esc(PA.doc),d:esc(PA.kind)+', signed by '+esc(PA.signer.name)+' for '+esc(PA.seller)+' and by Truxco in Scrive.'});
@@ -1871,6 +1887,9 @@ document.addEventListener('click',function(e){var t=e.target.closest('button,a,[
  if(t.hasAttribute('data-g1open')){g1Open();return}
  if(ds.figopen){figOpen(ds.figopen);return}
  if(t.id==='fgGo'){figSave();return}
+ if(t.id==='fgBk'){figMode(true);$('#fgR').focus();return}
+ if(t.id==='fgNo'){figMode(false);$('#fgBk').focus();return}
+ if(t.id==='fgBg'){figBack();return}
  if(ds.g1p){var grp=t.parentNode;grp.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b===t)});grp.dataset.v=ds.g1p;var er=grp.closest('.cpf').querySelector('.cperr');if(er)er.hidden=true;if(grp.id==='g1Now'||grp.id==='g1Tg')g1Plan();return}
  if(t.id==='g1Go'){g1Save();return}
  if(ds.lvob){var Cc=CAND[S.detail];Cc.ob[ds.lvob]=1;var lx=LEADS.filter(function(l){return l.reg===S.detail})[0];if(lx)keep(lx);var y=scrollY;renderCand('');scrollTo(0,y);orbit();toast('Obligation resolved · recorded against you, '+now());return}
