@@ -989,6 +989,7 @@ body.vorb .sl-kpi[data-slon]{cursor:pointer}
 .ag-nx li{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;font-size:13px;line-height:1.45;color:var(--mut)}
 .ag-nx li+li{border-top:1px solid var(--line2)}
 .ag-nx b{color:var(--hi);font-weight:600}
+.ag-pt li>div{flex:1;min-width:0}.ag-pt small{display:block;font-size:12px;color:var(--mut)}.ag-pt b{font-variant-numeric:tabular-nums}.ag-pt li>i{flex:none;width:8px;height:8px;border-radius:50%;margin:6px 7px 0;background:#66737A}.ag-pt li.us>i{background:#6FD8EC}.ag-pt li.them>i{background:#F2C94C}.ag-pt li.fin>i{background:#8FE6C3}
 .ag-nx span{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#1C262C;border:1px solid var(--line);font:600 11px 'JetBrains Mono',ui-monospace,monospace;color:var(--mut)}
 </style></head><body><div id="app">
 <div class="wrap">
@@ -1279,7 +1280,7 @@ function negOpen(reg){var d=DEALS.filter(function(b){return b.reg===reg})[0];if(
  if(!wa)gap='<div class="sl-wa"><i style="background:#F2C94C"></i><div><b>No walk-away yet</b><small>Record G1 in <a href="leads.html#lead-'+reg+'">Leads</a> before you make an offer. No G1, no purchase.</small></div></div>';
  else if(ours&&theirs){var df=theirs-ours;gap='<div class="sl-wa"><i style="background:'+(df<=0?'#8FE6C3':'#F2C94C')+'"></i><div><b>'+(df<=0?'Prices meet at '+kr(ours)+' SEK':kr(df)+' SEK between us')+'</b><small>Their price '+kr(theirs)+' SEK · our offer '+kr(ours)+' SEK'+(ours>wa?' · our offer is '+kr(ours-wa)+' SEK over walk-away':' · '+kr(wa-ours)+' SEK under walk-away')+'</small></div></div>'}
  else gap='<div class="sl-wa"><i></i><div><b>Walk-away '+kr(wa)+' SEK</b><small>Going over it is allowed, but the reason is recorded.</small></div></div>';
- var lg=log.length?'<div class="ng-log">'+log.slice().reverse().map(function(e){var pr=[];if(e.ours)pr.push('We offered '+kr(e.ours)+' SEK');if(e.theirs)pr.push('They asked '+kr(e.theirs)+' SEK');return'<div class="ng-e"><div class="t"><span>'+esc(e.at)+'</span><span>·</span><span>'+esc(e.by)+'</span><span>·</span><span>'+esc(e.ch)+'</span></div>'+(pr.length?'<div class="p">'+pr.join(' · ')+(e.why?' <span class="ov">· over walk-away</span>':'')+'</div>':'')+'<p>'+esc(e.sub)+'</p>'+(e.why?'<p><span class="ov">Why over walk-away:</span> '+esc(e.why)+'</p>':'')+'</div>'}).join('')+'</div>':'<div class="ng-empty">Nothing logged yet. Log the first call, email or meeting below.</div>';
+ var lg=log.length?'<div class="ng-log">'+log.slice().reverse().map(function(e){var pr=[];if(e.agreed)pr.push('Agreed at '+kr(e.agreed)+' SEK');if(e.ours)pr.push('We offered '+kr(e.ours)+' SEK');if(e.theirs)pr.push('They asked '+kr(e.theirs)+' SEK');return'<div class="ng-e"><div class="t"><span>'+esc(e.at)+'</span><span>·</span><span>'+esc(e.by)+'</span><span>·</span><span>'+esc(e.ch)+'</span></div>'+(pr.length?'<div class="p">'+pr.join(' · ')+(e.why?' <span class="ov">· over walk-away</span>':'')+'</div>':'')+'<p>'+esc(e.sub)+'</p>'+(e.why?'<p><span class="ov">Why over walk-away:</span> '+esc(e.why)+'</p>':'')+'</div>'}).join('')+'</div>':'<div class="ng-empty">Nothing logged yet. Log the first call, email or meeting below.</div>';
  dOpen('<div class="dh"><span class="sl-n5" aria-hidden="true">05</span><div style="flex:1"><h3 id="dTitle">Negotiate with the seller</h3><p>Omer Duranni · Sales owns this step</p></div><div class="hb">'+XB+'</div></div>'
  +'<div class="db"><div class="f"><label for="ngBus">Which bus?</label><select id="ngBus">'+opts+'</select></div>'
  +'<div class="ng-bus">'+(PH[reg]?'<span class="ph" style="background-image:url('+PH[reg]+')"></span>':'')+'<div class="tx"><div><span class="reg">'+reg+'</span><b>'+esc(mm)+'</b></div><small>Seller: '+esc(d.cp||'—')+'</small>'+(g?'<small>G1: '+g.grade+' → '+g.target+' · '+esc(g.plan)+'</small>':'')+'</div></div>'
@@ -1308,31 +1309,44 @@ function negSave(){var reg=S.neg,d=DEALS.filter(function(b){return b.reg===reg})
  if(o&&t&&o===t){agOpen(reg);return}
  var ne=document.querySelector('.ng-log .ng-e');if(ne){ne.scrollIntoView({block:'center'});if(window.eqGlow)eqGlow(ne)}}
 /* ---------- step 6: deal agreed ---------- */
-function agState(reg){var log=(FLOW.deals[reg]&&FLOW.deals[reg].log)||[],o=null,t=null;log.forEach(function(e){if(e.ours)o=e.ours;if(e.theirs)t=e.theirs});return{o:o,t:t,p:(o&&t&&t<=o)?t:o}}
+function agState(reg){var log=(FLOW.deals[reg]&&FLOW.deals[reg].log)||[],o=null,t=null;log.forEach(function(e){if(e.ours)o=e.ours;if(e.theirs)t=e.theirs});if(!t){var L=flowLead(reg);t=L&&L.g1&&L.g1.ask||null}return{o:o,t:t,p:(o&&t&&t<=o)?t:o}}
+/* how the price got here: what the seller asked, every logged price, then the price being agreed */
+function agPath(reg,v){var L=flowLead(reg),g=L&&L.g1,log=(FLOW.deals[reg]&&FLOW.deals[reg].log)||[],st=agState(reg),li=function(c,b,s){return'<li class="'+c+'"><i aria-hidden="true"></i><div><b>'+b+'</b><small>'+esc(s)+'</small></div></li>'},h='',df=[];
+ if(g&&g.ask)h+=li('them','Seller asked '+kr(g.ask)+' SEK','First price, recorded at G1');
+ log.forEach(function(e){var w=e.at+' · '+e.ch;if(e.ours)h+=li('us','We offered '+kr(e.ours)+' SEK',w);if(e.theirs)h+=li('them','Seller asked '+kr(e.theirs)+' SEK',w)});
+ if(v){if(st.t)df.push(v===st.t?'the seller’s last price':kr(Math.abs(st.t-v))+' SEK '+(v<st.t?'below':'above')+' the seller’s last price');if(st.o)df.push(v===st.o?'our last offer':kr(Math.abs(v-st.o))+' SEK '+(v>st.o?'above':'below')+' our last offer');var s=v===st.t&&v===st.o?'both sides named this price':df.join(', ');
+  h+=li('fin','Agreed at '+kr(v)+' SEK',s?s.charAt(0).toUpperCase()+s.slice(1):'Now')}
+ return h}
+/* a price nobody has logged yet needs a line on what was agreed */
+function agGap(reg,v){var st=agState(reg);return!!v&&v!==st.o&&v!==st.t}
 function agOpen(reg){var d=DEALS.filter(function(b){return b.reg===reg})[0];if(!d)return;S.ag=reg;var L=flowLead(reg),g=L&&L.g1,st=agState(reg),mm=(L&&L.mm)||d.veh;
  var m=$('#agm');if(!m){m=document.createElement('div');m.className='agm';m.id='agm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','agT');document.body.appendChild(m)}
  m.innerHTML='<div class="agp"><div class="dh"><span class="sl-n5" aria-hidden="true">06</span><div style="flex:1"><h3 id="agT">Agree the price</h3><p>Omer Duranni · Sales owns this step</p></div><div class="hb"><button class="ib" type="button" data-agx aria-label="Close" title="Close (Esc)">'+I.x+'</button></div></div>'
  +'<div class="db"><div class="ng-bus">'+(PH[reg]?'<span class="ph" style="background-image:url('+PH[reg]+')"></span>':'')+'<div class="tx"><div><span class="reg">'+reg+'</span><b>'+esc(mm)+'</b></div><small>Seller: '+esc(d.cp||'—')+'</small>'+(g?'<small>G1: '+g.grade+' → '+g.target+' · '+esc(g.plan)+'</small>':'')+'</div></div>'
+ +'<div class="sl-cap">How you got to this price</div><ol class="ag-nx ag-pt" id="agPt"></ol>'
  +'<div class="f" id="agPF"><label for="agP">Agreed price<em>*</em></label><input id="agP" inputmode="numeric" autocomplete="off" value="'+(st.p?kr(st.p):'')+'"><span class="hint2">SEK. The price you and the seller agreed.</span><span class="err2" hidden id="agPE">Enter the agreed price.</span></div>'
  +'<div id="agChk"></div>'
+ +'<div class="f" id="agSubF" hidden><label for="agSub">What was agreed<em>*</em></label><textarea id="agSub" rows="2"></textarea><span class="hint2">This price is not in the deal log yet. Say how you both got to it.</span><span class="err2" hidden id="agSubE">Write down what was agreed. It is saved in the deal log.</span></div>'
  +'<div class="f" id="agWhyF" hidden><label for="agWhy">Why agree above the walk-away?<em>*</em></label><textarea id="agWhy" rows="2"></textarea><span class="err2" hidden id="agWhyE">Write down why. It is kept with the deal.</span></div>'
  +'<div class="f"><label for="agCh">How did the seller confirm?</label><select id="agCh">'+['Phone','Email','Meeting','Video call','SMS / WhatsApp','Site visit'].map(function(c){var lg=(FLOW.deals[reg]&&FLOW.deals[reg].log)||[],lc=lg.length?lg[lg.length-1].ch:'Phone';return'<option'+(c===lc?' selected':'')+'>'+c+'</option>'}).join('')+'</select></div>'
  +'<div class="sl-cap">What happens next</div><ol class="ag-nx"><li><span>06</span><div><b>The price is locked on '+reg+'.</b> Changing it later needs a new agreement.</div></li><li><span>07</span><div><b>Qamar Ali (Finance) sends the purchase agreement in Scrive.</b> The seller signs it online.</div></li><li><span>08</span><div><b>When the seller signs, '+reg+' becomes a Project.</b> Then Finance pays the seller and Logistics collects the bus.</div></li></ol></div>'
  +'<div class="df" style="justify-content:flex-end"><button class="gh" type="button" data-agx>Cancel</button><button class="mint" type="button" id="agGo">Agree the price</button></div></div>';
  m.hidden=false;var inp=$('#agP');
- function chk(){var v=num(inp.value),wa=d.walk,h='';$('#agWhyF').hidden=!(wa&&v&&v>wa);
+ function chk(){var v=num(inp.value),wa=d.walk,h='';$('#agWhyF').hidden=!(wa&&v&&v>wa);$('#agSubF').hidden=!agGap(reg,v);$('#agPt').innerHTML=agPath(reg,v);
   if(v&&wa)h='<div class="sl-wa"><i style="background:'+(v>wa?'#F2C94C':'#8FE6C3')+'"></i><div><b>'+(v>wa?kr(v-wa)+' SEK over walk-away':kr(wa-v)+' SEK under walk-away')+'</b><small>Walk-away '+kr(wa)+' SEK, set at G1'+(st.t?' · seller asked '+kr(st.t)+' SEK last':'')+'.</small></div></div>';
   else if(v&&!wa)h='<div class="sl-wa"><i style="background:#F2C94C"></i><div><b>No walk-away yet</b><small>Record G1 in <a href="leads.html#lead-'+reg+'">Leads</a> first. No G1, no purchase.</small></div></div>';
   $('#agChk').innerHTML=h;$('#agGo').textContent=v?'Agree at '+kr(v)+' SEK':'Agree the price'}
  inp.addEventListener('input',function(){var v=this.value.replace(/[^\d]/g,'');this.value=v?v.replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f'):'';if(v){$('#agPE').hidden=true;$('#agPF').classList.remove('bad')}chk()});
+ $('#agSub').addEventListener('input',function(){if(this.value.trim()){$('#agSubE').hidden=true;$('#agSubF').classList.remove('bad')}});
  $('#agWhy').addEventListener('input',function(){if(this.value.trim()){$('#agWhyE').hidden=true;$('#agWhyF').classList.remove('bad')}});
  chk();setTimeout(function(){inp.focus({preventScroll:true})},40)}
 function agClose(){var m=$('#agm');if(m&&!m.hidden){m.hidden=true;var b=$('#ngAg');b&&b.focus()}}
 function agSave(){var reg=S.ag,d=DEALS.filter(function(b){return b.reg===reg})[0];if(!d)return;var v=num($('#agP').value),over=d.walk&&v&&v>d.walk,why=$('#agWhy').value.trim();
  if(!v){$('#agPE').hidden=false;$('#agPF').classList.add('bad');$('#agP').focus();return}
  if(!d.walk){$('#agP').focus();return}
+ var gap=agGap(reg,v),sub=$('#agSub').value.trim();if(gap&&!sub){$('#agSubE').hidden=false;$('#agSubF').classList.add('bad');$('#agSub').focus();return}
  if(over&&!why){$('#agWhyE').hidden=false;$('#agWhyF').classList.add('bad');$('#agWhy').focus();return}
- var F=FLOW.deals[reg]=FLOW.deals[reg]||{log:[]};F.agreed={price:v,at:stamp(),by:'Omer Duranni',ch:$('#agCh').value,why:over?why:''};if(FLOW.reg===reg)FLOW.step=7;saveFlow();
+ var F=FLOW.deals[reg]=FLOW.deals[reg]||{log:[]};if(gap)(F.log=F.log||[]).push({at:stamp(),by:'Omer Duranni',ch:$('#agCh').value,agreed:v,sub:sub,why:over?why:''});F.agreed={price:v,at:stamp(),by:'Omer Duranni',ch:$('#agCh').value,why:over?why:''};if(FLOW.reg===reg)FLOW.step=7;saveFlow();
  d.stage='agreed';d.agreed=v;d.st=STL.agreed[1]+' · step 6';$('#agm').hidden=true;dClose();render();orbit();
  toast('Deal agreed on '+reg+' · '+kr(v)+' SEK · Next: Finance sends the purchase agreement in Scrive')}
 document.addEventListener('keydown',function(e){var m=$('#agm');if(!m||m.hidden)return;
