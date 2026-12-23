@@ -1,0 +1,67 @@
+/* Bell notifications for the 25-step flow.
+   Reads the shared bus state (localStorage 'eqFlow') and returns one notification per finished step,
+   newest first. Nothing extra is stored: undo or send-back a step and its notification goes too. */
+(function(){
+var M={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+var MINT='#8FE6C3',CYAN='#6FD8EC',GOLD='#F2C94C',OR='#F0834E',CORAL='#F27459';
+function kr(n){return String(Math.round(+n||0)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f')+' SEK'}
+/* '23 Dec 2026, 11:28' or '23 Dec, 11:28' to a number; a time alone has no day, so it gives 0 */
+function when(s){var m=/^(\d{1,2}) ([A-Z][a-z]{2})(?: (\d{4}))?, (\d{2}):(\d{2})/.exec(s||'');if(!m||!(m[2] in M))return 0;
+ var now=new Date(),y=+m[3]||now.getFullYear(),d=new Date(y,M[m[2]],+m[1],+m[4],+m[5]);if(!m[3]&&d-now>864e5)d.setFullYear(y-1);return +d}
+function group(F,L){
+ var out=[],reg=L.reg&&(L.bus||L.g1)?L.reg:'',key=reg||L.id,nm=reg||L.title||'Lead';
+ function add(k,step,by,at,ic,c,t,s,h){if(at)out.push({id:'f-'+key+'-'+k+'-'+at,ic:ic,c:c,t:t,s:s,m:by+' · Step '+step+' · '+at,h:h,at:when(at)})}
+ var A=(F.aud&&F.aud[L.id]||[]).slice().reverse(),edit=null,conv=null,logged=null;
+ A.forEach(function(e){if(e.t==='Lead logged')logged=e;else if(e.t==='Converted to an identified bus')conv=e;else if(e.t!=='Bilvision look-up'&&!conv)edit=e});
+ if(logged&&!conv&&reg)conv=logged;
+ var lead=reg?'leads.html#lead-'+reg:'leads.html#grid';
+ if(logged)add('lead',1,'Sales',logged.at,'user',CYAN,'New lead from '+L.from,'Next: call them and find the bus.',lead);
+ if(edit)add('edit',2,'Sales',edit.at,'user',CYAN,'Lead from '+L.from+' updated','Next: check the bus in Bilvision.',lead);
+ if(!reg)return out;
+ if(conv)add('bus',3,'Sales',conv.at,'ok',MINT,reg+' found in Bilvision','Next: record the G1 grade and the price limits.',lead);
+ var g=L.g1,offer='sales.html#offer-'+reg;if(!g)return out;
+ add('g1',4,'Sales',g.at,'gate',OR,'G1 recorded on '+reg,g.grade+' → '+g.target+'. Next: negotiate with the seller.',offer);
+ var D=F.deals&&F.deals[reg]||{},lg=D.log||[],e=lg[lg.length-1],G=D.agreed,P=G&&D.pa,ag='finance.html#agreement-'+reg;
+ if(e)add('neg'+lg.length,5,'Sales',e.at,'user',CYAN,'Seller contacted about '+reg,(e.ours?'We offered '+kr(e.ours)+'. ':'')+'Next: agree the price.',offer);
+ if(G)add('deal',6,'Sales',G.at,'ok',MINT,reg+' agreed at '+kr(G.price),'Next: Finance sends the purchase agreement.',ag);
+ if(P){add('pa',7,'Finance',P.sentAt,'doc',GOLD,'Purchase agreement sent for '+reg,'Next: '+P.signer.name+' signs in Scrive.',ag);
+  add('pas',8,'Finance',P.sellerAt,'doc',GOLD,P.signer.name+' signed for '+reg,'Next: sign for Truxco.',ag)}
+ var J=P&&P.truxcoAt&&F.projects&&F.projects[reg];if(!J)return out;
+ var pj='projects.html#'+reg,fin='finance.html#grid',gate='approvals.html#gate-'+reg,pr=function(x){return'prep.html#'+x+'-'+reg},salj='finance.html#salj-'+reg;
+ add('pj',8,'Finance',J.at,'ok',MINT,reg+' is now project '+J.no,'Next: open the Fortnox project.','finance.html#fortnox-'+reg);
+ if(J.fx)add('fx',9,'Finance',J.fx.at,'doc',MINT,'Fortnox project '+J.fx.no+' opened','Next: book the purchase invoice for '+reg+'.',fin);
+ if(J.inv)add('inv',10,'Finance',J.inv.at,'doc',GOLD,'Invoice '+J.inv.no+' booked on '+reg,'Next: pay the seller.',fin);
+ if(J.pay)add('pay',11,'Finance',J.pay.at,'ok',MINT,'Seller paid for '+reg,kr(J.pay.amt)+'. Next: plan the collection.','logistics.html#collect-'+reg);
+ var C=J.lg,V=C&&C.del;
+ if(C)add('col',12,'Logistics',C.at,'doc',CYAN,'Collection of '+reg+' planned',C.drv+' picks it up on '+C.date+'.','logistics.html#deliver-'+reg);
+ if(V){add('del',13,'Driver',V.at,V.def?'dmg':'doc',V.def?CORAL:CYAN,reg+' arrived at the depot',V.def?'The driver noted something. Next: sign for the bus.':'Next: the depot manager signs for it.','depot.html#custody-'+reg);
+  if(V.cust)add('cus',13,'Depot',V.cust.at,'ok',MINT,reg+' signed for at the depot','Next: the workshop records G2.',pr('g2'))}
+ if(J.g2back&&!J.g2)add('g2b',15,'Approvals',J.g2back.at,'dmg',CORAL,reg+' sent back from G3',J.g2back.why,pr('g2'));
+ if(J.g2)add('g2',14,'Workshop',J.g2.at,'gate',OR,'G2 recorded on '+reg,J.g2.grade+' → '+J.g2.target+'. Next: decide on G3.',gate);
+ if(J.g3)add('g3',15,'Approvals',J.g3.at,'gate',MINT,'G3 decided on '+reg,J.g3.dec+'. Next: do the repairs.',pr('repair'));
+ if(J.rep)add('rep',16,'Workshop',J.rep.at,'ok',MINT,'Repairs done on '+reg,kr(J.rep.spent)+'. Next: wash and finish.',pr('wash'));
+ if(J.wash)add('wash',17,'Autowash',J.wash.at,'ok',MINT,reg+' washed and finished','Next: sign off the workshop.',pr('signoff'));
+ var S=J.so||(J.g4&&J.g4.so);
+ if(J.ovr)add('ovr',18,'Workshop',J.ovr.at,'gate',OR,reg+' is over the prep budget',kr(J.ovr.amt)+' over. Next: approve the extra cost.',gate);
+ if(J.ovn&&!J.ovr)add('ovn',18,'Approvals',J.ovn.at,'dmg',CORAL,'Extra cost on '+reg+' sent back',J.ovn.why,pr('signoff'));
+ if(J.ovb)add('ovb',18,'Approvals',J.ovb.at,'ok',MINT,'Extra cost on '+reg+' approved','Next: sign off the workshop.',pr('signoff'));
+ if(S)add('so',18,'Workshop',S.at,'gate',OR,'Workshop signed off '+reg,'Next: approve the listing gate, G4.',gate);
+ if(J.sob&&!S)add('sob',19,'Approvals',J.sob.at,'dmg',CORAL,reg+' sent back from G4',J.sob.why,pr('signoff'));
+ if(J.g4)add('g4',19,'Approvals',J.g4.at,'gate',MINT,reg+' passed G4',J.g4.grade+' confirmed. Next: make the listing.','listings.html#new-'+reg);
+ var T=J.lst&&J.lst.done?J.lst:null,inq='listings.html#inquiry-'+reg;
+ if(T){add('lst',20,'Sales',T.at,'doc',CYAN,'Listing saved for '+reg,'Next: choose the channels.','listings.html#list');
+  if(T.pub)add('pub',21,'Sales',T.pub.at,'user',GOLD,reg+' is published, a buyer has asked','Next: answer the buyer.',inq)}
+ if(J.inq)add('inq',22,'Sales',J.inq.at,'user',CYAN,'Reply sent to '+J.inq.buyer,'Next: agree the deal on '+reg+'.',inq);
+ if(J.deal)add('sale',23,'Sales',J.deal.at,'ok',MINT,reg+' sold to '+J.deal.buyer,kr(J.deal.price)+'. Next: send the säljavtal.',salj);
+ var X=J.sa;
+ if(X){add('sa',24,'Finance',X.sentAt,'doc',GOLD,'Säljavtal sent for '+reg,'Next: '+X.signer.name+' signs in Scrive.',salj);
+  add('sab',24,'Finance',X.buyerAt,'doc',GOLD,X.signer.name+' signed for '+reg,'Next: sign for Truxco.',salj);
+  add('sat',24,'Finance',X.truxcoAt,'doc',GOLD,'Säljavtal signed by both sides','Next: check the payment for '+reg+'.',salj);
+  add('sap',24,'Finance',X.paidAt,'ok',MINT,X.buyer+' paid for '+reg,kr(X.tot)+'. Next: hand the bus over.','listings.html#handover-'+reg)}
+ if(J.hand)add('hand',25,'Sales',J.hand.at,'ok',MINT,reg+' handed over to '+J.deal.buyer,'All 25 steps are done. The project is closed.',pj);
+ return out}
+/* only the latest step of each bus is new; the steps before it are already dealt with */
+window.eqFlowNotes=function(){var F;try{F=JSON.parse(localStorage.getItem('eqFlow')||'{}')||{}}catch(e){return[]}
+ try{return Object.keys(F.leads||{}).map(function(k){var g=group(F,F.leads[k]).reverse();g.forEach(function(n,i){if(i)n.rd=1});return g}).filter(function(g){return g.length})
+  .sort(function(a,b){var t=function(g){return Math.max.apply(null,g.map(function(n){return n.at}))};return t(b)-t(a)}).reduce(function(a,g){return a.concat(g)},[])}catch(e){return[]}};
+})();

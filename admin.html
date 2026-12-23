@@ -584,7 +584,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){var o=docum
 .eqac-ft span{font-size:12px;color:#66737A}.eqac-ft div{display:flex;gap:8px}
 @media (max-width:600px){.eqac{top:8px;right:8px;bottom:8px;max-width:calc(100vw - 16px)}.eqac-g{grid-template-columns:1fr}.eqac-ft{flex-wrap:wrap}}
 </style>
-<script id="eqnp-js">
+<script src="bellflow.js"></script><script id="eqnp-js">
 (function(){
 var ME={ini:'AA',name:'Ada Admin',role:'Tenant admin',co:'Truxco AB',steps:'Steps 1–25',email:'ada.admin@truxco.se',since:'30 Oct 2026',dept:'Every department',phone:'',pic:''};
 var MK='eqnpMe';try{var sv=JSON.parse(localStorage.getItem(MK)||'null');if(sv){if(typeof sv.phone==='string')ME.phone=sv.phone;if(typeof sv.pic==='string')ME.pic=sv.pic}}catch(e){}
@@ -600,7 +600,11 @@ var N=[
  {id:'n6',ic:'sh',c:'#8FE6C3',t:'Skånetrafiken Partner AB is onboarding',s:'Checks in progress before the first deal.',m:'Stakeholders · 26 Aug',h:'stakeholders.html#sh-skanetrafiken',rd:1}];
 var K='eqnpRead';function rs(){var r={};N.forEach(function(n){if(n.rd)r[n.id]=1});try{var x=JSON.parse(localStorage.getItem(K)||'null');if(x)for(var k in x)r[k]=1}catch(e){}return r}
 var R=rs();function save(){try{localStorage.setItem(K,JSON.stringify(R))}catch(e){}}
-function unread(){return N.filter(function(n){return !R[n.id]}).length}
+/* the 25-step flow (bellflow.js) on top of the standing notifications */
+var N0=N,FS=null;function isR(n){return !!(R[n.id]||n.rd)}
+function flowSync(){var s='';try{s=localStorage.getItem('eqFlow')||''}catch(e){}if(s===FS)return false;FS=s;N=(window.eqFlowNotes?eqFlowNotes():[]).concat(N0);return true}
+flowSync();
+function unread(){return N.filter(function(n){return !isR(n)}).length}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function bells(){return document.querySelectorAll('[data-soon="Notifications"],[data-eqnp="bell"]')}
 function avs(){return document.querySelectorAll('[data-soon="Account"],[data-eqnp="acct"]')}
@@ -613,8 +617,8 @@ var open=null;
 function close(focus){if(!open)return;var b=open.btn;open.el.remove();b.setAttribute('aria-expanded','false');open=null;if(focus&&b.isConnected)b.focus()}
 function place(){if(!open)return;var b=open.btn;if(!b.isConnected){var nb=document.querySelector(open.kind==='bell'?'[data-eqnp="bell"],[data-soon="Notifications"]':'[data-eqnp="acct"],[data-soon="Account"]');if(!nb){close(false);return}open.btn=b=nb}var z=parseFloat(getComputedStyle(document.documentElement).zoom)||1,r=b.getBoundingClientRect();open.el.style.top=(r.bottom/z+8)+'px';open.el.style.right=Math.max(8,(innerWidth-r.right)/z)+'px'}
 addEventListener('scroll',function(){open&&requestAnimationFrame(place)},true);addEventListener('resize',function(){open&&place()});
-function nItem(n){return '<a class="eqnp-it'+(R[n.id]?' rd':'')+'" href="'+n.h+'" data-nid="'+n.id+'"><span class="eqnp-ic" style="--c:'+n.c+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+IC[n.ic]+'</svg></span><span><span class="eqnp-t">'+esc(n.t)+'</span><span class="eqnp-s">'+esc(n.s)+'</span><span class="eqnp-m">'+esc(n.m)+'</span></span><span class="eqnp-dot" aria-hidden="true"></span>'+(R[n.id]?'':'<span style="position:absolute;width:1px;height:1px;overflow:hidden">Unread</span>')+'</a>'}
-function bellHtml(){var u=unread(),nw=N.filter(function(n){return !R[n.id]}),ol=N.filter(function(n){return R[n.id]});
+function nItem(n){return '<a class="eqnp-it'+(isR(n)?' rd':'')+'" href="'+n.h+'" data-nid="'+n.id+'"><span class="eqnp-ic" style="--c:'+n.c+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+IC[n.ic]+'</svg></span><span><span class="eqnp-t">'+esc(n.t)+'</span><span class="eqnp-s">'+esc(n.s)+'</span><span class="eqnp-m">'+esc(n.m)+'</span></span><span class="eqnp-dot" aria-hidden="true"></span>'+(isR(n)?'':'<span style="position:absolute;width:1px;height:1px;overflow:hidden">Unread</span>')+'</a>'}
+function bellHtml(){var u=unread(),nw=N.filter(function(n){return !isR(n)}),ol=N.filter(isR);
  return '<div class="eqnp-h"><span><b id="eqnpT">Notifications</b><small>'+(u?u+' unread':'All caught up')+'</small></span><button type="button" class="eqnp-lk" data-eqnp-all'+(u?'':' disabled')+'>Mark all as read</button></div><div class="eqnp-ls">'+
  (nw.length?'<div class="eqnp-sec">NEW</div>'+nw.map(nItem).join(''):'')+(ol.length?'<div class="eqnp-sec">EARLIER</div>'+ol.map(nItem).join(''):'')+'</div>'+
  '<div class="eqnp-f"><span>Only what needs you, newest first.</span><a href="mywork.html">Open My Work</a></div>'}
@@ -686,7 +690,8 @@ document.addEventListener('keydown',function(e){if(!AC)return;
  if(e.key==='Tab'){var F=[].slice.call(AC.el.querySelectorAll('button,input:not([hidden]),a[href]')).filter(function(x){return !x.disabled&&x.offsetParent!==null});if(!F.length)return;var a=F[0],z=F[F.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}},true);
 addEventListener('storage',function(e){if(e.key===K){R=rs();badge()}if(e.key===MK){try{var v=JSON.parse(e.newValue||'null')||{};ME.phone=v.phone||'';ME.pic=v.pic||''}catch(x){}applyPic()}});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-var mq=0;function mo(){if(mq)return;mq=requestAnimationFrame(function(){mq=0;if(document.querySelector('[data-soon="Notifications"],[data-soon="Account"]'))init()})}
+var mq=0;function mo(){if(mq)return;mq=requestAnimationFrame(function(){mq=0;if(flowSync())refresh();if(document.querySelector('[data-soon="Notifications"],[data-soon="Account"]'))init()})}
+addEventListener('storage',function(e){if((e.key==='eqFlow'||e.key===null)&&flowSync())refresh()});
 function watch(){if(document.body&&window.MutationObserver)new MutationObserver(mo).observe(document.body,{childList:true,subtree:true})}
 if(document.body)watch();else document.addEventListener('DOMContentLoaded',watch);
 })();
