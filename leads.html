@@ -1592,7 +1592,7 @@ var LEADS=[
  {id:'network',title:'Low-floor city bus for a regional operator',from:'Skånetrafiken Partner AB',status:'New',next:'Find the bus',age:'16h',h:16}];
 LEADS.forEach(function(x,i){x.i=i});
 var SR=[
- {reg:'NOT119',mm:'Volvo 9700 HD',year:2018,km:'612 400 km',loc:'Kristiansand',rec:'19 Nov 2026',st:'new',price:'1 150 000 kr',owner:{co:'Nettbuss Sør AS',n:'Lars Hansen',ph:'+46 38 07 45 00',em:'salg@nettbuss-sor.example',wrote:'We are selling one Volvo 9700 HD coach, 51 seats, EURO 6. Open to a price before new year.'}},
+ {reg:'NOT119',mm:'Volvo 9700 HD',year:2018,km:'612 400 km',loc:'Kristiansand',rec:'22 Dec 2026',st:'new',price:'1 300 000 kr',owner:{co:'Nettbuss Sør AS',n:'Kari Nordmann',ph:'+46 22 33 44 55',em:'kari.nordmann@nettbuss.no',wrote:'Volvo 9700 HD coach, 2018. We want 1 300 000 SEK for it.'}},
  {reg:'KPN902',mm:'Scania Interlink',year:null,km:'388 000 km',loc:'Malmö',rec:'18 Nov 2026',st:'new'},
  {reg:'RMT418',mm:'Volvo 9700',year:2016,km:'612 000 km',loc:'Göteborg',rec:'17 Nov 2026',st:'new',price:'480 000 kr',owner:{n:'Eva Ohlsson',ph:'+46701234567',em:'eva.ohlsson@example.se',wrote:'Säljer efter nio år. Servad hos Volvo hela tiden.'}}];
 var CONTACT='<div class="lv-ct"><div class="h">Skånetrafiken Partner AB<span>SELLER</span></div><dl class="lv-kv"><div><dt>Phone</dt><dd>+46 40 700 20 30</dd></div><div><dt>Email</dt><dd>sales@sktpartner.se</dd></div><div><dt>Location</dt><dd>Hållplatsvägen 1, 222 22 Lund</dd></div></dl></div>';
@@ -1996,7 +1996,7 @@ var OCOL={LEADS:'#8FE6C3',SELL:'#6FD8EC'};
 var O={k:'leads',key:'',sel:'',rev:0,nodes:[],ids:[]};
 function f1(v){return v.toFixed(1)}
 function oName(x){return x.bus?x.reg:x.title}
-function nodes(){var nw=SR.filter(function(r){return r.st==='new'});
+function nodes(){srSync();var nw=SR.filter(function(r){return r.st==='new'});
  var ns=[{k:'leads',grp:'LEADS',tag:'LEADS',title:'Leads',mini:String(LEADS.length),icon:OI.all,label:'Leads: '+LEADS.length+' open'},
   {k:'sell',grp:'SELL',tag:'SELL',title:'Sell requests',mini:String(nw.length),icon:OI.sell,label:'Sell requests: '+nw.length+' new'}];
  O.ids=ns.map(function(n){return n.k});return ns}
@@ -2037,7 +2037,7 @@ function build(ns,G){
 }
 function rs(i,html,tag,cls){tag=tag||'div';return'<'+tag+' class="o-rs '+(cls||'')+'" style="--d:'+(i*0.05).toFixed(2)+'s">'+html+'</'+tag+'>'}
 function lead(k){return LEADS.filter(function(x){return'l-'+x.id===k})[0]}
-function readout(k){var bus=LEADS.filter(function(x){return x.bus}).length,enq=LEADS.length-bus,nw=SR.filter(function(r){return r.st==='new'});
+function readout(k){srSync();var bus=LEADS.filter(function(x){return x.bus}).length,enq=LEADS.length-bus,nw=SR.filter(function(r){return r.st==='new'});
  if(k==='sell'){var o=nw.length?nw[nw.length-1].rec:'';return{tg:'NEW',tt:'Sell requests',vl:nw.length,sb:['sell requests,',nw.length===SR.length?(SR.length===2?'both still new':'all still new'):nw.length+' still new'],ol:o?'Oldest '+o:'',pct:nw.length/Math.max(1,SR.length)}}
  var mh=Math.max.apply(null,LEADS.map(function(x){return x.h}).concat(0)),d=Math.floor(mh/24),ox=LEADS.filter(function(x){return x.h===mh})[0];
  return{tg:'OPEN',tt:'Leads',vl:LEADS.length,sb:['open leads,',bus+' identified bus,',enq+(enq===1?' enquiry':' enquiries')],ol:ox?'Oldest '+(d>=1?d+(d===1?' day':' days'):ox.age):'',pct:LEADS.length?bus/LEADS.length:0}}
@@ -2049,7 +2049,7 @@ function leadCard(x){
   +'<div class="o-sec">'+rs(4,tiles)+'</div>'
   +rs(6,'<span>'+(x.bus?'A lead becomes a project at step 8, on counter-signature.':'An enquiry has no page of its own: it opens in a drawer.')+'</span><div class="lv-ac">'+nxt(x)+'<button type="button" class="gh" data-lvopen="'+x.id+'" style="height:35px;font-weight:700">Open</button></div>','div','o-ft')}
 function listCard(k){
- if(k==='sell'){var L=SR.filter(function(r){return r.st==='new'});
+ if(k==='sell'){srSync();var L=SR.filter(function(r){return r.st==='new'});
   return'<div class="o-ch"><div style="min-width:0">'+rs(0,'SUMMARY · SELL REQUESTS','div','o-k')+rs(1,'Sell requests','h2')+rs(2,'Owners offering us a bus. Convert one to a lead, or decline it.','p','ps')+'</div>'+rs(2,'<small>NEW</small><p>'+L.length+'</p>','div','o-ins')+'</div>'
   +'<div class="o-sec">'+rs(3,L.length?'<div class="lv-ol">'+L.map(function(r){return'<div class="lv-or" data-lvsr="'+r.reg+'" role="button" tabindex="0" aria-label="Open the sell request for '+r.reg+'" style="grid-template-columns:90px minmax(0,1fr) 120px 110px"><span class="reg" style="justify-self:start;margin:0">'+r.reg+'</span><span class="lv-fr">'+r.mm+' · '+r.loc+'</span><span class="lv-fr lv-mono">'+r.km+'</span><span class="lv-fr">'+r.rec+'</span></div>'}).join('')+'</div>':'<div class="lv-empty">No sell requests here.</div>')+'</div>'
   +rs(6,'<span>'+L.length+' new · sorted by received, newest first</span>','div','o-ft')}
