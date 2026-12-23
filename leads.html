@@ -732,7 +732,7 @@ function start(){scan();if(window.MutationObserver)new MutationObserver(mo).obse
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 </script>
-<script src="pagefx.js"></script><script src="countup.js" defer></script><script src="glow.js" defer></script>
+<script src="pagefx.js"></script><script src="countup.js" defer></script><script src="glow.js" defer></script><script src="kopeavtal.js"></script>
 <style id="eq-viewas">.eqtb-r .eqtb-view .eqtb-sel{width:auto;min-width:160px;white-space:nowrap;gap:16px;height:40px;padding:0 12px 0 14px;background:var(--gl-bg)!important;border:1px solid rgba(255,255,255,.16)!important;border-top-color:rgba(255,255,255,.3)!important;box-shadow:var(--gl-in);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}.eqtb-r .eqtb-view .eqtb-sel:hover,.eqtb-r .eqtb-view .eqtb-sel[aria-expanded=true]{border-color:rgba(143,230,195,.45)!important}.eqtb-r .eqtb-view .eqtb-cv{stroke:#DCEBF2}</style>
 <style id="eq-navmenu">.eqtb-nav .eqtb-drop{min-width:248px;padding:8px}.eqtb-nav .eqtb-drop a{justify-content:flex-start;gap:12px;padding:10px 12px;font-weight:600}.eqtb-nav .eqtb-drop a>span{flex:1;min-width:0}.eqtb-mi{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.eqtb-nav .eqtb-drop small:not(:empty){padding:2px 7px;border-radius:6px;background:rgba(241,245,247,.08);color:#F1F5F7;font-size:12px;line-height:16px}.eqtb-nav .eqtb-drop [aria-current=page] small:empty{width:6px;height:6px;border-radius:50%;background:#F0834E;margin-right:4px}</style>
 <style id="leads-flow-css">.ng-log{display:flex;flex-direction:column;margin-top:8px;border:1px solid var(--line);border-radius:12px;overflow:hidden}.ng-e{padding:10px 12px}.ng-e+.ng-e{border-top:1px solid var(--line2)}.ng-e .t{font-size:12px;color:var(--mut)}.ng-e .p{margin-top:3px;font:600 13px var(--body);color:var(--hi);font-variant-numeric:tabular-nums}.ng-e p{margin:3px 0 0;font-size:12.5px;line-height:1.45;color:var(--mut)}
@@ -1431,17 +1431,7 @@ body.vdet #detailView{position:absolute;left:528px;right:0;top:-6px;z-index:1;pa
 #fgd [hidden]{display:none!important}
 #fgV,#fgS{display:flex;flex-direction:column;gap:16px}
 #fgd .atf{flex-wrap:wrap}
-.fg-p{background:#FFFFFF;color:#1C262C;border-radius:8px;padding:28px 24px;font:400 12.5px/1.4 var(--body)}
-.fg-h{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:12px}
-.fg-h b{display:block;font:800 18px var(--body)}.fg-h small{font-size:11px}
-.fg-t{display:grid;grid-template-columns:repeat(12,1fr);border:1px solid #66737A;border-width:1px 0 0 1px}
-.fg-t>div{grid-column:span 6;min-width:0;padding:5px 8px 7px;border:1px solid #66737A;border-width:0 1px 1px 0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
-.fg-t>.s3{grid-column:span 3}.fg-t>.s4{grid-column:span 4}.fg-t>.s12{grid-column:span 12}
-.fg-t small{display:block;font-size:10.5px;font-weight:700}
-.fg-t .cap{font-weight:700;text-align:center}
-.fg-t dl{margin:0;display:grid;gap:8px}.fg-t dl div{display:flex;justify-content:space-between;gap:12px}.fg-t dd{margin:0}
-.fg-t dl .tot{font-weight:800;font-size:14px}
-@media(max-width:600px){.fg-t>.s3,.fg-t>.s4{grid-column:span 6}.fg-p{padding:18px 12px}#lv-fig{flex-wrap:wrap}}
+@media(max-width:600px){#lv-fig{flex-wrap:wrap}}
 </style>
 <style id="leads-lock">
 /* Leads locked to the shared glass (same tokens as Overview / My Work / Approvals) */
@@ -1725,21 +1715,17 @@ function agOf(reg){return FLOW.deals&&FLOW.deals[reg]&&FLOW.deals[reg].agreed||n
 /* step 7: Sales checks the figures on the draft before Finance can send it. Kept on the agreed price, so a new price needs a new check. */
 function figOf(reg){var a=agOf(reg);return a&&a.fig||null}
 var FGS=[['loc','Street address','lgLoc'],['pc','Postcode','lgPc'],['city','City','lgCity'],['org','Org number','lgOrg']];
-function figOpen(reg){var C=CAND[reg],A=agOf(reg);if(!C||!A||paOf(reg)||figOf(reg))return;var b=BV[reg]||{},x=LEADS.filter(function(l){return l.reg===reg})[0],d=x&&x.d||{},s=SELLER[C.from]||[],ok=function(v){return v&&v!=='—'?v:''},vat=Math.round(A.price*.25),NJ='\u2060',
-  c=function(k,v,cl,id){return'<div class="'+(cl||'')+'"><small>'+k+'</small><span'+(id?' data-fgc="'+id+'"':'')+'>'+NJ+esc(v||'—')+'</span></div>'},r=function(k,v,cl){return'<div class="'+(cl||'')+'"><dt>'+k+'</dt><dd>'+NJ+nf(v)+' SEK</dd></div>'};
+function figOpen(reg){var C=CAND[reg],A=agOf(reg);if(!C||!A||paOf(reg)||figOf(reg))return;var b=BV[reg]||{},x=LEADS.filter(function(l){return l.reg===reg})[0],d=x&&x.d||{},s=SELLER[C.from]||[],ok=function(v){return v&&v!=='—'?v:''},NJ='\u2060';
  /* NJ: an invisible word joiner in front of a number, so the count-up never shows a wrong figure on the draft */
- $('#fgB').innerHTML='<div id="fgV"><p class="cpi" style="color:var(--mut)">Check the price, the bus and the seller. This is the draft as the seller will see it, so it is in Swedish.</p>'
+ $('#fgB').innerHTML='<div id="fgV"><p class="cpi" style="color:var(--mut)">Check the price, the bus and the seller on the draft first. It is in Swedish, as the seller will see it.</p>'
+  +'<h4 class="lv-h4" style="margin:0">The draft, as the seller will see it</h4><div id="fgPdf"></div>'
   +'<section class="lv-sec"><h4 class="lv-h4" style="margin:0">Seller details</h4><p class="lv-p" id="fgMs"></p><div class="lv-g2">'+FGS.map(function(f){return'<div class="cpf"><label for="fg-'+f[0]+'">'+f[1]+' <em>*</em></label><input id="fg-'+f[0]+'" data-fgi="'+f[0]+'" autocomplete="off" value="'+esc(d[f[0]]||'').replace(/"/g,'&quot;')+'"><small class="cperr" hidden>Add the '+f[1].toLowerCase()+'.</small></div>'}).join('')+'</div></section>'
-  +'<div class="fg-p" lang="sv"><div class="fg-h"><div><b>KÖPEAVTAL</b><small>(Avser försäljning till näringsidkare)</small></div><div style="text-align:right"><b>TRUXCO</b><small>Avtalsdatum: '+new Date().toLocaleDateString('sv-SE')+'</small></div></div>'
-  +'<div class="fg-t">'+c('Köpare','Truxco AB')+c('Säljare',C.from)+c('Adress','Truxco depot')+c('Adress',d.loc,'','loc')+c('Postnr.','','s3')+c('Postort','Malmö','s3')+c('Postnr.',d.pc,'s3','pc')+c('Postort',d.city,'s3','city')
-  +c('Org.nr.','','s3')+c('Kontaktperson','Qamar Ali','s3')+c('Org.nr.',d.org,'s3','org')+c('Kontaktperson',d.rep,'s3')+c('Säljarens telefon',d.ph||ok(s[0]))+c('Säljarens e-post',d.em||ok(s[1]))
-  +c('Reg.nr.',reg,'s4')+c('Märke/Modell',C.mm,'s4')+c('År',String(b.year||''),'s4')+c('Chassinr.',b.vin,'s4')+c('Färdmätare',b.km,'s4')+c('Leveranspunkt',d.del,'s4')
-  +'<div class="s12 cap">Prisuppställning</div><div class="s12"><dl>'+r('Pris exkl. moms',A.price)+r('Moms 25 %',vat)+r('Pris inkl. moms',A.price+vat,'tot')+'</dl></div></div></div>'
   +'<div class="g1-mg ok"><div><small>AGREED PRICE</small><b>'+NJ+nf(A.price)+' SEK</b></div><p>Excl. VAT. Agreed '+esc(A.at)+' by '+esc(A.by)+'. The walk-away is '+nf((C.g1||{}).wa||0)+' SEK.</p></div></div>'
   +'<div id="fgS" hidden><p class="cpi" style="color:var(--mut)">The agreed price of '+nf(A.price)+' SEK is taken off '+reg+' and the bus goes back to step 5. Your reason is kept in the deal log.</p><div class="cpf"><label for="fgR">Why are you sending it back? <em>*</em></label><textarea id="fgR" rows="4"></textarea><small>For example: the price on the draft is not what the seller agreed to.</small><small class="cperr" hidden>Add a reason before you send it back.</small></div></div>';
  $('#fgB').querySelectorAll('[data-fgi]').forEach(function(i){i.addEventListener('input',function(){var v=i.value.trim();$('#fgB [data-fgc="'+i.dataset.fgi+'"]').textContent=NJ+(v||'—');if(v)lgErr(i,false);figMiss()})});
  $('#fgR').addEventListener('input',function(){if(this.value.trim())lgErr(this,false)});
- figMiss();figMode(false);D.fig=reg;dOpen('fgd')}
+ figMiss();figMode(false);D.fig=reg;dOpen('fgd');
+ eqKop.mount($('#fgPdf'),{reg:reg,mm:C.mm,year:b.year,vin:b.vin,km:b.km,price:A.price,date:new Date().toLocaleDateString('sv-SE'),del:d.del,seller:{name:C.from,loc:d.loc,pc:d.pc,city:d.city,org:d.org,rep:d.rep,ph:d.ph||ok(s[0]),em:d.em||ok(s[1])}})}
 function figMiss(){var m=FGS.filter(function(f){return!$('#fg-'+f[0]).value.trim()}).map(function(f){return f[1].toLowerCase()});$('#fgMs').textContent=m.length?'Missing: '+m.join(', ')+'. The agreement cannot be sent without them.':'All filled in. They are saved on the lead when you confirm.'}
 /* back: the reason form replaces the draft while sending the price back */
 function figMode(back){$('#fgV').hidden=back;$('#fgS').hidden=!back;['fgBk','fgX','fgGo'].forEach(function(i){$('#'+i).hidden=back});['fgNo','fgBg'].forEach(function(i){$('#'+i).hidden=!back});$('#fgT').textContent=back?'Send back to negotiation':'Confirm the figures';$('#fgB').scrollTop=0}

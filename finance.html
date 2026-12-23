@@ -795,7 +795,7 @@ function start(){scan();if(window.MutationObserver)new MutationObserver(mo).obse
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 </script>
-<script src="pagefx.js"></script><script src="countup.js" defer></script><script src="glow.js" defer></script>
+<script src="pagefx.js"></script><script src="countup.js" defer></script><script src="glow.js" defer></script><script src="kopeavtal.js"></script>
 <style id="finance-staging">
 /* Finance, matched to the pre-Orbit reference (totals, reconciliation, KPI strip, section tabs, four tables, row panel) in Figma v4 colours */
 .hd{align-items:flex-start!important}
@@ -1012,6 +1012,7 @@ body.vorb #fnO{display:block;position:absolute;left:528px;right:0;top:-6px;botto
 .pa-note{margin-right:auto;font-size:12.5px;line-height:1.4;color:var(--mut);max-width:270px}
 .ng-bus,.ng-2,.pa-box,.pa-chk,.pa-tl,.pa-btns,#drw .sl-wa{flex:none}
 .pdm{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.pdp:has(#pdV){width:min(820px,calc(100vw - 32px))}.pdp #pdV .kdv-s{height:min(62vh,760px)}
 .pdp{width:min(640px,calc(100vw - 32px));max-height:calc(100vh - 48px);display:flex;flex-direction:column;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(40,50,56,.98),rgba(20,27,31,.99));overflow:hidden}
 .pdp .dh h3{margin:0}
 .pdp .db>*{flex:none}
@@ -1019,12 +1020,6 @@ body.vorb #fnO{display:block;position:absolute;left:528px;right:0;top:-6px;botto
 .pd-kv{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;margin:0}
 .pd-kv dt{font-size:12px;color:var(--mut)}
 .pd-kv dd{margin:4px 0 0;font:500 14px var(--body);color:var(--hi);font-variant-numeric:tabular-nums}
-.pd-t{margin:0;padding-left:18px;font-size:13px;line-height:1.55;color:var(--mut)}
-.pd-sig{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.pd-sig>div{padding:12px 14px;border-radius:10px;border:1px dashed var(--line)}
-.pd-sig>div.ok{border-style:solid;border-color:rgba(143,230,195,.45)}
-.pd-sig b{display:block;font:600 13.5px var(--body);color:var(--hi)}
-.pd-sig small{display:block;margin-top:3px;font-size:12px;color:var(--mut)}
 .fn-va{display:inline-flex;align-items:center;gap:4px;margin-top:6px;padding:0;border:0;background:none;font:600 12.5px var(--body);color:#8FE6C3;cursor:pointer}
 .fn-va:hover{text-decoration:underline}
 .rc-ch{display:flex;flex-wrap:wrap;gap:8px}
@@ -1488,21 +1483,19 @@ function paOpen(reg){if(!FB||FB.reg!==reg)return;var P=paOf(reg),A=agOf(reg),g=F
   +'<div class="sl-cap">Signing in Scrive</div><div class="pa-tl">'+[['Sent by Qamar Ali',P.sentAt,'—'],['Opened by '+nm,P.openedAt,'Not yet'],['Signed by the seller',P.sellerAt,'Not yet'],['Signed by Truxco (Qamar Ali)',P.truxcoAt,P.sellerAt?'Your turn':'After the seller']].map(function(r){return'<div>'+(r[1]?CK:'<i></i>')+r[0]+'<span>'+esc(r[1]||r[2])+'</span></div>'}).join('')+'</div>';
   if(signed){var PJ=pjOf(reg);h+='<div class="pa-btns"><button class="gh" type="button" id="paPdf">Open the signed PDF</button>'+(PJ?'<a class="gh" href="projects.html#'+reg+'" style="display:inline-flex;align-items:center;text-decoration:none;color:var(--hi)">Open project '+PJ.no+'</a>'+(PJ.fx?'':'<button class="mint" type="button" data-fxgo>Open the Fortnox project</button>'):'')+'</div><div class="pa-box"><b>What happens next</b><small>'+(PJ?'Project '+PJ.no+' opened '+esc(PJ.at)+' (step 8). The signed PDF is filed under Attachments. Next: step 9, open the Fortnox project. Then the purchase invoice (10) and paying the seller (11).':'The signed PDF is filed under Attachments on '+reg+'. Next: step 8, '+reg+' becomes a Project. Then the Fortnox project (9), the purchase invoice (10) and paying the seller (11).')+'</small></div>'}
   else if(PA.ask)h+='<div class="pa-box bad"><b>Withdraw the agreement?</b><small>Scrive cancels it and emails '+nm+'. You can send a new one afterwards.</small><div class="pa-btns" style="margin-top:12px"><button class="gh" type="button" id="paWdNo">Keep it</button><button class="gh" type="button" id="paWdGo">Withdraw</button></div></div>';
-  else h+='<div class="pa-btns">'+(P.sellerAt?'':'<button class="gh" type="button" id="paChk">Check Scrive now</button><button class="gh" type="button" id="paRem">Send a reminder</button><button class="gh" type="button" id="paWd">Withdraw the agreement</button>')+'<button class="gh" type="button" id="paPrev">Preview the agreement</button></div>'
+  else h+='<div class="pa-btns">'+(P.sellerAt?'':'<button class="gh" type="button" id="paChk">Check Scrive now</button><button class="gh" type="button" id="paRem">Send a reminder</button><button class="gh" type="button" id="paWd">Withdraw the agreement</button>')+'<button class="gh" type="button" id="paPrev">'+(P.sellerAt?'Read the agreement and sign':'Preview the agreement')+'</button></div>'
   +'<div class="pa-box"><b>What happens next</b><small>'+(P.sellerAt?'Sign for Truxco with BankID. Then '+reg+' becomes a Project (step 8) and the signed PDF is filed under Attachments.':'Scrive updates this page when someone opens or signs. When both sides have signed, '+reg+' becomes a Project (step 8).')+'</small></div>';
   f='<button class="gh" type="button" data-close>Close</button><span class="pa-note">'+(signed?'Signed '+esc(P.truxcoAt)+'. Both signatures are on file.':'Sent '+esc(P.sentAt)+'.'+(P.rem?' Reminder sent '+esc(P.rem)+'.':'')+(P.sellerAt?'':' You can withdraw it until the seller signs.'))+'</span>'+(P.sellerAt&&!signed?'<button class="mint" type="button" id="paSign">Sign with BankID</button>':'')}
  dOpen(h+'</div><div class="df">'+f+'</div>');
  if(!P){setTimeout(function(){$('#paNm').focus({preventScroll:true})},80);['#paNm','#paEm'].forEach(function(id){$(id).addEventListener('input',function(){var F=$(id+'F');F.classList.remove('bad');$(id+'E').hidden=true})})}}
 function paSave(fn){var P=FLOW.deals[FB.reg].pa;fn(P);saveFlow();paSt();render();orbit();paOpen(FB.reg)}
 function pdOpen(reg){var P=paOf(reg),A=agOf(reg),L=flowLead(reg),m=$('#pdm');if(!m){m=document.createElement('div');m.className='pdm';m.id='pdm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','pdT');document.body.appendChild(m)}
- var sg=function(who,nm,at){return'<div class="'+(at?'ok':'')+'"><b>'+who+'</b><small>'+esc(nm)+'</small><small>'+(at?'Signed with BankID, '+esc(at):'Not signed yet')+'</small></div>'};
- m.innerHTML='<div class="pdp"><div class="dh"><div style="flex:1"><div class="pd-k">KÖPEAVTAL · USED BUS</div><h3 id="pdT" style="margin-top:6px">Purchase agreement, '+reg+'</h3><p>'+(P?'Scrive '+esc(P.doc)+' · '+(P.truxcoAt?'signed by both sides':'out for signing'):'Preview. Nothing is sent yet.')+'</p></div><div class="hb"><button class="ib" type="button" data-pdx aria-label="Close" title="Close (Esc)">'+I.x+'</button></div></div>'
- +'<div class="db"><div class="sl-cap">The parties</div><dl class="pd-kv"><div><dt>Seller</dt><dd>'+esc(FB.seller)+'</dd></div><div><dt>Buyer</dt><dd>Truxco AB</dd></div></dl>'
- +'<div class="sl-cap">The bus</div><dl class="pd-kv"><div><dt>Registration</dt><dd>'+reg+'</dd></div><div><dt>Make / model</dt><dd>'+esc(FB.veh)+', 2018</dd></div><div><dt>VIN</dt><dd>YV3S8P1A7EA160903</dd></div><div><dt>Mileage</dt><dd>612 400 km</dd></div></dl>'
- +'<div class="sl-cap">The price</div><dl class="pd-kv"><div><dt>Agreed price</dt><dd>'+kr(A.price)+' SEK excl. VAT</dd></div><div><dt>Agreed</dt><dd>'+esc(A.at)+', '+esc(A.by)+'</dd></div></dl>'
- +'<div class="sl-cap">Terms</div><ul class="pd-t"><li>The bus is sold as seen in the Bilvision facts and the G1 inspection.</li><li>Truxco pays the seller after both signatures and the purchase invoice.</li><li>Truxco collects the bus. The seller hands over keys, registration papers and the service book.</li></ul>'
- +'<div class="sl-cap">Signatures</div><div class="pd-sig">'+sg('For the seller',P?P.signer.name:'Not chosen yet',P&&P.sellerAt)+sg('For Truxco AB','Qamar Ali, Finance',P&&P.truxcoAt)+'</div></div>'
- +'<div class="df" style="justify-content:flex-end"><button class="gh" type="button" data-pdx>Close</button></div></div>';m.hidden=false;setTimeout(function(){m.querySelector('[data-pdx]').focus()},40)}
+ var d=L&&L.d||{},c=(FLOW.sellers||{})[FB.seller]||[],ok=function(v){return v&&v!=='—'?v:''},turn=P&&P.sellerAt&&!P.truxcoAt;
+ m.innerHTML='<div class="pdp"><div class="dh"><div style="flex:1"><div class="pd-k">KÖPEAVTAL · USED BUS</div><h3 id="pdT" style="margin-top:6px">Purchase agreement, '+reg+'</h3><p>'+(P?'Scrive '+esc(P.doc)+' · '+(P.truxcoAt?'signed by both sides':P.sellerAt?'signed by the seller, your turn':'out for signing'):'Preview. Nothing is sent yet.')+'</p></div><div class="hb"><button class="ib" type="button" data-pdx aria-label="Close" title="Close (Esc)">'+I.x+'</button></div></div>'
+ +'<div class="db"><div id="pdV"></div></div>'
+ +'<div class="df" style="justify-content:flex-end"><button class="gh" type="button" data-pdx>Close</button>'+(turn?'<button class="mint" type="button" id="pdSign">Sign with BankID</button>':'')+'</div></div>';m.hidden=false;
+ eqKop.mount($('#pdV'),{reg:reg,mm:FB.veh,year:2018,vin:'YV3S8P1A7EA160903',km:'612 400 km',price:A.price,date:(P?new Date(P.day||Date.now()):new Date()).toLocaleDateString('sv-SE'),del:d.del,pa:P,seller:{name:FB.seller,loc:d.loc,pc:d.pc,city:d.city,org:d.org,rep:d.rep,ph:d.ph||ok(c[0]),em:d.em||ok(c[1])}},{page:P&&P.sellerAt?3:1});
+ setTimeout(function(){m.querySelector('.df [data-pdx]').focus({preventScroll:true})},40)}
 function pjOpen(reg){var P=pjOf(reg),A=agOf(reg),pa=paOf(reg),m=$('#pdm');if(!P)return;if(!m){m=document.createElement('div');m.className='pdm';m.id='pdm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','pdT');document.body.appendChild(m)}
  var row=function(t,v){return'<div>'+CK+t+'<span>'+v+'</span></div>'},nx=function(n,t,v){return'<div><i></i>'+n+' · '+t+'<span>'+v+'</span></div>'};
  m.innerHTML='<div class="pdp"><div class="dh"><span class="sl-n5" aria-hidden="true">08</span><div style="flex:1"><h3 id="pdT">'+reg+' is now a Project</h3><p>Opened by the system when both sides signed in Scrive</p></div><div class="hb"><button class="ib" type="button" data-pdx aria-label="Close" title="Close (Esc)">'+I.x+'</button></div></div>'
@@ -1510,7 +1503,7 @@ function pjOpen(reg){var P=pjOf(reg),A=agOf(reg),pa=paOf(reg),m=$('#pdm');if(!P)
  +'<dl class="pd-kv"><div><dt>Project number</dt><dd>'+P.no+'</dd></div><div><dt>Opened</dt><dd>'+esc(P.at)+'</dd></div><div><dt>Agreed price</dt><dd>'+kr(A.price)+' SEK excl. VAT</dd></div><div><dt>Owner now</dt><dd>Qamar Ali, Finance</dd></div></dl>'
  +'<div class="sl-cap">What was set up</div><div class="pa-tl">'+row('Project record '+P.no,'Projects')+row('Signed köpeavtal filed','Attachments')+row('Lead closed as a Project','Leads')+row('Deal locked at '+kr(A.price)+' SEK','Sales')+'</div>'
  +'<div class="sl-cap">Next, in Finance</div><div class="pa-tl">'+nx('09','Open the Fortnox project','Qamar Ali')+nx('10','Book the purchase invoice','Qamar Ali')+nx('11','Pay '+esc(FB.seller)+' '+kr(A.price)+' SEK','Qamar Ali')+'</div></div>'
- +'<div class="df"><button class="gh" type="button" data-pdx>Stay in Finance</button><a class="mint" href="projects.html#'+reg+'" style="display:inline-flex;align-items:center;gap:8px;margin-left:auto;text-decoration:none">Open the project '+I.arr+'</a></div></div>';
+ +'<div class="df"><button class="gh" type="button" data-pdx>Stay in Finance</button><button class="gh" type="button" id="pjPdf">Open the signed PDF</button><a class="mint" href="projects.html#'+reg+'" style="display:inline-flex;align-items:center;gap:8px;margin-left:auto;text-decoration:none">Open the project '+I.arr+'</a></div></div>';
  m.hidden=false;setTimeout(function(){m.querySelector('.df a').focus()},40)}
 /* ---------- step 9: open the Fortnox project ---------- */
 function fxOpen(reg){var J=pjOf(reg);if(!FB||FB.reg!==reg||!J){if(FB&&FB.reg===reg)paOpen(reg);return}var A=agOf(reg),X=J.fx,d=new Date(),today=d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear();
@@ -1602,12 +1595,12 @@ document.addEventListener('click',function(e){var t=e.target.closest('button');i
  var i=SECS[1].rows.indexOf(FB);if(i>-1)SECS[1].rows.splice(i,1);FB.days=0;FB.pay=[1,1,0,0,0];if(SECS[3].rows.indexOf(FB)<0)SECS[3].rows.push(FB);paSt();render();orbit();payDone(FB.reg);
  toast(kr(V.amt)+' SEK paid to '+FB.seller+' · '+FB.reg+' · Next: Logistics plans the collection (step 12)')});
 function pdClose(){var m=$('#pdm');if(m&&!m.hidden){m.hidden=true;var b=$('#paPdf')||$('#paPrev');b&&b.focus()}}
-document.addEventListener('keydown',function(e){var m=$('#pdm');if(!m||m.hidden)return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();pdClose()}if(e.key==='Tab'){e.preventDefault();e.stopImmediatePropagation();var f=[].slice.call(m.querySelectorAll('button,a[href]')),i=f.indexOf(document.activeElement);f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}},true);
-document.addEventListener('click',function(e){var m=$('#pdm');if(m&&!m.hidden){if(e.target===m||e.target.closest('[data-pdx]'))pdClose();return}
+document.addEventListener('keydown',function(e){var m=$('#pdm');if(!m||m.hidden)return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();pdClose()}if(e.key==='Tab'){e.preventDefault();e.stopImmediatePropagation();var f=[].slice.call(m.querySelectorAll('button:not(:disabled),a[href],[tabindex="0"]')),i=f.indexOf(document.activeElement);f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}},true);
+document.addEventListener('click',function(e){var m=$('#pdm');if(m&&!m.hidden){if(e.target===m||e.target.closest('[data-pdx]'))pdClose();else if(e.target.closest('#pdSign')){pdClose();$('#paSign').click()}else if(e.target.closest('#pjPdf'))pdOpen(FB.reg);return}
  var t=e.target.closest('button');if(!t||!FB)return;var id=t.id;
  if(id==='paPrev'||id==='paPdf'){pdOpen(FB.reg);return}
  if(id==='paGo'){var nm=$('#paNm').value.trim(),em=$('#paEm').value.trim(),bad=null;if(!nm){$('#paNmF').classList.add('bad');$('#paNmE').hidden=false;bad=bad||'#paNm'}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){$('#paEmF').classList.add('bad');$('#paEmE').hidden=false;bad=bad||'#paEm'}if(bad){$(bad).focus();return}
-  FLOW.deals[FB.reg].pa={kind:$('#paKind').value,seller:$('#paSel').value,signer:{name:nm,email:em},sentAt:stamp(),by:'Qamar Ali',doc:'SCR-'+String(Date.now()).slice(-7)};saveFlow();paSt();render();orbit();paOpen(FB.reg);toast('Purchase agreement sent in Scrive · '+FB.reg+' · Scrive emailed '+nm);return}
+  FLOW.deals[FB.reg].pa={kind:$('#paKind').value,seller:$('#paSel').value,signer:{name:nm,email:em},sentAt:stamp(),day:Date.now(),by:'Qamar Ali',doc:'SCR-'+String(Date.now()).slice(-7)};saveFlow();paSt();render();orbit();paOpen(FB.reg);toast('Purchase agreement sent in Scrive · '+FB.reg+' · Scrive emailed '+nm);return}
  if(id==='paChk'){var who=paOf(FB.reg).signer.name;paSave(function(P){if(!P.openedAt)P.openedAt=stamp();else if(!P.sellerAt)P.sellerAt=stamp()});var P=paOf(FB.reg);toast(P.sellerAt?'Scrive: '+who+' signed with BankID · Now sign for Truxco':'Scrive: '+who+' opened the agreement · Not signed yet','info');return}
  if(id==='paRem'){paSave(function(P){P.rem=stamp()});toast('Reminder sent through Scrive · '+paOf(FB.reg).signer.name);return}
  if(id==='paWd'){PA.ask=1;paOpen(FB.reg);return}
