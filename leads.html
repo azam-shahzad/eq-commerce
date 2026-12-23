@@ -1366,6 +1366,7 @@ body.vdet #detailView{position:absolute;left:528px;right:0;top:-6px;z-index:1;pa
       <div class="lv-g2"><div class="cpf"><label for="lgPh" style="font-weight:600">Phone</label><div style="display:flex;gap:8px"><select id="lgCc" aria-label="Country code" style="width:140px;flex:none"><option>Sweden +46</option></select><input id="lgPh" inputmode="tel" autocomplete="off"></div></div><div class="cpf"><label for="lgEm" style="font-weight:600">Email</label><input id="lgEm" type="email" autocomplete="off"></div></div>
       <small>One of phone or email is enough to save.</small><small class="cperr" id="lgReachE" hidden>Add a phone number or an email.</small></div>
     <div class="cpf"><label for="lgWh">What are we looking for? <em>*</em></label><textarea id="lgWh" rows="3"></textarea><small>e.g. EURO 6 coach, 50+ seats, under 500k km. This is the row's subject on the board.</small><small class="cperr" hidden>Say what we are looking for.</small></div>
+    <div class="cpf"><label for="lgAsk">Seller asks <small style="font-weight:400;color:var(--faint)">optional</small></label><input id="lgAsk" inputmode="numeric" autocomplete="off" placeholder="SEK"><small>Their price, if they named one. It is filled in for you at G1.</small></div>
     <div class="lv-hr"></div>
     <div class="cpf"><label for="lgReg">Registration number, if you have it</label><div class="lv-reg"><input id="lgReg" placeholder="ABC12A" autocomplete="off" spellcheck="false"><button type="button" class="gh" data-bv="lg"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>Look up</button></div><small>Enter a Swedish plate and we'll look it up in Bilvision.</small><div class="bv-pick" id="lgBv" hidden></div></div>
     <div class="lv-note" id="lgNote"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>This will be saved as an enquiry. No plate yet, so no vehicle facts. Add the registration later and it becomes an identified bus without losing anything you typed.</span></div>
@@ -1755,7 +1756,7 @@ function bvUse(){var b=BVS.hit;if(!b)return;bvClose();
  if(BVS.ctx==='bs'){toast(b.reg+' matches Bilvision · nothing changed');return}}
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('#bvm').hidden){e.preventDefault();e.stopImmediatePropagation();bvClose()}},true);
 /* ---------- step 4: G1, grade and price limits ---------- */
-function g1Open(){var C=CAND[S.detail];if(!C)return;var g=C.g1||{},w=C.comm;
+function g1Open(){var C=CAND[S.detail];if(!C)return;var g=C.g1||{},w=C.comm,lx=LEADS.filter(function(l){return l.reg===C.reg})[0],la=!C.g1&&lx&&lx.d&&lx.d.ask||0;
  var pick=function(id,label,opts,v,help){return'<div class="cpf"><span class="lv-lbl" style="font:700 13px var(--body);color:var(--hi)">'+label+' <em style="color:var(--gold);font-style:normal">*</em></span><div class="lv-tmp" id="'+id+'" role="group" aria-label="'+label+'" data-v="'+(v||'')+'">'+opts.map(function(o){return'<button type="button" data-g1p="'+o+'" aria-pressed="'+(v===o)+'">'+o+'</button>'}).join('')+'</div>'+(help?'<small>'+help+'</small>':'')+'<small class="cperr" hidden>Choose one.</small></div>'};
  var num=function(id,label,v,help,opt){return'<div class="cpf"><label for="'+id+'">'+label+(opt?' <small style="font-weight:400;color:var(--faint)">optional</small>':' <em>*</em>')+'</label><input id="'+id+'" inputmode="numeric" value="'+(v?nf(v):'')+'" autocomplete="off" placeholder="SEK"><small>'+help+'</small><small class="cperr" hidden>Add an amount in SEK.</small></div>'};
  $('#g1B').innerHTML='<div class="g1-bus">'+(C.photo?'<img src="'+C.photo+'" alt="">':'')+'<div><b>'+C.reg+' · '+esc(C.mm)+'</b><small>'+C.sub+'</small><small>Seller: '+esc(C.from)+'</small></div></div>'
@@ -1764,7 +1765,7 @@ function g1Open(){var C=CAND[S.detail];if(!C)return;var g=C.g1||{},w=C.comm;
   +pick('g1Tg','Grade we aim for',['Bronze','Silver','Gold'],g.target,'Higher than now means the workshop repairs it up.')
   +pick('g1Pl','Plan',['Sell as is','Repair to a higher grade'],g.plan)
   +'<div class="lv-hr"></div><div class="lv-g2">'
-  +num('g1Ask','Seller asks',g.ask||'','Their price, if they named one.',1)
+  +num('g1Ask','Seller asks',g.ask||la||'',la?'From the lead. Change it if they moved.':'Their price, if they named one.',1)
   +num('g1Wa','Most we pay (walk-away)',g.wa||w.wa,'Above this, we walk away.')
   +num('g1Pb','Prep budget',g.pb||w.pb,'Repairs, wash and reconditioning.')
   +num('g1Er','Expected resale',g.er||w.er,'What we expect to sell it for.')
@@ -1861,12 +1862,13 @@ function lgErr(f,on){var c=f.closest('.cpf'),er=c&&c.querySelector(':scope>.cper
 ['#lgCo','#lgWh'].forEach(function(q){$(q).addEventListener('input',function(){if(this.value.trim())lgErr(this,false)});$(q).addEventListener('blur',function(){if(!this.value.trim())lgErr(this,true)})});
 ['#lgPh','#lgEm'].forEach(function(q){$(q).addEventListener('input',function(){if($('#lgPh').value.trim()||$('#lgEm').value.trim())$('#lgReachE').hidden=true})});
 /* 01 Add a lead: a new lead, or an enquiry opened again with what we know filled in */
-var LGF=[['lgCo','Company / dealer'],['lgPh','Phone'],['lgEm','Email'],['lgWh','What are we looking for?'],['lgSrc','Lead'],['lgRep','Representative'],['lgCb','Call back'],['lgLoc','Location'],['lgPc','Postcode'],['lgCity','City'],['lgOrg','Org. no.'],['lgVat','VAT no.'],['lgCus','Customer no.'],['lgCol','Collection point'],['lgDel','Delivery / parking point'],['lgNt','Note']];
-var LGK={lgSrc:'src',lgRep:'rep',lgLoc:'loc',lgPc:'pc',lgCity:'city',lgOrg:'org',lgVat:'vat',lgCus:'cus',lgCol:'col',lgDel:'del',lgNt:'note'};
+var LGF=[['lgCo','Company / dealer'],['lgPh','Phone'],['lgEm','Email'],['lgWh','What are we looking for?'],['lgAsk','Seller asks'],['lgSrc','Lead'],['lgRep','Representative'],['lgCb','Call back'],['lgLoc','Location'],['lgPc','Postcode'],['lgCity','City'],['lgOrg','Org. no.'],['lgVat','VAT no.'],['lgCus','Customer no.'],['lgCol','Collection point'],['lgDel','Delivery / parking point'],['lgNt','Note']];
+var LGK={lgSrc:'src',lgRep:'rep',lgLoc:'loc',lgPc:'pc',lgCity:'city',lgOrg:'org',lgVat:'vat',lgCus:'cus',lgCol:'col',lgDel:'del',lgNt:'note',lgAsk:'ask'};
+$('#lgAsk').addEventListener('input',function(){var d=+this.value.replace(/[^\d]/g,'');this.value=d?nf(d):''});
 function lgVals(){var o={temp:LG.temp||''};LGF.forEach(function(f){o[f[0]]=$('#'+f[0]).value.trim()});if(o.lgSrc==='Not specified')o.lgSrc='';return o}
 function lgCount(){var v=lgVals(),n=['lgSrc','lgRep','temp','lgCb','lgLoc','lgPc','lgCity','lgOrg','lgVat','lgCus','lgCol','lgDel'].filter(function(k){return v[k]}).length;$('#lgCnt').textContent=n+' of 12 filled'}
 function lgFill(x){var d=x?x.d||{}:{},sl=x?SELLER[x.from]||[]:[],ph=x?(d.ph||(sl[0]&&sl[0]!=='—'?sl[0]:'')):'',v={lgCo:x?x.from:'',lgPh:ph.replace(/^\+46\s*/,''),lgEm:x?d.em||(sl[1]&&sl[1]!=='—'?sl[1]:''):'',lgWh:x?x.title:'',lgReg:x&&x.reg?x.reg:'',lgCb:x&&x.cb||''};
- Object.keys(LGK).forEach(function(k){v[k]=d[LGK[k]]||''});var so=$('#lgSrc');so.value=v.lgSrc&&[].some.call(so.options,function(o){return o.value===v.lgSrc})?v.lgSrc:v.lgSrc?'Other':'Not specified';delete v.lgSrc;
+ Object.keys(LGK).forEach(function(k){v[k]=d[LGK[k]]||''});v.lgAsk=d.ask?nf(d.ask):'';var so=$('#lgSrc');so.value=v.lgSrc&&[].some.call(so.options,function(o){return o.value===v.lgSrc})?v.lgSrc:v.lgSrc?'Other':'Not specified';delete v.lgSrc;
  Object.keys(v).forEach(function(k){var f=$('#'+k);f.value=v[k];f.classList.remove('bad');var er=f.closest('.cpf')&&f.closest('.cpf').querySelector(':scope>.cperr');if(er)er.hidden=true});$('#lgReachE').hidden=true;
  ['lgCol','lgDel'].forEach(function(k){var f=$('#'+k);f.dataset.co='';f.placeholder='';document.querySelector('[data-lgco="'+k+'"]').textContent='No street address? Enter coordinates'});
  LG.temp=x&&x.temp||'';document.querySelectorAll('[data-lgtemp]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lgtemp===LG.temp)});
@@ -1877,7 +1879,7 @@ $('#lgForm').addEventListener('input',lgCount);$('#lgForm').addEventListener('ch
 $('#lgForm').addEventListener('submit',function(e){e.preventDefault();var co=$('#lgCo'),wh=$('#lgWh'),reach=$('#lgPh').value.trim()||$('#lgEm').value.trim(),bad=null;
  if(!co.value.trim()){lgErr(co,true);bad=bad||co}if(!reach){$('#lgReachE').hidden=false;bad=bad||$('#lgPh')}if(!wh.value.trim()){lgErr(wh,true);bad=bad||wh}if(bad){bad.focus();return}
  var reg=$('#lgReg').value.trim().toUpperCase(),id='new'+Date.now(),b=LG.bv&&LG.bv.reg===reg?LG.bv:null,nx,V=lgVals(),dd={};
- Object.keys(LGK).forEach(function(k){if(V[k])dd[LGK[k]]=V[k]});if(V.lgPh)dd.ph=$('#lgCc').value.replace(/^.*\s/,'')+' '+V.lgPh;if(V.lgEm)dd.em=V.lgEm;
+ Object.keys(LGK).forEach(function(k){if(V[k])dd[LGK[k]]=V[k]});if(dd.ask)dd.ask=+dd.ask.replace(/[^\d]/g,'');if(V.lgPh)dd.ph=$('#lgCc').value.replace(/^.*\s/,'')+' '+V.lgPh;if(V.lgEm)dd.em=V.lgEm;
  if(D.lf){var x=D.lf,O0=LG.o,ch=0,dt=function(s){if(!s)return'none';var q=s.split('-');return+q[2]+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+q[1]-1]+' '+q[0]};
   LGF.forEach(function(f){var a=O0[f[0]],c=V[f[0]];if(a===c)return;ch++;if(f[0]==='lgCb')aud(x.id,c?'Call back set to '+dt(c):'Call back cleared',a&&c?'was '+dt(a):'');else aud(x.id,f[1]+' changed',(a||'empty')+' → '+(c||'empty'))});
   if(O0.temp!==V.temp){ch++;aud(x.id,V.temp?'Temperature set to '+V.temp:'Temperature cleared')}
