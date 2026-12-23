@@ -12,7 +12,7 @@ function group(F,L){
  var out=[],reg=L.reg&&(L.bus||L.g1)?L.reg:'',key=reg||L.id,nm=reg||L.title||'Lead';
  function add(k,step,by,at,ic,c,t,s,h){if(at)out.push({id:'f-'+key+'-'+k+'-'+at,ic:ic,c:c,t:t,s:s,m:by+' · Step '+step+' · '+at,h:h,at:when(at)})}
  var A=(F.aud&&F.aud[L.id]||[]).slice().reverse(),edit=null,conv=null,logged=null;
- A.forEach(function(e){if(e.t==='Lead logged')logged=e;else if(e.t==='Converted to an identified bus')conv=e;else if(e.t!=='Bilvision look-up'&&!conv)edit=e});
+ A.forEach(function(e){if(e.t==='Lead logged')logged=e;else if(e.t==='Converted to an identified bus')conv=e;else if(e.t!=='Bilvision look-up'&&e.t!=='Made from a sell request'&&!conv)edit=e});
  if(logged&&!conv&&reg)conv=logged;
  var lead=reg?'leads.html#lead-'+reg:'leads.html#grid';
  if(logged)add('lead',1,'Sales',logged.at,'user',CYAN,'New lead from '+L.from,'Next: call them and find the bus.',lead);

@@ -1178,7 +1178,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .lv-cd .fr{font-size:13px;color:var(--hi)}
 .lv-cd .bt{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:6px}
 /* sell requests */
-.lv-sr .lv-th,.lv-sr .lv-tr{grid-template-columns:130px minmax(160px,1fr) 110px 130px 140px 140px 110px 60px}
+.lv-sr .lv-th,.lv-sr .lv-tr{grid-template-columns:96px minmax(120px,1fr) minmax(120px,1fr) 116px 84px 104px 112px 108px 104px 44px}
 .lv-srt{display:flex;gap:8px;margin-top:20px}
 .lv-yr small{display:block;font-size:12px;color:var(--faint)}
 .lv-mono{font-variant-numeric:tabular-nums}
@@ -1312,7 +1312,7 @@ body.vdet #detailView{position:absolute;left:528px;right:0;top:-6px;z-index:1;pa
   <section id="orbitV" aria-label="Orbit view"><div class="o-stage" id="oStage"></div><div class="glass o-card" id="oCard" aria-live="polite"></div></section>
 
   <div id="lvMain">
-  <div class="lv-tabs" role="tablist" aria-label="Leads or sell requests"><button type="button" role="tab" data-lvt="leads" class="on" aria-selected="true">Leads</button><button type="button" role="tab" data-lvt="sell" aria-selected="false">Sell requests <small id="srN">2</small></button></div>
+  <div class="lv-tabs" role="tablist" aria-label="Leads or sell requests"><button type="button" role="tab" data-lvt="leads" class="on" aria-selected="true">Leads</button><button type="button" role="tab" data-lvt="sell" aria-selected="false">Sell requests <small id="srN">3</small></button></div>
 
   <section id="lvLeads">
     <div class="glass lv-bar"><label class="lv-srch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" id="lvQ" placeholder="Plate, company or brief" aria-label="Search leads by plate, company or brief"></label><div id="lvChips" role="group" aria-label="Kind" style="display:flex;gap:8px;flex-wrap:wrap"></div><span class="lv-open" id="lvOpen">4 open</span></div>
@@ -1373,7 +1373,7 @@ body.vdet #detailView{position:absolute;left:528px;right:0;top:-6px;z-index:1;pa
     <div class="lv-hr"></div>
     <button type="button" class="lv-more" id="lgMore" aria-expanded="true" aria-controls="lgAdd">Add now or later<span><b id="lgCnt" style="font-weight:400">0 of 12 filled</b> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
     <div class="lv-add" id="lgAdd">
-     <div class="lv-g2"><div class="cpf"><label for="lgSrc">Lead</label><select id="lgSrc"><option>Not specified</option><option>Blocket</option><option>Dealer network</option><option>Other</option></select></div><div class="cpf"><label for="lgRep">Representative</label><input id="lgRep" autocomplete="off"></div></div>
+     <div class="lv-g2"><div class="cpf"><label for="lgSrc">Lead</label><select id="lgSrc"><option>Not specified</option><option>Blocket</option><option>Dealer network</option><option>Sell request</option><option>Other</option></select></div><div class="cpf"><label for="lgRep">Representative</label><input id="lgRep" autocomplete="off"></div></div>
      <section class="lv-sec"><h4 class="lv-h4" style="margin:0">How promising is this?</h4><p class="lv-p">Your judgement, not a calculation. Optional here, and it moves as the conversation does, so change it whenever it changes.</p><div class="lv-tmp" role="group" aria-label="Temperature"><button type="button" data-lgtemp="Hot" aria-pressed="false"><i style="width:7px;height:7px;border-radius:50%;background:#F27459"></i>Hot</button><button type="button" data-lgtemp="Warm" aria-pressed="false"><i style="width:7px;height:7px;border-radius:50%;background:#F2C94C"></i>Warm</button><button type="button" data-lgtemp="Cold" aria-pressed="false"><i style="width:7px;height:7px;border-radius:50%;background:#6FD8EC"></i>Cold</button></div><div class="cpf"><label for="lgCb">Call back on</label><input type="date" id="lgCb"><small>Set this when a seller asks you to come back to them. Overdue call-backs are filterable on the board.</small></div></section>
      <section class="lv-sec"><h4 class="lv-h4" style="margin:0">Needed before the purchase agreement</h4><p class="lv-p">Not required to save. The agreement cannot be sent at step 7 without these, and the bus will list what is missing.</p><div class="lv-g2"><div class="cpf"><label for="lgLoc">Location</label><div class="lv-pin"><input id="lgLoc" autocomplete="off"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></div></div><div class="cpf"><label for="lgPc">Postcode</label><input id="lgPc" autocomplete="off"><small>Street, postcode and city are all required before the purchase agreement can be sent.</small></div><div class="cpf"><label for="lgCity">City</label><input id="lgCity" autocomplete="off"></div><div class="cpf"><label for="lgOrg">Org. no.</label><input id="lgOrg" autocomplete="off"></div><div class="cpf"><label for="lgVat">VAT no.</label><input id="lgVat" autocomplete="off"></div><div class="cpf"><label for="lgCus">Customer no.</label><input id="lgCus" autocomplete="off"></div></div></section>
      <section class="lv-sec"><h4 class="lv-h4" style="margin:0">Addresses</h4><p class="lv-p">Where we collect the bus and where it is delivered / parked. The pickup date is scheduled later by Logistics. Typing suggests known addresses.</p><div class="lv-g2"><div class="cpf"><label for="lgCol">Collection point</label><div class="lv-pin"><input id="lgCol" autocomplete="off" list="lgAdr"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></div><button type="button" class="lv-co" data-lgco="lgCol">No street address? Enter coordinates</button></div><div class="cpf"><label for="lgDel">Delivery / parking point</label><div class="lv-pin"><input id="lgDel" autocomplete="off" list="lgAdr"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></div><button type="button" class="lv-co" data-lgco="lgDel">No street address? Enter coordinates</button></div></div><datalist id="lgAdr"><option value="Truxco depot, Malmö"><option value="Nettbuss Sør AS bus yard, Kristiansand, Norway"></datalist></section>
@@ -1592,6 +1592,7 @@ var LEADS=[
  {id:'network',title:'Low-floor city bus for a regional operator',from:'Skånetrafiken Partner AB',status:'New',next:'Find the bus',age:'16h',h:16}];
 LEADS.forEach(function(x,i){x.i=i});
 var SR=[
+ {reg:'NOT119',mm:'Volvo 9700 HD',year:2018,km:'612 400 km',loc:'Kristiansand',rec:'19 Nov 2026',st:'new',price:'1 150 000 kr',owner:{co:'Nettbuss Sør AS',n:'Lars Hansen',ph:'+46 38 07 45 00',em:'salg@nettbuss-sor.example',wrote:'We are selling one Volvo 9700 HD coach, 51 seats, EURO 6. Open to a price before new year.'}},
  {reg:'KPN902',mm:'Scania Interlink',year:null,km:'388 000 km',loc:'Malmö',rec:'18 Nov 2026',st:'new'},
  {reg:'RMT418',mm:'Volvo 9700',year:2016,km:'612 000 km',loc:'Göteborg',rec:'17 Nov 2026',st:'new',price:'480 000 kr',owner:{n:'Eva Ohlsson',ph:'+46701234567',em:'eva.ohlsson@example.se',wrote:'Säljer efter nio år. Servad hos Volvo hela tiden.'}}];
 var CONTACT='<div class="lv-ct"><div class="h">Skånetrafiken Partner AB<span>SELLER</span></div><dl class="lv-kv"><div><dt>Phone</dt><dd>+46 40 700 20 30</dd></div><div><dt>Email</dt><dd>sales@sktpartner.se</dd></div><div><dt>Location</dt><dd>Hållplatsvägen 1, 222 22 Lund</dd></div></dl></div>';
@@ -1632,6 +1633,10 @@ mkCand(BV.MLN887,'Skånetrafiken Partner AB',{er:1450000,pb:85000,wa:980000});
 /* the journey is kept in this browser, so the same bus carries on across pages */
 var FLOW=(function(){try{return JSON.parse(localStorage.getItem('eqFlow')||'{}')}catch(e){return{}}})();FLOW.leads=FLOW.leads||{};FLOW.sellers=FLOW.sellers||{};Object.keys(FLOW.sellers).forEach(function(k){if(!SELLER[k])SELLER[k]=FLOW.sellers[k]});
 function saveFlow(){try{localStorage.setItem('eqFlow',JSON.stringify(FLOW))}catch(e){}}
+/* a sell request is converted once a lead carries its plate; what was decided is kept in this browser */
+FLOW.sr=FLOW.sr||{};
+function srSync(){SR.forEach(function(r){if(FLOW.sr[r.reg])r.st=FLOW.sr[r.reg];else if(LEADS.some(function(l){return l.reg===r.reg}))r.st='conv'})}
+function srSet(r,st){r.st=st;FLOW.sr[r.reg]=st;saveFlow()}
 /* audit trail of a lead: newest first, kept in this browser */
 FLOW.aud=FLOW.aud||{};
 function stamp(){var d=new Date();return d.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]+' '+d.getFullYear()+', '+now()}
@@ -1679,14 +1684,14 @@ function render(){
  document.querySelectorAll('[data-lvv]').forEach(function(b){var on=b.dataset.lvv===sv;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
  renderSell();
 }
-function renderSell(){
+function renderSell(){srSync();
  var nw=SR.filter(function(r){return r.st==='new'}).length;$('#srN').textContent=nw;$('#srN').hidden=!nw;
  document.querySelectorAll('[data-lvs]').forEach(function(b){var on=b.dataset.lvs===S.srt;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
  var L=SR.filter(function(r){return r.st===S.srt});
- var th='<div class="lv-th"><span>Registration '+I.sort+'</span><span>Make and model '+I.sort+'</span><span>'+I.sort+' Year</span><span>'+I.sort+' Mileage</span><span>Where it is '+I.sort+'</span><span>Received '+I.down+'</span><span>Status '+I.sort+'</span><span class="r" style="justify-content:flex-end">Open</span></div>';
+ var th='<div class="lv-th"><span>Registration '+I.sort+'</span><span>Make and model '+I.sort+'</span><span>Seller '+I.sort+'</span><span>'+I.sort+' Seller asks</span><span>'+I.sort+' Year</span><span>'+I.sort+' Mileage</span><span>Where it is '+I.sort+'</span><span>Received '+I.down+'</span><span>Status '+I.sort+'</span><span class="r" style="justify-content:flex-end">Open</span></div>';
  var orb=document.body.classList.contains('vorb'),ft=orb?'<div class="lv-tf">Showing '+(L.length?'1-'+L.length:'0')+' of '+L.length+'</div>':'';
- if(orb&&S.srv==='grid'){$('#lvSr').innerHTML=(L.length?'<div class="lv-grid">'+L.map(function(r){return'<div class="lv-cd lv-scd" role="button" tabindex="0" data-lvsr="'+r.reg+'" aria-label="Open the sell request for '+r.reg+'"><div class="top"><span class="tk">Sell request</span><span class="lv-st '+r.st+'">'+{new:'New',conv:'Converted',dec:'Declined'}[r.st]+'</span></div><span class="reg">'+r.reg+'</span><div class="mm">'+r.mm+'</div><div class="fr">'+(r.year===null?'— Not given':r.year)+' · '+r.km+' · '+r.loc+'</div><div class="bt"><span class="dt">'+r.rec+'</span><button type="button" class="gh" data-lvsr="'+r.reg+'" style="height:35px;font-weight:700">Open</button></div></div>'}).join('')+'</div>':'<div class="lv-empty">No sell requests here.</div>')+ft;return}
- $('#lvSr').innerHTML=th+(L.length?L.map(function(r,i){return'<div class="lv-tr" role="button" tabindex="0" data-lvsr="'+r.reg+'" aria-label="Open the sell request for '+r.reg+'"><span class="reg" style="justify-self:start">'+r.reg+'</span><span class="lv-fr">'+r.mm+'</span>'
+ if(orb&&S.srv==='grid'){$('#lvSr').innerHTML=(L.length?'<div class="lv-grid">'+L.map(function(r){return'<div class="lv-cd lv-scd" role="button" tabindex="0" data-lvsr="'+r.reg+'" aria-label="Open the sell request for '+r.reg+'"><div class="top"><span class="tk">Sell request</span><span class="lv-st '+r.st+'">'+{new:'New',conv:'Converted',dec:'Declined'}[r.st]+'</span></div><span class="reg">'+r.reg+'</span><div class="mm">'+r.mm+'</div><div class="fr">'+(r.year===null?'— Not given':r.year)+' · '+r.km+' · '+r.loc+(r.owner?'<br>'+esc(r.owner.co||r.owner.n):'')+(r.price?' · asks '+r.price:'')+'</div><div class="bt"><span class="dt">'+r.rec+'</span><button type="button" class="gh" data-lvsr="'+r.reg+'" style="height:35px;font-weight:700">Open</button></div></div>'}).join('')+'</div>':'<div class="lv-empty">No sell requests here.</div>')+ft;return}
+ $('#lvSr').innerHTML=th+(L.length?L.map(function(r,i){return'<div class="lv-tr" role="button" tabindex="0" data-lvsr="'+r.reg+'" aria-label="Open the sell request for '+r.reg+'"><span class="reg" style="justify-self:start">'+r.reg+'</span><span class="lv-fr">'+r.mm+'</span>'+(r.owner?'<span class="lv-fr">'+esc(r.owner.co||r.owner.n)+'</span>':'<span class="lv-yr lv-mu">—<small>Not given</small></span>')+(r.price?'<span class="lv-fr lv-mono">'+r.price+'</span>':'<span class="lv-yr lv-mu">—<small>Not given</small></span>')
   +(r.year===null?'<span class="lv-yr lv-mu">—<small>Not given</small></span>':'<span class="lv-fr lv-mono">'+r.year+'</span>')+'<span class="lv-fr lv-mono">'+r.km+'</span><span class="lv-fr">'+r.loc+'</span><span class="lv-fr">'+r.rec+'</span><span class="lv-st '+r.st+'">'+{new:'New',conv:'Converted',dec:'Declined'}[r.st]+'</span><span class="lv-ac"><span class="lv-go" aria-hidden="true">'+I.arr+'</span></span></div>'}).join(''):'<div class="lv-empty">No sell requests here.</div>')+ft;
 }
 /* ---------- drawers ---------- */
@@ -1696,10 +1701,14 @@ function dClose(silent){if(!D.cur)return;document.body.classList.remove('gopen')
 function srOpen(reg){var r=SR.filter(function(x){return x.reg===reg})[0];if(!r)return;D.sr=r;
  $('#srT').textContent='Sell request — '+r.reg;
  var kv=[['Registration','<span style="font-family:\'JetBrains Mono\',ui-monospace,monospace">'+r.reg+'</span>'],['Make and model',r.mm],['Year',r.year===null?'— <small style="font-weight:400;color:var(--faint)">Not given</small>':'<span class="lv-mono">'+r.year+'</span>'],['Mileage','<span class="lv-mono">'+r.km+'</span>'],['Where it is',r.loc]];
- if(r.price)kv.push(['Price idea','<span class="lv-mono">'+r.price+'</span>']);kv.push(['Received',r.rec]);
+ kv.push(['Seller asks',r.price?'<span class="lv-mono">'+r.price+'</span>':'— <small style="font-weight:400;color:var(--faint)">Not given</small>']);kv.push(['Received',r.rec]);
  var h='<h4 class="lv-h4">The bus <span class="lv-st '+r.st+'">'+{new:'New',conv:'Converted',dec:'Declined'}[r.st]+'</span></h4><dl class="lv-kv">'+kv.map(function(k){return'<div><dt>'+k[0]+'</dt><dd>'+k[1]+'</dd></div>'}).join('')+'</dl>';
- if(r.owner)h+='<h4 class="lv-h4" style="margin-top:10px">The owner</h4><dl class="lv-kv"><div><dt>Name</dt><dd>'+r.owner.n+'</dd></div><div><dt>Phone</dt><dd class="lv-mono">'+r.owner.ph+'</dd></div><div><dt>Email</dt><dd>'+r.owner.em+'</dd></div></dl><div class="lv-wr"><small>What they wrote</small><p>'+r.owner.wrote+'</p></div>';
+ if(r.owner)h+='<h4 class="lv-h4" style="margin-top:10px">The seller</h4><dl class="lv-kv">'+(r.owner.co?'<div><dt>Company</dt><dd>'+esc(r.owner.co)+'</dd></div><div><dt>Contact</dt>':'<div><dt>Name</dt>')+'<dd>'+esc(r.owner.n)+'</dd></div><div><dt>Phone</dt><dd class="lv-mono">'+r.owner.ph+'</dd></div><div><dt>Email</dt><dd>'+r.owner.em+'</dd></div></dl><div class="lv-wr"><small>What they wrote</small><p>'+r.owner.wrote+'</p></div>';
+ else h+='<div class="lv-note"><span>No seller details were given. Add who is selling when you convert it to a lead.</span></div>';
  $('#srB').innerHTML=h;$('#srF').hidden=r.st!=='new';dOpen('srd')}
+/* convert: open Add a lead with what the seller gave us; the request is converted when that lead is saved */
+function srConvert(r){var o=r.owner||{};lgFill({from:o.co||o.n||'',title:'Selling a '+r.mm+(r.year?', '+r.year:'')+', '+r.km,reg:r.reg,d:{ph:o.ph,em:o.em,ask:r.price?+r.price.replace(/[^\d]/g,''):0,src:'Sell request',rep:o.co?o.n:'',city:r.loc,note:o.wrote||''}});
+ D.lf=null;$('#lgAudW').hidden=true;LG.sr=r;$('#lgNote span').textContent='From the sell request for '+r.reg+'. Check what the seller gave us, then look up the plate to add the vehicle facts. You can also save now and look it up later.';dOpen('lgd')}
 /* ---------- candidate detail (MLN887) ---------- */
 var LDV='list';
 function road(cur){cur=cur||4;var G={4:'G1',14:'G2',15:'G3',19:'G4'},h='';for(var i=1;i<=25;i++){var c=i<cur?'done':i===cur?'now':'';h+='<span class="ld-seg '+c+'">'+(G[i]?'<em>'+G[i]+'</em>':'')+'</span>'}
@@ -1874,7 +1883,7 @@ function applyHash(){var h=decodeURIComponent(location.hash.slice(1));dClose(tru
   history.replaceState(null,'','#'+h);crumb([]);document.title='eQ Business Leads · '+S.detail;scrollTo(0,0);return}
  if(ml){var sub=(h.split('/')[1]||'').toLowerCase(),fg=sub==='figures';if(fg){sub='';history.replaceState(null,'','#lead-'+ml[1])}S.detail=ml[1].toUpperCase();$('#listView').hidden=true;$('#detailView').hidden=false;document.body.classList.remove('vorb');renderCand(sub);
   crumb(sub?[[S.detail,'#lead-'+S.detail],[sub==='attachments'?'Attachments':'Counterparties']]:[[S.detail]]);document.title='eQ Business Leads · '+S.detail;scrollTo(0,0);if(fg)figOpen(S.detail);return}
- S.detail=null;$('#listView').hidden=false;$('#detailView').hidden=true;crumb([]);document.title='eQ Business Leads';
+ S.detail=null;if(h==='sell')S.tab='sell';$('#listView').hidden=false;$('#detailView').hidden=true;crumb([]);document.title='eQ Business Leads';
  if(h==='orbit'||h.indexOf('orbit-')===0){setPage('orbit');nodes();var k=h.slice(6);if(k&&O.ids.indexOf(k)>-1)O.k=k}else setPage('grid');
  render();orbit();if(h==='log'){lgFill(null);dOpen('lgd')}}
 addEventListener('hashchange',applyHash);
@@ -1896,7 +1905,8 @@ document.addEventListener('click',function(e){var t=e.target.closest('button,a,[
  if(t.hasAttribute('data-lvbs')){dOpen('bsd');return}
  if(ds.lvopen){var xo=byId(ds.lvopen);if(xo&&xo.bus)go(S.page==='orbit'?'orbit/lead-'+xo.reg:'lead-'+xo.reg);else lgEdit(ds.lvopen);return}
  if(ds.lvsr){srOpen(ds.lvsr);return}
- if(t.id==='srOk'||t.id==='srNo'){var r=D.sr,ok=t.id==='srOk';r.st=ok?'conv':'dec';dClose(true);renderSell();orbit();toast(r.reg+(ok?' converted to a lead':' declined')+' · recorded against you, '+now(),ok?'success':'info');return}
+ if(t.id==='srOk'){srConvert(D.sr);return}
+ if(t.id==='srNo'){srSet(D.sr,'dec');dClose(true);renderSell();orbit();toast(D.sr.reg+' declined · recorded against you, '+now(),'info');return}
  if(ds.lgtemp){LG.temp=LG.temp===ds.lgtemp?'':ds.lgtemp;document.querySelectorAll('[data-lgtemp]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lgtemp===LG.temp)});lgCount();return}
  if(ds.lgco){var ci=$('#'+ds.lgco),on=!ci.dataset.co;ci.dataset.co=on?'1':'';ci.placeholder=on?'Latitude, longitude, e.g. 55.6050, 13.0038':'';t.textContent=on?'Use a street address':'No street address? Enter coordinates';ci.focus();return}
  if(t.id==='lgMore'){var ad=$('#lgAdd'),sh=ad.hidden;ad.hidden=!sh;t.setAttribute('aria-expanded',sh);return}
@@ -1949,7 +1959,8 @@ var LGK={lgSrc:'src',lgRep:'rep',lgLoc:'loc',lgPc:'pc',lgCity:'city',lgOrg:'org'
 $('#lgAsk').addEventListener('input',function(){var d=+this.value.replace(/[^\d]/g,'');this.value=d?nf(d):''});
 function lgVals(){var o={temp:LG.temp||''};LGF.forEach(function(f){o[f[0]]=$('#'+f[0]).value.trim()});if(o.lgSrc==='Not specified')o.lgSrc='';return o}
 function lgCount(){var v=lgVals(),n=['lgSrc','lgRep','temp','lgCb','lgLoc','lgPc','lgCity','lgOrg','lgVat','lgCus','lgCol','lgDel'].filter(function(k){return v[k]}).length;$('#lgCnt').textContent=n+' of 12 filled'}
-function lgFill(x){var d=x?x.d||{}:{},sl=x?SELLER[x.from]||[]:[],ph=x?(d.ph||(sl[0]&&sl[0]!=='—'?sl[0]:'')):'',v={lgCo:x?x.from:'',lgPh:ph.replace(/^\+46\s*/,''),lgEm:x?d.em||(sl[1]&&sl[1]!=='—'?sl[1]:''):'',lgWh:x?x.title:'',lgReg:x&&x.reg?x.reg:'',lgCb:x&&x.cb||''};
+var LGN=$('#lgNote span').textContent;
+function lgFill(x){LG.sr=null;$('#lgNote span').textContent=x&&x.reg?'The plate '+x.reg+' has not been checked yet. Look it up to add the vehicle facts, and this enquiry becomes an identified bus.':LGN;var d=x?x.d||{}:{},sl=x?SELLER[x.from]||[]:[],ph=x?(d.ph||(sl[0]&&sl[0]!=='—'?sl[0]:'')):'',v={lgCo:x?x.from:'',lgPh:ph.replace(/^\+46\s*/,''),lgEm:x?d.em||(sl[1]&&sl[1]!=='—'?sl[1]:''):'',lgWh:x?x.title:'',lgReg:x&&x.reg?x.reg:'',lgCb:x&&x.cb||''};
  Object.keys(LGK).forEach(function(k){v[k]=d[LGK[k]]||''});v.lgAsk=d.ask?nf(d.ask):'';var so=$('#lgSrc');so.value=v.lgSrc&&[].some.call(so.options,function(o){return o.value===v.lgSrc})?v.lgSrc:v.lgSrc?'Other':'Not specified';delete v.lgSrc;
  Object.keys(v).forEach(function(k){var f=$('#'+k);f.value=v[k];f.classList.remove('bad');var er=f.closest('.cpf')&&f.closest('.cpf').querySelector(':scope>.cperr');if(er)er.hidden=true});$('#lgReachE').hidden=true;
  ['lgCol','lgDel'].forEach(function(k){var f=$('#'+k);f.dataset.co='';f.placeholder='';document.querySelector('[data-lgco="'+k+'"]').textContent='No street address? Enter coordinates'});
@@ -1974,10 +1985,11 @@ $('#lgForm').addEventListener('submit',function(e){e.preventDefault();var co=$('
  if(!SELLER[co.value.trim()])SELLER[co.value.trim()]=[($('#lgPh').value.trim()?$('#lgCc').value.replace(/^.*\s/,'')+' '+$('#lgPh').value.trim():'—'),$('#lgEm').value.trim()||'—','—'];
  if(b){mkCand(b,co.value.trim());nx={id:id,i:LEADS.length,bus:1,reg:b.reg,title:b.reg,mm:b.mm,photo:b.photo,from:co.value.trim(),status:'Sourcing',next:'Set G1',loud:1,age:'just now',h:0}}
  else nx={id:id,i:LEADS.length,title:wh.value.trim(),from:co.value.trim(),status:'New',next:'Find the bus',age:'just now',h:0,reg:reg||undefined};
- nx.d=dd;nx.temp=V.temp;nx.cb=V.lgCb;
+ nx.d=dd;nx.temp=V.temp;nx.cb=V.lgCb;var sr=LG.sr;
  LEADS.push(nx);if(b){FLOW.reg=b.reg;FLOW.step=4}aud(id,'Lead logged','from '+nx.from+(b?' · '+b.reg+' checked in Bilvision':reg?' · plate '+reg+' not checked yet':''));keep(nx);
+ if(sr){srSet(sr,'conv');aud(id,'Made from a sell request',sr.reg+' · received '+sr.rec);S.tab='leads';O.k='leads'}
  if(LF.length)aud(id,'Attachment added',LF.map(function(f){return f.name}).join(', '));lgFill(null);
- dClose(true);O.key='';go(S.page==='orbit'?'orbit':'grid');toast(b?b.reg+' saved as an identified bus · checked in Bilvision, '+now():'Lead saved as an enquiry'+(reg?' with the plate '+reg+' (not checked yet)':'')+' · recorded against you, '+now());});
+ dClose(true);O.key='';go(S.page==='orbit'?'orbit':'grid');toast(sr?sr.reg+' converted to a lead · '+(b?'checked in Bilvision, next, G1':'next, look up the plate in Bilvision'):b?b.reg+' saved as an identified bus · checked in Bilvision, '+now():'Lead saved as an enquiry'+(reg?' with the plate '+reg+' (not checked yet)':'')+' · recorded against you, '+now());});
 /* ---------- Orbit view: the same 4 leads and the summary ---------- */
 var OI={bus:'M4 3h10a2 2 0 0 1 2 2v7H2V5a2 2 0 0 1 2-2zM2 9h14M5.5 15v-3M12.5 15v-3',brief:'M3 5h12v9H3zM3 6l6 4 6-4',all:'M2.5 10.5h3.5l1 2h4l1-2h3.5M2.5 10.5L4.5 4h9l2 6.5v4h-13z',sell:'M3 6h12l-1 9H4zM6 6a3 3 0 0 1 6 0'};
 var OCOL={LEADS:'#8FE6C3',SELL:'#6FD8EC'};
