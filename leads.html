@@ -1813,29 +1813,50 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('#bvm').
 /* ---------- step 4: G1, grade and price limits ---------- */
 function g1Open(){var C=CAND[S.detail];if(!C)return;var g=C.g1||{},w=C.comm,lx=LEADS.filter(function(l){return l.reg===C.reg})[0],la=!C.g1&&lx&&lx.d&&lx.d.ask||0;
  var pick=function(id,label,opts,v,help){return'<div class="cpf"><span class="lv-lbl" style="font:700 13px var(--body);color:var(--hi)">'+label+' <em style="color:var(--gold);font-style:normal">*</em></span><div class="lv-tmp" id="'+id+'" role="group" aria-label="'+label+'" data-v="'+(v||'')+'">'+opts.map(function(o){return'<button type="button" data-g1p="'+o+'" aria-pressed="'+(v===o)+'">'+o+'</button>'}).join('')+'</div>'+(help?'<small>'+help+'</small>':'')+'<small class="cperr" hidden>Choose one.</small></div>'};
- var num=function(id,label,v,help,opt){return'<div class="cpf"><label for="'+id+'">'+label+(opt?' <small style="font-weight:400;color:var(--faint)">optional</small>':' <em>*</em>')+'</label><input id="'+id+'" inputmode="numeric" value="'+(v?nf(v):'')+'" autocomplete="off" placeholder="SEK"><small>'+help+'</small><small class="cperr" hidden>Add an amount in SEK.</small></div>'};
+ var num=function(id,label,v,help,opt){return'<div class="cpf"><label for="'+id+'">'+label+(opt===2?'':opt?' <small style="font-weight:400;color:var(--faint)">optional</small>':' <em>*</em>')+'</label><input id="'+id+'" inputmode="numeric" value="'+(v?nf(v):'')+'" autocomplete="off" placeholder="SEK"><small>'+help+'</small><small class="cperr" hidden>Add an amount in SEK.</small></div>'};
  $('#g1B').innerHTML='<div class="g1-bus">'+(C.photo?'<img src="'+C.photo+'" alt="">':'')+'<div><b>'+C.reg+' · '+esc(C.mm)+'</b><small>'+C.sub+'</small><small>Seller: '+esc(C.from)+'</small></div></div>'
-  +'<p class="cpi" style="color:var(--mut)">G1 is the go or no-go before we buy. Decide what the bus is worth to us and the most we will pay. Nothing can be bought until this is recorded.</p>'
+  +'<p class="cpi" style="color:var(--mut)">G1 is the go or no-go before we buy. Decide what the bus is worth to us and the most we will pay. Nothing can be bought until this is recorded. All amounts on this form exclude VAT, the same basis as the agreed price.</p>'
   +pick('g1Now','Grade now',['Bronze','Silver','Gold'],g.grade,'From the photos and the Bilvision facts.')
   +pick('g1Tg','Grade we aim for',['Bronze','Silver','Gold'],g.target,'Higher than now means the workshop repairs it up.')
   +pick('g1Pl','Plan',['Sell as is','Repair to a higher grade'],g.plan)
   +'<div class="lv-hr"></div><div class="lv-g2">'
-  +num('g1Ask','Seller asks',g.ask||la||'',la?'From the lead. Change it if they moved.':'Their price, if they named one.',1)
-  +num('g1Wa','Most we pay (walk-away)',g.wa||w.wa,'Above this, we walk away.')
-  +num('g1Pb','Prep budget',g.pb||w.pb,'Repairs, wash and reconditioning.')
   +num('g1Er','Expected resale',g.er||w.er,'What we expect to sell it for.')
-  +'</div><div class="g1-mg" id="g1Mg"></div>';
- $('#g1B').querySelectorAll('input').forEach(function(i){i.addEventListener('input',function(){var d=i.value.replace(/[^\d]/g,'');i.value=d?nf(+d):'';if(d){i.classList.remove('bad');var er=i.closest('.cpf').querySelector('.cperr');er&&(er.hidden=true)}g1Mg()})});
- g1Mg();dOpen('g1d')}
+  +num('g1Pb','Prep budget',g.pb||w.pb,'Repairs, wash and reconditioning.')
+  +num('g1Ms','Our margin (SEK)',g.ms||'','Resale times the margin %. Change either, the other follows.',2)
+  +'<div class="cpf"><label for="g1Mp">Our margin (%)</label><input id="g1Mp" inputmode="numeric" value="'+(g.mp!=null?g.mp:G1MP)+'" autocomplete="off" placeholder="%"><small>Default '+G1MP+' %. Change it for this bus if needed.</small></div>'
+  +'</div><div class="g1-mg" id="g1Sg" style="flex-direction:column;align-items:stretch"></div>'
+  +'<div class="lv-g2">'
+  +num('g1Wa','Most we pay (walk-away)',g.wa||w.wa,'Filled from the suggestion. You can change it.')
+  +num('g1Ask','Seller asks',g.ask||la||'',la?'From the lead. Change it if they moved.':'Their price, if they named one.',1)
+  +'</div><div class="g1-mg" id="g1Mg"></div>'
+  +'<div class="cpf"><label for="g1Why">G1 reasoning <em>*</em></label><textarea id="g1Why" placeholder="What you saw on the bus and why this grade and plan.">'+esc(g.why||'')+'</textarea><small>Saved with G1, so the next person can see why.</small><small class="cperr" hidden>Write a short reason.</small></div>';
+ G1S.waSet=!!(g.wa||w.wa);G1S.msSet=!!g.ms;
+ $('#g1B').querySelectorAll('input').forEach(function(i){i.addEventListener('input',function(){var d=i.value.replace(/[^\d]/g,'');if(i.id==='g1Mp'){d=d.slice(0,2);i.value=d;G1S.msSet=false}else{i.value=d?nf(+d):'';if(i.id==='g1Ms')G1S.msSet=!!d;if(i.id==='g1Wa')G1S.waSet=!!d}if(d){i.classList.remove('bad');var er=i.closest('.cpf').querySelector('.cperr');er&&(er.hidden=true)}g1Sync(i.id)})});
+ var wy=$('#g1Why');wy.addEventListener('input',function(){if(wy.value.trim()){wy.classList.remove('bad');wy.closest('.cpf').querySelector('.cperr').hidden=true}});
+ g1Sync('');dOpen('g1d')}
+var G1MP=10,G1S={waSet:false,msSet:false};
+function g1Sug(){var er=g1n('g1Er'),pb=g1n('g1Pb'),ms=g1n('g1Ms');return er&&pb?er-pb-ms:0}
+function g1Sync(src){var er=g1n('g1Er'),mp=+($('#g1Mp').value||0);
+ if(src==='g1Ms'){$('#g1Mp').value=er&&G1S.msSet?Math.round(g1n('g1Ms')/er*100):''}
+ else if(!G1S.msSet&&src!=='g1Ms'){$('#g1Ms').value=er?nf(Math.round(er*mp/100)):''}
+ var sg=g1Sug(),box=$('#g1Sg');
+ if(!G1S.waSet&&sg>0&&src!=='g1Wa')$('#g1Wa').value=nf(sg);
+ if(!sg){box.innerHTML='<div><small>SUGGESTED WALK-AWAY</small><b>—</b></div><p style="margin:6px 0 0;font-size:12.5px;color:var(--mut);max-width:none;text-align:left">Add the resale and the prep budget to get a suggestion.</p>'}
+ else{var row=function(a,b,st){return'<div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut)'+(st||'')+'"><span>'+a+'</span><span style="color:var(--hi);font-variant-numeric:tabular-nums">'+b+'</span></div>'};
+  box.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div><small>SUGGESTED WALK-AWAY</small><b>'+nf(sg)+' kr</b></div>'+(g1n('g1Wa')!==sg?'<button type="button" class="gh" data-g1use style="height:36px;padding:0 12px">Use '+nf(sg)+' kr</button>':'')+'</div>'
+  +'<p style="margin:8px 0 6px;font-size:12.5px;color:var(--mut);max-width:none;text-align:left">Resale minus prep budget minus our margin. What is left is the most we should pay the seller.</p>'
+  +row('Expected resale',nf(er)+' kr')+row('Less prep budget','− '+nf(g1n('g1Pb'))+' kr')+row('Less our margin','− '+nf(g1n('g1Ms'))+' kr')+row('Suggested walk-away',nf(sg)+' kr',';margin-top:4px;padding-top:6px;border-top:1px solid var(--line2);font-weight:700')}
+ g1Mg()}
 function g1n(id){return+(($('#'+id).value||'').replace(/[^\d]/g,''))||0}
 function g1Mg(){var wa=g1n('g1Wa'),pb=g1n('g1Pb'),er=g1n('g1Er'),m=er-wa-pb,box=$('#g1Mg');if(!box)return;
  if(!wa||!er){box.className='g1-mg';box.innerHTML='<div><small>EXPECTED MARGIN</small><b>—</b></div><p>Resale minus the most we pay and the prep budget.</p>';return}
- var pc=er?Math.round(m/er*100):0;box.className='g1-mg '+(m<0?'bad':'ok');box.innerHTML='<div><small>EXPECTED MARGIN</small><b>'+(m<0?'−':'')+nf(Math.abs(m))+' kr · '+pc+' %</b></div><p>'+(m<0?'We would lose money at this price. Lower the walk-away or the prep budget.':'Resale minus the most we pay and the prep budget.')+'</p>'}
+ var pc=er?Math.round(m/er*100):0;box.className='g1-mg '+(m<0?'bad':'ok');var sg=g1Sug(),up=sg&&wa>sg;box.className='g1-mg '+(m<0?'bad':up?'':'ok');box.innerHTML='<div><small>EXPECTED MARGIN</small><b>'+(m<0?'−':'')+nf(Math.abs(m))+' kr · '+pc+' %</b></div><p>'+(m<0?'We would lose money at this price. Lower the walk-away or the prep budget.':up?'Above the suggestion by '+nf(wa-sg)+' kr: the margin drops below our '+$('#g1Mp').value+' %.':'Resale minus the most we pay and the prep budget.')+'</p>'}
 function g1Plan(){var n=$('#g1Now').dataset.v,t=$('#g1Tg').dataset.v,R={Bronze:1,Silver:2,Gold:3};if(!n||!t)return;var p=R[t]>R[n]?'Repair to a higher grade':'Sell as is',g=$('#g1Pl');g.dataset.v=p;g.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.g1p===p)});g.closest('.cpf').querySelector('.cperr').hidden=true}
 function g1Save(){var bad=null;['g1Now','g1Tg','g1Pl'].forEach(function(id){var g=$('#'+id),no=!g.dataset.v;g.closest('.cpf').querySelector('.cperr').hidden=!no;if(no&&!bad)bad=g.querySelector('button')});
- ['g1Wa','g1Pb','g1Er'].forEach(function(id){var f=$('#'+id),no=!g1n(id);f.classList.toggle('bad',no);f.closest('.cpf').querySelector('.cperr').hidden=!no;if(no&&!bad)bad=f});
+ ['g1Er','g1Pb','g1Wa'].forEach(function(id){var f=$('#'+id),no=!g1n(id);f.classList.toggle('bad',no);f.closest('.cpf').querySelector('.cperr').hidden=!no;if(no&&!bad)bad=f});
+ var wy=$('#g1Why'),nw=!wy.value.trim();wy.classList.toggle('bad',nw);wy.closest('.cpf').querySelector('.cperr').hidden=!nw;if(nw&&!bad)bad=wy;
  if(bad){bad.focus();return}
- var C=CAND[S.detail],was=!!C.g1;C.g1={grade:$('#g1Now').dataset.v,target:$('#g1Tg').dataset.v,plan:$('#g1Pl').dataset.v,ask:g1n('g1Ask'),wa:g1n('g1Wa'),pb:g1n('g1Pb'),er:g1n('g1Er'),by:'Omer Duranni',at:now()};C.ob.g1=1;
+ var C=CAND[S.detail],was=!!C.g1;C.g1={grade:$('#g1Now').dataset.v,target:$('#g1Tg').dataset.v,plan:$('#g1Pl').dataset.v,ask:g1n('g1Ask'),wa:g1n('g1Wa'),pb:g1n('g1Pb'),er:g1n('g1Er'),ms:g1n('g1Ms'),mp:+($('#g1Mp').value||0),sug:g1Sug(),why:$('#g1Why').value.trim(),by:'Omer Duranni',at:now()};C.ob.g1=1;
  var x=LEADS.filter(function(l){return l.reg===C.reg})[0];if(x){x.status='Negotiating';x.next='Negotiate';keep(x)}
  dClose(true);var y=scrollY;renderCand('');scrollTo(0,y);render();orbit();var g=$('#lv-gate');if(g&&window.eqGlow)eqGlow(g);
  toast((was?'G1 changed on ':'G1 recorded on ')+C.reg+' · '+C.g1.grade+' → '+C.g1.target+' · next, negotiate with the seller')}
@@ -1890,6 +1911,7 @@ document.addEventListener('click',function(e){var t=e.target.closest('button,a,[
  if(t.id==='fgBk'){figMode(true);$('#fgR').focus();return}
  if(t.id==='fgNo'){figMode(false);$('#fgBk').focus();return}
  if(t.id==='fgBg'){figBack();return}
+ if(t.hasAttribute('data-g1use')){G1S.waSet=true;$('#g1Wa').value=nf(g1Sug());$('#g1Wa').classList.remove('bad');g1Sync('');return}
  if(ds.g1p){var grp=t.parentNode;grp.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b===t)});grp.dataset.v=ds.g1p;var er=grp.closest('.cpf').querySelector('.cperr');if(er)er.hidden=true;if(grp.id==='g1Now'||grp.id==='g1Tg')g1Plan();return}
  if(t.id==='g1Go'){g1Save();return}
  if(ds.lvob){var Cc=CAND[S.detail];Cc.ob[ds.lvob]=1;var lx=LEADS.filter(function(l){return l.reg===S.detail})[0];if(lx)keep(lx);var y=scrollY;renderCand('');scrollTo(0,y);orbit();toast('Obligation resolved · recorded against you, '+now());return}
