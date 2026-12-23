@@ -12,6 +12,10 @@
 .pv-ch{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.pv-ch li{padding:6px 10px;border-radius:7.5px;border:1px solid var(--line2);background:rgba(20,27,31,.6);font:500 13px/1.3 var(--body);color:var(--hi)}
 .pv-ct{display:flex;align-items:center;justify-content:space-between;gap:12px}.pv-ct b{display:block;font:600 14px var(--body);color:var(--hi)}.pv-ct small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
 .pv-btn{opacity:.6;cursor:default}.pv-no{font-size:13px;color:var(--faint);font-style:italic}.pv-fn{flex:1;font-size:12px;color:var(--mut)}
+
+.lt-iq{position:relative}.lt-iqn{position:absolute;top:4px;right:3px;min-width:15px;height:15px;padding:0 4px;border-radius:8px;background:var(--mint);color:var(--ground);font:700 10px/15px var(--body);text-align:center}
+.iq{display:flex;flex-direction:column;gap:14px}.iq-sub{margin:4px 0 0;font-size:12.5px;color:var(--mut)}
+.iq .iq-msg{margin:10px 0 0;font-size:14px;line-height:1.55;color:var(--hi)}.iq .iq-no{color:var(--mut);font-size:13px}
 </style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}</style><title>eQ Business Listings</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -834,7 +838,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .lt-sum{margin:14px 2px 0;font-size:13px;color:var(--mut)}
 /* table */
 .lt-tw{padding:0;overflow:hidden;border-radius:12px}
-.lt-th,.lt-tr{display:grid;grid-template-columns:28px minmax(200px,1.5fr) minmax(130px,1fr) 70px minmax(200px,1.4fr) 110px 90px 128px;gap:14px;align-items:center;padding:0 16px}
+.lt-th,.lt-tr{display:grid;grid-template-columns:28px minmax(200px,1.5fr) minmax(130px,1fr) 70px minmax(200px,1.4fr) 110px 90px 164px;gap:14px;align-items:center;padding:0 16px}
 .lt-th{height:48px;background:rgba(28,38,44,.6);border-bottom:1px solid var(--line)}
 .lt-th button,.lt-th span{font:700 11px var(--body);letter-spacing:.1em;color:var(--mut);display:inline-flex;align-items:center;gap:5px;background:none;border:0;padding:0;cursor:pointer;text-transform:uppercase;white-space:nowrap}
 .lt-th span{cursor:default}
@@ -1240,7 +1244,24 @@ function row(l){return'<div class="lt-tr" role="button" tabindex="0" data-ltrow=
  +'<div class="lt-bus"><b>'+esc(l.title)+'</b><span class="reg">'+l.reg+'</span></div><span class="lt-v">'+esc(l.mm)+'</span><span class="lt-v" data-yr="'+l.year+'"></span>'
  +(l.live.length?'<div class="lt-chs"><small>'+l.of+'</small><div class="lt-chips">'+l.live.map(function(c){return c.n==='truxco.se storefront'?'<a class="lt-chip" href="#storefront">'+c.n+'</a>':'<span class="lt-chip">'+c.n+'</span>'}).join('')+'</div></div>':'<span class="lt-m">Not published</span>')
  +'<span>'+stPill(l)+'</span><span></span>'
- +'<div class="lt-acts"><button type="button" class="lt-ib" data-soon="Edit the listing" aria-label="Edit the listing for '+l.reg+'" title="Edit the listing">'+I.pen+'</button><button type="button" class="lt-ib" data-soon="More for '+l.reg+'" aria-label="More for '+l.reg+'" title="More">'+I.more+'</button><span class="lt-ib" aria-hidden="true">'+I.arr+'</span></div></div>'}
+ +'<div class="lt-acts">'+(inqOn(l)?'<button type="button" class="lt-ib lt-iq" data-ltinq="'+l.reg+'" aria-label="Buyer inquiries for '+l.reg+'" title="Buyer inquiries">'+IQI+(inqN(l)?'<span class="lt-iqn">'+inqN(l)+'</span>':'')+'</button>':'<span class="lt-ib" aria-hidden="true"></span>')+'<button type="button" class="lt-ib" data-ltedit="'+l.reg+'" aria-label="Edit the listing for '+l.reg+'" title="Edit the listing">'+I.pen+'</button><button type="button" class="lt-ib" data-ltopen="'+l.reg+'" aria-label="More for '+l.reg+'" title="More">'+I.more+'</button><button type="button" class="lt-ib" data-ltopen="'+l.reg+'" aria-label="Open '+l.reg+'" title="Open">'+I.arr+'</button></div></div>'}
+var IQI='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>';
+function inqHas(l){return!!(l.flow&&FJ&&FJ.lst&&FJ.lst.pub)}
+function inqOn(l){return l.life==='LISTED'||inqHas(l)}
+function inqN(l){return inqHas(l)?1:0}
+function iqOpen(reg){var l=find(reg);if(!l)return;if(!D.open)D.last=document.activeElement;var d=$('#drw'),has=inqHas(l),Q=has?FJ.inq:null,P=has?FJ.lst.pub:null,
+  ch=has?(Q?Q.ch:inqCh()):'',at=has?(Q?Q.in:(P.inq||P.at)):'',ask=l.price||0,
+  r=function(k,v,c){return'<div class="lt-chr"><b>'+k+'</b><small'+(c?' class="num"':'')+'>'+v+'</small></div>'},
+  live=(l.live||[]).map(function(c){return c.n}).join(', ');
+ var body=has?'<div class="lt-pub"><div class="lt-cap">'+esc(INQ0.buyer)+'<span class="lt-cs '+(Q?'pub':'con')+'">'+(Q?'REPLIED':'NEW')+'</span></div><div class="lt-chl" style="margin-top:10px">'
+   +r('Contact',esc(INQ0.who)+' · '+esc(INQ0.mail))+r('Came in',esc(at)+' · via '+esc(ch))+r('In Stakeholders','Buyer · Operator · 7 deals · Solna')+'</div></div>'
+  +'<div class="lt-pub"><div class="lt-cap">Their message</div><p class="iq-msg">'+esc(INQ0.msg)+'</p></div>'
+  +'<div class="lt-pub"><div class="lt-cap">The figures</div><div class="lt-chl" style="margin-top:10px">'+r('Asking',kr(ask)+' SEK',1)+r('Their offer',kr(Q?Q.offer:INQ0.offer)+' SEK',1)+r('Our counter',Q&&Q.counter?kr(Q.counter)+' SEK':'Not given',1)+'</div></div>'
+  +'<div class="lt-pub"><div class="lt-cap">Our reply'+(Q?'<span>'+esc(Q.by)+' · '+esc(Q.at)+'</span>':'')+'</div>'+(Q?'<p class="iq-msg">'+esc(Q.reply)+'</p>':'<p class="iq-msg iq-no">Not answered yet. Write the reply in the listing.</p>')+'</div>'
+  :'<div class="lt-pub"><div class="lt-cap">No buyer inquiries yet</div><p class="iq-msg iq-no">Questions from buyers land here as soon as one comes in.'+(live?' Live on '+esc(live)+'.':'')+'</p></div>';
+ d.innerHTML='<div class="dh"><div style="flex:1"><h3 id="dTitle">Buyer inquiries</h3><p class="iq-sub">'+esc(l.reg)+' · '+esc(l.mm)+' '+l.year+' · '+(has?'1 inquiry':'none yet')+'</p></div><div class="hb"><button class="ib" type="button" data-close aria-label="Close" title="Close (Esc)">'+I.close+'</button></div></div><div class="db"><div class="iq">'+body+'</div></div>'
+  +'<div class="df"><button class="gh" type="button" data-close>Close</button><button class="'+(has&&!Q?'mint':'gh')+'" type="button" data-ltopen="'+l.reg+'" style="margin-left:auto">'+(has&&!Q?'Answer in the listing':'Open the listing')+'</button></div>';
+ $('#app').classList.add('open');D.open=true;setTimeout(function(){var f=d.querySelector('[data-close]');f&&f.focus()},60)}
 function render(){
  var V=rows(),n=V.length,all=n&&V.every(function(l){return S.sel[l.reg]});
  var body;
@@ -1451,7 +1472,9 @@ document.addEventListener('click',function(e){
  if(t.hasAttribute('data-dealgo')&&FJ&&FJ.inq&&!FJ.deal){var pr=+$('#dlPr').value.replace(/\D/g,''),hd=$('#dlHd').value.trim();if(!pr||!hd)return;FJ.deal={buyer:FJ.inq.buyer,who:FJ.inq.who,mail:FJ.inq.mail,price:pr,hand:hd,note:$('#dlNo').value.trim(),at:stamp(),by:'Omer Duranni'};if(FLOW.reg==='NOT119')FLOW.step=24;saveFlow();var dl=find('NOT119');nbCh(dl);render();dOpen('NOT119');toast('Deal agreed with '+FJ.deal.buyer+' at '+kr(pr)+' SEK · NOT119 is reserved · Step 24 is open');return}
  if(t.hasAttribute('data-inqgo')&&FJ&&FJ.lst&&FJ.lst.pub&&!FJ.inq){var re=$('#inqRe').value.trim();if(!re)return;var num=function(id){var v=$(id).value.replace(/\D/g,'');return v?+v:0};FJ.inq={buyer:INQ0.buyer,who:INQ0.who,mail:INQ0.mail,ch:inqCh(),in:FJ.lst.pub.inq||FJ.lst.pub.at,msg:INQ0.msg,offer:num('#inqOf')||INQ0.offer,counter:num('#inqCo'),reply:re,at:stamp(),by:'Omer Duranni'};if(FLOW.reg==='NOT119')FLOW.step=23;saveFlow();render();dOpen('NOT119');toast('Reply sent to '+INQ0.who+' at '+INQ0.buyer+' · Step 23: agree the deal');return}
  if(ds.ltgo){var picked=[].slice.call(document.querySelectorAll('[data-ltpub="'+ds.ltgo+'"]:checked')).map(function(x){return x.value});if(picked.length){toast('Publishing '+ds.ltgo+' to '+picked.join(', '));document.querySelectorAll('[data-ltpub="'+ds.ltgo+'"]').forEach(function(x){x.checked=false});document.querySelectorAll('[data-ltgo="'+ds.ltgo+'"]').forEach(function(b){b.disabled=true})}return}
- if(ds.ltopen){dOpen(ds.ltopen);return}
+ if(ds.ltinq){iqOpen(ds.ltinq);return}
+  if(ds.ltedit){var le=find(ds.ltedit);if(le&&le.flow&&le.life==='DRAFT'&&!(FJ&&FJ.lst&&FJ.lst.pub)){location.hash='new-NOT119'}else dOpen(ds.ltedit);return}
+  if(ds.ltopen){dOpen(ds.ltopen);return}
  if(ds.ltor){O.k='l-'+ds.ltor;orbit();return}
  if(ds.lton){O.k=ds.lton;orbit();return}
  if(t.tagName==='A'||t.tagName==='BUTTON'||t.tagName==='INPUT')return;
