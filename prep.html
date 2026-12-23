@@ -1041,6 +1041,19 @@ body.vorb #slMain,body.vorb .sl-seg-h{display:none!important}
 .dp-ck{display:flex;flex-direction:column;gap:8px;flex:none}
 .dp-ck label{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:rgba(28,38,44,.6);font:500 14px var(--body);color:var(--hi);cursor:pointer}
 .dp-ck input{width:16px;height:16px;accent-color:#8FE6C3;flex:none}
+.ws-in{margin:0;font-size:12.5px;line-height:1.45;color:var(--mut)}
+.ws-ph{align-self:start}
+.ws-th{display:flex;flex-wrap:wrap;gap:8px}
+.ws-th:empty{display:none}
+.ws-t{position:relative;width:64px;height:64px;border-radius:8px;border:1px solid var(--line);overflow:hidden;background:rgba(28,38,44,.6)}
+.ws-t img{width:100%;height:100%;object-fit:cover;display:block}
+.ws-tx{width:auto;height:auto;padding:6px 10px;font-size:12px;color:var(--hi)}
+.ws-x{position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;border:1px solid var(--line);background:rgba(20,27,31,.85);color:var(--hi);font-size:10px;line-height:1;display:grid;place-items:center;cursor:pointer}
+.ws-up{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(28,38,44,.6);font-size:13px;color:var(--mut)}
+.ws-up .gh{display:inline-flex;align-items:center;gap:8px;width:auto;height:36px;min-width:0;margin:0;padding:0 14px;cursor:pointer;color:var(--hi);flex:none;white-space:nowrap}
+.ws-up span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ws-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.ws-g .f{min-width:0}
 .g2-g{display:flex;flex-wrap:wrap;align-items:center;gap:8px;flex:none}
 .g2-g small{font-size:12.5px;color:var(--mut)}
 </style>
@@ -1296,7 +1309,7 @@ var JP=FLOW.projects&&FLOW.projects.NOT119||null,NB=null,G1=null;
 (function(){if(!JP||!JP.lg||!JP.lg.del||!JP.lg.del.cust)return;var L=FLOW.leads||{},k=Object.keys(L);for(var i=0;i<k.length;i++)if(L[k[i]]&&L[k[i]].reg==='NOT119')G1=L[k[i]].g1;if(!G1)return;
  NB=B('NOT119','Volvo 9700 HD',2018,'','','',0,14,3,6);NB.flow=1;NB.pb=0;nbSync();ALL.NOT119=NB;if(!JP.g2)SECS[0].rows.unshift(NB);if(JP.g3&&!JP.rep)SECS[1].rows.unshift(NB);if(!JP.wash)SECS[2].rows.unshift(NB)})();
 if(NB&&JP.wash&&!JP.so)soSec(1);
-function nbSync(){var X=JP.g2?{grade:JP.g2.grade,target:JP.g3?JP.g3.target:JP.g2.target}:{grade:G1.grade,target:G1.target};var up=GB.indexOf(X.target)>GB.indexOf(X.grade);NB.g=X.grade.toUpperCase();NB.t=up?X.target.toUpperCase():'';NB.play=playOf(X.grade,X.target);NB.step=JP.g4?20:JP.so?19:JP.wash?18:JP.rep?17:JP.g3?16:JP.g2?15:14;NB.pa=JP.wash?JP.wash.photos.length:0;NB.st=JP.g4?'G4 passed · step 20':JP.so?'At G4 · step 19':JP.wash?'Washed · step 18':JP.rep?'Autowash · step 17':JP.g3?'In repair · step 16':'In prep · step '+NB.step;NB.tk=JP.rep?'3/3':JP.g3?'0/3':JP.g2?'1/3':'0/3'}
+function nbSync(){var X=JP.g2?{grade:JP.g2.grade,target:JP.g3?JP.g3.target:JP.g2.target}:{grade:G1.grade,target:G1.target};var up=GB.indexOf(X.target)>GB.indexOf(X.grade);NB.g=X.grade.toUpperCase();NB.t=up?X.target.toUpperCase():'';NB.play=playOf(X.grade,X.target);NB.step=JP.g4?20:JP.so?19:JP.wash?18:JP.rep?17:JP.g3?16:JP.g2?15:14;NB.pa=JP.wash?JP.wash.photos.length:0;NB.pb=JP.wash&&JP.wash.before?JP.wash.before.length:0;NB.st=JP.g4?'G4 passed · step 20':JP.so?'At G4 · step 19':JP.wash?'Washed · step 18':JP.rep?'Autowash · step 17':JP.g3?'In repair · step 16':'In prep · step '+NB.step;NB.tk=JP.rep?'3/3':JP.g3?'0/3':JP.g2?'1/3':'0/3'}
 var S={tab:'all',q:'',view:{g2:'list',rep:'list',ph:'list',so:'list'},sort:{},page:{g2:0,rep:0,ph:0,so:0,o:0}};
 /* the bus waits here between the wash (step 17) and the workshop sign-off (step 18) */
 function soSec(on){var i=-1;SECS.forEach(function(s,j){if(s.k==='so')i=j});if(on&&i<0)SECS.push({k:'so',t:'Waiting for sign-off',rows:[NB]});if(!on&&i>-1){SECS.splice(i,1);if(S.tab==='so')S.tab='all';if(O.k==='so')O.k='g2'}}
@@ -1410,25 +1423,40 @@ var FIN=['Exterior washed and polished','Interior deep cleaned','Seats and floor
 var SHOTS=['Front','Rear','Left side','Right side','Interior, front','Interior, rear','Driver’s seat and dashboard','Engine bay'];
 function washOpen(){var P=JP.rep,W=JP.wash,h='<div class="dh"><span class="sl-n5" aria-hidden="true">17</span><div style="flex:1"><h3 id="dTitle">'+(W?'Washed and finished':'Wash and finish')+'</h3><p>Farhan Ali · Autowash owns this step</p></div><div class="hb">'+XB+'</div></div><div class="db">'+g2Head()
   +'<div class="pa-box"><b>Repairs done · '+esc(P.at)+' by '+esc(P.by)+'</b><small>'+esc(P.jobs.join(', '))+'</small></div>';
- if(!W){h+='<div class="sl-cap">The finish</div><div class="dp-ck">'+FIN.map(function(j,i){return'<label><input type="checkbox" data-wsf="'+i+'">'+esc(j)+'</label>'}).join('')+'</div>'
-  +'<div class="sl-cap" id="wsPhC">After photographs · 0 of '+SHOTS.length+'</div><div class="dp-ck" style="display:grid;grid-template-columns:1fr 1fr">'+SHOTS.map(function(j,i){return'<label><input type="checkbox" data-wsp="'+i+'">'+esc(j)+'</label>'}).join('')+'</div>'
+ if(!W){WSPH={b:[],a:[]};h+='<div class="sl-cap">The finish</div><div class="dp-ck">'+FIN.map(function(j,i){return'<label><input type="checkbox" data-wsf="'+i+'">'+esc(j)+'</label>'}).join('')+'</div>'
   +'<div class="ng-2"><div class="f" id="wsSpF"><label for="wsSp">Spent<em>*</em></label><input id="wsSp" inputmode="numeric" autocomplete="off" placeholder="SEK"><span class="err2" hidden id="wsSpE">Enter what the finish cost in SEK.</span></div><div class="f" id="wsHrF"><label for="wsHr">Hours<em>*</em></label><input id="wsHr" inputmode="numeric" autocomplete="off"><span class="err2" hidden id="wsHrE">Enter the hours.</span></div></div>'
-  +'</div><div class="df"><button class="gh" type="button" data-close>Cancel</button><span class="pa-note" id="wsNote">Tick the finish and all '+SHOTS.length+' photographs.</span><button class="mint" type="button" id="wsGo" disabled>Finish done</button></div>';
-  dOpen(h);var upd=function(){var f=[].every.call(document.querySelectorAll('[data-wsf]'),function(c){return c.checked}),n=document.querySelectorAll('[data-wsp]:checked').length,ok=f&&n===SHOTS.length;$('#wsPhC').textContent='After photographs · '+n+' of '+SHOTS.length;$('#wsGo').disabled=!ok;$('#wsNote').textContent=ok?'Then Saad Ali signs off the workshop.':'Tick the finish and all '+SHOTS.length+' photographs.'};
-  document.querySelectorAll('[data-wsf],[data-wsp]').forEach(function(c){c.addEventListener('change',upd)});
+  +'<p class="ws-in">The listing photos are counted for you once a before and an after photo are attached.</p>'
+  +'<div class="ng-2 ws-g">'+wsBox('b','Before photos')+wsBox('a','After (listing) photos')+'</div>'
+  +'</div><div class="df"><button class="gh" type="button" data-close>Cancel</button><span class="pa-note" id="wsNote">Tick every line of the finish, and attach at least one before photo and one after photo.</span><button class="mint" type="button" id="wsGo" disabled>Finish done</button></div>';
+  dOpen(h);
+  document.querySelectorAll('[data-wsf]').forEach(function(c){c.addEventListener('change',wsUpd)});
+  ['b','a'].forEach(function(k){$('#wsIn'+k).addEventListener('change',function(){wsAdd(k,this.files);this.value=''})});
   $('#wsSp').addEventListener('input',function(){var v=this.value.replace(/[^\d]/g,'');this.value=v?v.replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f'):'';$('#wsSpF').classList.remove('bad');$('#wsSpE').hidden=true});
   $('#wsHr').addEventListener('input',function(){this.value=this.value.replace(/[^\d]/g,'');$('#wsHrF').classList.remove('bad');$('#wsHrE').hidden=true});return}
- h+='<div class="pa-box ok"><b>Washed and finished · '+esc(W.at)+' by '+esc(W.by)+'</b><small>'+kr(W.spent)+' SEK · '+W.hrs+' hours · '+W.photos.length+' after photographs</small></div>'
+ var bf=W.before||[];
+ h+='<div class="pa-box ok"><b>Washed and finished · '+esc(W.at)+' by '+esc(W.by)+'</b><small>'+kr(W.spent)+' SEK · '+W.hrs+' hours · '+(W.before?bf.length+' before and ':'')+W.photos.length+' after photographs</small></div>'
   +'<div class="sl-cap">The finish</div><div class="dp-ck">'+W.fin.map(function(j){return'<label><input type="checkbox" checked disabled>'+esc(j)+'</label>'}).join('')+'</div>'
-  +'<div class="sl-cap">After photographs · '+W.photos.length+'</div><div class="dp-ck" style="display:grid;grid-template-columns:1fr 1fr">'+W.photos.map(function(j){return'<label><input type="checkbox" checked disabled>'+esc(j)+'</label>'}).join('')+'</div>'
+  +'<div class="ng-2 ws-g">'+(W.before?wsDone('Before photos',bf):'')+wsDone('After (listing) photos',W.photos)+'</div>'
   +'<div class="pa-box"><b>What happens next</b><small>Step 18: Saad Ali (Workshop) signs off the bus. Then step 19, the listing.</small></div></div>'
   +'<div class="df"><button class="gh" type="button" data-close>Close</button><a class="gh" href="projects.html#NOT119" style="display:inline-flex;align-items:center;margin-left:auto;text-decoration:none;color:var(--hi)">Open the project</a>'+(JP.so?'':'<button class="mint" type="button" data-sogo>Sign off the workshop</button>')+'</div>';
  dOpen(h)}
+/* before and after photos: real files, kept as small thumbnails */
+var WSPH={b:[],a:[]};
+var UPI='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3M12 4v12M7 9l5-5 5 5"/></svg>';
+function wsBox(k,t){return'<div class="f ws-ph"><label for="wsIn'+k+'">'+t+'<em>*</em></label><div class="ws-th" id="wsTh'+k+'"></div><div class="ws-up"><label class="gh" for="wsIn'+k+'">'+UPI+'Add photos</label><span id="wsN'+k+'">No photo</span><input type="file" id="wsIn'+k+'" accept="image/*" multiple hidden></div><span class="hint2">At least one is needed before Finish done. Shoot before and after in the same light.</span></div>'}
+function wsThumbs(L){return L.map(function(p,i){return typeof p==='string'?'<span class="ws-t ws-tx">'+esc(p)+'</span>':'<span class="ws-t"><img src="'+p.t+'" alt="'+esc(p.n)+'">'+(p.k?'<button type="button" class="ws-x" data-wsx="'+p.k+':'+i+'" aria-label="Remove '+esc(p.n)+'">✕</button>':'')+'</span>'}).join('')}
+function wsDone(t,L){return'<div class="f ws-ph"><label>'+t+' · '+L.length+'</label><div class="ws-th">'+wsThumbs(L)+'</div></div>'}
+function wsRender(k){var L=WSPH[k];$('#wsTh'+k).innerHTML=wsThumbs(L.map(function(p){return{n:p.n,t:p.t,k:k}}));$('#wsN'+k).textContent=L.length?L.length+(L.length===1?' photo':' photos'):'No photo';wsUpd()}
+function wsAdd(k,files){[].forEach.call(files||[],function(f){if(!/^image\//.test(f.type))return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement('canvas'),z=Math.min(1,160/Math.max(im.width,im.height));c.width=Math.round(im.width*z);c.height=Math.round(im.height*z);c.getContext('2d').drawImage(im,0,0,c.width,c.height);WSPH[k].push({n:f.name,t:c.toDataURL('image/jpeg',.8)});if($('#wsTh'+k))wsRender(k)};im.src=r.result};r.readAsDataURL(f)})}
+function wsUpd(){var f=[].every.call(document.querySelectorAll('[data-wsf]'),function(c){return c.checked}),nb=WSPH.b.length,na=WSPH.a.length,ok=f&&nb>0&&na>0,miss=[];if(!$('#wsGo'))return;$('#wsGo').disabled=!ok;
+ if(!f)miss.push('every line of the finish');if(!nb)miss.push('a before photo');if(!na)miss.push('an after photo');$('#wsNote').textContent=ok?'Then Saad Ali signs off the workshop.':'Still needed: '+miss.join(', ')+'.'}
+document.addEventListener('click',function(e){var x=e.target.closest('[data-wsx]');if(!x)return;var q=x.dataset.wsx.split(':');WSPH[q[0]].splice(+q[1],1);wsRender(q[0])});
 document.addEventListener('click',function(e){if(e.target.closest('[data-washgo]')&&NB&&JP.rep){washOpen();return}
  var t=e.target.closest('#wsGo');if(!t||!NB)return;var sp=+$('#wsSp').value.replace(/[^\d]/g,''),hr=+$('#wsHr').value.replace(/[^\d]/g,''),bad=null;
  if(!sp){$('#wsSpF').classList.add('bad');$('#wsSpE').hidden=false;bad='#wsSp'}if(!hr){$('#wsHrF').classList.add('bad');$('#wsHrE').hidden=false;bad=bad||'#wsHr'}if(bad){$(bad).focus();return}
- JP.wash={fin:FIN.slice(),photos:SHOTS.slice(),spent:sp,hrs:hr,at:stamp(),by:'Farhan Ali'};if(FLOW.reg==='NOT119')FLOW.step=18;saveFlow();
- var i=SECS[2].rows.indexOf(NB);if(i>-1)SECS[2].rows.splice(i,1);soSec(1);nbSync();render();orbit();washOpen();toast('NOT119 washed and finished · '+SHOTS.length+' after photographs · Step 18 is open')});
+ var bf=WSPH.b.slice(),af=WSPH.a.slice();if(!bf.length||!af.length)return;
+ JP.wash={fin:FIN.slice(),before:bf,photos:af,spent:sp,hrs:hr,at:stamp(),by:'Farhan Ali'};if(FLOW.reg==='NOT119')FLOW.step=18;saveFlow();
+ var i=SECS[2].rows.indexOf(NB);if(i>-1)SECS[2].rows.splice(i,1);soSec(1);nbSync();render();orbit();washOpen();toast('NOT119 washed and finished · '+bf.length+' before and '+af.length+' after photographs · Step 18 is open')});
 /* ---------- step 18: Saad Ali signs off the workshop ---------- */
 var SOEQ=[['Safety and assistance',['Safety features','Brakes ABS','EBS','Brakes retarder','ASR (anti-slip)','AEBS (emergency braking)','Lane departure warning','Hill descent control','Cruise control','Speed limiter','Parking assistance','Reverse camera','Seat belts','Airbag']],
  ['Comfort',['Air conditioning','Interior heating','Parking heater','Auxiliary heater','Soft seats','Headrests','Armrests','Individual lighting','Individual air cooling','Luggage rack','Tables','Sunroof','Sun visor','Tinted windows','Power windows']],
