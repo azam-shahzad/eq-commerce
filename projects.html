@@ -1117,6 +1117,7 @@ if(PJ){const mo=PJ.mo,pa=PJ.pa,a=PJ.a,g=PJ.g,u=g.wa-a.price;AUDIT.length=0;
  AUDIT.push({mo,k:'flow',l:'E',t:'Project opened — köpeavtal counter-signed in Scrive · Step 8',s:8,m:'Project number '+PJ.no+' minted',w:PJ.at+' · System'},
   {mo,k:'flow',l:'E',t:'Köpeavtal signed by both sides · Step 7',s:7,m:pa.signer.name+' for '+pa.seller+', Qamar Ali for Truxco · BankID',w:pa.truxcoAt+' · Qamar Ali'},
   {mo,k:'flow',l:'E',t:'Purchase agreement sent in Scrive · Step 7',s:7,m:pa.kind+' · to '+pa.signer.name,w:pa.sentAt+' · Qamar Ali'},
+  ...(a.fig?[{mo,k:'decisions',l:'D',t:'Figures confirmed · Step 7',s:7,m:nf(a.price)+' SEK excl. VAT, checked on the köpeavtal draft',w:a.fig.at+' · '+a.fig.by}]:[]),
   {mo,k:'decisions',l:'D',t:'Deal agreed at '+nf(a.price)+' SEK · Step 6',s:6,m:u>=0?nf(u)+' SEK under the walk-away':nf(-u)+' SEK above the walk-away',w:a.at+' · '+a.by});
  PJ.log.slice().reverse().forEach(e=>AUDIT.push({mo,k:'decisions',l:'D',t:e.agreed?'What was agreed · Step 6':'Offer logged · Step 5',s:e.agreed?6:5,m:[e.agreed?'Agreed at '+nf(e.agreed)+' SEK · '+e.sub:'',e.ours?'We offered '+nf(e.ours)+' SEK':'',e.theirs?'They asked '+nf(e.theirs)+' SEK':''].filter(Boolean).join(' · ')||e.sub,w:e.at+' · '+e.by}));
  AUDIT.push({mo,k:'gates',l:'G',t:'G1 recorded — '+g.grade+', '+g.plan+' · Step 4',s:4,m:'Expected resale '+nf(g.er)+' SEK · walk-away '+nf(g.wa)+' SEK · prep budget '+nf(g.pb)+' SEK',w:g.at+' · '+g.by,gate:'G1'});

@@ -23,7 +23,8 @@ function group(F,L){
  add('g1',4,'Sales',g.at,'gate',OR,'G1 recorded on '+reg,g.grade+' → '+g.target+'. Next: negotiate with the seller.',offer);
  var D=F.deals&&F.deals[reg]||{},lg=(D.log||[]).filter(function(x){return!x.agreed}),e=lg[lg.length-1],G=D.agreed,P=G&&D.pa,ag='finance.html#agreement-'+reg;
  if(e)add('neg'+lg.length,5,'Sales',e.at,'user',CYAN,'Seller contacted about '+reg,(e.ours?'We offered '+kr(e.ours)+'. ':'')+'Next: agree the price.',offer);
- if(G)add('deal',6,'Sales',G.at,'ok',MINT,reg+' agreed at '+kr(G.price),'Next: Finance sends the purchase agreement.',ag);
+ if(G)add('deal',6,'Sales',G.at,'ok',MINT,reg+' agreed at '+kr(G.price),P&&!G.fig?'Next: Finance sends the purchase agreement.':'Next: check and confirm the figures.',P?ag:lead+'/figures');
+ if(G&&G.fig)add('fig',7,'Sales',G.fig.at,'doc',GOLD,'Figures confirmed on '+reg,'Next: Finance sends the purchase agreement.',ag);
  if(P){add('pa',7,'Finance',P.sentAt,'doc',GOLD,'Purchase agreement sent for '+reg,'Next: '+P.signer.name+' signs in Scrive.',ag);
   add('pas',8,'Finance',P.sellerAt,'doc',GOLD,P.signer.name+' signed for '+reg,'Next: sign for Truxco.',ag)}
  var J=P&&P.truxcoAt&&F.projects&&F.projects[reg];if(!J)return out;
