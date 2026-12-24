@@ -848,6 +848,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .ds-m .who{flex:1;min-width:0}.ds-m b{display:block;font:500 14px/17px Inter,sans-serif;color:#F1F5F7}.ds-m small{display:block;margin-top:2px;font:500 12px/15px Inter,sans-serif;color:#A9B3B8;overflow-wrap:anywhere}.ds-m .tg{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px}
 .ds-0{margin:0;padding:16px 12px;font:500 14px/17px Inter,sans-serif;color:#A9B3B8}.ds-in{display:inline-block;margin-top:12px;font:500 14px/17px Inter,sans-serif;color:#8FE6C3;text-decoration:underline;text-underline-offset:3px}
 .ds-co{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}.ds-co .f label{margin-bottom:8px;font:500 12px/15px Inter,sans-serif;color:#F1F5F7}.ds-co .f input{height:45px;border-radius:8px;font:500 14px/17px Inter,sans-serif}.ds-co .hint,.ds-co .err{margin-top:8px;font:500 12px/15px Inter,sans-serif}.ds-co .hint{display:block;color:#A9B3B8}
+.xa{margin-top:10px;padding-top:24px;border-top:1px solid rgba(74,86,92,.55)}.xa-e{display:flex;align-items:center;gap:8px;font:700 11px/13px Inter,sans-serif;letter-spacing:.1em;color:#A9B3B8}.xa-e i{width:6px;height:6px;border-radius:50%;background:#A9B3B8}.xa-h h3{margin:6px 0 16px;font:700 18px/22px Inter,sans-serif;color:#F1F5F7}.xa-p{margin:0 0 20px;font:500 14px/17px Inter,sans-serif;color:#A9B3B8}
+.dset .xa-t{margin-top:20px}.xa-0{margin:0;padding:12px;border:1px solid rgba(74,86,92,.55);border-radius:8px;background:rgba(28,38,44,.4);font:500 14px/17px Inter,sans-serif;color:#F1F5F7}.xa-l{margin:0;padding:0;list-style:none}.xa-l li{display:flex;align-items:center;gap:8px;min-height:51px;padding:8px 12px}.xa-l li+li{border-top:1px solid rgba(74,86,92,.55)}.xa-n{flex:none;width:20px;font:700 14px/17px Inter,sans-serif;color:#A9B3B8}.xa-l .who{flex:1;min-width:0}.xa-l b{display:block;font:500 14px/17px Inter,sans-serif;color:#F1F5F7;overflow-wrap:anywhere}.xa-l small{display:block;margin-top:2px;font:500 12px/15px Inter,sans-serif;color:#A9B3B8}.dset .xa-b{flex:none;width:36px;height:36px;padding:0;border-radius:8px}.xa-b:disabled{opacity:.4;cursor:default}
+.xa-ad{display:flex;align-items:flex-start;gap:8px;margin-top:12px}.xa-ad .f{flex:1;min-width:0}.xa-ad label{display:block;margin-bottom:8px;font:500 12px/15px Inter,sans-serif;color:#F1F5F7}.xa-ad .ds-fl{display:block}.xa-ad .err{margin-top:8px;font:500 12px/15px Inter,sans-serif}.xa-ad .f.bad select{border-color:rgba(242,116,89,.7)}.xa-ad>.gh{height:45px;margin-top:23px;border-radius:8px;font:500 14px/17px Inter,sans-serif}.xa-ad>.gh:disabled{opacity:.6;cursor:default}.ds-co.xa-3{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0}@media (max-width:760px){.ds-co.xa-3{grid-template-columns:1fr}.dset .xa-b{width:44px;height:44px}}
 @media (max-width:760px){.ds-fl,.ds-co{grid-template-columns:1fr}.ds-m{flex-wrap:wrap}.ds-m .tg{width:100%;justify-content:flex-start;padding-left:28px}}
 .dset .ds-m input:focus-visible,.dset .ds-in:focus-visible,.dset .gh:focus-visible,.dset .sd-o:focus-visible{outline:2px solid #6FD8EC;outline-offset:2px}@media (max-width:760px){.dset .mint{width:100%;min-height:44px}}</style></head><body><div id="app">
 <div class="wrap">
@@ -1002,7 +1005,7 @@ function render(){
   const m=$('#main');
   if(S.tab==='routing'){m.className='panel';m.innerHTML=routing();$('#showing').textContent='25 steps · 4 gates';$('#fnote').textContent='The 25 steps, who owns each, and where the four gates sit.'}
   else if(S.tab==='access'){m.className='panel';m.innerHTML=access();$('#showing').textContent=ACC.length+' field groups · '+ACOL.length+' roles';$('#fnote').textContent=S.rl?'Highlighted: '+S.rl+'.':'Pick a role above to highlight its column.'}
-  else if(S.tab==='depot'){m.className='panel';m.innerHTML=depotSet();$('#showing').textContent=DS.at?'Saved '+DS.at+' by '+DS.by:'Nothing changed yet: the defaults are on.';$('#fnote').textContent='The G2 rule counts for buses without a G2. A G2 that is recorded stays.'}
+  else if(S.tab==='depot'){m.className='panel';m.innerHTML=depotSet()+exitSet();$('#showing').textContent=DS.at?'Saved '+DS.at+' by '+DS.by:'Nothing changed yet: the defaults are on.';$('#fnote').textContent='The G2 rule counts for buses without a G2. A G2 that is recorded stays.'}
   else{const v=MB.filter(match);
     if(!v.length){m.className='panel';m.innerHTML=empty()}else if(S.view==='grid'){m.className='hcards anim';m.innerHTML=grid(v)}else{m.className='panel mb';m.innerHTML=table(v)}
     const inv=MB.filter(x=>x.state==='Invited').length;
@@ -1031,17 +1034,18 @@ function depotSet(){setTimeout(()=>$('#dsM')&&dsList());return '<div class="dset
   '<div class="ds-co">'+dsF('dsT','ret','Return escalation, days','Days an open return to a seller is reminded before it escalates. Empty means it is reminded and never escalates.')+dsF('dsP','pat','Damage pattern threshold','Findings that flag a driver, seller or route on the damage pattern report. Empty means nothing is flagged.')+'</div>'+
   '<div class="ac2"><button type="button" class="mint" id="dsGo">Save depot settings</button></div></div>'}
 function dsPick(k){DR.g2=k;render();const b=$('[data-ds="'+k+'"]');b&&b.focus()}
+/* writes only what changed over what is stored now, so the two Save buttons keep each other's settings */
+function dsPut(c){const d=new Date();try{localStorage.setItem('eqSet',JSON.stringify(Object.assign(eqSet(),c,{at:d.getDate()+' '+d.toLocaleString('en-GB',{month:'short'})+', '+now(),by:'Ada Admin'})))}catch(x){toast('This device is out of space. The settings were not saved.','w');return false}DS=eqSet();return true}
 function dsSave(){
-  if(dsBad(DR.ret)||dsBad(DR.pat)){DR.bad=1;$$('[data-dsn]').forEach(i=>i.closest('.f').classList.toggle('bad',dsBad(i.value)));$('.dset .f.bad input').focus();return}
+  if(dsBad(DR.ret)||dsBad(DR.pat)){DR.bad=1;$$('[data-dsn]').forEach(i=>i.closest('.f').classList.toggle('bad',dsBad(i.value)));$('#dsT').closest('.ds-co').querySelector('.f.bad input').focus();return}
   const e=dsSel(),r=+DR.ret||0,p=+DR.pat||0,ch=[],k=a=>a.map(x=>x.id).sort().join();
   if(DR.g2!==DS.g2)ch.push(DR.g2==='sales'?'G2 waits for Sales.':'G2 does not wait for Sales.');
   if(k(e)!==k(DS.esc))ch.push(e.length?e.length+' escalation user'+(e.length===1?'.':'s.'):'No escalation users.');
   if(r!==DS.ret)ch.push(r?'Returns escalate from day '+r+'.':'Returns never escalate.');
   if(p!==DS.pat)ch.push(p?'Flagged at '+p+' finding'+(p===1?'':'s')+' or more.':'Nothing is flagged.');
   if(!ch.length){toast('No changes to save','i');return}
-  const d=new Date(),n={g2:DR.g2,esc:e.map(x=>({id:x.id,name:x.name,role:x.role,state:x.state,mail:dsMail(x)})),ret:r,pat:p,at:d.getDate()+' '+d.toLocaleString('en-GB',{month:'short'})+', '+now(),by:'Ada Admin'};
-  try{localStorage.setItem('eqSet',JSON.stringify(n))}catch(x){toast('This device is out of space. The settings were not saved.','w');return}
-  DS=eqSet();DR=Object.assign(dsNew(),{q:DR.q,rl:DR.rl,dp:DR.dp});render();$('#dsGo').focus();toast('Depot settings saved · '+ch.join(' '))}
+  if(!dsPut({g2:DR.g2,esc:e.map(x=>({id:x.id,name:x.name,role:x.role,state:x.state,mail:dsMail(x)})),ret:r,pat:p}))return;
+  DR=Object.assign(dsNew(),{q:DR.q,rl:DR.rl,dp:DR.dp});render();$('#dsGo').focus();toast('Depot settings saved · '+ch.join(' '))}
 document.addEventListener('click',e=>{const t=e.target,o=t.closest('[data-ds]');if(o){dsPick(o.dataset.ds);return}
   if(t.closest('#dsAllB')){dsVis().forEach(x=>DR.esc.add(x.id));dsList();$('#dsClr').focus();return}
   if(t.closest('#dsClr')){DR.esc.clear();dsList();$('#dsAllB').focus();return}
@@ -1052,7 +1056,40 @@ document.addEventListener('change',e=>{const t=e.target;if(t.id==='dsR'||t.id===
   if(t.dataset&&t.dataset.dsm){const id=t.dataset.dsm;DR.esc[t.checked?'add':'delete'](id);dsList();const b=$('[data-dsm="'+id+'"]');b&&b.focus()}});
 document.addEventListener('keydown',e=>{const t=e.target,o=t.closest&&t.closest('[data-ds]');if(o&&/^Arrow/.test(e.key)){e.preventDefault();dsPick(o.dataset.ds==='prep'?'sales':'prep')}
   if(e.key==='Enter'&&t.dataset&&t.dataset.dsn){e.preventDefault();dsSave()}});
-addEventListener('storage',e=>{if(e.key==='eqSet'||e.key===null){DS=eqSet();DR=dsNew();if(S.tab==='depot'&&S.page!=='orbit')render()}});
+addEventListener('storage',e=>{if(e.key==='eqSet'||e.key===null){DS=eqSet();DR=dsNew();XR=xaNew();if(S.tab==='depot'&&S.page!=='orbit')render()}});
+/* Exit approvers and escalation (Figma, Administration): in the same 'eqSet', with its own Save.
+   XR = what is on the screen: apr (people, in order), pick, r, e and a (days, as typed) */
+const xaNew=()=>({apr:DS.apr.slice(),pick:'',r:String(DS.xr),e:String(DS.xe),a:String(DS.xa),bad:0,no:0});let XR=xaNew();
+const XI={up:'m3 7.5 3-3 3 3',dn:'m3 4.5 3 3 3-3',rm:'m3 3 6 6M9 3 3 9'},XF=[['r','xaR','Reminder after (days)'],['e','xaE','Economy after (days)'],['a','xaA','Approver after (days)']];
+const xaIc=(k,i,l,off)=>'<button type="button" class="gh xa-b" data-xa="'+k+':'+i+'" aria-label="'+esc(l)+'" title="'+esc(l)+'"'+(off?' disabled':'')+'><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+XI[k]+'"/></svg></button>';
+/* why a day is refused: a whole number, and later than the tier before it */
+const xaErr=k=>{const v=XR[k].trim(),p={e:'r',a:'e'}[k];return !v||dsBad(v)?'Write a whole number from 1 to 999.':p&&XR[p].trim()&&!dsBad(XR[p])&&+v<=+XR[p]?'Write a number above '+(+XR[p])+', so this comes after the tier before it.':''};
+const xaFree=()=>MB.filter(x=>x.state==='Active'&&!XR.apr.some(p=>p.id===x.id));
+function exitSet(){const f=xaFree();return '<div class="dset xa" id="xa"><div class="xa-h"><span class="xa-e"><i aria-hidden="true"></i>LEAVING THE SALES FLOW</span><h3>Exit approvers and escalation</h3></div>'+
+  '<p class="xa-p">For a bus that leaves the sales flow: scrapped, or kept for own use. The same people approve a return to the seller.</p>'+
+  '<div role="group" aria-labelledby="xaL"><div class="lg" id="xaL">Who approves an exit, in order</div><p class="ds-h">List the people who approve an exit, in order. The first one who did not propose it decides, so the second covers an exit the first proposes. With nobody listed, an administrator approves.</p>'+
+  (XR.apr.length?'<ol class="ds-ls xa-l">'+XR.apr.map((x,i)=>'<li><span class="xa-n">'+(i+1)+'</span><span class="who"><b>'+esc(x.name)+'</b><small>'+esc(x.role)+'</small></span>'+xaIc('up',i,'Move '+x.name+' up',!i)+xaIc('dn',i,'Move '+x.name+' down',i===XR.apr.length-1)+xaIc('rm',i,'Remove '+x.name)+'</li>').join('')+'</ol>':'<p class="xa-0">Nobody is listed, so an administrator approves every exit.</p>')+
+  '<div class="xa-ad"><div class="f'+(XR.no?' bad':'')+'"><label for="xaP">Add an approver</label><div class="ds-fl"><select id="xaP" aria-describedby="xaPe"'+(f.length?'':' disabled')+'><option value="">'+(f.length?'Pick a member':'Every active member is listed')+'</option>'+f.map(x=>'<option value="'+x.id+'"'+(x.id===XR.pick?' selected':'')+'>'+esc(x.name)+' · '+esc(x.role)+'</option>').join('')+'</select></div><span class="err" id="xaPe">Pick a member first.</span></div><button type="button" class="gh" id="xaAdd"'+(f.length?'':' disabled')+'>Add</button></div></div>'+
+  '<div role="group" aria-labelledby="xaT"><div class="lg xa-t" id="xaT">When an open exit escalates</div><p class="ds-h">A reminder at the first tier, Economy at the second and the approver at the third. By default 14, 30 and 60 days.</p>'+
+  '<div class="ds-co xa-3">'+XF.map(x=>'<div class="f'+(XR.bad&&xaErr(x[0])?' bad':'')+'"><label for="'+x[1]+'">'+x[2]+'</label><input id="'+x[1]+'" data-xad="'+x[0]+'" inputmode="numeric" autocomplete="off" maxlength="6" value="'+esc(XR[x[0]])+'" aria-describedby="'+x[1]+'e"><span class="err" id="'+x[1]+'e">'+xaErr(x[0])+'</span></div>').join('')+'</div></div>'+
+  '<div class="ac2"><button type="button" class="mint" id="xaGo" aria-label="Save exit approvers and escalation">Save</button></div></div>'}
+const xaMarks=()=>$$('[data-xad]').forEach(i=>{const m=xaErr(i.dataset.xad),f=i.closest('.f');f.classList.toggle('bad',!!(XR.bad&&m));f.querySelector('.err').textContent=m});
+function xaDo(k,i){const A=XR.apr,n={up:i-1,dn:i+1}[k];if(k==='rm')A.splice(i,1);else A.splice(n,0,A.splice(i,1)[0]);render();
+  const b=k==='rm'?$('[data-xa="rm:'+Math.min(i,A.length-1)+'"]')||$('#xaP'):$('[data-xa="'+k+':'+n+'"]:not(:disabled)')||$('[data-xa="'+(k==='up'?'dn':'up')+':'+n+'"]');b&&b.focus()}
+function xaAdd(){const x=xaFree().find(m=>m.id===XR.pick);if(!x){XR.no=1;$('#xaP').closest('.f').classList.add('bad');$('#xaP').focus();return}
+  XR.apr.push({id:x.id,name:x.name,ini:x.ini,role:x.role});XR.pick='';XR.no=0;render();($('#xaP:not(:disabled)')||$('#xaGo')).focus()}
+function xaSave(){if(XF.some(x=>xaErr(x[0]))){XR.bad=1;xaMarks();$('#xa .f.bad [data-xad]').focus();return}
+  const k=a=>a.map(x=>x.id).join(),v=[+XR.r,+XR.e,+XR.a],ch=[];
+  if(k(XR.apr)!==k(DS.apr))ch.push(XR.apr.length?XR.apr[0].name+' approves first.':'An administrator approves every exit.');
+  if(v.join()!==[DS.xr,DS.xe,DS.xa].join())ch.push('Exits escalate after '+v[0]+', '+v[1]+' and '+v[2]+' days.');
+  if(!ch.length){toast('No changes to save','i');return}
+  if(!dsPut({apr:XR.apr,xr:v[0],xe:v[1],xa:v[2]}))return;
+  XR=xaNew();render();$('#xaGo').focus();toast('Exit settings saved · '+ch.join(' '))}
+document.addEventListener('click',e=>{const t=e.target,b=t.closest('[data-xa]');if(b){const q=b.dataset.xa.split(':');xaDo(q[0],+q[1]);return}
+  if(t.closest('#xaAdd'))xaAdd();else if(t.closest('#xaGo'))xaSave()});
+document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.xad;if(k){XR[k]=e.target.value;xaMarks()}});
+document.addEventListener('change',e=>{if(e.target.id==='xaP'){XR.pick=e.target.value;XR.no=0;e.target.closest('.f').classList.remove('bad')}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.xad){e.preventDefault();xaSave()}});
 const kv=(l,v)=>'<div><small>'+l+'</small><b>'+v+'</b></div>';
 const opt=(a,sel)=>a.map(o=>'<option'+(o===sel?' selected':'')+'>'+o+'</option>').join('');
 function roleHint(r){const x=RL(r);return x?(x[2]?'Owns steps '+x[2].replace(/-/g,'–')+' · '+x[1]:'No steps · works from an assignment · '+x[1]):''}

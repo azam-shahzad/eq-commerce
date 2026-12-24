@@ -5,10 +5,16 @@
    g2  'sales' = Sales decides before the workshop's G2, anything else = before the preparation (the default)
    esc [{id, name, role}] = who is told at once about a critical depot issue, on top of Sales and Logistics
    ret days before an open return escalates (30 until it is changed), 0 = never
-   pat findings that flag a seller on the damage pattern report (3 until it is changed), 0 = nothing is flagged */
+   pat findings that flag a seller on the damage pattern report (3 until it is changed), 0 = nothing is flagged
+   apr [{id, name, ini, role}] = who approves an exit, in order; nobody = an administrator
+   xr, xe, xa days before an open exit reminds, tells Economy and tells the approver (14, 30 and 60) */
 window.eqSet=function(){var s;try{s=JSON.parse(localStorage.getItem('eqSet')||'{}')||{}}catch(e){s={}}
  function n(v,d){return v===undefined||v===null?d:Math.max(0,Math.floor(+v)||0)}
- return{g2:s.g2==='sales'?'sales':'prep',esc:Array.isArray(s.esc)?s.esc.filter(function(x){return x&&x.name}):[],ret:n(s.ret,30),pat:n(s.pat,3),at:s.at||'',by:s.by||''}};
+ return{g2:s.g2==='sales'?'sales':'prep',esc:Array.isArray(s.esc)?s.esc.filter(function(x){return x&&x.name}):[],ret:n(s.ret,30),pat:n(s.pat,3),apr:Array.isArray(s.apr)?s.apr.filter(function(x){return x&&x.name}):[],xr:n(s.xr,14)||14,xe:n(s.xe,30)||30,xa:n(s.xa,60)||60,at:s.at||'',by:s.by||''}};
+/* who approves an exit or a return that `by` proposed: the first one in the list who is not `by`, else the administrator */
+window.eqApprover=function(by){var A=window.eqSet().apr,x=A.filter(function(p){return p.name!==by})[0],c=function(t){return String(t||'').replace(/[&<>"]/g,'')};
+ return x?{name:c(x.name),ini:c(x.ini),role:c(x.role),as:'exit approver',why:'First exit approver in Administration who did not propose it.'}
+  :{name:'Ada Admin',ini:'AA',role:'Administrator',as:'administrator',why:A.length?'The only exit approver proposed it, so an administrator approves.':'Nobody is listed as an exit approver, so an administrator approves.'}};
 window.eqG2First=function(){return window.eqSet().g2==='sales'};
 /* true while G2 of this project waits for Sales; a G2 that is recorded stays */
 window.eqG2Wait=function(J){var V=J&&J.lg&&J.lg.del,D=V&&V.dec;return!!(V&&V.sales&&!J.g2&&(!D||D.what==='hold')&&window.eqG2First())};
@@ -91,10 +97,10 @@ window.eqFlowNotes=function(){var F;try{F=JSON.parse(localStorage.getItem('eqFlo
 /* The return of a bus to the seller (returnflow.js): where it stands now, for every page. null = no return. */
 window.eqReturn=function(J){
  var V=J&&J.lg&&J.lg.del,D=V&&V.dec;if(!D||D.what!=='back'||J.rep)return null;
- var R=V.ret||{},S='Omer Duranni',O='Sales';
+ var R=V.ret||{},S='Omer Duranni',O='Sales',P=window.eqApprover(D.by||S);
  function o(k,sk,state,wait,need,own,dep,ini,nx,line){return{k:k,sk:sk,state:state,sc:k==='appr'?'gold':'',wait:wait,need:need,own:own,dep:dep,ini:ini,nx:nx,line:line,at:R.home?R.home.at:''}}
  if(!R.seller)return o('talk','Talking to the seller','Talking to the seller',['Sales'],["Seller's answer"],S,O,'OD','Talk to the seller about the return','Sales is talking to the seller about sending the bus back.');
- if(!R.ok)return o('appr','Waiting for approval',"Waiting for the approver's sign-off",['Ada Admin'],['Approval'],'Ada Admin','Approvals','AA','Approve the return','The seller takes the bus back. Ada Admin approves the return next.');
+ if(!R.ok)return o('appr','Waiting for approval',"Waiting for the approver's sign-off",[P.name],['Approval'],P.name,'Approvals',P.ini,'Approve the return','The seller takes the bus back. '+P.name+' approves the return next.');
  if(R.agr&&R.set&&R.home)return o('done','Closed','Closed',[],[],'','Sales','OD','','The bus is back at the seller. The return is closed.');
  /* three things run side by side: the agreement, the money and the plan for the trip. The driver leaves when all three are in. */
  var A=!R.agr,M=!R.set,T=!R.trip,N=[].concat(A?['the signed agreement']:[],M?['the settlement']:[],T?['the plan for the trip back']:[]);

@@ -890,6 +890,8 @@ document.addEventListener('keydown',e=>{if(!drawerOpen)return;
 let LIM=eqSet();
 /* an open return: a reminder from day 14, it escalates from the day set there (Economy, the approver from day 60), 0 = never */
 const toldR=d=>LIM.ret&&d>=LIM.ret?(d>=60?['Approver told','red']:['Economy told','gold']):d>=14?['Reminder sent','']:null;
+/* an open exit: the three days set there (reminder, Economy, the approver) */
+const toldX=d=>d>=LIM.xa?['Approver told','red']:d>=LIM.xe?['Economy told','gold']:d>=LIM.xr?['Reminder sent','']:null;
 const flg=x=>LIM.pat>0&&(x.find||0)>=LIM.pat;
 const RET=[
  {plate:'ABC123',ref:'2026-0001',seller:'Berglund Buss AB',sid:'berglund',days:65,state:"Return under way",sk:'Return under way',sc:'',wait:['Sales','Finance'],need:['Signed agreement','Settlement'],where:'At the depot (step 13)',reason:'Condition misrepresented'},
@@ -902,8 +904,8 @@ function nbRet(){const at=RET.findIndex(r=>r.plate==='NOT119');if(at>-1)RET.spli
  RET.unshift({plate:'NOT119',ref:'2026-0006',seller:(J.pa||((F.deals||{}).NOT119||{}).pa||{}).seller||'',days:d,state:T.state,sk:T.sk,sc:T.sc,wait:T.wait,need:T.need,where:'At the depot (step 13)',reason:D.reason,rec:1})}
 nbRet();
 const EXI=[
- {plate:'JKL012',ref:'2026-0004',ending:'Scrapped',days:19,told:['Reminder sent',''],state:'Waiting for Sales',need:["Sales' confirmation"],wait:['Sales']},
- {plate:'MNO345',ref:'2026-0005',ending:'Kept for own use',days:49,told:['Economy told','gold'],state:'Approved, under way',need:["Finance's part"],wait:['Finance']}];
+ {plate:'JKL012',ref:'2026-0004',ending:'Scrapped',days:19,state:'Waiting for Sales',need:["Sales' confirmation"],wait:['Sales']},
+ {plate:'MNO345',ref:'2026-0005',ending:'Kept for own use',days:49,state:'Approved, under way',need:["Finance's part"],wait:['Finance']}];
 const EXI_CLOSED=1;
 /* the period of the damage patterns (header filter, period.js). The sample dates move with today */
 const PER=eqPeriod({set(){patRe();render()}}),{ago,dTx,inP}=PER,perTx=PER.tx;
@@ -952,7 +954,7 @@ const pill=(t,c)=>'<span class="dx-p'+(c?' '+c:'')+'">'+esc(t)+'</span>';
 const pills=a=>'<span class="dx-ps">'+a.map(t=>pill(t)).join('')+'</span>';
 const bus=r=>'<span class="dx-bus"><span class="reg dx-reg">'+r.plate+'</span><small>'+r.ref+'</small></span>';
 const openB=(k,l)=>'<button type="button" class="dx-open" data-open="'+k+'" aria-label="Open '+esc(l)+'" title="Open">'+ARR_IC+'</button>';
-function sel(key,label,any){const v=S[key];return '<label class="dx-sel"><span>'+label+'</span><b data-sv="'+key+'">'+esc(v||any)+'</b>'+CHEV+'<select data-f="'+key+'" aria-label="'+label+'"><option value="">'+any+'</option>'+OPT[key].map(o=>'<option value="'+esc(o)+'"'+(o===v?' selected':'')+'>'+esc(o)+'</option>').join('')+'</select></label>'}
+function sel(key,label,any){const v=S[key];return '<label class="dx-sel"><span>'+label+'</span><b data-sv="'+key+'">'+esc(v||any)+'</b>'+CHEV+'<select data-f="'+key+'" aria-label="'+label+'"><option value="">'+any+'</option>'+[...new Set(key==='wait'?OPT[key].concat(...RET.map(r=>r.wait)):OPT[key])].map(o=>'<option value="'+esc(o)+'"'+(o===v?' selected':'')+'>'+esc(o)+'</option>').join('')+'</select></label>'}
 function srch(){return '<label class="dx-srch">'+SRCH_IC+'<input type="search" id="dq" placeholder="Search by plate or seller" aria-label="Search by plate or seller" autocomplete="off" value="'+esc(S.q)+'"></label>'}
 function seg(key,label,items){return '<div class="dx-seg" role="group" aria-label="'+label+'"><span>'+label+'</span>'+items.map(i=>'<button type="button" data-seg="'+key+'" data-val="'+i[0]+'" aria-pressed="'+(S[key]===i[0])+'"'+(S[key]===i[0]?' class="on"':'')+'>'+i[1]+'</button>').join('')+'</div>'}
 const expB=()=>'<button type="button" class="dx-exp" data-exp>'+DL_IC+'<span class="dx-expn">Export CSV</span></button>';
@@ -976,7 +978,7 @@ function body(){const orb=S.page==='orbit';
   return orb?'<div class="dx-orow l">'+grpSeg()+'</div>'+panel(info()):panel('<div class="dx-tbar nb">'+grpSeg()+expB()+'</div>'+info())}
 
 function rowRet(r,i){return '<div class="dx-tr" style="--i:'+i+'" data-row="ret:'+r.plate+'">'+bus(r)+'<span class="dx-t">'+(r.seller?esc(r.seller):'-')+'</span><span class="dx-of"><span>'+r.days+' days</span>'+(toldR(r.days)?pill(...toldR(r.days)):'')+'</span><span>'+pill(r.state,r.sc)+'</span>'+pills(r.wait)+pills(r.need)+'<span class="dx-t">'+esc(r.where)+'</span><span class="dx-t">'+esc(r.reason)+'</span>'+openB('ret:'+r.plate,r.plate)+'</div>'}
-function rowExi(r,i){return '<div class="dx-tr" style="--i:'+i+'" data-row="exi:'+r.plate+'">'+bus(r)+'<span class="dx-t">'+esc(r.ending)+'</span><span class="dx-of"><span>'+r.days+' days</span>'+pill(r.told[0],r.told[1])+'</span><span>'+pill(r.state)+'</span>'+pills(r.need)+pills(r.wait)+openB('exi:'+r.plate,r.plate)+'</div>'}
+function rowExi(r,i){return '<div class="dx-tr" style="--i:'+i+'" data-row="exi:'+r.plate+'">'+bus(r)+'<span class="dx-t">'+esc(r.ending)+'</span><span class="dx-of"><span>'+r.days+' days</span>'+(toldX(r.days)?pill(...toldX(r.days)):'')+'</span><span>'+pill(r.state)+'</span>'+pills(r.need)+pills(r.wait)+openB('exi:'+r.plate,r.plate)+'</div>'}
 function rowPat(r,i){return '<div class="dx-tr" style="--i:'+i+'" data-row="pat:'+r.g+'-'+r.id+'"><span class="dx-sl"><b>'+esc(r.name)+'</b>'+(flg(r)?pill('Flagged','red'):'')+'</span><span class="dx-t">'+r.find+'</span><span class="dx-t'+(r.crit?' dx-cr':'')+'">'+r.crit+'</span><span class="dx-t">'+r.buses+'</span><span class="dx-t">'+r.ret+'</span><span class="dx-sv">'+sevBar(r.sev,r.find)+'<small>'+r.cap+'</small></span><span><button type="button" class="dx-det" data-open="pat:'+r.g+'-'+r.id+'">'+LIST_IC+'Details</button></span>'+openB('pat:'+r.g+'-'+r.id,r.name)+'</div>'}
 function emptyH(){if(S.tab==='exits'&&S.show==='closed')return '<div class="dx-empty"><b>'+EXI_CLOSED+' closed exit</b>Closed exits are not in this prototype yet.<br><button class="gh" type="button" data-seg="show" data-val="open">Show the open ones</button></div>';
   if(S.tab==='damage')return '<div class="dx-empty"><b>No findings in this period</b>No damage was recorded from '+perTx()+'.<br>'+(PER.r==='12w'?'':'<button class="gh" type="button" data-per90>Show the last 90 days</button>')+'</div>';
@@ -1027,9 +1029,9 @@ function openRet(r){const co=r.seller?esc(r.seller):'the seller',k=r.sk==='Talki
    r.sid?'<a class="gh" style="text-decoration:none" href="#seller-'+r.sid+'">Open the damage pattern</a>':'')}
 function openExi(r){const ap=r.state.startsWith('Approved'),scr=r.ending==='Scrapped';
   recDrawer(r,[r.state,''],'Exit '+r.ref+' · '+esc(r.ending),
-   [['Ending',esc(r.ending)],['Opened',dTx(ago(r.days))],['Open for',openFor(r.days,r.told)],['Waiting on',r.wait.map(esc).join(', ')],['Still needed',r.need.map(esc).join(', '),1]],
+   [['Ending',esc(r.ending)],['Opened',dTx(ago(r.days))],['Open for',openFor(r.days,toldX(r.days))],['Waiting on',r.wait.map(esc).join(', ')],['Still needed',r.need.map(esc).join(', '),1]],
    [["Sales' confirmation",ap?'Confirmed.':'Sales confirms that the bus is not sold.',ap,!ap],
-    ['Approval',ap?'Approved.':'Opens when Sales has confirmed.',ap,false],
+    ['Approval',ap?'Approved.':'Opens when Sales has confirmed. '+eqApprover('').name+' approves it.',ap,false],
     ["Finance's part",!ap?'Opens when the exit is approved.':scr?'Finance writes the bus off.':'Finance moves the bus from the stock to own use.',false,ap],
     [scr?'Bus scrapped':'Bus taken into own use',"Opens when Finance's part is done.",false,false]])}
 function openRow(k){const [t,id]=k.split(':');
