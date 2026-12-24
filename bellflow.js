@@ -95,12 +95,13 @@ function exit(r){
  function add(k,o,by,ic,c,t,s,h){if(!o||!o.at)return;var d=new Date(o.at),z=function(n){return(n<10?'0':'')+n},m=Object.keys(M)[d.getMonth()];
   out.push({id:'x-'+p+'-'+k+'-'+o.at,ic:ic,c:c,t:t,s:s,m:by+' · Exit · '+d.getDate()+' '+m+', '+z(d.getHours())+':'+z(d.getMinutes()),h:h||rec,at:o.at})}
  function ask(o){add('s',o,'Sales','gate',GOLD,'Exit of '+p+' waits for approval',r.ending+'. Sales confirmed that it is not sold. Next: '+window.eqApprover('').name+' decides.',r.k===1&&o===x.s?'approvals.html#gate-'+p:rec)}
- (x.back||[]).forEach(function(b){ask(b.was);add('back',b,'Approvals','dmg',CORAL,'Exit of '+p+' sent back to Sales',b.why)});
- ask(x.s);
- add('ok',x.ok,'Approvals','ok',MINT,'Exit of '+p+' approved','Next: Finance does its part.');
+ function round(y){(y.back||[]).forEach(function(b){ask(b.was);add('back',b,'Approvals','dmg',CORAL,'Exit of '+p+' sent back to Sales',b.why)});
+  ask(y.s);add('ok',y.ok,'Approvals','ok',MINT,'Exit of '+p+' approved','Next: Finance does its part.');
+  add('stop',y.stop,'Sales','dmg',CORAL,'Exit of '+p+' stopped',y.stop?y.stop.why:'')}
+ (x.re||[]).forEach(function(y){round(y);add('re',y,'Sales','gate',GOLD,'Exit of '+p+' started again',y.why)});
+ round(x);
  add('fin',x.fin,'Finance','doc',CYAN,"Finance's part is done for "+p,'Next: Logistics closes the exit.');
  add('end',x.end,'Logistics','ok',MINT,'Exit of '+p+' closed',window.eqExits.text[r.ending][3]+'.');
- add('stop',x.stop,'Sales','dmg',CORAL,'Exit of '+p+' stopped',x.stop?x.stop.why:'');
  return out.sort(function(a,b){return a.at-b.at})}
 /* only the latest step of each bus is new; the steps before it are already dealt with */
 window.eqFlowNotes=function(){var F;try{F=JSON.parse(localStorage.getItem('eqFlow')||'{}')||{}}catch(e){return[]}

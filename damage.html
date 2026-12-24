@@ -1033,7 +1033,7 @@ function openRet(r){const co=r.seller?esc(r.seller):'the seller',k=r.sk==='Talki
     ['Bus back at the seller',k<2?'Opens when the return is approved.':'The bus leaves when the agreement is signed and the money is in.',false,false]],
    B.length?'<section><h4 class="dx-h4">'+nb(B.length,'finding')+' on this bus</h4><div class="dx-box dx-ls">'+B.map(x=>'<div><b>'+SEV.find(v=>v[0]===x.sev)[1]+' · '+x.kind+(x.what?' · '+esc(x.what):'')+'</b><small>'+x.date+' · Found by: '+esc(x.by)+'</small></div>').join('')+'</div></section>':'',
    r.sid?'<a class="gh" style="text-decoration:none" href="#seller-'+r.sid+'">Open the damage pattern</a>':'')}
-function openExi(r){const x=r.x,k=r.done,Z=x.stop,no='Not done. Sales stopped the exit.',t=EXT[r.ending],on=q=>q&&q.at?dTx(new Date(q.at))+'. ':'',nt=q=>q&&q.note?' '+esc(q.note):'',A=eqApprover('').name,bk=(x.back||[]).slice(-1)[0];
+function openExi(r){const x=r.x,k=r.done,Z=x.stop,no='Not done. Sales stopped the exit.',RE=(x.re||[]).slice(-1)[0],t=EXT[r.ending],on=q=>q&&q.at?dTx(new Date(q.at))+'. ':'',nt=q=>q&&q.note?' '+esc(q.note):'',A=eqApprover('').name,bk=(x.back||[]).slice(-1)[0];
   recDrawer(r,[r.state,r.sc],'Exit '+r.ref+' · '+esc(r.ending),
    Z?[['Planned ending',esc(r.ending)],['Opened',dTx(new Date(x.o))],['Stopped',dTx(new Date(Z.at))],['Was open for',r.days+' days']]
     :k>3?[['Ending',esc(r.ending)],['Opened',dTx(new Date(x.o))],['Closed',dTx(new Date(x.end.at))],['Was open for',r.days+' days']]
@@ -1042,10 +1042,12 @@ function openExi(r){const x=r.x,k=r.done,Z=x.stop,no='Not done. Sales stopped th
     ['Approval',k>1?on(x.ok)+'Approved by '+esc(x.ok.by)+'.'+nt(x.ok):Z?no:k?'Waiting for '+A+'.':'Opens when Sales has confirmed. '+A+' approves it.',k>1,k===1&&!Z],
     ["Finance's part",k>2?on(x.fin)+t[2]+(x.fin.ref?' Fortnox voucher '+esc(x.fin.ref)+'.':''):Z?no:k>1?t[0]:'Opens when the exit is approved.',k>2,k===2&&!Z],
     [t[3],k>3?on(x.end)+'The exit is closed.'+nt(x.end):Z?no:k>2?'Logistics records that the bus has left the stock.':"Opens when Finance's part is done.",k>3,k===3]],
-   (Z?'<div class="sd-bx bad"><b>Stopped by '+esc(Z.by)+' '+dTx(new Date(Z.at))+'</b><small>'+esc(Z.why)+'</small></div>':k===0&&bk?'<div class="sd-bx am"><b>Sent back by '+esc(bk.by)+' '+dTx(new Date(bk.at))+'</b><small>'+esc(bk.why)+'</small></div>':'')+'<div id="exFm">'+exForm(r)+'</div>',
-   eqExits.stoppable(r.k)?'<button class="gh" type="button" data-exstop="'+r.plate+'">Stop the exit</button>':'')}
+   (Z?'<div class="sd-bx bad"><b>Stopped by '+esc(Z.by)+' '+dTx(new Date(Z.at))+'</b><small>'+esc(Z.why)+'</small></div>':k===0&&bk?'<div class="sd-bx am"><b>Sent back by '+esc(bk.by)+' '+dTx(new Date(bk.at))+'</b><small>'+esc(bk.why)+'</small></div>':'')+(RE?'<div class="sd-bx"><b>Started again by '+esc(RE.by)+' '+dTx(new Date(RE.at))+'</b><small>'+esc(RE.why)+'</small><small>Stopped before, '+dTx(new Date(RE.stop.at))+': '+esc(RE.stop.why)+'</small></div>':'')+'<div id="exFm">'+exForm(r)+'</div>',
+   eqExits.stoppable(r.k)||Z?'<button class="gh" type="button" data-exstop="'+r.plate+'">'+(Z?'Start the exit again':'Stop the exit')+'</button>':'')}
 /* the bus is sold after all: the form takes the place of the step that is next */
 const exStop=r=>'<div class="rf-fm"><h4>Stop the exit<small>Omer Duranni · Sales. For a bus that is sold or promised to a buyer. It stays in the stock.</small></h4>'+exF('exNt','What happened<em>*</em>','<textarea id="exNt"></textarea>','Write why the exit stops.','For example: who buys the bus.')+'<div class="rf-ac"><button type="button" class="gh" data-exkeep>Keep the exit</button><button type="button" class="cta" data-ex="stop" data-exp1="'+r.plate+'" data-exk="'+r.k+'">Stop the exit</button></div></div>';
+/* the sale fell through: a stopped exit starts again from the first step */
+const exAgain=r=>'<div class="rf-fm"><h4>Start the exit again<small>Omer Duranni · Sales. It starts from the first step, so Sales confirms and '+eqApprover('').name+' approves once more.</small></h4>'+exF('exNt','What changed<em>*</em>','<textarea id="exNt"></textarea>','Write why the exit starts again.','For example: the buyer withdrew.')+'<div class="rf-ac"><button type="button" class="gh" data-exkeep>Keep it stopped</button><button type="button" class="cta" data-ex="re" data-exp1="'+r.plate+'" data-exk="'+r.k+'">Start the exit again</button></div></div>';
 /* the form of the step that is next; the names are the same as in the return of NOT119 */
 const exF=(id,l,body,err,hint)=>'<div class="f" id="'+id+'F"><label for="'+id+'">'+l+'</label>'+body+(hint?'<span class="rf-h">'+hint+'</span>':'')+'<span class="err" role="alert">'+err+'</span></div>';
 function exForm(r){const t=EXT[r.ending],P=eqApprover(''),b=(k,l,c)=>'<button type="button" class="'+(c||'mint')+'" data-ex="'+k+'" data-exp1="'+r.plate+'" data-exk="'+r.k+'">'+l+'</button>',
@@ -1055,13 +1057,13 @@ function exForm(r){const t=EXT[r.ending],P=eqApprover(''),b=(k,l,c)=>'<button ty
    ()=>w("Finance's part",'Qamar Ali · Finance. '+t[0],exF('exRf','Fortnox voucher<em>*</em>','<input id="exRf" autocomplete="off">','Enter the voucher number from Fortnox.'),b('fin',t[1])),
    ()=>w(t[3],'Javad Asghar · Logistics. The exit closes when you save this.',nt('Note','Optional.'),b('end','Close the exit')),()=>'',()=>''][r.k]()}
 function exSave(b){const p=b.dataset.exp1,k=b.dataset.ex,v=id=>{const e=$('#'+id);return e?e.value.trim():''},P=eqApprover('').name,from=+b.dataset.exk;
-  const bad=eqExits.get(p).k!==from?'':k==='fin'&&!v('exRf')?'exRf':(k==='back'||k==='stop')&&!v('exNt')?'exNt':'';if(bad){$('#'+bad+'F').classList.add('bad');$('#'+bad).focus();return}
+  const bad=eqExits.get(p).k!==from?'':k==='fin'&&!v('exRf')?'exRf':(k==='back'||k==='stop'||k==='re')&&!v('exNt')?'exNt':'';if(bad){$('#'+bad+'F').classList.add('bad');$('#'+bad).focus();return}
   const un=eqExits.act(p,k,v(k==='fin'?'exRf':'exNt'),from);if(!un)return;exRe();route();
   if(un==='stale'){eqToast({type:'warning',title:'Not saved',msg:'This exit changed in another tab. Check it and try again.'});return}
-  const m={s:['Confirmed, not sold','Next: '+P+' approves the exit.'],ok:['Exit approved','Next: Qamar Ali (Finance).'],back:['Sent back to Sales','Omer Duranni checks it again.'],fin:["Finance's part is done",'Next: Javad Asghar (Logistics) closes the exit.'],end:['Exit closed','It is in the list Closed now.'],stop:['Exit stopped','The bus stays in the stock. The exit is in the list Closed now.']}[k];
+  const m={s:['Confirmed, not sold','Next: '+P+' approves the exit.'],ok:['Exit approved','Next: Qamar Ali (Finance).'],back:['Sent back to Sales','Omer Duranni checks it again.'],fin:["Finance's part is done",'Next: Javad Asghar (Logistics) closes the exit.'],end:['Exit closed','It is in the list Closed now.'],stop:['Exit stopped','The bus stays in the stock. The exit is in the list Closed now.'],re:['Exit started again','Next: Sales confirms again that the bus is not sold.']}[k];
   eqToast({type:'success',title:m[0]+' · '+p,msg:m[1],action:{label:'Undo',fn(){if(!un()){eqToast({type:'warning',title:'Not undone',msg:'This exit has changed since.'});return}exRe();S.tab==='exits'&&DH?route():render()}}})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(b){exSave(b);return}
-  const s=e.target.closest('[data-exstop]');if(s){const r=eqExits.get(s.dataset.exstop);if(!eqExits.stoppable(r.k)){exRe();route();return}s.hidden=true;$('#exFm').innerHTML=exStop(r);$('#exNt').focus();$('#exFm').scrollIntoView({block:'end'});return}
+  const s=e.target.closest('[data-exstop]');if(s){const r=eqExits.get(s.dataset.exstop);if(!eqExits.stoppable(r.k)&&r.k!==5){exRe();route();return}s.hidden=true;$('#exFm').innerHTML=(r.k===5?exAgain:exStop)(r);$('#exNt').focus();$('#exFm').scrollIntoView({block:'end'});return}
   if(e.target.closest('[data-exkeep]')){exRe();route();const n=$('[data-exstop]');n&&n.focus()}});
 document.addEventListener('input',e=>{const i=e.target.id;if(i==='exNt'||i==='exRf')$('#'+i+'F').classList.remove('bad')});
 function openRow(k){const [t,id]=k.split(':');

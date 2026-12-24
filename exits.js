@@ -1,7 +1,8 @@
 /* The exits: buses that are scrapped or kept (damage.html#grid-exits, and their approval in approvals.html).
-   Sample rows, plus what was saved in localStorage 'eqExi' {plate: {o, s, ok, back[], fin, end, stop}}.
+   Sample rows, plus what was saved in localStorage 'eqExi' {plate: {o, s, ok, back[], fin, end, stop, re[]}}.
    o = the day it was opened, s = Sales' confirmation, ok = the approval, back = sent back to Sales, fin = Finance's part,
-   end = the bus has left, stop = Sales stopped the exit because the bus is sold; each {at (ms), by, ...}. A sample step without `at` has no day on record.
+   end = the bus has left, stop = Sales stopped the exit because the bus is sold,
+   re = the earlier rounds of an exit that was stopped and started again {at, by, why, o, s, ok, back, stop}; each {at (ms), by, ...}. A sample step without `at` has no day on record.
    Stages (x.k): 0 waits for Sales, 1 for the approver, 2 for Finance, 3 for Logistics, 4 closed, 5 stopped. */
 (function(){
 function ago(n){return Date.now()-n*864e5}
@@ -25,21 +26,23 @@ window.eqExits={
  /* the exits that somebody worked on here (the bell shows only these) */
  saved:function(){var A=all();return this.list().filter(function(r){return A[r.plate]})},
  get:function(p){return this.list().filter(function(r){return r.plate===p})[0]},
- /* one step: k = s, ok, back, fin, end or stop; v = the note or the voucher; from = the stage the person saw.
+ /* one step: k = s, ok, back, fin, end, stop or re; v = the note or the voucher; from = the stage the person saw.
     Every write starts from what is stored now. Returns 'stale', '' (not saved) or an undo function */
  act:function(p,k,v,from){var A=all(),r=this.get(p),x=r.x,was=A[p]?JSON.stringify(A[p]):'',at=Date.now(),P=window.eqApprover('').name,now;
-  if(r.k!==from||(k==='stop'?!this.stoppable(from):from!=={s:0,ok:1,back:1,fin:2,end:3}[k]))return'stale';
+  if(r.k!==from||(k==='stop'?!this.stoppable(from):from!=={s:0,ok:1,back:1,fin:2,end:3,re:5}[k]))return'stale';
   if(k==='s')x.s={at:at,by:'Omer Duranni'};
   if(k==='ok')x.ok={at:at,by:P,note:v};
-  if(k==='back'){x.back=(x.back||[]).concat({at:at,by:P,why:v,was:x.s});delete x.s}
+  if(k==='back'){x.back=(x.back||[]).concat({at:at,by:P,why:v,was:x.s});x.s=null}
   if(k==='fin')x.fin={at:at,by:'Qamar Ali',ref:v};
   if(k==='end')x.end={at:at,by:'Javad Asghar',note:v};
   if(k==='stop')x.stop={at:at,by:'Omer Duranni',why:v};
+  /* started again: a new round from the first step, because the answers may have changed. null and not delete: a sample step must not come back */
+  if(k==='re'){x.re=(x.re||[]).concat({at:at,by:'Omer Duranni',why:v,o:x.o,s:x.s,ok:x.ok,back:x.back,stop:x.stop});x.o=at;x.s=x.ok=x.stop=null;x.back=[]}
   now=JSON.stringify(x);A[p]=x;if(!put(A))return'';
   return function(){var A=all();if(JSON.stringify(A[p])!==now)return false;if(was)A[p]=JSON.parse(was);else delete A[p];return put(A)}},
  /* Sales can stop an exit until Finance has done its part */
  stoppable:function(k){return k<3},
  /* the approver's decision can be taken back until the next step is saved */
  undoable:function(p){var x=this.get(p),k=x.k;return k===2&&!!x.x.ok.at||k===0&&!!(x.x.back||[]).length},
- undo:function(p){if(!this.undoable(p))return false;var A=all(),x=A[p];if(!x)return false;if(x.ok)delete x.ok;else x.s=x.back.pop().was;return put(A)}};
+ undo:function(p){if(!this.undoable(p))return false;var A=all(),x=A[p];if(!x)return false;if(x.ok)x.ok=null;else x.s=x.back.pop().was;return put(A)}};
 })();
