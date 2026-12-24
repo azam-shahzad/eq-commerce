@@ -1325,7 +1325,7 @@ function kr(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u2
 var GB=['Bronze','Silver','Gold'];
 function playOf(g,t){var u=GB.indexOf(t)-GB.indexOf(g);return u>1?'UPGRADE TWO BANDS':u>0?'UPGRADE ONE BAND':'HOLD'}
 var JP=FLOW.projects&&FLOW.projects.NOT119||null,NB=null,G1=null;
-(function(){if(!JP||!JP.lg||!JP.lg.del||!JP.lg.del.cust)return;var L=FLOW.leads||{},k=Object.keys(L);for(var i=0;i<k.length;i++)if(L[k[i]]&&L[k[i]].reg==='NOT119')G1=L[k[i]].g1;if(!G1)return;
+(function(){if(!JP||!JP.lg||!JP.lg.del||!JP.lg.del.cust||!(JP.lg.del.sales||JP.g2||JP.g2back))return;/* step 14 opens after the depot's handover to Sales */var L=FLOW.leads||{},k=Object.keys(L);for(var i=0;i<k.length;i++)if(L[k[i]]&&L[k[i]].reg==='NOT119')G1=L[k[i]].g1;if(!G1)return;
  NB=B('NOT119','Volvo 9700 HD',2018,'','','',0,14,3,6);NB.flow=1;NB.pb=0;nbSync();ALL.NOT119=NB;if(!JP.g2)SECS[0].rows.unshift(NB);if(JP.g3&&!JP.rep)SECS[1].rows.unshift(NB);if(!JP.wash)SECS[2].rows.unshift(NB)})();
 if(NB&&JP.wash&&!JP.so)soSec(1);
 function nbSync(){var X=JP.g2?{grade:JP.g2.grade,target:JP.g3?JP.g3.target:JP.g2.target}:{grade:G1.grade,target:G1.target};var up=GB.indexOf(X.target)>GB.indexOf(X.grade);NB.g=X.grade.toUpperCase();NB.t=up?X.target.toUpperCase():'';NB.play=playOf(X.grade,X.target);NB.step=JP.g4?20:JP.so?19:JP.wash?18:JP.rep?17:JP.g3?16:JP.g2?15:14;NB.pa=JP.wash?JP.wash.photos.length:0;NB.pb=JP.wash&&JP.wash.before?JP.wash.before.length:0;NB.st=JP.g4?'G4 passed · step 20':JP.so?'At G4 · step 19':JP.wash?'Washed · step 18':JP.rep?'Autowash · step 17':JP.g3?'In repair · step 16':'In prep · step '+NB.step;NB.tk=JP.rep?'3/3':JP.g3?'0/3':JP.g2?'1/3':'0/3'}

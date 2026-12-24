@@ -1382,7 +1382,7 @@ const NBW=(()=>{let F;try{F=JSON.parse(localStorage.getItem('eqFlow')||'{}')}cat
    :s===7&&!(F.deals&&F.deals.NOT119&&(F.deals.NOT119.pa||(F.deals.NOT119.agreed||{}).fig))?[7,'Check and confirm the figures on the köpeavtal','Omer Duranni','Sales','leads.html#lead-NOT119/figures']
    :s===7?[7,'Get the köpeavtal signed in Scrive','Qamar Ali','Finance','finance.html#agreement-NOT119']
    :[8,'Open the Fortnox project','Qamar Ali','Finance','finance.html#fortnox-NOT119']}
- else{const LG=J.lg,DEL=LG&&LG.del,CUS=DEL&&DEL.cust,G2=CUS&&J.g2,G3=G2&&J.g3,REP=G3&&J.rep,WASH=REP&&J.wash,SO=WASH&&(J.so||J.g4),G4=SO&&J.g4,LST=G4&&J.lst&&J.lst.done,PUB=LST&&J.lst.pub,INQ=PUB&&J.inq,DEAL=INQ&&J.deal,SA=DEAL&&J.sa,PAID=SA&&SA.paidAt;
+ else{const LG=J.lg,DEL=LG&&LG.del,CUS=DEL&&DEL.cust,HOV=CUS&&(DEL.sales||J.g2||J.g2back),G2=CUS&&J.g2,G3=G2&&J.g3,REP=G3&&J.rep,WASH=REP&&J.wash,SO=WASH&&(J.so||J.g4),G4=SO&&J.g4,LST=G4&&J.lst&&J.lst.done,PUB=LST&&J.lst.pub,INQ=PUB&&J.inq,DEAL=INQ&&J.deal,SA=DEAL&&J.sa,PAID=SA&&SA.paidAt;
   const ov=WASH?REP.spent+WASH.spent-G3.budget:0,kr=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f');
   t=PAID?[25,'Hand the bus over to '+DEAL.buyer,'Omer Duranni','Sales','listings.html#handover-NOT119']
    :SA&&SA.truxcoAt?[24,'Check the buyer’s payment for the säljavtal','Qamar Ali','Finance','finance.html#salj-NOT119']
@@ -1397,9 +1397,10 @@ const NBW=(()=>{let F;try{F=JSON.parse(localStorage.getItem('eqFlow')||'{}')}cat
    :REP?[17,'Wash and finish the bus','Farhan Ali','Autowash','prep.html#wash-NOT119']
    :G3?[16,'Do the repairs in the plan','Saad Ali','Workshop','prep.html#repair-NOT119']
    :G2?[15,'Decide on the upgrade (G3)','Ada Admin','Approvals','approvals.html']
-   :CUS?[14,'Workshop check (G2) due: confirm the grade, change it, or reject the upgrade','Saad Ali','Workshop','prep.html#g2-NOT119']
+   :HOV?[14,'Workshop check (G2) due: confirm the grade, change it, or reject the upgrade','Saad Ali','Workshop','prep.html#g2-NOT119']
+   :CUS?[13,DEL.sheet?'Hand the bus over to Sales':'Fill in the depot sheet','Depot manager','Depot','depot.html#custody-NOT119']
    :DEL?[13,'Accept custody of the bus at the depot','Depot manager','Depot','depot.html#custody-NOT119']
-   :LG?[13,'Deliver the bus to the depot','William','Driver','logistics.html#deliver-NOT119']
+   :LG?[13,LG.f1?'File the arrival report (Form 2) at the depot':'Collect the bus: the pre-departure inspection (Form 1)',LG.drv||'William','Driver','mywork.html#driver-NOT119']
    :J.pay?[12,'Plan the collection from the seller','Javad Asghar','Logistics','logistics.html#collect-NOT119']
    :J.inv?[11,'Pay the seller','Qamar Ali','Finance','finance.html']
    :J.fx?[10,'Book the purchase invoice','Qamar Ali','Finance','finance.html']
@@ -1607,4 +1608,4 @@ body.vorb .mw-frow .mw-srch{margin-top:-13.38px!important}
 .mw-ftf .mw-pg{gap:12px;font-size:14px}.mw-ftf .mw-pg button{width:34px;height:34px;border-radius:8px}
 #mwOP .mw-ftf{display:flex;order:5;flex:none;margin:0;border-radius:12px}
 </style>
-</body></html>
+<link rel="stylesheet" href="driverforms.css"><script src="driverforms.js"></script></body></html>

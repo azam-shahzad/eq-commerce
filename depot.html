@@ -1110,7 +1110,7 @@ body.vorb #oCard{display:none!important}
   <section class="sl-kpis" aria-label="Depot figures">
     <div class="glass sl-kpi"><small>Waiting for custody</small><b id="kWait">2</b></div>
     <div class="glass sl-kpi"><small>Critical</small><b class="r" id="kCrit">1</b></div>
-    <div class="glass sl-kpi"><small>Damage reported</small><b>0</b></div>
+    <div class="glass sl-kpi"><small>Damage reported</small><b id="kDmg">0</b></div>
   </section>
   <div class="glass sl-panel">
   <div class="sl-bar"><div role="group" aria-label="Show section" id="slTabs" class="glass sl-tabs"></div><label class="sl-srch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" id="slQ" placeholder="Search by reg or model" aria-label="Search by reg or model"></label></div>
@@ -1290,28 +1290,17 @@ body.vorb .dp-obar .seg,body.vorb .dp-obar2 .sl-srch{height:40px;box-sizing:bord
 .hd h1{font:700 32px/35.2px var(--display,Manrope),Inter,sans-serif!important;margin-top:-5.6px!important}
 .hd h1+p{margin-top:1px!important;line-height:21px!important}
 </style>
+<link rel="stylesheet" href="driverforms.css"><link rel="stylesheet" href="depotforms.css"><script src="depotforms.js"></script>
 <script id="depot-staging-js">
 (function(){
 var $=function(s){return document.querySelector(s)};
 var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
-/* ---------- data: the depot queue as the reference shows it (server order) ---------- */
-var HINT='The depot manager signs for it with Accept custody on the bus page.';
-var BUS=[
- {reg:'NOT119',veh:'Setra S 415 LE',arr:'16 Oct 2026',flag:'crit',cust:'Not signed for',drv:'Nils Förare',bay:'B2',key:'14',def:'—'},
- {reg:'YBT146',veh:'Setra S 415 LE',arr:'16 Oct 2026',flag:'clean',cust:'Not signed for',drv:'Nils Förare',bay:'A1',key:'14',def:'—'}];
-/* ---------- the NOT119 journey replaces the demo NOT119 row ---------- */
-var FLOW=(function(){try{return JSON.parse(localStorage.getItem('eqFlow')||'{}')}catch(e){return{}}})();
-function saveFlow(){try{localStorage.setItem('eqFlow',JSON.stringify(FLOW))}catch(e){}}
-var MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-function stamp(){var d=new Date();return d.getDate()+' '+MN[d.getMonth()]+', '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
-function toast(t,k){if(window.eqtAdapt)eqtAdapt(t,k);else if(window.eqToast)eqToast({type:k||'success',title:t})}
-var JP=FLOW.projects&&FLOW.projects.NOT119||null,NB=null;
-if(JP){BUS=BUS.filter(function(b){return b.reg!=='NOT119'});var DL=JP.lg&&JP.lg.del;
- if(DL){NB={reg:'NOT119',veh:'Volvo 9700 HD',flow:1};nbSync();BUS.unshift(NB)}}
-function nbSync(){var G=JP.lg,V=G.del;Object.assign(NB,{arr:V.date,flag:V.def?'crit':'clean',cust:V.cust?'Signed for':'Not signed for',drv:G.drv,bay:V.bay,key:V.key,def:V.def||'—'})}
-BUS.forEach(function(b,i){b.i=i});
+/* ---------- data: the depot queue; the buses and what is recorded on them live in depotforms.js ---------- */
+var BUS=[];
+/* server order: exceptions first, then as they arrived */
+function load(){BUS.length=0;eqDepot.list().forEach(function(b,i){b.arr=b.date;b.told=b.def;b.def=b.defs;b.i=i;BUS.push(b)})}
+load();
 var SECS=[{k:'arr',t:'Arrived overnight',rows:BUS}];
-function reIdx(){BUS.forEach(function(b,i){b.i=i})}
 var S={tab:'all',q:'',view:{arr:'list'},sort:{}};
 var I={arr:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
  chev:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
@@ -1329,7 +1318,7 @@ function match(b){var q=S.q.trim().toLowerCase();return!q||(b.reg+' '+b.veh).toL
 var MON={Jan:1,Feb:2,Mar:3,Apr:4,May:5,Jun:6,Jul:7,Aug:8,Sep:9,Oct:10,Nov:11,Dec:12};
 function dkey(d){var p=d.split(' ');return +p[2]*10000+MON[p[1]]*100+(+p[0])}
 function fl(b){return b.flag==='crit'?'<span class="dp-f r">'+I.warn+'Critical</span>':'<span class="dp-f">'+I.ok+'Clean</span>'}
-function cust(b){return'<span class="dp-cu">'+fl(b)+'<span>'+b.cust+'</span>'+(b.cust==='Signed for'?'':'<span>'+HINT+'</span>')+'</span>'}
+function cust(b){return'<span class="dp-cu">'+fl(b)+'<span>'+b.cust+'</span><span>'+b.nx+'</span></span>'}
 var SK={reg:function(b){return b.reg},veh:function(b){return b.veh},arr:function(b){return dkey(b.arr)},cu:function(b){return(b.flag==='crit'?0:1)+b.cust},dr:function(b){return b.drv},bay:function(b){return b.bay},key:function(b){return+b.key},def:function(b){return b.def}};
 /* no sort until a header is clicked: server order, exceptions first */
 function sorted(sec){var o=S.sort[sec.k];var L=sec.rows.filter(match).slice();if(o)L.sort(function(a,b){var va=SK[o.k](a),vb=SK[o.k](b);return(va<vb?-1:va>vb?1:0)*o.d||a.i-b.i});return L}
@@ -1343,10 +1332,11 @@ function secHtml(sec){var L=sorted(sec),n=L.length,g=S.view[sec.k]==='grid';
  else if(g)body='<div class="sl-grid">'+L.map(function(b){return card(b,sec)}).join('')+'</div>';
  else body='<div class="glass sl-tw"><div class="sl-th">'+hb(sec,'reg','Reg')+hb(sec,'veh','Vehicle')+hb(sec,'arr','Arrived')+hb(sec,'cu','Custody')+hb(sec,'dr','Driver')+hb(sec,'bay','Bay')+hb(sec,'key','Key slot')+hb(sec,'def','Defects')+'<span></span></div>'+L.map(function(b){return row(b,sec)}).join('')+'<div class="sl-tf"><span>Showing 1-'+n+' of '+n+'</span></div></div>';
  return'<section class="sl-sec" id="sec-'+sec.k+'"><div class="sl-sh"><h2>'+sec.t+'</h2><span class="n">'+sec.rows.length+'</span>'+seg+'</div>'+body+'</section>'}
+function dmgd(){return BUS.filter(function(x){return x.dmg})}
 function render(){
  var T=[['all','All']].concat(SECS.map(function(s){return[s.k,s.t]}));
  $('#slTabs').innerHTML=T.map(function(t){var on=S.tab===t[0];return'<button type="button" class="sl-tab'+(on?' on':'')+'" data-slt="'+t[0]+'" aria-pressed="'+on+'">'+t[1]+'</button>'}).join('');
- var kw=String(BUS.filter(function(x){return x.cust==='Not signed for'}).length),kc=String(BUS.filter(function(x){return x.flag==='crit'}).length);if($('#kWait').textContent!==kw)$('#kWait').textContent=kw;if($('#kCrit').textContent!==kc)$('#kCrit').textContent=kc;
+ var kw=String(BUS.filter(function(x){return x.cust==='Not signed for'}).length),kc=String(BUS.filter(function(x){return x.flag==='crit'}).length);if($('#kWait').textContent!==kw)$('#kWait').textContent=kw;if($('#kCrit').textContent!==kc)$('#kCrit').textContent=kc;var kd=String(dmgd().length);if($('#kDmg').textContent!==kd)$('#kDmg').textContent=kd;
  $('#slSecs').innerHTML=SECS.filter(function(s){return S.tab==='all'||S.tab===s.k}).map(secHtml).join('');
  var all=SECS.every(function(x){return S.view[x.k]==='grid'}),none=SECS.every(function(x){return S.view[x.k]==='list'});
  document.querySelectorAll('[data-slv]').forEach(function(b){var on=b.dataset.slv==='grid'?all:none;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
@@ -1357,27 +1347,34 @@ function dClose(){if(!D.open)return;$('#app').classList.remove('open');D.open=fa
 var XB='<button class="ib" type="button" data-close aria-label="Close" title="Close (Esc)">'+I.x+'</button>';
 function kvs(L){return'<dl class="sl-kv">'+L.map(function(k){return'<div><dt>'+k[0]+'</dt><dd>'+k[1]+'</dd></div>'}).join('')+'</dl>'}
 function find(reg){return BUS.filter(function(b){return b.reg===reg})[0]}
-function rowPanel(reg,sk){var b=find(reg);if(!b)return;if(b.flow){cuOpen();return}
- dOpen('<div class="dh"><div style="flex:1"><div class="sl-ph"><span class="reg">'+b.reg+'</span></div><p class="sl-sub" id="dTitle">Arrived overnight</p></div><div class="hb">'+XB+'</div></div>'
- +'<div class="db"><div class="sl-cap">The bus</div>'+kvs([['Vehicle',esc(b.veh)]])+'</div>'
- +'<div class="df" style="justify-content:flex-end"><a class="mint" href="journey.html">Open the bus <span aria-hidden="true">→</span></a></div>')}
-/* ---------- step 13: the depot manager accepts custody ---------- */
-function cuHead(){return'<div class="ng-bus"><span class="ph" style="background-image:url(img/bus-not119.jpg)"></span><div class="tx"><div><span class="reg">NOT119</span><b>Volvo 9700 HD</b></div><small>Delivered by '+esc(JP.lg.drv)+' · '+esc(JP.lg.del.date)+'</small><small>Project '+esc(JP.no)+'</small></div></div>'}
-function cuOpen(){var V=JP.lg.del,C=V.cust;
- var kv='<dl class="pd-kv"><div><dt>Odometer</dt><dd>'+esc(V.km)+' km</dd></div><div><dt>Bay and key slot</dt><dd>'+esc(V.bay)+' · key slot '+esc(V.key)+'</dd></div><div><dt>Collected from</dt><dd>'+esc(JP.lg.from)+'</dd></div><div><dt>Noted by the driver</dt><dd>'+esc(V.def||'Nothing')+'</dd></div></dl>';
- var head='<div class="dh"><span class="sl-n5" aria-hidden="true">13</span><div style="flex:1"><h3 id="dTitle">'+(C?'In custody':'Accept custody')+'</h3><p>Depot manager owns this step</p></div><div class="hb">'+XB+'</div></div><div class="db">'+cuHead();
- if(!C){dOpen(head+(V.def?'<div class="pa-box bad"><b>The driver noted something</b><small>'+esc(V.def)+'</small></div>':'')+kv
-  +'<div class="sl-cap">Check before you sign</div><div class="dp-ck">'+[['cuK','The keys are in key slot '+esc(V.key)],['cuP','The registration papers are in the bus'],['cuW','Walk-around done, the bus matches the delivery']].map(function(c){return'<label><input type="checkbox" id="'+c[0]+'">'+c[1]+'</label>'}).join('')+'</div>'
-  +'</div><div class="df"><button class="gh" type="button" data-close>Cancel</button><span class="pa-note">Signing makes the depot responsible for the bus.</span><button class="mint" type="button" id="cuGo" disabled>Accept custody</button></div>');
-  ['cuK','cuP','cuW'].forEach(function(id){$('#'+id).addEventListener('change',function(){$('#cuGo').disabled=!['cuK','cuP','cuW'].every(function(x){return $('#'+x).checked})})});return}
- dOpen(head+'<div class="pa-box ok"><b>Signed for '+esc(C.at)+'</b><small>By the depot manager. NOT119 is in stock at '+esc(V.bay)+', key slot '+esc(V.key)+'.</small></div>'+kv
-  +'<div class="pa-box"><b>What happens next</b><small>Step 14: the depot inspection (G2), then the bus goes into prep.</small></div></div>'
-  +'<div class="df"><button class="gh" type="button" data-close>Close</button><a class="gh" href="projects.html#NOT119" style="display:inline-flex;align-items:center;margin-left:auto;text-decoration:none;color:var(--hi)">Open the project</a></div>')}
-document.addEventListener('click',function(e){var t=e.target.closest('#cuGo');if(!t||t.disabled||!NB)return;
- JP.lg.del.cust={at:stamp(),by:'Depot manager'};if(FLOW.reg==='NOT119')FLOW.step=14;saveFlow();nbSync();render();O.key='';orbit();cuOpen();toast('NOT119 signed for · in stock at '+JP.lg.del.bay+' · Next: the depot inspection (step 14)')});
+/* ---------- step 13: the bus panel. It shows what is done and opens the forms (depotforms.js) ---------- */
+function rowPanel(reg){var b=find(reg);if(!b)return;var V=b.V,C=V.cust,X=V.sheet,H=V.sales,R=V.defs||[],DD=V.dd||{},n=eqDepot.total(),e=esc;
+ function btn(f,t,mint){return'<button class="'+(mint?'mint':'gh')+'" type="button" data-dq="'+f+'">'+t+'</button>'}
+ function st(i,t,s,ok,now){return'<div class="'+(ok?'ok':now?'now':'')+'"><i aria-hidden="true">'+(ok?I.ok:i)+'</i><span class="tx"><b>'+t+'</b><small>'+s+'</small></span></div>'}
+ var warn=[].concat(C?C.checks||[]:[],C?C.dmg||[]:[]).map(function(x){return'<li>'+e(x)+'</li>'}).join('');
+ dOpen('<div class="dh"><span class="sl-n5" aria-hidden="true">13</span><div style="flex:1"><h3 id="dTitle">'+b.reg+' · '+(H?'With Sales':C?'In custody':'Not signed for')+'</h3><p>Depot manager owns this step</p></div><div class="hb">'+XB+'</div></div><div class="db">'
+ +'<div class="ng-bus">'+(b.flow?'<span class="ph" style="background-image:url(img/bus-not119.jpg)"></span>':'')+'<div class="tx"><div><span class="reg">'+b.reg+'</span><b>'+e(b.veh||'Delivered by the driver')+'</b></div><small>Delivered by '+e(b.drv)+' · '+e(b.date)+'</small>'+(b.no?'<small>Project '+e(b.no)+'</small>':'')+'</div></div>'
+ +(b.told&&!H?'<div class="pa-box bad"><b>The driver noted something</b><small>'+e(b.told)+'</small></div>':'')
+ +'<dl class="pd-kv"><div><dt>Odometer</dt><dd>'+e(C&&C.km||String(b.km).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f'))+' km</dd></div><div><dt>Bay and key slot</dt><dd>'+e(b.bay)+' · key slot '+e(b.key)+'</dd></div>'+(b.from?'<div><dt>Collected from</dt><dd>'+e(b.from)+'</dd></div>':'')+(C?'<div><dt>Arrival state</dt><dd>'+e(eqDepot.state(C.state))+'</dd></div>':'')+'</dl>'
+ +'<div class="dq-st">'+st(1,'Accept custody',C?'Signed for '+e(eqDepot.when(C.at))+'.':DD.cu?'Started. Your answers are saved on this device.':'5 steps. It records what arrived.',C,!C)
+ +st(2,'Depot sheet',X?'Handed in '+e(eqDepot.when(X.at))+'. '+X.n+' lines, '+(X.flags.length?X.flags.length+' flagged.':'nothing flagged.'):!C?'Opens when custody is accepted.':DD.ds?'Started. Your answers are saved on this device.':'9 steps, '+n+' lines.',X,C&&!X)
+ +st(3,'Hand over to Sales',H?'Handed over '+e(eqDepot.when(H.at))+'.':X?'One handover, the whole package.':'Opens when the depot sheet is handed in.',H,X&&!H)+'</div>'
+ +(warn?'<div class="pa-box bad"><b>Noted when you signed</b><ul class="dq-ls">'+warn+'</ul></div>':'')
+ +(X&&X.flags.length?'<div class="pa-box bad"><b>Flagged in the depot sheet</b><ul class="dq-ls">'+X.flags.map(function(x){return'<li>'+e(x)+'</li>'}).join('')+'</ul></div>':'')
+ +(C?'<div class="dq-cap"><div class="sl-cap">Defect register · '+R.length+'</div>'+(H?'':btn('df','Record a defect'))+'</div>'+(R.length?'<div class="dq-rg">'+R.map(function(d,i){return'<div><span class="tx"><b>'+e(d.where)+'</b><small>'+e(d.kind)+' · '+e(d.bad)+' · '+d.ph.length+(d.ph.length===1?' photo':' photos')+' · '+e(eqDepot.asked(d.ask))+(d.hid?' · Looks deliberately hidden':'')+'</small>'+(d.see?'<small>'+e(d.see)+'</small>':'')+'</span>'+(H?'':'<button class="gh" type="button" data-dqrm="'+i+'" aria-label="Remove the defect at '+e(d.where)+'">Remove</button>')+'</div>'}).join('')+'</div>':'<div class="pa-note">No defects in the register.</div>'):'')
+ +(H?'<div class="pa-box ok"><b>Sales decides what happens next</b><small>'+(H.miss.length?'Still missing from the seller: '+e(H.miss.join(', ').toLowerCase())+'. ':'Nothing is missing from the seller. ')+(H.mech?'There is a mechanical concern. ':'')+e(H.note||'')+'</small></div>':'')
+ +'</div><div class="df"><button class="gh" type="button" data-close>Close</button>'+(b.flow&&C?'<a class="gh" href="projects.html#NOT119" style="display:inline-flex;align-items:center;margin-left:auto;text-decoration:none;color:var(--hi)">Open the project</a>':'<span style="margin-left:auto"></span>')
+ +(!C?btn('cu',DD.cu?'Continue Accept custody':'Accept custody',1):!X?btn('ds',DD.ds?'Continue the depot sheet':'Start the depot sheet',1):!H?btn('ho','Hand over to Sales',1):b.flow?'<a class="mint" href="prep.html#g2-NOT119" style="text-decoration:none">Open the workshop check</a>':'')+'</div>');$('#drw').dataset.reg=reg}
+function redraw(){load();render();O.key='';orbit()}
+function form(reg,f){var last=D.last||document.activeElement;dClose();if(!eqDepot.open(reg,f,function(how){redraw();if(how!=='close'){rowPanel(reg);return}
+  var r=document.querySelector((document.body.classList.contains('vorb')?'#dpOP ':'#slSecs ')+'[data-slrow="'+reg+'"]')||(last&&last.isConnected?last:null);r&&r.focus({preventScroll:true});if(/^#custody-/i.test(location.hash))history.replaceState(null,'','#grid')})){redraw();rowPanel(reg)}}
+document.addEventListener('click',function(e){var t=e.target.closest('[data-dq],[data-dqrm]');if(!t)return;var reg=$('#drw').dataset.reg;
+ if(t.dataset.dq){form(reg,t.dataset.dq);return}
+ eqDepot.removeDefect(reg,+t.dataset.dqrm);redraw();rowPanel(reg);if(window.eqToast)eqToast({type:'success',title:'Defect removed from the register · '+reg})});
+addEventListener('storage',function(e){if((e.key==='eqFlow'||e.key==='eqDep'||e.key==='eqDrv')&&!eqDepot.isOpen()&&!D.open)redraw()});
 /* ---------- routing ---------- */
-function setPage(v){document.body.classList.toggle('vorb',v==='orbit');document.querySelectorAll('.ivt [data-iv]').forEach(function(b){var on=b.dataset.iv===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
-function applyHash(){var h=decodeURIComponent(location.hash.slice(1));if(h==='orbit'||h.indexOf('orbit-')===0){setPage('orbit');nodes();var k=h.slice(6);if(k&&O.ids.indexOf(k)>-1)O.k=k}else setPage('grid');render();orbit();if(/^custody-NOT119$/i.test(h)&&NB)cuOpen()}
+function setPage(v){if(innerWidth<=760)v='grid';/* Orbit needs a wide screen */document.body.classList.toggle('vorb',v==='orbit');document.querySelectorAll('.ivt [data-iv]').forEach(function(b){var on=b.dataset.iv===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+function applyHash(){var h=decodeURIComponent(location.hash.slice(1));if(h==='orbit'||h.indexOf('orbit-')===0){setPage('orbit');nodes();var k=h.slice(6);if(k&&O.ids.indexOf(k)>-1)O.k=k}else setPage('grid');render();orbit();var cm=/^custody-([A-Z0-9]+)$/i.exec(h),cb=cm&&find(cm[1].toUpperCase());if(cb&&!eqDepot.isOpen()){if(cb.V.cust)rowPanel(cb.reg);else form(cb.reg,'cu')}}
 addEventListener('hashchange',applyHash);
 document.addEventListener('click',function(e){var t=e.target.closest('button,a,[data-slrow],[data-dpon]');if(!t)return;var ds=t.dataset;
  if(t.hasAttribute('data-close')||t.id==='dim'){dClose();return}
@@ -1443,13 +1440,13 @@ function build(ns,G){
 function rs(i,html,tag,cls){tag=tag||'div';return'<'+tag+' class="o-rs '+(cls||'')+'" style="--d:'+(i*0.05).toFixed(2)+'s">'+html+'</'+tag+'>'}
 function readout(k){var b=find(k),C=BUS.filter(function(x){return x.flag==='crit'}),W=BUS.filter(function(x){return x.cust==='Not signed for'}),last=BUS.map(function(x){return x.arr}).sort(function(a,c){return dkey(c)-dkey(a)})[0];
  if(b)return{tg:b.flag==='crit'?'BUS · CRITICAL':'BUS · CLEAN',tt:b.reg,vl:b.bay,sb:['bay · key slot '+b.key+',',b.veh+',','driver '+b.drv],ol:'Arrived '+b.arr,pct:.5};
- if(k==='wait')return{tg:'SUMMARY',tt:'Custody',vl:W.length,sb:['waiting,',W.map(function(x){return x.reg}).join(' and '),'not signed for yet'],ol:'Sign on the bus page',pct:W.length/BUS.length};
+ if(k==='wait')return{tg:'SUMMARY',tt:'Custody',vl:W.length,sb:W.length?['waiting,',W.map(function(x){return x.reg}).join(' and '),'not signed for yet']:['waiting,','every bus is signed for'],ol:'Sign on the bus page',pct:W.length/BUS.length};
  if(k==='crit'){var c=C[0];return{tg:'SUMMARY',tt:'Critical',vl:C.length,sb:c?['exception first,',c.reg+' · '+c.veh+',','bay '+c.bay+' · key slot '+c.key]:['exception first'],ol:c?'Work this one first':'',pct:C.length/BUS.length}}
- if(k==='dmg')return{tg:'SUMMARY',tt:'Damage',vl:0,sb:['reported,','no damage','reported overnight'],ol:'Nothing here right now',pct:0};
+ if(k==='dmg'){var dg=dmgd();return dg.length?{tg:'SUMMARY',tt:'Damage',vl:dg.length,sb:['reported,'].concat(dg.slice(0,2).map(function(x){return x.reg+' · bay '+x.bay})),ol:'Open the bus for the register',pct:dg.length/BUS.length}:{tg:'SUMMARY',tt:'Damage',vl:0,sb:['reported,','no damage','reported overnight'],ol:'Nothing here right now',pct:0}}
  return{tg:'QUEUE',tt:'Overnight',vl:BUS.length,sb:['buses arrived,',C.length+' critical, '+(BUS.length-C.length)+' clean,',(W.length===BUS.length?(BUS.length===2?'both':'all'):W.length)+' not signed for'],ol:'Arrived '+last,pct:1}}
 /* orbit right panel: the grid's table, filtered to the selected node */
 var OS={fl:'',view:'list'};
-function oRows(k){var b=find(k);return b?[b]:k==='crit'?BUS.filter(function(x){return x.flag==='crit'}):k==='dmg'?[]:k==='wait'?BUS.filter(function(x){return x.cust==='Not signed for'}):BUS}
+function oRows(k){var b=find(k);return b?[b]:k==='crit'?BUS.filter(function(x){return x.flag==='crit'}):k==='dmg'?dmgd():k==='wait'?BUS.filter(function(x){return x.cust==='Not signed for'}):BUS}
 function oLab(b){return b.flag==='crit'?'Critical':'Clean'}
 function opRender(){if(!document.body.classList.contains('vorb'))return;var k=O.k,A=oRows(k),bb=find(k),g={},ord=[];
  A.forEach(function(b){var l=oLab(b);if(!g[l]){g[l]=0;ord.push(l)}g[l]++});if(OS.fl&&!g[OS.fl])OS.fl='';
@@ -1466,17 +1463,17 @@ function opRender(){if(!document.body.classList.contains('vorb'))return;var k=O.
  $('#dpOB').innerHTML=kp+body}
 function oBus(b){return'<div class="glass sl-cd dp-ob" role="button" tabindex="0" data-slrow="'+b.reg+'" data-slsec="arr" aria-label="Open '+b.reg+'"><span class="chev">'+I.chev+'</span><div class="top"><span class="reg">'+b.reg+'</span>'+fl(b)+'</div><div class="veh">'+esc(b.veh)+'</div>'
  +'<dl class="sl-kv dp-kv"><div><dt>Arrived</dt><dd>'+b.arr+'</dd></div><div><dt>Driver</dt><dd>'+esc(b.drv)+'</dd></div><div><dt>Bay</dt><dd>'+b.bay+'</dd></div><div><dt>Key slot</dt><dd>'+b.key+'</dd></div><div><dt>Defects</dt><dd>'+b.def+'</dd></div></dl>'
- +'<div class="dp-cs"><b>'+b.cust+'</b><span>'+HINT+'</span></div></div>'}
+ +'<div class="dp-cs"><b>'+b.cust+'</b><span>'+b.nx+'</span></div></div>'}
 function head(tg,tt,ps,lab,val){return'<div class="o-ch"><div style="min-width:0">'+rs(0,tg,'div','o-k')+rs(1,tt,'h2')+rs(2,ps,'p','ps')+'</div>'+rs(2,'<small>'+lab+'</small><p>'+val+'</p>','div','o-ins')+'</div>'}
 function card2(k){
  var ft='<span>No commercials appear here. What the bus cost and what it will sell for are removed by the server.</span>';
  var b=find(k),L,F;
  function body(L,all){return'<div class="o-sec">'+rs(3,L.length?'<div class="sl-ol fn-oc">'+L.map(oBus).join('')+'</div>':'<div class="sl-empty">'+(all.length?'No buses match “'+esc(S.q)+'”.':'Nothing here right now.')+'</div>')+'</div>'+rs(6,ft,'div','o-ft')}
- if(b){if(!match(b))return head('BUS',b.reg,'Arrived overnight.','BAY',b.bay)+body([],[b]);return head(b.flag==='crit'?'BUS · CRITICAL':'BUS · CLEAN',b.reg+' · '+esc(b.veh),'Arrived overnight, '+b.arr+'.','CUSTODY',fl(b))+'<div class="o-sec">'+rs(3,'<dl class="dp-tiles">'+[['Arrived',b.arr],['Driver',esc(b.drv)],['Bay',b.bay],['Key slot',b.key],['Defects',b.def]].map(function(x){return'<div><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>'}).join('')+'</dl>')+rs(4,'<div class="dp-note"><b>'+b.cust+'</b><span>'+HINT+'</span></div>')+'</div>'+rs(6,ft+'<a class="mint" href="journey.html">Open the bus <span aria-hidden="true">→</span></a>','div','o-ft')}
+ if(b){if(!match(b))return head('BUS',b.reg,'Arrived overnight.','BAY',b.bay)+body([],[b]);return head(b.flag==='crit'?'BUS · CRITICAL':'BUS · CLEAN',b.reg+' · '+esc(b.veh),'Arrived overnight, '+b.arr+'.','CUSTODY',fl(b))+'<div class="o-sec">'+rs(3,'<dl class="dp-tiles">'+[['Arrived',b.arr],['Driver',esc(b.drv)],['Bay',b.bay],['Key slot',b.key],['Defects',b.def]].map(function(x){return'<div><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>'}).join('')+'</dl>')+rs(4,'<div class="dp-note"><b>'+b.cust+'</b><span>'+b.nx+'</span></div>')+'</div>'+rs(6,ft+'<a class="mint" href="journey.html">Open the bus <span aria-hidden="true">→</span></a>','div','o-ft')}
  F={arr:['QUEUE · ARRIVED OVERNIGHT','Arrived overnight','In the order to work through them: exceptions first, then oldest arrival.',BUS,'SHOWING'],
   wait:['FIGURE','Waiting for custody','Not signed for yet.',BUS.filter(function(x){return x.cust==='Not signed for'}),'NOW'],
   crit:['FIGURE','Critical','Buses with a critical flag.',BUS.filter(function(x){return x.flag==='crit'}),'NOW'],
-  dmg:['FIGURE','Damage reported','No damage reported.',[],'NOW']}[k];
+  dmg:['FIGURE','Damage reported',dmgd().length?'Buses with new damage or a defect in the register.':'No damage reported.',dmgd(),'NOW']}[k];
  L=F[3].filter(match);
  return head(F[0],F[1],F[2],F[4],k==='arr'?L.length+' of '+F[3].length:F[3].length)+body(L,F[3])}
 function orbit(){

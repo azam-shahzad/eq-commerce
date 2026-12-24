@@ -1,6 +1,6 @@
-# eQ Commerce
+# eQ Business
 
-HTML prototype of the eQ Commerce app (Truxco AB). Every page has a Grid view and an Orbit view.
+HTML prototype of the eQ Business app (Truxco AB). Every page has a Grid view and an Orbit view.
 
 **Live:** https://azam-shahzad.github.io/eq-commerce/
 
@@ -15,11 +15,10 @@ Unzip and open `index.html` in a browser. No install or server needed.
 
 | Page | File |
 |---|---|
-| Overview | `index.html` |
+| Dashboard | `index.html` |
 | My Work | `mywork.html` |
 | Approvals | `approvals.html` |
 | AI Assistant | `assistant.html` |
-| Journey | `journey.html` |
 | Leads | `leads.html` |
 | Sales | `sales.html` |
 | Listings | `listings.html` |
@@ -28,12 +27,19 @@ Unzip and open `index.html` in a browser. No install or server needed.
 | Prep | `prep.html` |
 | Pipeline | `pipeline.html` |
 | Stock | `stock.html` |
+| Damage and exits | `damage.html` |
 | Projects | `projects.html` |
 | Depot Manager | `depot.html` |
 | Holding | `holding.html` |
 | Stakeholders | `stakeholders.html` |
 | Decision Log | `decisions.html` |
 | Administration | `admin.html` |
+
+With **View as: Driver**, `mywork.html` shows the driver's jobs, Form 1 (pre-departure inspection) and Form 2 (arrival report). The code is in `driverforms.js` and `driverforms.css`.
+
+`depot.html` has the depot manager's forms: Accept custody, Record a defect, the Depot sheet and Hand over to Sales. The code is in `depotforms.js` and `depotforms.css` (the panel style comes from `driverforms.css`).
+
+`journey.html` is an old address. It now opens NOT119 in `projects.html`.
 
 ## Colour palette
 

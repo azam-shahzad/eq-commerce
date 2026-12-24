@@ -1,0 +1,56 @@
+/* Depot manager's forms (Figma: eQ Business Final 25 Step, section Depot). The panel itself is styled in driverforms.css. */
+.dqf .dv-in{width:140px}.dqf .dv-in.full{width:100%}
+.dqf .dv-ph{height:64px}.dqf .dv-ph.q:not(.on){border-color:#4A565C}.dqf .dv-ph.no{border:1px dashed #323E44;color:#66737A!important}
+.dqf .dq-m{padding:12px 0}.dq-m .t{gap:10px!important}.dq-m .dv-os{gap:8px}.dq-m .dv-o{width:120px;padding:0}
+.dqf .dv-ar{font-weight:500}.dqf .dv-ar .t,.dqf .dv-ar .p{font-weight:500}.dqf .dq-p{padding:14px 0}.dqf .dq-n{min-height:80px}
+.dv-ah+.dv-ar{padding-top:8px}
+.dqf .dv-row{min-height:73px}
+.dq-b{display:flex;flex-direction:column;gap:12px;padding:12px 0 16px;border-bottom:1px solid #323E44}.dq-b>small{font-size:12px;line-height:15px;color:#A9B3B8}.dq-b .fr small{font-size:12px;line-height:15px;color:#A9B3B8}
+.dq-chs{display:flex;flex-wrap:wrap;gap:8px}.dq-chs.off{opacity:.4}.dq-chs.miss .dv-o,.dv-mk.miss,.dq-rs.miss .dv-ch{border-color:#F2C94C}
+.dq-w .dv-o{width:120px;padding:0}.dq-w{gap:8px}
+.dq-sec{margin-top:12px;min-height:39px}.dq-sec .fr{margin:0}.dq-sec .fr small{font-size:12px;color:#A9B3B8}
+.dq-sh{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.dq-sh .dv-ph{position:relative;width:140px}
+.dq-rm{display:grid;place-items:center;width:24px;height:24px;padding:0;border:0;border-radius:6px;background:none;color:#A9B3B8!important;cursor:pointer}.dq-rm svg{width:12px;height:12px}.dq-rm:hover{color:#F1F5F7!important}
+.dv-ph .dq-rm{position:absolute;top:2px;right:2px}
+.dq-sh .dv-mk{height:43px}.dq-fi{display:inline-flex;align-items:center;gap:6px;max-width:100%;height:43px;padding:0 8px 0 14px;border:1px solid #4A565C;border-radius:10px;background:#3A454B;overflow-wrap:anywhere}
+.dq-rs{display:flex;flex-direction:column;gap:8px}.dqf .dv-ch{width:100%}
+.dqf .dq-d.on i{border-color:#8FE6C3;background:radial-gradient(circle,#0F1518 0 2.6px,#8FE6C3 3.2px)}
+.dq-am{color:#F2C94C!important;font-weight:500}
+.dq-v{font-size:14px;text-align:right}.dqf .dv-sr .t{flex:1 0 auto}
+.dq-df{display:flex;flex-direction:column;gap:20px}.dq-df .dv-f{margin-top:0}
+.dqf .dv-foot .dv-bk:first-child{order:0}
+
+/* the bus panel: what is done, what is next */
+.dq-st{flex:none;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.16);border-radius:12px;overflow:hidden}
+.dq-st>div{display:flex;align-items:center;gap:14px;padding:14px 16px}.dq-st>div+div{border-top:1px solid #323E44}
+.dq-st i{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid #4A565C;font:500 12px Inter,sans-serif;color:#A9B3B8}.dq-st .ok i{border-color:#8FE6C3;color:#8FE6C3;background:rgba(143,230,195,.2)}.dq-st .now i{background:#8FE6C3;border-color:#8FE6C3;color:#0F1518}
+.dq-st .tx{flex:1;min-width:0}.dq-st b{display:block;font:500 14px/17px Inter,sans-serif;color:#F1F5F7}.dq-st small{display:block;margin-top:3px;font:500 12px/15px Inter,sans-serif;color:#A9B3B8}
+.dq-st button{flex:none;white-space:nowrap}
+.dq-rg{display:flex;flex-direction:column}.dq-rg>div{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid #323E44}.dq-rg .tx{flex:1;min-width:0}.dq-rg b{display:block;font:500 14px/17px Inter,sans-serif}.dq-rg small{display:block;margin-top:3px;font:500 12px/15px Inter,sans-serif;color:#A9B3B8}
+.dq-ls{margin:0;padding-left:18px;font:500 12px/18px Inter,sans-serif;color:#A9B3B8}
+.dq-cap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+
+@media (max-width:760px){
+.dqf .dv-ph{height:72px}.dqf .dv-in{width:100%}.dqf .dv-row.n:not(.fit)>.dv-in{width:140px}
+.dqf .dq-m .dv-os{width:100%}.dqf .dq-m .dv-o,.dq-w .dv-o{flex:1;width:auto}
+.dqf .dq-n{grid-template-columns:1fr 140px;min-height:0}.dqf .dq-n .t{grid-column:1/-1}.dqf .dq-n .p{align-self:center}.dqf .dq-n .p:not(:empty)::before{content:"Driver: "}.dqf .dq-n .p:empty{display:block}
+.dv-ar .dv-ph.on.still{min-width:0}
+.dq-sh .dv-ph{width:calc(50% - 6px)}.dq-sh .dv-mk,.dq-fi{height:44px}.dq-rm{width:44px;height:44px}
+.dqf .dq-df .dv-2c{gap:20px}.dqf .dq-sec{flex-wrap:wrap}
+.dqf .dv-foot .dv-bk{flex:none}.dqf .dv-foot .dv-sv{order:-1}.dqf .dv-foot .dv-sv:empty{display:none}
+.dqf .dv-sr{flex-wrap:nowrap}.dqf .dv-sr .t{flex:1 1 auto}
+/* the queue on a phone: one card per bus */
+.wrap{padding-left:16px!important;padding-right:16px!important}
+.hd{flex-wrap:wrap}.eqtb-bt,.hd .ivt,.hd .sl-tools{display:none!important}.hd .tcol{align-items:flex-start}
+.sl-kpis{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}.sl-kpi{padding:12px!important;min-width:0}.sl-kpi small{white-space:normal!important}
+.sl-bar{flex-wrap:wrap;gap:12px}.sl-srch{width:100%!important;height:44px!important;margin-left:0!important}.sl-srch input{font-size:16px!important}.sl-tab{min-height:44px}
+#slMain .sl-sh .seg{display:none}
+#slMain .sl-tw{overflow:visible}#slMain .sl-th{display:none}
+#slMain .sl-tr{min-width:0;grid-template-columns:auto 1fr;gap:8px 12px;padding:16px}
+#slMain .sl-tr>:nth-child(4){grid-column:1/-1;order:1}#slMain .sl-tr>:nth-child(n+5):not(.sl-go){order:2}#slMain .sl-tr>:nth-child(3){grid-column:1/-1;font-size:12px;color:#A9B3B8}
+#slMain .sl-tr>:nth-child(5)::before{content:"Driver "}#slMain .sl-tr>:nth-child(6)::before{content:"Bay "}#slMain .sl-tr>:nth-child(7)::before{content:"Key slot "}#slMain .sl-tr>:nth-child(8)::before{content:"Defects: "}
+#slMain .sl-tr>:nth-child(n+5)::before{color:#A9B3B8}#slMain .sl-go{display:none}
+.drw:not(.dvf){top:0!important;right:0!important;bottom:0!important;width:100vw!important;border-radius:0!important;border:0!important}
+.drw:not(.dvf) .ib,.drw:not(.dvf) .df button,.drw:not(.dvf) .df a,.drw:not(.dvf) .dq-cap button,.dq-rg button{min-height:44px}.drw:not(.dvf) .ib{min-width:44px}.drw [data-eqx]{display:none!important}
+.drw:not(.dvf) .df{flex-wrap:wrap}.drw:not(.dvf) .df .mint{flex:1 1 100%;justify-content:center;text-align:center}
+}

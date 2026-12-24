@@ -35,9 +35,12 @@ function group(F,L){
  if(J.inv)add('inv',10,'Finance',J.inv.at,'doc',GOLD,'Invoice '+J.inv.no+' booked on '+reg,'Next: pay the seller.',fin);
  if(J.pay)add('pay',11,'Finance',J.pay.at,'ok',MINT,'Seller paid for '+reg,kr(J.pay.amt)+'. Next: plan the collection.','logistics.html#collect-'+reg);
  var C=J.lg,V=C&&C.del;
- if(C)add('col',12,'Logistics',C.at,'doc',CYAN,'Collection of '+reg+' planned',C.drv+' picks it up on '+C.date+'.','logistics.html#deliver-'+reg);
+ if(C)add('col',12,'Logistics',C.at,'doc',CYAN,'Collection of '+reg+' planned',C.drv+' picks it up on '+C.date+'.','logistics.html#collect-'+reg);
+ if(C&&C.f1)add('f1',13,'Driver',C.f1.at,C.f1.flags&&C.f1.flags.length?'dmg':'doc',C.f1.flags&&C.f1.flags.length?CORAL:CYAN,'Form 1 handed in on '+reg,'The bus is on its way. Next: the arrival report (Form 2).','logistics.html#collect-'+reg);
  if(V){add('del',13,'Driver',V.at,V.def?'dmg':'doc',V.def?CORAL:CYAN,reg+' arrived at the depot',V.def?'The driver noted something. Next: sign for the bus.':'Next: the depot manager signs for it.','depot.html#custody-'+reg);
-  if(V.cust)add('cus',13,'Depot',V.cust.at,'ok',MINT,reg+' signed for at the depot','Next: the workshop records G2.',pr('g2'))}
+  if(V.cust){var CR=V.cust.state==='crit';add('cus',13,'Depot',V.cust.at,CR?'dmg':'ok',CR?CORAL:MINT,CR?reg+' arrived critical':reg+' signed for at the depot',CR?'Sales and Logistics: open the bus on the Depot Manager page.':'Next: the depot sheet.','depot.html#custody-'+reg)}
+  if(V.sheet)add('dsh',13,'Depot',V.sheet.at,V.sheet.flags.length?'dmg':'doc',V.sheet.flags.length?CORAL:CYAN,'Depot sheet handed in on '+reg,V.sheet.flags.length?V.sheet.flags.length+' flagged. Next: the handover to Sales.':'Nothing flagged. Next: the handover to Sales.','depot.html#custody-'+reg);
+  if(V.sales)add('hos',13,'Depot',V.sales.at,V.sales.mech?'dmg':'ok',V.sales.mech?CORAL:MINT,reg+' handed over to Sales',(V.sales.miss.length?'Still missing: '+V.sales.miss.join(', ').toLowerCase()+'. ':'')+'Next: the workshop records G2.',pr('g2'))}
  if(J.g2back&&!J.g2)add('g2b',15,'Approvals',J.g2back.at,'dmg',CORAL,reg+' sent back from G3',J.g2back.why,pr('g2'));
  if(J.g2)add('g2',14,'Workshop',J.g2.at,'gate',OR,'G2 recorded on '+reg,J.g2.grade+' → '+J.g2.target+'. Next: decide on G3.',gate);
  if(J.g3)add('g3',15,'Approvals',J.g3.at,'gate',MINT,'G3 decided on '+reg,J.g3.dec+'. Next: do the repairs.',pr('repair'));
