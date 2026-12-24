@@ -907,7 +907,7 @@ nbRet();
 const EXT=eqExits.text,EXI=[],EXC=[];
 function exRe(){EXI.length=EXC.length=0;eqExits.list().forEach(r=>(r.k>3?EXC:EXI).push(Object.assign(r,[
    {state:'Waiting for Sales',need:["Sales' confirmation"],wait:['Sales']},{state:'Waiting for approval',sc:'gold',need:['Approval'],wait:[eqApprover('').name]},
-   {state:'Approved, under way',need:["Finance's part"],wait:['Finance']},{state:'Approved, under way',need:[EXT[r.ending][3]],wait:['Logistics']},{state:'Closed',sc:'mint',need:[],wait:[]}][r.k])))}
+   {state:'Approved, under way',need:["Finance's part"],wait:['Finance']},{state:'Approved, under way',need:[EXT[r.ending][3]],wait:['Logistics']},{state:'Closed',sc:'mint',need:[],wait:[]},{state:'Stopped',sc:'red',need:[],wait:[]}][r.k])))}
 exRe();
 /* the period of the damage patterns (header filter, period.js). The sample dates move with today */
 const PER=eqPeriod({set(){patRe();render()}}),{ago,dTx,inP}=PER,perTx=PER.tx;
@@ -982,7 +982,8 @@ function body(){const orb=S.page==='orbit';
   return orb?'<div class="dx-orow l">'+grpSeg()+'</div>'+panel(info()):panel('<div class="dx-tbar nb">'+grpSeg()+expB()+'</div>'+info())}
 
 function rowRet(r,i){return '<div class="dx-tr" style="--i:'+i+'" data-row="ret:'+r.plate+'">'+bus(r)+'<span class="dx-t">'+(r.seller?esc(r.seller):'-')+'</span><span class="dx-of"><span>'+r.days+' days</span>'+(toldR(r.days)?pill(...toldR(r.days)):'')+'</span><span>'+pill(r.state,r.sc)+'</span>'+pills(r.wait)+pills(r.need)+'<span class="dx-t">'+esc(r.where)+'</span><span class="dx-t">'+esc(r.reason)+'</span>'+openB('ret:'+r.plate,r.plate)+'</div>'}
-function rowExi(r,i){return '<div class="dx-tr" style="--i:'+i+'" data-row="exi:'+r.plate+'">'+bus(r)+'<span class="dx-t">'+esc(r.ending)+'</span><span class="dx-of"><span>'+r.days+' days</span>'+(r.k<4&&toldX(r.days)?pill(...toldX(r.days)):'')+'</span><span>'+pill(r.state,r.sc)+'</span>'+(r.k>3?'<span class="dx-t">'+dTx(new Date(r.x.end.at))+'</span><span class="dx-t">'+esc(r.x.ok.by)+'</span>':pills(r.need)+pills(r.wait))+openB('exi:'+r.plate,r.plate)+'</div>'}
+const exEnd=r=>(r.x.stop||r.x.end).at,exBy=r=>r.x.ok?r.x.ok.by:'-';
+function rowExi(r,i){return '<div class="dx-tr" style="--i:'+i+'" data-row="exi:'+r.plate+'">'+bus(r)+'<span class="dx-t">'+esc(r.ending)+'</span><span class="dx-of"><span>'+r.days+' days</span>'+(r.k<4&&toldX(r.days)?pill(...toldX(r.days)):'')+'</span><span>'+pill(r.state,r.sc)+'</span>'+(r.k>3?'<span class="dx-t">'+dTx(new Date(exEnd(r)))+'</span><span class="dx-t">'+esc(exBy(r))+'</span>':pills(r.need)+pills(r.wait))+openB('exi:'+r.plate,r.plate)+'</div>'}
 function rowPat(r,i){return '<div class="dx-tr" style="--i:'+i+'" data-row="pat:'+r.g+'-'+r.id+'"><span class="dx-sl"><b>'+esc(r.name)+'</b>'+(flg(r)?pill('Flagged','red'):'')+'</span><span class="dx-t">'+r.find+'</span><span class="dx-t'+(r.crit?' dx-cr':'')+'">'+r.crit+'</span><span class="dx-t">'+r.buses+'</span><span class="dx-t">'+r.ret+'</span><span class="dx-sv">'+sevBar(r.sev,r.find)+'<small>'+r.cap+'</small></span><span><button type="button" class="dx-det" data-open="pat:'+r.g+'-'+r.id+'">'+LIST_IC+'Details</button></span>'+openB('pat:'+r.g+'-'+r.id,r.name)+'</div>'}
 function emptyH(){if(S.tab==='damage')return '<div class="dx-empty"><b>No findings in this period</b>No damage was recorded from '+perTx()+'.<br>'+(PER.r==='12w'?'':'<button class="gh" type="button" data-per90>Show the last 90 days</button>')+'</div>';
   if(S.tab==='exits'&&!shut()&&!EXI.length)return '<div class="dx-empty"><b>No open exits</b>Every exit is closed.<br><button class="gh" type="button" data-seg="show" data-val="closed">Show the closed ones</button></div>';
@@ -1000,7 +1001,7 @@ function render(){TABS[1][2]=EXI.length;
 /* CSV export of the rows on screen */
 function csv(){const v=vis(),q=s=>'"'+String(s==null?'':s).replace(/"/g,'""')+'"';let L;
   if(S.tab==='returns')L=[['Bus','Reference','Seller','Open for (days)','State','Waiting on','Still needed','Where it started','Reason']].concat(v.map(r=>[r.plate,r.ref,r.seller||'-',r.days,r.state,r.wait.join('; '),r.need.join('; '),r.where,r.reason]));
-  else if(shut())L=[['Bus','Reference','Ending','Was open for (days)','State','Closed on','Approved by']].concat(v.map(r=>[r.plate,r.ref,r.ending,r.days,r.state,dTx(new Date(r.x.end.at)),r.x.ok.by]));
+  else if(shut())L=[['Bus','Reference','Ending','Was open for (days)','State','Closed on','Approved by']].concat(v.map(r=>[r.plate,r.ref,r.ending,r.days,r.state,dTx(new Date(exEnd(r))),exBy(r)]));
   else if(S.tab==='exits')L=[['Bus','Reference','Ending','Open for (days)','State','Still needed','Waiting on']].concat(v.map(r=>[r.plate,r.ref,r.ending,r.days,r.state,r.need.join('; '),r.wait.join('; ')]));
   else L=[[GRP[S.group][1],'Flagged','Findings','Critical','Buses','Returns','Severity']].concat(v.map(r=>[r.name,flg(r)?'Yes':'No',r.find,r.crit,r.buses,r.ret,r.cap]));
   const fn='damage-and-exits-'+(shut()?'exits-closed':S.tab)+(S.tab==='damage'&&S.group!=='seller'?'-by-'+S.group:'')+'.csv';
@@ -1032,15 +1033,19 @@ function openRet(r){const co=r.seller?esc(r.seller):'the seller',k=r.sk==='Talki
     ['Bus back at the seller',k<2?'Opens when the return is approved.':'The bus leaves when the agreement is signed and the money is in.',false,false]],
    B.length?'<section><h4 class="dx-h4">'+nb(B.length,'finding')+' on this bus</h4><div class="dx-box dx-ls">'+B.map(x=>'<div><b>'+SEV.find(v=>v[0]===x.sev)[1]+' · '+x.kind+(x.what?' · '+esc(x.what):'')+'</b><small>'+x.date+' · Found by: '+esc(x.by)+'</small></div>').join('')+'</div></section>':'',
    r.sid?'<a class="gh" style="text-decoration:none" href="#seller-'+r.sid+'">Open the damage pattern</a>':'')}
-function openExi(r){const x=r.x,k=r.k,t=EXT[r.ending],on=q=>q&&q.at?dTx(new Date(q.at))+'. ':'',nt=q=>q&&q.note?' '+esc(q.note):'',A=eqApprover('').name,bk=(x.back||[]).slice(-1)[0];
+function openExi(r){const x=r.x,k=r.done,Z=x.stop,no='Not done. Sales stopped the exit.',t=EXT[r.ending],on=q=>q&&q.at?dTx(new Date(q.at))+'. ':'',nt=q=>q&&q.note?' '+esc(q.note):'',A=eqApprover('').name,bk=(x.back||[]).slice(-1)[0];
   recDrawer(r,[r.state,r.sc],'Exit '+r.ref+' · '+esc(r.ending),
-   k>3?[['Ending',esc(r.ending)],['Opened',dTx(new Date(x.o))],['Closed',dTx(new Date(x.end.at))],['Was open for',r.days+' days']]
+   Z?[['Planned ending',esc(r.ending)],['Opened',dTx(new Date(x.o))],['Stopped',dTx(new Date(Z.at))],['Was open for',r.days+' days']]
+    :k>3?[['Ending',esc(r.ending)],['Opened',dTx(new Date(x.o))],['Closed',dTx(new Date(x.end.at))],['Was open for',r.days+' days']]
     :[['Ending',esc(r.ending)],['Opened',dTx(new Date(x.o))],['Open for',openFor(r.days,toldX(r.days))],['Waiting on',r.wait.map(esc).join(', ')],['Still needed',r.need.map(esc).join(', '),1]],
-   [["Sales' confirmation",k?on(x.s)+'Sales confirmed that the bus is not sold.':'Sales confirms that the bus is not sold.',k>0,!k],
-    ['Approval',k>1?on(x.ok)+'Approved by '+esc(x.ok.by)+'.'+nt(x.ok):k?'Waiting for '+A+'.':'Opens when Sales has confirmed. '+A+' approves it.',k>1,k===1],
-    ["Finance's part",k>2?on(x.fin)+t[2]+(x.fin.ref?' Fortnox voucher '+esc(x.fin.ref)+'.':''):k>1?t[0]:'Opens when the exit is approved.',k>2,k===2],
-    [t[3],k>3?on(x.end)+'The exit is closed.'+nt(x.end):k>2?'Logistics records that the bus has left the stock.':"Opens when Finance's part is done.",k>3,k===3]],
-   (k===0&&bk?'<div class="sd-bx am"><b>Sent back by '+esc(bk.by)+' '+dTx(new Date(bk.at))+'</b><small>'+esc(bk.why)+'</small></div>':'')+exForm(r))}
+   [["Sales' confirmation",k?on(x.s)+'Sales confirmed that the bus is not sold.':Z?no:'Sales confirms that the bus is not sold.',k>0,!k&&!Z],
+    ['Approval',k>1?on(x.ok)+'Approved by '+esc(x.ok.by)+'.'+nt(x.ok):Z?no:k?'Waiting for '+A+'.':'Opens when Sales has confirmed. '+A+' approves it.',k>1,k===1&&!Z],
+    ["Finance's part",k>2?on(x.fin)+t[2]+(x.fin.ref?' Fortnox voucher '+esc(x.fin.ref)+'.':''):Z?no:k>1?t[0]:'Opens when the exit is approved.',k>2,k===2&&!Z],
+    [t[3],k>3?on(x.end)+'The exit is closed.'+nt(x.end):Z?no:k>2?'Logistics records that the bus has left the stock.':"Opens when Finance's part is done.",k>3,k===3]],
+   (Z?'<div class="sd-bx bad"><b>Stopped by '+esc(Z.by)+' '+dTx(new Date(Z.at))+'</b><small>'+esc(Z.why)+'</small></div>':k===0&&bk?'<div class="sd-bx am"><b>Sent back by '+esc(bk.by)+' '+dTx(new Date(bk.at))+'</b><small>'+esc(bk.why)+'</small></div>':'')+'<div id="exFm">'+exForm(r)+'</div>',
+   eqExits.stoppable(r.k)?'<button class="gh" type="button" data-exstop="'+r.plate+'">Stop the exit</button>':'')}
+/* the bus is sold after all: the form takes the place of the step that is next */
+const exStop=r=>'<div class="rf-fm"><h4>Stop the exit<small>Omer Duranni · Sales. For a bus that is sold or promised to a buyer. It stays in the stock.</small></h4>'+exF('exNt','What happened<em>*</em>','<textarea id="exNt"></textarea>','Write why the exit stops.','For example: who buys the bus.')+'<div class="rf-ac"><button type="button" class="gh" data-exkeep>Keep the exit</button><button type="button" class="cta" data-ex="stop" data-exp1="'+r.plate+'" data-exk="'+r.k+'">Stop the exit</button></div></div>';
 /* the form of the step that is next; the names are the same as in the return of NOT119 */
 const exF=(id,l,body,err,hint)=>'<div class="f" id="'+id+'F"><label for="'+id+'">'+l+'</label>'+body+(hint?'<span class="rf-h">'+hint+'</span>':'')+'<span class="err" role="alert">'+err+'</span></div>';
 function exForm(r){const t=EXT[r.ending],P=eqApprover(''),b=(k,l,c)=>'<button type="button" class="'+(c||'mint')+'" data-ex="'+k+'" data-exp1="'+r.plate+'" data-exk="'+r.k+'">'+l+'</button>',
@@ -1048,14 +1053,16 @@ function exForm(r){const t=EXT[r.ending],P=eqApprover(''),b=(k,l,c)=>'<button ty
   return [()=>w('Is the bus sold or promised to a buyer?','Omer Duranni · Sales. Confirm only when it is not.','',b('s','Confirm that it is not sold')),
    ()=>w('Approve the exit',P.name+' · '+P.role+'. '+P.why,nt('Note to Sales','Needed when you send it back.'),b('back','Send back to Sales','gh')+b('ok','Approve the exit')),
    ()=>w("Finance's part",'Qamar Ali · Finance. '+t[0],exF('exRf','Fortnox voucher<em>*</em>','<input id="exRf" autocomplete="off">','Enter the voucher number from Fortnox.'),b('fin',t[1])),
-   ()=>w(t[3],'Javad Asghar · Logistics. The exit closes when you save this.',nt('Note','Optional.'),b('end','Close the exit')),()=>''][r.k]()}
+   ()=>w(t[3],'Javad Asghar · Logistics. The exit closes when you save this.',nt('Note','Optional.'),b('end','Close the exit')),()=>'',()=>''][r.k]()}
 function exSave(b){const p=b.dataset.exp1,k=b.dataset.ex,v=id=>{const e=$('#'+id);return e?e.value.trim():''},P=eqApprover('').name,from=+b.dataset.exk;
-  const bad=eqExits.get(p).k!==from?'':k==='fin'&&!v('exRf')?'exRf':k==='back'&&!v('exNt')?'exNt':'';if(bad){$('#'+bad+'F').classList.add('bad');$('#'+bad).focus();return}
+  const bad=eqExits.get(p).k!==from?'':k==='fin'&&!v('exRf')?'exRf':(k==='back'||k==='stop')&&!v('exNt')?'exNt':'';if(bad){$('#'+bad+'F').classList.add('bad');$('#'+bad).focus();return}
   const un=eqExits.act(p,k,v(k==='fin'?'exRf':'exNt'),from);if(!un)return;exRe();route();
   if(un==='stale'){eqToast({type:'warning',title:'Not saved',msg:'This exit changed in another tab. Check it and try again.'});return}
-  const m={s:['Confirmed, not sold','Next: '+P+' approves the exit.'],ok:['Exit approved','Next: Qamar Ali (Finance).'],back:['Sent back to Sales','Omer Duranni checks it again.'],fin:["Finance's part is done",'Next: Javad Asghar (Logistics) closes the exit.'],end:['Exit closed','It is in the list Closed now.']}[k];
+  const m={s:['Confirmed, not sold','Next: '+P+' approves the exit.'],ok:['Exit approved','Next: Qamar Ali (Finance).'],back:['Sent back to Sales','Omer Duranni checks it again.'],fin:["Finance's part is done",'Next: Javad Asghar (Logistics) closes the exit.'],end:['Exit closed','It is in the list Closed now.'],stop:['Exit stopped','The bus stays in the stock. The exit is in the list Closed now.']}[k];
   eqToast({type:'success',title:m[0]+' · '+p,msg:m[1],action:{label:'Undo',fn(){if(!un()){eqToast({type:'warning',title:'Not undone',msg:'This exit has changed since.'});return}exRe();S.tab==='exits'&&DH?route():render()}}})}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(b)exSave(b)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(b){exSave(b);return}
+  const s=e.target.closest('[data-exstop]');if(s){const r=eqExits.get(s.dataset.exstop);if(!eqExits.stoppable(r.k)){exRe();route();return}s.hidden=true;$('#exFm').innerHTML=exStop(r);$('#exNt').focus();$('#exFm').scrollIntoView({block:'end'});return}
+  if(e.target.closest('[data-exkeep]')){exRe();route();const n=$('[data-exstop]');n&&n.focus()}});
 document.addEventListener('input',e=>{const i=e.target.id;if(i==='exNt'||i==='exRf')$('#'+i+'F').classList.remove('bad')});
 function openRow(k){const [t,id]=k.split(':');
   if(t==='ret'||t==='exi'){location.hash=(t==='ret'?'return-':'exit-')+id;return}

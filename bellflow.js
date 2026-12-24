@@ -100,6 +100,7 @@ function exit(r){
  add('ok',x.ok,'Approvals','ok',MINT,'Exit of '+p+' approved','Next: Finance does its part.');
  add('fin',x.fin,'Finance','doc',CYAN,"Finance's part is done for "+p,'Next: Logistics closes the exit.');
  add('end',x.end,'Logistics','ok',MINT,'Exit of '+p+' closed',window.eqExits.text[r.ending][3]+'.');
+ add('stop',x.stop,'Sales','dmg',CORAL,'Exit of '+p+' stopped',x.stop?x.stop.why:'');
  return out.sort(function(a,b){return a.at-b.at})}
 /* only the latest step of each bus is new; the steps before it are already dealt with */
 window.eqFlowNotes=function(){var F;try{F=JSON.parse(localStorage.getItem('eqFlow')||'{}')||{}}catch(e){return[]}

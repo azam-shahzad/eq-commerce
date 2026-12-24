@@ -1408,7 +1408,7 @@ var FI=window.apFlow&&window.apFlow.info();if(FI)ROWS.unshift(FI.row);if(window.
 ROWS.forEach(function(r,i){r.i=i});
 var S={view:'list',q:'',sort:'h',dir:-1,done:{}};
 if(FI&&FI.out)S.done[0]=FI.out;
-function exDone(){ROWS.forEach(function(r){if(!r.ex)return;var o=window.apExit.out(r.reg);if(o)S.done[r.i]=o;else delete S.done[r.i]})}exDone();
+function exDone(){ROWS.forEach(function(r){if(!r.ex)return;var o=window.apExit.out(r.reg);if(o)S.done[r.i]=o;else if(o==='')delete S.done[r.i]})}exDone();
 window.apStageSync=function(){var r=ROWS.filter(function(x){return x.flow})[0],f=r&&window.apFlow.info();if(r){if(f&&f.out)S.done[r.i]=f.out;else delete S.done[r.i]}exDone();render();window.apOrbit&&window.apOrbit()};
 /* period = when the request was raised (period.js); NOT119 brings its own time, the others count back from the hours waiting */
 var PER=eqPeriod({set:function(){render();window.apOrbit&&window.apOrbit()}});
