@@ -908,18 +908,25 @@ const EXI_CLOSED=1;
 /* damage patterns: every finding once, on its bus; the seller, driver and route figures are all counted from here */
 const DBUS={ABC123:{seller:'Berglund Buss AB',driver:'Lars Pettersson',route:'Göteborg → Malmö',ret:1},STU901:{seller:'Berglund Buss AB',driver:'Nina Bergström',route:'Göteborg → Malmö',ret:1},PQR678:{seller:'Unnamed',driver:'Lars Pettersson',route:'Oslo → Malmö',ret:0}};
 const FND=[{plate:'ABC123',sev:'c',kind:'Structural',by:'Depot',date:'10 Oct 2026',what:'Rear axle'},{plate:'ABC123',sev:'m',kind:'Cosmetic',by:'Depot'},{plate:'ABC123',sev:'n',kind:'Cosmetic',by:'Depot'},{plate:'STU901',sev:'n',kind:'Cosmetic',by:'Depot'},{plate:'PQR678',sev:'n',kind:'Cosmetic',by:'Depot'}];
+/* NOT119: the defects the depot manager wrote in the register (eqFlow, depotforms.js). The form knows Minor, Major and Critical */
+function nbFind(){delete DBUS.NOT119;for(let i=FND.length;i--;)if(FND[i].plate==='NOT119')FND.splice(i,1);let F,J;try{F=JSON.parse(localStorage.getItem('eqFlow')||'{}');J=F.projects.NOT119}catch(e){return}
+ const V=J&&J.lg&&J.lg.del,D=V&&V.defs||[];if(!D.length)return;
+ const city=String(J.lg.from||'').split(',').pop().replace(/[\d]+/g,'').trim(),yr=t=>{const d=new Date(t+' '+new Date().getFullYear());return t+' '+(d-Date.now()>864e5?d.getFullYear()-1:d.getFullYear())};
+ DBUS.NOT119={seller:(J.pa||((F.deals||{}).NOT119||{}).pa||{}).seller||'Unnamed',driver:V.by||J.lg.drv||'Unnamed',route:city?city+' → Malmö':'Unnamed',ret:V.dec&&V.dec.what==='back'?1:0};
+ D.forEach(x=>FND.push({plate:'NOT119',sev:{Critical:'c',Major:'j'}[x.bad]||'n',kind:x.kind,by:'Depot',date:yr(String(x.at).split(',')[0]),what:x.where}))}
+nbFind();
 const SEV=[['c','Critical'],['j','Major'],['m','Moderate'],['n','Minor']],nb=(n,w,p)=>n+' '+(n===1?w:p||w+'s');
 /* the three groupings: head of the first column, one and many, and what the details say about the buses */
 const GRP={seller:['SELLER','Seller','sellers','bought from this seller'],driver:['DRIVER','Driver','drivers','delivered by this driver'],route:['TRANSPORT ROUTE','Transport route','routes','moved on this route']};
-const slug=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ ab$/,'').replace(/ buss$/,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const slug=t=>t.toLowerCase().replace(/ø/g,'o').replace(/æ/g,'ae').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ ab$/,'').replace(/ buss$/,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 function pats(g){return [...new Set(FND.map(x=>DBUS[x.plate][g]))].map(name=>{const L=FND.filter(x=>DBUS[x.plate][g]===name),B=[...new Set(L.map(x=>x.plate))],sev=SEV.map(v=>[v[0],L.filter(x=>x.sev===v[0]).length,v[1]]).filter(v=>v[1]);
   const cnt=k=>[...new Set(L.map(x=>x[k]))].map(v=>[v,L.filter(x=>x[k]===v).length]).sort((a,b)=>b[1]-a[1]),cr=q=>q.filter(x=>x.sev==='c').length;
   return{id:slug(name),g,name,find:L.length,crit:cr(L),buses:B.length,ret:B.filter(p=>DBUS[p].ret).length,sev,cap:sev.map(v=>v[2]+' '+v[1]).join(', '),
-   sub:nb(L.length,'finding')+' on '+nb(B.length,'bus','buses')+' '+(name==='Unnamed'?'with no seller on record':GRP[g][3]),
+   sub:nb(L.length,'finding')+' on '+nb(B.length,'bus','buses')+' '+(name==='Unnamed'?'with no '+GRP[g][1].toLowerCase()+' on record':GRP[g][3]),
    cols:[['Severity',sev.slice().reverse().map(v=>[v[2],v[1]])],['Kind',cnt('kind')],['Found by',cnt('by')]],
    list:B.map(p=>{const q=L.filter(x=>x.plate===p);return[p,'Findings '+q.length+', critical '+cr(q)]}),
    finds:L.filter(x=>x.what).map(x=>({plate:x.plate,date:x.date,sev:SEV.find(v=>v[0]===x.sev)[1],what:SEV.find(v=>v[0]===x.sev)[1]+' · '+x.kind+' · '+x.what,by:x.by}))}}).sort((a,b)=>b.find-a.find)}
-const PATS={seller:pats('seller'),driver:pats('driver'),route:pats('route')};
+let PATS;const patRe=()=>{PATS={seller:pats('seller'),driver:pats('driver'),route:pats('route')}};patRe();
 const patOf=h=>{const m=/^(seller|driver|route)-(.+)$/.exec(h);return m&&PATS[m[1]].find(x=>x.id===m[2])||null};
 const OPT={state:['Waiting for approval','Talking to the seller','Return under way'],reason:['The seller withdrew','Condition misrepresented','Safety or structural fault','Suspected fraud','Chassis number does not match','Documents missing','Other'],wait:['Sales','Finance','Logistics','Driver','Matin Amini','Ada Admin'],ending:['Scrapped','Kept for rental','Kept for own use'],wait2:['Sales','Finance']};
 const TABS=[['returns','Returns to sellers',RET.length],['exits','Scrapped and kept',EXI.length],['damage','Damage patterns','']];
@@ -989,7 +996,7 @@ function openPat(x){
   const h='<div class="dx-dh"><div style="min-width:0"><h3 id="dTitle">'+esc(x.name)+(flg(x)?pill('Flagged','red'):'')+'</h3><p>'+esc(x.sub)+'</p></div><button class="dx-x" type="button" data-close aria-label="Close" title="Close (Esc)">'+CLOSE_IC+'</button></div>'+
   '<div class="db dx-db"><section><h4 class="dx-h4">Breakdown</h4><div class="dx-box">'+sevBar(x.sev,x.sev.reduce((a,s)=>a+s[1],0))+'<small class="dx-cap">'+x.cap+'</small><div class="dx-cols">'+x.cols.map(c=>'<div><small>'+c[0]+'</small>'+c[1].map(r=>'<p><span>'+r[0]+'</span><span>'+r[1]+'</span></p>').join('')+'</div>').join('')+'</div></div></section>'+
   '<section><h4 class="dx-h4">'+nb(x.list.length,'bus','buses')+'</h4><div class="dx-box dx-ls">'+x.list.map(b=>'<div><b>'+b[0]+'</b><small>'+b[1]+'</small></div>').join('')+'</div></section>'+
-  (x.finds.length?'<section><h4 class="dx-h4">'+nb(x.finds.length,'finding')+'</h4>'+x.finds.map(f=>'<div class="dx-box dx-fd"><div class="dx-fh"><b>'+f.plate+'</b><small>'+f.date+'</small>'+pill(f.sev,'red')+'</div><p>'+esc(f.what)+'</p><small>Found by: '+esc(f.by)+'</small></div>').join('')+'</section>':'')+'</div>';
+  (x.finds.length?'<section><h4 class="dx-h4">'+nb(x.finds.length,'finding')+'</h4>'+x.finds.map(f=>'<div class="dx-box dx-fd"><div class="dx-fh"><b>'+f.plate+'</b><small>'+f.date+'</small>'+pill(f.sev,{Critical:'red',Major:'gold'}[f.sev])+'</div><p>'+esc(f.what)+'</p><small>Found by: '+esc(f.by)+'</small></div>').join('')+'</section>':'')+'</div>';
   showDrawer(h)}
 function openRow(k){const [t,id]=k.split(':');
   if(t==='ret'){const r=RET.find(x=>x.plate===id);if(r&&r.rec){location.hash='return-'+r.plate;return}if(r&&r.sid){location.hash='seller-'+r.sid;return}toast(id+' · the return record is not in this prototype yet','i');return}
@@ -1094,9 +1101,9 @@ function route(){const h=decodeURIComponent(location.hash.slice(1));
   booted=true;DH='';const m=/^(grid|list|orbit)(?:-(returns|exits|damage)(?:-(driver|route))?)?$/.exec(h);
   if(m){S.page=m[1]==='orbit'?'orbit':'grid';S.tab=m[2]||'returns';if(S.tab==='damage')S.group=m[3]||'seller'}else{S.page='grid';S.tab='returns'}
   hideDrawer();render()}
-eqReturnUI.init({open:showDrawer,draw:h=>{$('#drw').innerHTML=h},x:'<button class="dx-x" type="button" data-close aria-label="Close" title="Close (Esc)">'+CLOSE_IC+'</button>',saved(){nbRet();TABS[0][2]=RET.length;render()}});
+eqReturnUI.init({open:showDrawer,draw:h=>{$('#drw').innerHTML=h},x:'<button class="dx-x" type="button" data-close aria-label="Close" title="Close (Esc)">'+CLOSE_IC+'</button>',saved(){nbRet();nbFind();patRe();TABS[0][2]=RET.length;render()}});
 addEventListener('hashchange',route);route();
-addEventListener('storage',e=>{if(e.key==='eqSet'||e.key===null){LIM=eqSet();render()}});
+addEventListener('storage',e=>{if(e.key==='eqSet'||e.key==='eqFlow'||e.key===null){LIM=eqSet();nbFind();patRe();render()}});
 
 })();
 </script>
@@ -1395,6 +1402,7 @@ body.vorb .dx-bar6{width:200px}
 .dx-ls small{display:block;margin-top:4px;font-size:12px;line-height:15px;color:#A9B3B8}
 .dx-fh{display:flex;align-items:center;gap:10px}
 .dx-fh small{font-size:12px;color:#A9B3B8}.dx-fh .dx-p{margin-left:auto}
+.dx-fd+.dx-fd{margin-top:8px}
 .dx-fd p{margin:10px 0 0;font-size:14px;line-height:17px;color:#F1F5F7}
 .dx-fd>small{display:block;margin-top:8px;font-size:12px;line-height:15px;color:#A9B3B8}
 @media (max-width:1100px){.dx-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dx-tbar{flex-wrap:wrap}.dx-tb{overflow-x:auto}.dx-th,.dx-tr{min-width:1200px}}
