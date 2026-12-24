@@ -1007,9 +1007,33 @@ function openPat(x){
   '<section><h4 class="dx-h4">'+nb(x.list.length,'bus','buses')+'</h4><div class="dx-box dx-ls">'+x.list.map(b=>'<div><b>'+b[0]+'</b><small>'+b[1]+'</small></div>').join('')+'</div></section>'+
   (x.finds.length?'<section><h4 class="dx-h4">'+nb(x.finds.length,'finding')+'</h4>'+x.finds.map(f=>'<div class="dx-box dx-fd"><div class="dx-fh"><b>'+f.plate+'</b><small>'+f.date+'</small>'+pill(f.sev,{Critical:'red',Major:'gold'}[f.sev])+'</div><p>'+esc(f.what)+'</p><small>Found by: '+esc(f.by)+'</small></div>').join('')+'</section>':'')+'</div>';
   showDrawer(h)}
+/* the sample returns and exits: read only, worked out from their row. NOT119 has the real record (returnflow.js) */
+const stp=(i,t,x,ok,now)=>'<div class="'+(ok?'ok':now?'now':'')+'"><i aria-hidden="true">'+(ok?'✓':i)+'</i><span><b>'+t+'</b><small>'+x+'</small></span></div>';
+const kv=L=>'<dl class="sd-kv">'+L.map(x=>'<div'+(x[2]?' class="w"':'')+'><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>').join('')+'</dl>';
+const openFor=(d,t)=>d+' days'+(t?' · '+t[0].charAt(0).toLowerCase()+t[0].slice(1):'');
+function recDrawer(r,st,sub,L,steps,extra,btn){
+  showDrawer('<div class="dx-dh"><div style="min-width:0"><h3 id="dTitle">'+r.plate+' '+pill(st[0],st[1])+'</h3><p>'+sub+'</p></div><button class="dx-x" type="button" data-close aria-label="Close" title="Close (Esc)">'+CLOSE_IC+'</button></div>'+
+  '<div class="db dx-db" style="display:flex;flex-direction:column;gap:16px">'+kv(L)+'<div class="rf-st">'+steps.map((x,i)=>stp(i+1,...x)).join('')+'</div>'+(extra||'')+'</div>'+
+  '<div class="df"><button class="gh" type="button" data-close>Close</button><span style="margin-left:auto"></span>'+(btn||'')+'</div>')}
+function openRet(r){const co=r.seller?esc(r.seller):'the seller',k=r.sk==='Talking to the seller'?0:r.sk==='Waiting for approval'?1:2,B=FND.filter(x=>x.plate===r.plate),who=k===1?esc(r.wait[0]):'',n=w=>r.need.includes(w);
+  recDrawer(r,[r.sk,r.sc],'Return '+r.ref+(r.seller?' to '+co:' · no seller on record'),
+   [['Reason',esc(r.reason)],['Opened',dTx(ago(r.days))],['Open for',openFor(r.days,toldR(r.days))],['Where it started',esc(r.where)],['Waiting on',r.wait.map(esc).join(', ')],['Still needed',r.need.map(esc).join(', ')]],
+   [["Seller's answer",k?'They take the bus back.':'Sales talks to '+co+'.',k>0,!k],
+    ['Approval',k>1?'Approved.':k?'Waiting for '+who+'.':'Opens when the seller takes the bus back.',k>1,k===1],
+    ['Signed agreement',k<2?'Opens when the return is approved.':n('Signed agreement')?'Sales gets it signed.':'Signed.',k>1&&!n('Signed agreement'),k>1],
+    ['Settlement',k<2?'Opens when the return is approved.':n('Settlement')?'Finance records the money.':'Received.',k>1&&!n('Settlement'),k>1],
+    ['Bus back at the seller',k<2?'Opens when the return is approved.':'The bus leaves when the agreement is signed and the money is in.',false,false]],
+   B.length?'<section><h4 class="dx-h4">'+nb(B.length,'finding')+' on this bus</h4><div class="dx-box dx-ls">'+B.map(x=>'<div><b>'+SEV.find(v=>v[0]===x.sev)[1]+' · '+x.kind+(x.what?' · '+esc(x.what):'')+'</b><small>'+x.date+' · Found by: '+esc(x.by)+'</small></div>').join('')+'</div></section>':'',
+   r.sid?'<a class="gh" style="text-decoration:none" href="#seller-'+r.sid+'">Open the damage pattern</a>':'')}
+function openExi(r){const ap=r.state.startsWith('Approved'),scr=r.ending==='Scrapped';
+  recDrawer(r,[r.state,''],'Exit '+r.ref+' · '+esc(r.ending),
+   [['Ending',esc(r.ending)],['Opened',dTx(ago(r.days))],['Open for',openFor(r.days,r.told)],['Waiting on',r.wait.map(esc).join(', ')],['Still needed',r.need.map(esc).join(', '),1]],
+   [["Sales' confirmation",ap?'Confirmed.':'Sales confirms that the bus is not sold.',ap,!ap],
+    ['Approval',ap?'Approved.':'Opens when Sales has confirmed.',ap,false],
+    ["Finance's part",!ap?'Opens when the exit is approved.':scr?'Finance writes the bus off.':'Finance moves the bus from the stock to own use.',false,ap],
+    [scr?'Bus scrapped':'Bus taken into own use',"Opens when Finance's part is done.",false,false]])}
 function openRow(k){const [t,id]=k.split(':');
-  if(t==='ret'){const r=RET.find(x=>x.plate===id);if(r&&r.rec){location.hash='return-'+r.plate;return}if(r&&r.sid){location.hash='seller-'+r.sid;return}toast(id+' · the return record is not in this prototype yet','i');return}
-  if(t==='exi'){toast(id+' · the exit record is not in this prototype yet','i');return}
+  if(t==='ret'||t==='exi'){location.hash=(t==='ret'?'return-':'exit-')+id;return}
   if(t==='pat')location.hash=id}
 
 /* events */
@@ -1106,6 +1130,8 @@ let booted=false;
 function route(){const h=decodeURIComponent(location.hash.slice(1));
   let px=patOf(h);if(!px&&PER.r!=='12w'&&/^(seller|driver|route)-/.test(h)){PER.reset();patRe();px=patOf(h)}/* a link to details outside the chosen period */
   if(px){if(!booted)S.tab='damage';if(S.tab==='damage')S.group=px.g;booted=true;DH=h;render();openPat(px);return}
+  const rm=/^(return|exit)-([a-z]{3}\d{3})$/i.exec(h),rr=rm&&(rm[1].toLowerCase()==='exit'?EXI:RET).find(x=>x.plate===rm[2].toUpperCase()&&!x.rec);
+  if(rr){S.tab=rm[1].toLowerCase()==='exit'?'exits':'returns';booted=true;DH=h;render();(S.tab==='exits'?openExi:openRet)(rr);return}
   if(/^return-NOT119$/i.test(h)&&window.eqReturn((()=>{try{return JSON.parse(localStorage.getItem('eqFlow')||'{}').projects.NOT119}catch(e){return null}})())){S.tab='returns';booted=true;DH=h;render();eqReturnUI.open();return}
   booted=true;DH='';const m=/^(grid|list|orbit)(?:-(returns|exits|damage)(?:-(driver|route))?)?$/.exec(h);
   if(m){S.page=m[1]==='orbit'?'orbit':'grid';S.tab=m[2]||'returns';if(S.tab==='damage')S.group=m[3]||'seller'}else{S.page='grid';S.tab='returns'}
