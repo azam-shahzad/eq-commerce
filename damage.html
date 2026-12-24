@@ -858,6 +858,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div class="toast" id="toast" role="status"></div>
 </div>
 
+<link rel="stylesheet" href="salesdecide.css"><link rel="stylesheet" href="returnflow.css"><script src="returnflow.js"></script>
 <script>
 (function(){
 
@@ -889,9 +890,12 @@ const RET=[
  {plate:'ABC123',ref:'2026-0001',seller:'Berglund Buss AB',sid:'berglund',days:65,told:['Approver told','red'],state:"Return under way",sk:'Return under way',sc:'',wait:['Sales','Finance'],need:['Signed agreement','Settlement'],where:'At the depot (step 13)',reason:'Condition misrepresented'},
  {plate:'DEF456',ref:'2026-0002',seller:'Nordbuss AB',days:35,told:['Economy told','gold'],state:"Waiting for the approver's sign-off",sk:'Waiting for approval',sc:'gold',wait:['Matin Amini'],need:['Approval'],where:'Before the depot (steps 8 to 12)',reason:'The seller withdrew'},
  {plate:'GHI789',ref:'2026-0003',seller:'',days:5,told:null,state:'Talking to the seller',sk:'Talking to the seller',sc:'',wait:['Sales'],need:["Seller's answer"],where:'During prep (steps 16 and 17)',reason:'Documents missing'}];
-/* NOT119, when Sales sends it back after the depot handover (eqFlow) */
-(()=>{let J,F;try{F=JSON.parse(localStorage.getItem('eqFlow')||'{}');J=F.projects.NOT119}catch(e){return}const V=J&&J.lg&&J.lg.del,D=V&&V.dec;if(!D||D.what!=='back'||J.rep)return;
- RET.unshift({plate:'NOT119',ref:'2026-0006',seller:(J.pa||((F.deals||{}).NOT119||{}).pa||{}).seller||'',days:Math.max(0,Math.floor((Date.now()-(D.on||Date.now()))/864e5)),told:null,state:'Talking to the seller',sk:'Talking to the seller',sc:'',wait:['Sales'],need:["Seller's answer"],where:'At the depot (step 13)',reason:D.reason,href:'sales.html#decide-NOT119'})})();
+/* NOT119, when Sales sends it back after the depot handover (eqFlow; the stage comes from eqReturn in bellflow.js) */
+let RCL=0;/* 1 when the return of NOT119 is closed */
+function nbRet(){const at=RET.findIndex(r=>r.plate==='NOT119');if(at>-1)RET.splice(at,1);RCL=0;let J,F;try{F=JSON.parse(localStorage.getItem('eqFlow')||'{}');J=F.projects.NOT119}catch(e){return}
+ const T=window.eqReturn(J);if(!T)return;if(T.k==='done'){RCL=1;return}const D=J.lg.del.dec,d=Math.max(0,Math.floor((Date.now()-(D.on||Date.now()))/864e5));
+ RET.unshift({plate:'NOT119',ref:'2026-0006',seller:(J.pa||((F.deals||{}).NOT119||{}).pa||{}).seller||'',days:d,told:d>=60?['Approver told','red']:d>=30?['Economy told','gold']:d>=14?['Reminder sent','']:null,state:T.state,sk:T.sk,sc:T.sc,wait:T.wait,need:T.need,where:'At the depot (step 13)',reason:D.reason,rec:1})}
+nbRet();
 const EXI=[
  {plate:'JKL012',ref:'2026-0004',ending:'Scrapped',days:19,told:['Reminder sent',''],state:'Waiting for Sales',need:["Sales' confirmation"],wait:['Sales']},
  {plate:'MNO345',ref:'2026-0005',ending:'Kept for own use',days:49,told:['Economy told','gold'],state:'Approved, under way',need:["Finance's part"],wait:['Finance']}];
@@ -903,7 +907,7 @@ const SELLERS={berglund:{name:'Berglund Buss AB',flag:1,sub:'4 findings on 2 bus
   cols:[['Severity',[['Minor',2],['Moderate',1],['Critical',1]]],['Kind',[['Cosmetic',3],['Structural',1]]],['Found by',[['Depot',4]]]],
   buses:[['ABC123','Findings 3, critical 1'],['STU901','Findings 1, critical 0']],
   finds:[{plate:'ABC123',date:'10 Oct 2026',sev:'Critical',what:'Critical · Structural · Rear axle',by:'Depot'}]}};
-const OPT={state:['Waiting for approval','Talking to the seller','Return under way'],reason:['The seller withdrew','Condition misrepresented','Safety or structural fault','Suspected fraud','Chassis number does not match','Documents missing','Other'],wait:['Sales','Finance','Matin Amini'],ending:['Scrapped','Kept for rental','Kept for own use'],wait2:['Sales','Finance']};
+const OPT={state:['Waiting for approval','Talking to the seller','Return under way'],reason:['The seller withdrew','Condition misrepresented','Safety or structural fault','Suspected fraud','Chassis number does not match','Documents missing','Other'],wait:['Sales','Finance','Matin Amini','Ada Admin'],ending:['Scrapped','Kept for rental','Kept for own use'],wait2:['Sales','Finance']};
 const TABS=[['returns','Returns to sellers',RET.length],['exits','Scrapped and kept',EXI.length],['damage','Damage patterns','']];
 const S={page:'grid',tab:'returns',q:'',state:'',reason:'',wait:'',show:'open',ending:'',wait2:'',group:'seller'};
 
@@ -949,7 +953,7 @@ function emptyH(){if(S.tab==='exits'&&S.show==='closed')return '<div class="dx-e
 function rows(){const v=vis(),tot=S.tab==='returns'?RET.length:S.tab==='exits'?(S.show==='closed'?EXI_CLOSED:EXI.length):PAT.length;
   const R=S.tab==='returns'?rowRet:S.tab==='exits'?rowExi:rowPat;
   $('#dxRows').className='anim';$('#dxRows').innerHTML=v.length?v.map(R).join(''):emptyH();
-  $('#dxTf').innerHTML=S.tab==='damage'?'Returns but no findings in this period: Tyst Trafik AB (1).':'Showing '+(v.length?'1-'+v.length:'0')+' of '+tot;
+  $('#dxTf').innerHTML=S.tab==='damage'?'Returns but no findings in this period: Tyst Trafik AB (1).':'Showing '+(v.length?'1-'+v.length:'0')+' of '+tot+(S.tab==='returns'&&RCL?'<a class="rf-cl" href="#return-NOT119">1 closed: NOT119</a>':'');
   $$('.dx-expn').forEach(x=>x.textContent='Export CSV ('+v.length+' row'+(v.length===1?'':'s')+')')}
 function render(){
   $('#hTabs').innerHTML=TABS.map(t=>'<button type="button" data-tab="'+t[0]+'" aria-pressed="'+(S.tab===t[0])+'"'+(S.tab===t[0]?' class="on"':'')+'>'+t[1]+(t[2]!==''?'<span class="dx-n">'+t[2]+'</span>':'')+'</button>').join('');
@@ -973,7 +977,7 @@ function openSeller(id){const x=SELLERS[id];if(!x)return;
   '<section><h4 class="dx-h4">'+x.finds.length+' finding'+(x.finds.length===1?'':'s')+'</h4>'+x.finds.map(f=>'<div class="dx-box dx-fd"><div class="dx-fh"><b>'+f.plate+'</b><small>'+f.date+'</small>'+pill(f.sev,'red')+'</div><p>'+esc(f.what)+'</p><small>Found by: '+esc(f.by)+'</small></div>').join('')+'</section></div>';
   showDrawer(h)}
 function openRow(k){const [t,id]=k.split(':');
-  if(t==='ret'){const r=RET.find(x=>x.plate===id);if(r&&r.href){location.href=r.href;return}if(r&&r.sid){location.hash='seller-'+r.sid;return}toast(id+' · the return record is not in this prototype yet','i');return}
+  if(t==='ret'){const r=RET.find(x=>x.plate===id);if(r&&r.rec){location.hash='return-'+r.plate;return}if(r&&r.sid){location.hash='seller-'+r.sid;return}toast(id+' · the return record is not in this prototype yet','i');return}
   if(t==='exi'){toast(id+' · the exit record is not in this prototype yet','i');return}
   if(t==='pat'){if(SELLERS[id]){location.hash='seller-'+id;return}toast((PAT.find(x=>x.id===id)||{name:id}).name+' · the details are not in this prototype yet','i')}}
 
@@ -1073,9 +1077,11 @@ document.addEventListener('keydown',e=>{const t=e.target;if(!(e.key==='Enter'||e
 let booted=false;
 function route(){const h=decodeURIComponent(location.hash.slice(1));
   if(h.startsWith('seller-')&&SELLERS[h.slice(7)]){if(!booted)S.tab='damage';booted=true;DH=h;render();openSeller(h.slice(7));return}
+  if(/^return-NOT119$/i.test(h)&&window.eqReturn((()=>{try{return JSON.parse(localStorage.getItem('eqFlow')||'{}').projects.NOT119}catch(e){return null}})())){S.tab='returns';booted=true;DH=h;render();eqReturnUI.open();return}
   booted=true;DH='';const m=/^(grid|list|orbit)(?:-(returns|exits|damage))?$/.exec(h);
   if(m){S.page=m[1]==='orbit'?'orbit':'grid';S.tab=m[2]||'returns'}else{S.page='grid';S.tab='returns'}
   hideDrawer();render()}
+eqReturnUI.init({open:showDrawer,draw:h=>{$('#drw').innerHTML=h},x:'<button class="dx-x" type="button" data-close aria-label="Close" title="Close (Esc)">'+CLOSE_IC+'</button>',saved(){nbRet();TABS[0][2]=RET.length;render()}});
 addEventListener('hashchange',route);route();
 
 })();

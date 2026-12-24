@@ -41,6 +41,8 @@ With **View as: Driver**, `mywork.html` shows the driver's jobs, Form 1 (pre-dep
 
 `sales.html#decide-NOT119` is where Sales decides after the depot handover: workshop, hold or back to the seller. The repairs (step 16) wait for it. The code is in `salesdecide.js` and `salesdecide.css`.
 
+`damage.html#return-NOT119` is the return of a bus to the seller: the seller's answer, the approval, the signed agreement and the settlement. The code is in `returnflow.js` and `returnflow.css`.
+
 `journey.html` is an old address. It now opens NOT119 in `projects.html`.
 
 ## Colour palette

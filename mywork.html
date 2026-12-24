@@ -1382,7 +1382,8 @@ const NBW=(()=>{let F;try{F=JSON.parse(localStorage.getItem('eqFlow')||'{}')}cat
    :s===7&&!(F.deals&&F.deals.NOT119&&(F.deals.NOT119.pa||(F.deals.NOT119.agreed||{}).fig))?[7,'Check and confirm the figures on the köpeavtal','Omer Duranni','Sales','leads.html#lead-NOT119/figures']
    :s===7?[7,'Get the köpeavtal signed in Scrive','Qamar Ali','Finance','finance.html#agreement-NOT119']
    :[8,'Open the Fortnox project','Qamar Ali','Finance','finance.html#fortnox-NOT119']}
- else{const LG=J.lg,DEL=LG&&LG.del,CUS=DEL&&DEL.cust,HOV=CUS&&(DEL.sales||J.g2||J.g2back),DW=HOV&&DEL.sales&&!J.rep?(DEL.dec?DEL.dec.what:'due'):'',BACK=DW==='back',BLK=J.g3&&(DW==='due'||DW==='hold'),G2=CUS&&J.g2,G3=G2&&J.g3,REP=G3&&J.rep,WASH=REP&&J.wash,SO=WASH&&(J.so||J.g4),G4=SO&&J.g4,LST=G4&&J.lst&&J.lst.done,PUB=LST&&J.lst.pub,INQ=PUB&&J.inq,DEAL=INQ&&J.deal,SA=DEAL&&J.sa,PAID=SA&&SA.paidAt;
+ else{const LG=J.lg,DEL=LG&&LG.del,CUS=DEL&&DEL.cust,HOV=CUS&&(DEL.sales||J.g2||J.g2back),DW=HOV&&DEL.sales&&!J.rep?(DEL.dec?DEL.dec.what:'due'):'',BACK=DW==='back'?eqReturn(J):null,BLK=J.g3&&(DW==='due'||DW==='hold'),G2=CUS&&J.g2,G3=G2&&J.g3,REP=G3&&J.rep,WASH=REP&&J.wash,SO=WASH&&(J.so||J.g4),G4=SO&&J.g4,LST=G4&&J.lst&&J.lst.done,PUB=LST&&J.lst.pub,INQ=PUB&&J.inq,DEAL=INQ&&J.deal,SA=DEAL&&J.sa,PAID=SA&&SA.paidAt;
+  if(BACK&&BACK.k==='done')return null;
   const ov=WASH?REP.spent+WASH.spent-G3.budget:0,kr=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f');
   t=PAID?[25,'Hand the bus over to '+DEAL.buyer,'Omer Duranni','Sales','listings.html#handover-NOT119']
    :SA&&SA.truxcoAt?[24,'Check the buyer’s payment for the säljavtal','Qamar Ali','Finance','finance.html#salj-NOT119']
@@ -1395,7 +1396,7 @@ const NBW=(()=>{let F;try{F=JSON.parse(localStorage.getItem('eqFlow')||'{}')}cat
    :SO?[19,'Approve the listing gate (G4)','Ada Admin','Approvals','approvals.html']
    :WASH?(ov>0&&!J.ovb?(J.ovr?[18,'Approve the extra prep cost, '+kr(ov)+' SEK over the budget','Ada Admin','Approvals','approvals.html']:[18,'Ask Ada Admin to approve the extra prep cost, '+kr(ov)+' SEK','Saad Ali','Workshop','prep.html#signoff-NOT119']):[18,'Sign off the workshop','Saad Ali','Workshop','prep.html#signoff-NOT119'])
    :REP?[17,'Wash and finish the bus','Farhan Ali','Autowash','prep.html#wash-NOT119']
-   :BACK?[13,'Talk to the seller about the return','Omer Duranni','Sales','sales.html#decide-NOT119']
+   :BACK?[13,BACK.nx,BACK.own,BACK.dep,'damage.html#return-NOT119']
    :BLK?[16,DW==='hold'?'On hold: decide again, workshop, hold or back to the seller':'Decide after the depot: workshop, hold or back to the seller','Omer Duranni','Sales','sales.html#decide-NOT119']
    :G3?[16,'Do the repairs in the plan','Saad Ali','Workshop','prep.html#repair-NOT119']
    :G2?[15,'Decide on the upgrade (G3)','Ada Admin','Approvals','approvals.html']
