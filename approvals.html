@@ -859,11 +859,11 @@ flowInject();
 const apT=t=>{const m=/^(\d+) (\w{3}), (\d\d):(\d\d)$/.exec(t||'');if(!m||MN.indexOf(m[2])<0)return 0;const y=new Date().getFullYear(),f=y=>new Date(y,MN.indexOf(m[2]),+m[1],+m[3],+m[4]).getTime(),d=f(y);return d>Date.now()+864e5?f(y-1):d};
 const apH=(a,b)=>{const x=apT(a),z=b?apT(b):Date.now();return x&&z?Math.max(0,Math.floor((z-x)/36e5)):0};
 window.apFlow={
- info(){if(BCK()){const k=RTS();if(!k)return null;const x=rtItem(),A=RTV().seller||RTL().was;return{out:k==='ok'?'ok':k==='no'?'no':null,row:{reg:'NOT119',t:x.co+' takes the bus back. Approve the return.',amt:kSep(A.amt)+' SEK',sub:'Return to the seller · '+(x.df>0?kSep(x.df)+' SEK less than we paid':JP.lg.del.dec.reason),by:'Omer Duranni',ini:'OD',h:apH(A.at,k==='ok'?RTV().ok.at:k==='no'?RTL().at:''),tag:'return',routine:false,out:'A bus going back to the seller. Decide it on its own.',flow:1}}}
+ info(){if(BCK()){const k=RTS();if(!k)return null;const x=rtItem(),A=RTV().seller||RTL().was;return{out:k==='ok'?'ok':k==='no'?'no':null,row:{reg:'NOT119',t:x.co+' takes the bus back. Approve the return.',amt:kSep(A.amt)+' SEK',sub:'Return to the seller · '+(x.df>0?kSep(x.df)+' SEK less than we paid':JP.lg.del.dec.reason),by:'Omer Duranni',ini:'OD',on:apT(A.at),h:apH(A.at,k==='ok'?RTV().ok.at:k==='no'?RTL().at:''),tag:'return',routine:false,out:'A bus going back to the seller. Decide it on its own.',flow:1}}}
   if(!JP||!G1||!JP.g2)return null;
-  if(OVS()){const r=JP.ovr;return{out:JP.ovb?'ok':null,row:{reg:'NOT119',t:'Repairs and finish came to '+kSep(JP.rep.spent+JP.wash.spent)+' SEK, over the G3 prep budget of '+kSep(JP.g3.budget)+' SEK. Approve the extra cost before the workshop sign-off.',amt:kSep(r.amt)+' SEK',sub:'Prep over the budget · second approver',by:'Saad Ali',ini:'SA',h:apH(r.at,JP.ovb&&JP.ovb.at),tag:'over budget',routine:false,out:'Over the prep budget. Decide it on its own.',flow:1}}}
-  if(G4S()){const O=JP.so||(JP.g4&&JP.g4.so)||JP.sob.was;return{out:JP.g4?'ok':!JP.so?'no':null,row:{reg:'NOT119',t:'Saad Ali signed off the workshop: '+JP.g3.target+', '+O.eq.length+' features, '+JP.wash.photos.length+' after photographs. Approve the listing gate (G4).',amt:'',sub:'Listing gate (G4) · dossier complete',by:'Saad Ali',ini:'SA',h:apH(O.at,JP.g4?JP.g4.at:!JP.so?JP.sob.at:''),tag:'listing gate',routine:true,flow:1}}}const it=flowItem(),o=JP.g3?JP.g3.dec:null;
-  return{out:o?(/^kept|rejected/i.test(o)?'no':'ok'):null,row:{reg:'NOT119',t:it.safe?(it.up?`G2 takes the bus from ${it.fr} to ${it.to}, inside the prep budget. Approve the upgrade (G3).`:'The prep plan is inside the G1 budget. Approve it (G3).'):(it.up?`G2 asks to take the bus from ${it.fr} to ${it.to}. The prep estimate is over the G1 budget. Approve the upgrade (G3).`:'The prep estimate is over the G1 budget. Approve the extra cost (G3).'),amt:it.safe?'':kSep(it.over)+' SEK',sub:'Upgrade gate (G3) · '+(it.safe?'inside the prep budget':'over the prep budget'),by:'Saad Ali',ini:'SA',h:apH(JP.g2.at,JP.g3&&JP.g3.at),tag:it.safe?'upgrade':'over budget',routine:!!it.safe,out:it.safe?'':'Upgrade over the prep budget. Decide it on its own.',flow:1}}},
+  if(OVS()){const r=JP.ovr;return{out:JP.ovb?'ok':null,row:{reg:'NOT119',t:'Repairs and finish came to '+kSep(JP.rep.spent+JP.wash.spent)+' SEK, over the G3 prep budget of '+kSep(JP.g3.budget)+' SEK. Approve the extra cost before the workshop sign-off.',amt:kSep(r.amt)+' SEK',sub:'Prep over the budget · second approver',by:'Saad Ali',ini:'SA',on:apT(r.at),h:apH(r.at,JP.ovb&&JP.ovb.at),tag:'over budget',routine:false,out:'Over the prep budget. Decide it on its own.',flow:1}}}
+  if(G4S()){const O=JP.so||(JP.g4&&JP.g4.so)||JP.sob.was;return{out:JP.g4?'ok':!JP.so?'no':null,row:{reg:'NOT119',t:'Saad Ali signed off the workshop: '+JP.g3.target+', '+O.eq.length+' features, '+JP.wash.photos.length+' after photographs. Approve the listing gate (G4).',amt:'',sub:'Listing gate (G4) · dossier complete',by:'Saad Ali',ini:'SA',on:apT(O.at),h:apH(O.at,JP.g4?JP.g4.at:!JP.so?JP.sob.at:''),tag:'listing gate',routine:true,flow:1}}}const it=flowItem(),o=JP.g3?JP.g3.dec:null;
+  return{out:o?(/^kept|rejected/i.test(o)?'no':'ok'):null,row:{reg:'NOT119',t:it.safe?(it.up?`G2 takes the bus from ${it.fr} to ${it.to}, inside the prep budget. Approve the upgrade (G3).`:'The prep plan is inside the G1 budget. Approve it (G3).'):(it.up?`G2 asks to take the bus from ${it.fr} to ${it.to}. The prep estimate is over the G1 budget. Approve the upgrade (G3).`:'The prep estimate is over the G1 budget. Approve the extra cost (G3).'),amt:it.safe?'':kSep(it.over)+' SEK',sub:'Upgrade gate (G3) · '+(it.safe?'inside the prep budget':'over the prep budget'),by:'Saad Ali',ini:'SA',on:apT(JP.g2.at),h:apH(JP.g2.at,JP.g3&&JP.g3.at),tag:it.safe?'upgrade':'over budget',routine:!!it.safe,out:it.safe?'':'Upgrade over the prep budget. Decide it on its own.',flow:1}}},
  open(no){const x=S.pending.find(p=>p.id==='NOT119');if(!x)return;
   if(x.g===4||x.ov||x.rt){openDrawer(no?'back':'approve','NOT119');return}
   if(x.kind!=='decide'){if(no)this.rec('upgrade rejected');else openDrawer(x.kind,'NOT119');return}
@@ -1154,7 +1154,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')document.que
 .ap-pl.no{background:#F27459;border-color:#F27459;color:#0F1518}
 .ap-tf{display:flex;align-items:center;min-height:56px;padding:0 20px;font-size:13px;color:var(--mut);background:rgba(28,38,44,.4)}
 .ap-sum{margin:18px 0 0;font-size:13.5px;color:var(--mut)}
-.ap-empty{padding:36px 20px;text-align:center;color:var(--mut);font-size:14px}
+.ap-empty{padding:36px 20px;text-align:center;color:var(--mut);font-size:14px}.ap-empty .gh{margin-top:14px}
 .ap-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:16px}
 .ap-cd{display:flex;flex-direction:column;gap:14px;padding:18px 20px;border-radius:12px;background:rgba(20,27,31,.45);border:1px solid var(--line)}
 .ap-cd .top{display:flex;align-items:center;gap:10px}
@@ -1382,6 +1382,7 @@ body.vorb #apOP .ap-note{display:flex!important;margin:0 0 4px;padding:10px 16px
 /* section title row = Overview (40px row at 206, first box at 262) */
 #mwOP>.mcard:not(.mw-allw)>.ph:first-child{margin-top:26.4px!important;height:40px;min-height:40px;box-sizing:border-box;display:flex;align-items:center;margin-bottom:0!important}
 </style>
+<link rel="stylesheet" href="period.css"><script src="period.js"></script>
 <script id="approvals-staging-js">
 (function(){
 var ROWS=[
@@ -1392,11 +1393,15 @@ var ROWS=[
 ];
 var FI=window.apFlow&&window.apFlow.info();if(FI)ROWS.unshift(FI.row);
 ROWS.forEach(function(r,i){r.i=i});
-var S={view:'list',q:'',sort:'h',dir:-1,done:{},pf:'12w'};
+var S={view:'list',q:'',sort:'h',dir:-1,done:{}};
 if(FI&&FI.out)S.done[0]=FI.out;
 window.apStageSync=function(){var r=ROWS.filter(function(x){return x.flow})[0];if(!r)return;var f=window.apFlow.info();if(f&&f.out)S.done[r.i]=f.out;else delete S.done[r.i];render();window.apOrbit&&window.apOrbit()};
-/* period = when the request was raised (waiting hours back from now); Custom shows all */
-function inPf(r){var d=S.pf==='7d'?7:S.pf==='30d'?30:S.pf==='12w'?90:0;return !d||r.h<=d*24}
+/* period = when the request was raised (period.js); NOT119 brings its own time, the others count back from the hours waiting */
+var PER=eqPeriod({set:function(){render();window.apOrbit&&window.apOrbit()}});
+function inPf(r){return PER.inP(r.on||Date.now()-r.h*36e5)}
+function outN(){return ROWS.filter(function(r){return !S.done[r.i]&&!inPf(r)}).length}
+function routine(){return ROWS.filter(function(r){return r.routine&&!S.done[r.i]&&inPf(r)})}
+function noneTx(){return S.q?'No approvals match “'+esc(S.q)+'”'+(PER.r==='12w'?'':' in this period')+'.':'No approvals were raised from '+PER.tx()+'.'}
 var $=function(x){return document.querySelector(x)};
 function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var ARW='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/></svg>';
@@ -1424,7 +1429,7 @@ function sumTxt(){var o=ROWS.filter(function(r){return !S.done[r.i]}),y=o.filter
   return y+' waiting on you · '+l+' coming later'+(o.length?' · oldest waiting '+m+' h':'')+(o.some(function(r){return r.flow})?' · only NOT119 is also in My Work':' · none of these are in My Work')}
 function render(){
   var a=list(),h='';
-  if(!a.length){h='<div class="ap-empty">No approvals match “'+esc(S.q)+'”.</div>'}
+  if(!a.length){h='<div class="ap-empty">'+noneTx()+(PER.r==='12w'?'':'<br><button type="button" class="gh" data-per90>Show the last 90 days</button>')+'</div>'}
   else if(S.view==='list'){
     h='<div class="ap-th" role="row">'+hd('reg','Reg')+hd('t','What is being asked')+hd('by','Raised by')+hd('h','Waiting','r')+'<span class="r">Decision</span></div>';
     a.forEach(function(r){h+='<div class="ap-tr" role="row"><span class="reg">'+r.reg+'</span>'+what(r)+by(r)+'<div class="ap-wt">'+r.h+' h</div><div class="ap-dc">'+dec(r)+'</div></div>'});
@@ -1434,8 +1439,8 @@ function render(){
     h+='</div>';
   }
   $('#apList').innerHTML=h;
-  $('#apSum').textContent=sumTxt();var rc=ROWS.filter(function(r){return r.routine&&!S.done[r.i]}).length,rb=$('[data-aprv]');rb.lastChild.textContent='Review '+rc+' routine item'+(rc===1?'':'s');$('#apDrT').textContent=rb.lastChild.textContent;
-  $('#apShow').hidden=S.view==='grid'&&!!a.length;$('#apShow').textContent=a.length?'Showing 1-'+a.length+' of '+a.length:'Showing 0 of 4';
+  $('#apSum').textContent=sumTxt();var rc=routine().length,rb=$('[data-aprv]');rb.lastChild.textContent='Review '+rc+' routine item'+(rc===1?'':'s');$('#apDrT').textContent=rb.lastChild.textContent;
+  var on=outN();$('#apShow').hidden=S.view==='grid'&&!!a.length&&!on;$('#apShow').textContent=a.length?'Showing 1-'+a.length+' of '+a.length:'Showing 0 of '+ROWS.length;if(on)$('#apShow').textContent+=' · '+on+' waiting outside this period';
 }
 function act(i,ok){
   if(ROWS[i].flow&&window.apFlow){window.apFlow.open(!ok);return}
@@ -1453,17 +1458,16 @@ document.addEventListener('click',function(e){
 $('#apQ').addEventListener('input',function(){S.q=this.value;render();orbit()});
 var drLast=null;
 function drItem(r,txt){return '<div class="ap-dri"><b>'+r.reg+'</b><span>'+esc(txt)+'</span></div>'}
-function drFill(){var will=ROWS.filter(function(r){return r.routine&&!S.done[r.i]}),out=ROWS.filter(function(r){return r.out&&!S.done[r.i]}).sort(function(a,b){return a.h-b.h});
-  $('#apDrL').innerHTML='<h3>WILL APPROVE — '+will.length+'</h3>'+(will.length?will.map(function(r){return drItem(r,r.sub)}).join(''):'<p class="ap-dre">Nothing routine is left.</p>')
+function drFill(){var will=routine(),out=ROWS.filter(function(r){return r.out&&!S.done[r.i]&&inPf(r)}).sort(function(a,b){return a.h-b.h});
+  $('#apDrL').innerHTML='<h3>WILL APPROVE — '+will.length+'</h3>'+(will.length?will.map(function(r){return drItem(r,r.sub)}).join(''):'<p class="ap-dre">'+(ROWS.some(function(r){return r.routine&&!S.done[r.i]})?'Nothing routine was raised in this period.':'Nothing routine is left.')+'</p>')
    +(out.length?'<h3>LEFT OUT — '+out.length+'</h3>'+out.map(function(r){return drItem(r,r.out)}).join(''):'');
   var b=$('#apDrOk');b.textContent='Approve '+will.length+(will.length===1?' item':' items');b.disabled=!will.length;return will}
 function drOpen(){drLast=document.activeElement;drFill();$('#apDim').hidden=false;$('#apDr').hidden=false;document.body.classList.add('ap-drop');requestAnimationFrame(function(){$('#apDr .ap-drx').focus()})}
 function drClose(){$('#apDim').hidden=true;$('#apDr').hidden=true;document.body.classList.remove('ap-drop');if(drLast&&drLast.focus)drLast.focus({preventScroll:true})}
 document.addEventListener('click',function(e){
-  var t=e.target.closest('[data-apf]');if(t){document.querySelectorAll('[data-apf]').forEach(function(x){x.setAttribute('aria-pressed',String(x===t))});S.pf=t.dataset.apf;render();window.apOrbit&&window.apOrbit();return}
   if(e.target.closest('[data-aprv]')){drOpen();return}
   if(e.target.closest('[data-apclose]')||e.target.id==='apDim'){drClose();return}
-  if(e.target.closest('#apDrOk')){var w=ROWS.filter(function(r){return r.routine&&!S.done[r.i]});w.forEach(function(r){if(r.flow&&window.apFlow)window.apFlow.rec('approved');S.done[r.i]='ok'});render();window.apOrbit&&window.apOrbit();drClose();
+  if(e.target.closest('#apDrOk')){var w=routine();w.forEach(function(r){if(r.flow&&window.apFlow)window.apFlow.rec('approved');S.done[r.i]='ok'});render();window.apOrbit&&window.apOrbit();drClose();
     if(window.eqToast)eqToast({type:'success',title:'Approved · '+w.map(function(r){return r.reg}).join(', '),msg:'Recorded against you, by name, with the time.'});return}
 });
 document.addEventListener('keydown',function(e){if($('#apDr').hidden)return;if(e.key==='Escape'){e.preventDefault();drClose();return}
@@ -1536,7 +1540,7 @@ function itemCard(r,isOld){
 function listCard(k){
   var T={all:['SUMMARY · ALL','Waiting for you','Decisions that need a second person.',ROWS],you:['SUMMARY · ON YOU','Waiting on you','Approve or decline. Every decision lands in the audit log.',ROWS.filter(function(r){return !r.later})],oth:['SUMMARY · ON OTHERS','Waiting on others','Not yours to decide yet.',ROWS.filter(function(r){return r.later})]}[k];
   var L=T[3].filter(match).slice().sort(function(a,b){return b.h-a.h||a.i-b.i});
-  var rows=L.length?'<div class="ap-ol">'+L.map(function(r){return'<div class="ap-or" data-aon="a'+r.i+'" role="button" tabindex="0" aria-label="'+r.reg+', '+esc(r.sub)+'"><span class="reg">'+r.reg+'</span>'+what(r)+'<div class="ap-wt">'+r.h+' h</div><div class="ap-dc">'+dec(r)+'</div></div>'}).join('')+'</div>':'<div class="ap-empty">No approvals match “'+esc(S.q)+'”.</div>';
+  var rows=L.length?'<div class="ap-ol">'+L.map(function(r){return'<div class="ap-or" data-aon="a'+r.i+'" role="button" tabindex="0" aria-label="'+r.reg+', '+esc(r.sub)+'"><span class="reg">'+r.reg+'</span>'+what(r)+'<div class="ap-wt">'+r.h+' h</div><div class="ap-dc">'+dec(r)+'</div></div>'}).join('')+'</div>':'<div class="ap-empty">'+noneTx()+'</div>';
   return '<div class="o-ch"><div style="min-width:0">'+rs(0,T[0],'div','o-k')+rs(1,T[1],'h2')+rs(2,T[2],'p','ps')+'</div>'
    +rs(2,'<small>SHOWING</small><p>'+L.length+' of '+ROWS.length+'</p>','div','o-ins')+'</div>'
    +'<div class="o-sec">'+rs(3,rows)+'</div>'

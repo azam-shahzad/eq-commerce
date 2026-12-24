@@ -1,0 +1,36 @@
+/* Custom period popover (as on the Overview); used with period.js */
+.pfw{position:relative;flex:none}
+.pfw .pfp{position:absolute;top:calc(100% + 8px);right:0;z-index:80;width:364px;box-sizing:border-box;padding:22px 22px 24px;border-radius:16px;display:flex;flex-direction:column;gap:22px;text-align:left;color:#F1F5F7;font:500 14px Inter,sans-serif;background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.03) 45%,rgba(255,255,255,.01)),rgba(20,27,31,.95);border:1px solid rgba(255,255,255,.16);border-top-color:rgba(255,255,255,.3);box-shadow:var(--gl-in);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);animation:pfp-in .18s ease-out both}
+@keyframes pfp-in{from{opacity:0;transform:translateY(-4px)}}
+.pfw .pfp[hidden]{display:none}
+.pfw .pfp button{font-family:Inter,sans-serif;cursor:pointer}
+.pfw .pfp-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.pfw .pfp-h b{display:block;font:700 18px/1.2 Manrope,Inter,sans-serif;color:#F1F5F7}
+.pfw .pfp-h small{display:block;margin-top:4px;font:500 12px Inter,sans-serif;color:#A9B3B8}
+.pfw .pfp-x{display:grid;place-items:center;width:30px;height:30px;flex:none;padding:0;border-radius:8px;border:1px solid rgba(241,245,247,.12);background:rgba(241,245,247,.04);color:#A9B3B8}
+.pfw .pfp-x:hover{color:#F1F5F7}
+.pfw .pfp-y:disabled,.pfw .pfp-m button:disabled{opacity:.35;cursor:default}
+.pfw .pfp-y:disabled:hover{color:#A9B3B8}
+.pfw .pfp-m button:disabled:hover{border-color:rgba(255,255,255,.10)}
+.pfw .pfp-r{display:flex;align-items:center;gap:12px;font:500 11px Inter,sans-serif;letter-spacing:.1em;color:#8F9A9F}
+.pfw .pfp-r i{flex:1;height:1px;background:rgba(241,245,247,.12)}
+.pfw .pfp-m{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 11px}
+.pfw .pfp-m button{height:40px;padding:0;border-radius:10px;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.03);color:#C9D6DC;font-size:14px;font-weight:500;transition:background-color .15s ease,border-color .15s ease}
+.pfw .pfp-m button:hover{border-color:rgba(143,230,195,.45)}
+.pfw .pfp-m sup{margin-left:2px;font-size:11px;line-height:0;color:#8F9A9F}
+.pfw .pfp-m .in{background:rgba(94,230,160,.13);border-color:rgba(94,230,160,.22);color:#E6F6F0;font-weight:600}
+.pfw .pfp-m .sel{background:#8FE6C3;border-color:#8FE6C3;color:#06231B;font-weight:700;box-shadow:0 0 14px rgba(143,230,195,.35)}
+.pfw .pfp-m .sel sup{color:#06231B}
+.pfw .pfp-ft{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px;border-radius:12px;background:rgba(10,18,22,.45);border:1px solid rgba(255,255,255,.10)}
+.pfw .pfp-ft small{display:block;font:500 11px Inter,sans-serif;letter-spacing:.1em;color:#8F9A9F}
+.pfw .pfp-ft b{display:block;margin-top:4px;font:700 18px Manrope,Inter,sans-serif;color:#F1F5F7;white-space:nowrap}
+.pfw .pfp-ft>div:last-child{text-align:right}
+.pfw .pfp-ft svg{flex:none;color:#5EE6A0}
+.pfw .pfp-p{display:flex;gap:10px}
+.pfw .pfp-p button{flex:1;height:36px;padding:0 6px;border-radius:10px;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.03);color:#C9D6DC;font-size:12px;font-weight:500;white-space:nowrap}
+.pfw .pfp-p button:hover{color:#F1F5F7;border-color:rgba(143,230,195,.45)}
+.pfw .pfp-a{display:flex;gap:12px}
+.pfw .pfp-c{width:80px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#F1F5F7;font-size:14px;font-weight:500}
+.pfw .pfp-ok{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;border:0;border-radius:10px;background:#8FE6C3;color:#06231B;font-size:14px;font-weight:700}
+.pfw .pfp-ok:hover{background:#B8F2DA}
+@media (prefers-reduced-motion:reduce){.pfw .pfp{animation:none}}
