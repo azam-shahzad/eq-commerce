@@ -807,7 +807,7 @@ const FLOW=(()=>{try{return JSON.parse(localStorage.getItem('eqFlow')||'{}')}cat
 const saveFlow=()=>{try{localStorage.setItem('eqFlow',JSON.stringify(FLOW))}catch(e){}};
 const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const stamp=()=>{const d=new Date();return d.getDate()+' '+MN[d.getMonth()]+', '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
-const JP=FLOW.projects&&FLOW.projects.NOT119||null;let G1=null;
+const JP=FLOW.projects&&FLOW.projects.NOT119||null,BCK=()=>!!(JP&&!JP.rep&&JP.lg&&JP.lg.del&&JP.lg.del.dec&&JP.lg.del.dec.what==='back');/* Sales is sending the bus back: no gate */let G1=null;
 if(JP){const L=FLOW.leads||{};Object.keys(L).forEach(k=>{if(L[k]&&L[k].reg==='NOT119')G1=L[k].g1})}
 const GBs=['Bronze','Silver','Gold'];
 const G4S=()=>!!(JP&&JP.g3&&(JP.so||JP.g4||JP.sob));
@@ -824,7 +824,7 @@ function g4Checks(O){const W=JP.wash,ag=(FLOW.deals&&FLOW.deals.NOT119&&FLOW.dea
  const base={id:'NOT119',g:3,gate:'Upgrade gate',who:'Saad Ali',ini:'SA',age:'today',ageH:0,agoT:'today',flow:1,fr:X.grade,to:X.target,over:Math.max(0,over),up:up?1:0};
  if(over>0)return{...base,title:up?`Upgrade · ${X.grade} to ${X.target}`:'Prep over the budget',full:(up?`Upgrade request · ${X.grade} to ${X.target}, `:'Prep budget request, ')+kSep(over)+' SEK',safe:false,cta:'Decide',kind:'decide',why2:'G2 by Saad Ali · prep estimate '+kSep(X.est)+' SEK against the G1 budget of '+kSep(G1.pb)+' SEK',checks:[['x',kSep(over)+' SEK over the prep budget'],['ok','G2 recorded by Saad Ali'],['ok','Reason recorded']]};
  return{...base,title:up?`Upgrade · ${X.grade} to ${X.target}`:'Prep plan inside the budget',full:(up?`Upgrade · ${X.grade} to ${X.target}`:'Prep plan')+', inside the prep budget',safe:true,cta:'Approve',kind:'approve',checks:[['ok','Inside the G1 prep budget'],['ok','G2 recorded by Saad Ali']],pn:'Inside the G1 prep budget, G2 recorded by Saad Ali'}}
-function flowInject(){if(!JP||!G1||!JP.g2)return;
+function flowInject(){if(!JP||!G1||!JP.g2||BCK())return;
  if(OVS()){if(JP.ovb)S.cleared.unshift({id:'NOT119',g:3,item:ovItem(),outcome:'approved',back:false,at:JP.ovb.at.split(', ')[1]||JP.ovb.at});else{S.pending.unshift(ovItem());S.sel='NOT119'}return}
  if(G4S()){if(JP.g4){S.cleared.unshift({id:'NOT119',g:4,item:flowItem(),outcome:'approved',back:false,at:JP.g4.at.split(', ')[1]||JP.g4.at});return}if(!JP.so){S.cleared.unshift({id:'NOT119',g:4,item:flowItem(),outcome:'sent back',back:true,at:JP.sob.at.split(', ')[1]||JP.sob.at});return}S.pending.unshift(flowItem());S.sel='NOT119';return}
  if(JP.g3){if(!S.cleared.some(c=>c.id==='NOT119'))S.cleared.unshift({id:'NOT119',g:3,item:flowItem(),outcome:JP.g3.dec,back:false,at:JP.g3.at.split(', ')[1]||JP.g3.at});return}
@@ -840,7 +840,7 @@ function flowUndo(id){if(id!=='NOT119'||!JP)return;
  if(JP.sob&&!JP.so&&JP.g3){JP.so=JP.sob.was;delete JP.sob;if(FLOW.reg==='NOT119')FLOW.step=19;saveFlow();window.apStageSync&&window.apStageSync();return}if(JP.ovb&&!JP.so){delete JP.ovb;saveFlow();window.apStageSync&&window.apStageSync();return}if(JP.ovn&&!JP.ovr&&!JP.so&&JP.wash){JP.ovr=JP.ovn.was;delete JP.ovn;saveFlow();window.apStageSync&&window.apStageSync();return}if(JP.g2back&&!JP.g2){JP.g2=JP.g2back.was;delete JP.g2back}delete JP.g3;if(FLOW.reg==='NOT119')FLOW.step=15;saveFlow();window.apStageSync&&window.apStageSync();}
 flowInject();
 window.apFlow={
- info(){if(!JP||!G1||!JP.g2)return null;
+ info(){if(!JP||!G1||!JP.g2||BCK())return null;
   if(OVS()){const r=JP.ovr;return{out:JP.ovb?'ok':null,row:{reg:'NOT119',t:'Repairs and finish came to '+kSep(JP.rep.spent+JP.wash.spent)+' SEK, over the G3 prep budget of '+kSep(JP.g3.budget)+' SEK. Approve the extra cost before the workshop sign-off.',amt:kSep(r.amt)+' SEK',sub:'Prep over the budget · second approver',by:'Saad Ali',ini:'SA',h:0,tag:'over budget',routine:false,out:'Over the prep budget. Decide it on its own.',flow:1}}}
   if(G4S()){const O=JP.so||(JP.g4&&JP.g4.so)||JP.sob.was;return{out:JP.g4?'ok':!JP.so?'no':null,row:{reg:'NOT119',t:'Saad Ali signed off the workshop: '+JP.g3.target+', '+O.eq.length+' features, '+JP.wash.photos.length+' after photographs. Approve the listing gate (G4).',amt:'',sub:'Listing gate (G4) · dossier complete',by:'Saad Ali',ini:'SA',h:0,tag:'listing gate',routine:true,flow:1}}}const it=flowItem(),o=JP.g3?JP.g3.dec:null;
   return{out:o?(/^kept|rejected/i.test(o)?'no':'ok'):null,row:{reg:'NOT119',t:it.safe?(it.up?`G2 takes the bus from ${it.fr} to ${it.to}, inside the prep budget. Approve the upgrade (G3).`:'The prep plan is inside the G1 budget. Approve it (G3).'):(it.up?`G2 asks to take the bus from ${it.fr} to ${it.to}. The prep estimate is over the G1 budget. Approve the upgrade (G3).`:'The prep estimate is over the G1 budget. Approve the extra cost (G3).'),amt:it.safe?'':kSep(it.over)+' SEK',sub:'Upgrade gate (G3) · '+(it.safe?'inside the prep budget':'over the prep budget'),by:'Saad Ali',ini:'SA',h:0,tag:it.safe?'upgrade':'over budget',routine:!!it.safe,out:it.safe?'':'Upgrade over the prep budget. Decide it on its own.',flow:1}}},

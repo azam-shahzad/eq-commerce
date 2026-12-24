@@ -1,0 +1,13 @@
+/* Sales decides what happens after the depot handover: workshop, hold or back to the seller (sales.html#decide-NOT119). */
+.sd-cap{flex:none;display:flex;align-items:center;gap:12px;font:500 12px/15px Inter,sans-serif;color:#A9B3B8}.sd-cap a{margin-left:auto;color:#8FE6C3}
+.sd-kv{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin:0}.sd-kv dt{font:500 12px/15px Inter,sans-serif;color:#A9B3B8}.sd-kv dd{margin:3px 0 0;font:500 14px/17px Inter,sans-serif;color:#F1F5F7;overflow-wrap:anywhere}.sd-kv .w{grid-column:1/-1}
+.sd-bx{flex:none;padding:14px 16px;border:1px solid #4A565C;border-radius:12px;background:#0F1518}.sd-bx b{display:block;font:500 14px/17px Inter,sans-serif;color:#F1F5F7}.sd-bx small{display:block;margin-top:4px;font:500 12px/18px Inter,sans-serif;color:#A9B3B8;overflow-wrap:anywhere}
+.sd-bx.ok{border-color:#8FE6C3}.sd-bx.bad{border-color:#F27459}.sd-bx.am{border-color:#F2C94C}.sd-bx ul{margin:6px 0 0;padding-left:18px;font:500 12px/18px Inter,sans-serif;color:#A9B3B8;overflow-wrap:anywhere}
+.sd-os{flex:none;display:flex;flex-direction:column;gap:8px}.sd-o{display:flex;align-items:flex-start;gap:12px;width:100%;min-height:44px;padding:12px 14px;border:1px solid #4A565C;border-radius:10px;background:#0F1518;color:#F1F5F7;text-align:left;cursor:pointer}
+.sd-o:hover{border-color:#66737A}.sd-o i{flex:none;width:16px;height:16px;border-radius:50%;border:1px solid #A9B3B8}.sd-o.on{border-color:#8FE6C3;background:rgba(143,230,195,.2)}.sd-o.on i{border-color:#8FE6C3;background:radial-gradient(circle,#0F1518 0 2.6px,#8FE6C3 3.2px)}
+.sd-o b{display:block;font:500 14px/17px Inter,sans-serif}.sd-o small{display:block;margin-top:3px;font:500 12px/16px Inter,sans-serif;color:#A9B3B8}.sd-os.miss .sd-o{border-color:#F2C94C}
+.sd-er{flex:none;margin:0;font:500 12px/15px Inter,sans-serif;color:#F2C94C}.sd-nt{font:500 12px/15px Inter,sans-serif;color:#A9B3B8;margin-right:auto}
+#drw input[type=date]{color-scheme:dark}
+.sd-row{display:flex;align-items:center;gap:16px;padding:16px 20px}.sd-row .tx{flex:1;min-width:0}.sd-row b{display:block;font:500 14px/17px Inter,sans-serif;color:#F1F5F7}.sd-row small{display:block;margin-top:3px;font:500 12px/16px Inter,sans-serif;color:#A9B3B8;overflow-wrap:anywhere}.sd-row .mint,.sd-row .gh{flex:none;white-space:nowrap}
+.vorb .sd-sec{display:none}
+@media (max-width:760px){.sd-row{flex-wrap:wrap}.sd-row .mint,.sd-row .gh{width:100%;justify-content:center;min-height:44px}.sd-kv{grid-template-columns:1fr}}

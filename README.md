@@ -39,6 +39,8 @@ With **View as: Driver**, `mywork.html` shows the driver's jobs, Form 1 (pre-dep
 
 `depot.html` has the depot manager's forms: Accept custody, Record a defect, the Depot sheet and Hand over to Sales. The code is in `depotforms.js` and `depotforms.css` (the panel style comes from `driverforms.css`).
 
+`sales.html#decide-NOT119` is where Sales decides after the depot handover: workshop, hold or back to the seller. The repairs (step 16) wait for it. The code is in `salesdecide.js` and `salesdecide.css`.
+
 `journey.html` is an old address. It now opens NOT119 in `projects.html`.
 
 ## Colour palette

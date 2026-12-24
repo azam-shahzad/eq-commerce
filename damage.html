@@ -889,6 +889,9 @@ const RET=[
  {plate:'ABC123',ref:'2026-0001',seller:'Berglund Buss AB',sid:'berglund',days:65,told:['Approver told','red'],state:"Return under way",sk:'Return under way',sc:'',wait:['Sales','Finance'],need:['Signed agreement','Settlement'],where:'At the depot (step 13)',reason:'Condition misrepresented'},
  {plate:'DEF456',ref:'2026-0002',seller:'Nordbuss AB',days:35,told:['Economy told','gold'],state:"Waiting for the approver's sign-off",sk:'Waiting for approval',sc:'gold',wait:['Matin Amini'],need:['Approval'],where:'Before the depot (steps 8 to 12)',reason:'The seller withdrew'},
  {plate:'GHI789',ref:'2026-0003',seller:'',days:5,told:null,state:'Talking to the seller',sk:'Talking to the seller',sc:'',wait:['Sales'],need:["Seller's answer"],where:'During prep (steps 16 and 17)',reason:'Documents missing'}];
+/* NOT119, when Sales sends it back after the depot handover (eqFlow) */
+(()=>{let J,F;try{F=JSON.parse(localStorage.getItem('eqFlow')||'{}');J=F.projects.NOT119}catch(e){return}const V=J&&J.lg&&J.lg.del,D=V&&V.dec;if(!D||D.what!=='back'||J.rep)return;
+ RET.unshift({plate:'NOT119',ref:'2026-0006',seller:(J.pa||((F.deals||{}).NOT119||{}).pa||{}).seller||'',days:Math.max(0,Math.floor((Date.now()-(D.on||Date.now()))/864e5)),told:null,state:'Talking to the seller',sk:'Talking to the seller',sc:'',wait:['Sales'],need:["Seller's answer"],where:'At the depot (step 13)',reason:D.reason,href:'sales.html#decide-NOT119'})})();
 const EXI=[
  {plate:'JKL012',ref:'2026-0004',ending:'Scrapped',days:19,told:['Reminder sent',''],state:'Waiting for Sales',need:["Sales' confirmation"],wait:['Sales']},
  {plate:'MNO345',ref:'2026-0005',ending:'Kept for own use',days:49,told:['Economy told','gold'],state:'Approved, under way',need:["Finance's part"],wait:['Finance']}];
@@ -970,7 +973,7 @@ function openSeller(id){const x=SELLERS[id];if(!x)return;
   '<section><h4 class="dx-h4">'+x.finds.length+' finding'+(x.finds.length===1?'':'s')+'</h4>'+x.finds.map(f=>'<div class="dx-box dx-fd"><div class="dx-fh"><b>'+f.plate+'</b><small>'+f.date+'</small>'+pill(f.sev,'red')+'</div><p>'+esc(f.what)+'</p><small>Found by: '+esc(f.by)+'</small></div>').join('')+'</section></div>';
   showDrawer(h)}
 function openRow(k){const [t,id]=k.split(':');
-  if(t==='ret'){const r=RET.find(x=>x.plate===id);if(r&&r.sid){location.hash='seller-'+r.sid;return}toast(id+' · the return record is not in this prototype yet','i');return}
+  if(t==='ret'){const r=RET.find(x=>x.plate===id);if(r&&r.href){location.href=r.href;return}if(r&&r.sid){location.hash='seller-'+r.sid;return}toast(id+' · the return record is not in this prototype yet','i');return}
   if(t==='exi'){toast(id+' · the exit record is not in this prototype yet','i');return}
   if(t==='pat'){if(SELLERS[id]){location.hash='seller-'+id;return}toast((PAT.find(x=>x.id===id)||{name:id}).name+' · the details are not in this prototype yet','i')}}
 

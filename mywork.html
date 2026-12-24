@@ -1382,7 +1382,7 @@ const NBW=(()=>{let F;try{F=JSON.parse(localStorage.getItem('eqFlow')||'{}')}cat
    :s===7&&!(F.deals&&F.deals.NOT119&&(F.deals.NOT119.pa||(F.deals.NOT119.agreed||{}).fig))?[7,'Check and confirm the figures on the köpeavtal','Omer Duranni','Sales','leads.html#lead-NOT119/figures']
    :s===7?[7,'Get the köpeavtal signed in Scrive','Qamar Ali','Finance','finance.html#agreement-NOT119']
    :[8,'Open the Fortnox project','Qamar Ali','Finance','finance.html#fortnox-NOT119']}
- else{const LG=J.lg,DEL=LG&&LG.del,CUS=DEL&&DEL.cust,HOV=CUS&&(DEL.sales||J.g2||J.g2back),G2=CUS&&J.g2,G3=G2&&J.g3,REP=G3&&J.rep,WASH=REP&&J.wash,SO=WASH&&(J.so||J.g4),G4=SO&&J.g4,LST=G4&&J.lst&&J.lst.done,PUB=LST&&J.lst.pub,INQ=PUB&&J.inq,DEAL=INQ&&J.deal,SA=DEAL&&J.sa,PAID=SA&&SA.paidAt;
+ else{const LG=J.lg,DEL=LG&&LG.del,CUS=DEL&&DEL.cust,HOV=CUS&&(DEL.sales||J.g2||J.g2back),DW=HOV&&DEL.sales&&!J.rep?(DEL.dec?DEL.dec.what:'due'):'',BACK=DW==='back',BLK=J.g3&&(DW==='due'||DW==='hold'),G2=CUS&&J.g2,G3=G2&&J.g3,REP=G3&&J.rep,WASH=REP&&J.wash,SO=WASH&&(J.so||J.g4),G4=SO&&J.g4,LST=G4&&J.lst&&J.lst.done,PUB=LST&&J.lst.pub,INQ=PUB&&J.inq,DEAL=INQ&&J.deal,SA=DEAL&&J.sa,PAID=SA&&SA.paidAt;
   const ov=WASH?REP.spent+WASH.spent-G3.budget:0,kr=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f');
   t=PAID?[25,'Hand the bus over to '+DEAL.buyer,'Omer Duranni','Sales','listings.html#handover-NOT119']
    :SA&&SA.truxcoAt?[24,'Check the buyer’s payment for the säljavtal','Qamar Ali','Finance','finance.html#salj-NOT119']
@@ -1395,6 +1395,8 @@ const NBW=(()=>{let F;try{F=JSON.parse(localStorage.getItem('eqFlow')||'{}')}cat
    :SO?[19,'Approve the listing gate (G4)','Ada Admin','Approvals','approvals.html']
    :WASH?(ov>0&&!J.ovb?(J.ovr?[18,'Approve the extra prep cost, '+kr(ov)+' SEK over the budget','Ada Admin','Approvals','approvals.html']:[18,'Ask Ada Admin to approve the extra prep cost, '+kr(ov)+' SEK','Saad Ali','Workshop','prep.html#signoff-NOT119']):[18,'Sign off the workshop','Saad Ali','Workshop','prep.html#signoff-NOT119'])
    :REP?[17,'Wash and finish the bus','Farhan Ali','Autowash','prep.html#wash-NOT119']
+   :BACK?[13,'Talk to the seller about the return','Omer Duranni','Sales','sales.html#decide-NOT119']
+   :BLK?[16,DW==='hold'?'On hold: decide again, workshop, hold or back to the seller':'Decide after the depot: workshop, hold or back to the seller','Omer Duranni','Sales','sales.html#decide-NOT119']
    :G3?[16,'Do the repairs in the plan','Saad Ali','Workshop','prep.html#repair-NOT119']
    :G2?[15,'Decide on the upgrade (G3)','Ada Admin','Approvals','approvals.html']
    :HOV?[14,'Workshop check (G2) due: confirm the grade, change it, or reject the upgrade','Saad Ali','Workshop','prep.html#g2-NOT119']
@@ -1408,6 +1410,9 @@ const NBW=(()=>{let F;try{F=JSON.parse(localStorage.getItem('eqFlow')||'{}')}cat
  const s=t[0],gr=((J&&J.g4&&J.g4.grade)||(J&&J.g2&&J.g2.grade)||(L.g1&&L.g1.grade)||'').toUpperCase();
  return{due:'',reg:'NOT119',w:t[1],st:s+'/25',ph:s<=11?'Buy':s<=18?'Prepare':'Sell',g:s<14?'G1':s<15?'G2':s<19?'G3':'G4',gr:gr,fl:t[2]+' · '+t[3],fk:'ok',href:t[4],pay:!!(J&&J.sa&&J.sa.truxcoAt&&!J.sa.paidAt)}})();
 if(NBW)ALL.unshift(NBW);
+/* Sales' decision runs next to G2 and G3, so it is a second open task until the repairs wait for it */
+(()=>{let J;try{J=JSON.parse(localStorage.getItem('eqFlow')||'{}').projects.NOT119}catch(e){return}const V=J&&J.lg&&J.lg.del;if(!NBW||!V||!V.cust||!V.sales||J.g3||J.rep||(V.dec&&V.dec.what!=='hold'))return;
+ ALL.splice(1,0,{due:'',reg:'NOT119',w:V.dec?'On hold: decide again, workshop, hold or back to the seller':'Decide after the depot: workshop, hold or back to the seller',st:'13/25',ph:'Prepare',g:'G1',gr:NBW.gr,fl:'Omer Duranni · Sales',fk:'ok',href:'sales.html#decide-NOT119'})})();
 let NOTES=[
  {reg:'VBK951',t:'Ready to leave the depot: Yes',p:'Payment confirmed by Finance. This alert carries the flag and nothing else: no amount, no invoice. · 22 Jul 2026, 10:10',h:''},
  {reg:'EKR041',t:'Supplier invoice to book',p:'Köpeavtal signed; the purchase lane opened on the same transaction. · 22 Jul 2026, 09:40',h:'finance.html'},

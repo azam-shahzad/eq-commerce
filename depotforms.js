@@ -255,7 +255,7 @@ function handIn(){var t=all();if(t.open.length)return;var a=S.a,fl=[];F.ds.steps
  commit(function(V){V.sheet={at:stamp(),by:'Depot manager',n:t.n,flags:fl,a:clean(a)}},'Depot sheet handed in · '+S.b.reg,'Next: hand the bus over to Sales.')}
 function addDefect(){var B=dfBad();if(B.length){S.try=1;paint();focusLine(B[0]);return}var a=S.a;
  commit(function(V){(V.defs=V.defs||[]).push({at:stamp(),by:'Depot manager',where:a.wh.trim(),kind:a.kd,bad:a.bd,see:(a.see||'').trim(),ph:a.ph,ask:a.ask||'',hid:!!a.hid})},'Defect added to the register · '+S.b.reg,'The register stays open until you hand the bus over.')}
-function toSales(){var a=S.a;if(!S.b.V.sheet)return;var fl=S.b.flow;commit(function(V,FL){V.sales={at:stamp(),by:'Depot manager',miss:a.ms||[],mech:!!a.mech,note:(a.memo||'').trim()};/* the handover opens step 14, the workshop check (G2) */if(FL&&FL.reg===REG&&!(FL.step>14))FL.step=14},S.b.reg+' handed over to Sales',fl?'Next: the workshop check (G2, step 14).':'Sales decides what happens next.')}
+function toSales(){var a=S.a;if(!S.b.V.sheet)return;var fl=S.b.flow;commit(function(V,FL){V.sales={at:stamp(),by:'Depot manager',miss:a.ms||[],mech:!!a.mech,note:(a.memo||'').trim()};/* the handover opens step 14, the workshop check (G2) */if(FL&&FL.reg===REG&&!(FL.step>14))FL.step=14},S.b.reg+' handed over to Sales',fl?'Sales decides what happens next. The workshop can record G2 (step 14).':'Sales decides what happens next.')}
 function removeDefect(reg,i){var b=bus(reg);if(!b||b.V.sales)return;return upd(b,function(V){V.defs.splice(i,1)})}
 
 return{list:buses,bus:bus,open:open,removeDefect:removeDefect,isOpen:function(){return!!S},total:function(){return F.ds.steps.reduce(function(n,s){return n+s.L.length},0)},
