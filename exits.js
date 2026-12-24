@@ -20,6 +20,8 @@ window.eqExits={
   'Kept for rental':['Finance moves the bus from the stock to the rental fleet.','Move the bus to the rental fleet','Finance moved the bus from the stock to the rental fleet.','Bus taken into the rental fleet'],
   'Kept for own use':['Finance moves the bus from the stock to own use.','Move the bus to own use','Finance moved the bus from the stock to own use.','Bus taken into own use']},
  list:function(){var A=all();return B.map(function(b){return row(b,A)})},
+ /* the exits that somebody worked on here (the bell shows only these) */
+ saved:function(){var A=all();return this.list().filter(function(r){return A[r.plate]})},
  get:function(p){return this.list().filter(function(r){return r.plate===p})[0]},
  /* one step: k = s, ok, back, fin or end; v = the note or the voucher; from = the stage the person saw.
     Every write starts from what is stored now. Returns 'stale', '' (not saved) or an undo function */

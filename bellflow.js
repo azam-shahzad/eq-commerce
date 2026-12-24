@@ -89,9 +89,21 @@ function group(F,L){
   add('sap',24,'Finance',X.paidAt,'ok',MINT,X.buyer+' paid for '+reg,kr(X.tot)+'. Next: hand the bus over.','listings.html#handover-'+reg)}
  if(J.hand)add('hand',25,'Sales',J.hand.at,'ok',MINT,reg+' handed over to '+J.deal.buyer,'All 25 steps are done. The project is closed.',pj);
  return out}
+/* one exit (exits.js): only the steps that were saved here, in the order they were done */
+function exit(r){
+ var out=[],x=r.x,p=r.plate,rec='damage.html#exit-'+p;
+ function add(k,o,by,ic,c,t,s,h){if(!o||!o.at)return;var d=new Date(o.at),z=function(n){return(n<10?'0':'')+n},m=Object.keys(M)[d.getMonth()];
+  out.push({id:'x-'+p+'-'+k+'-'+o.at,ic:ic,c:c,t:t,s:s,m:by+' · Exit · '+d.getDate()+' '+m+', '+z(d.getHours())+':'+z(d.getMinutes()),h:h||rec,at:o.at})}
+ function ask(o){add('s',o,'Sales','gate',GOLD,'Exit of '+p+' waits for approval',r.ending+'. Sales confirmed that it is not sold. Next: '+window.eqApprover('').name+' decides.',r.k===1&&o===x.s?'approvals.html#gate-'+p:rec)}
+ (x.back||[]).forEach(function(b){ask(b.was);add('back',b,'Approvals','dmg',CORAL,'Exit of '+p+' sent back to Sales',b.why)});
+ ask(x.s);
+ add('ok',x.ok,'Approvals','ok',MINT,'Exit of '+p+' approved','Next: Finance does its part.');
+ add('fin',x.fin,'Finance','doc',CYAN,"Finance's part is done for "+p,'Next: Logistics closes the exit.');
+ add('end',x.end,'Logistics','ok',MINT,'Exit of '+p+' closed',window.eqExits.text[r.ending][3]+'.');
+ return out.sort(function(a,b){return a.at-b.at})}
 /* only the latest step of each bus is new; the steps before it are already dealt with */
 window.eqFlowNotes=function(){var F;try{F=JSON.parse(localStorage.getItem('eqFlow')||'{}')||{}}catch(e){return[]}
- try{return Object.keys(F.leads||{}).map(function(k){var g=group(F,F.leads[k]).reverse();g.forEach(function(n,i){if(i)n.rd=1});return g}).filter(function(g){return g.length})
+ try{return Object.keys(F.leads||{}).map(function(k){return group(F,F.leads[k])}).concat(window.eqExits?eqExits.saved().map(exit):[]).map(function(g){g.reverse();g.forEach(function(n,i){if(i)n.rd=1});return g}).filter(function(g){return g.length})
   .sort(function(a,b){var t=function(g){return Math.max.apply(null,g.map(function(n){return n.at}))};return t(b)-t(a)}).reduce(function(a,g){return a.concat(g)},[])}catch(e){return[]}};
 })();
 /* The return of a bus to the seller (returnflow.js): where it stands now, for every page. null = no return. */

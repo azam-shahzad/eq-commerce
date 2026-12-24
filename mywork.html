@@ -583,7 +583,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){var o=docum
 .eqac-ft span{font-size:12px;color:#66737A}.eqac-ft div{display:flex;gap:8px}
 @media (max-width:600px){.eqac{top:8px;right:8px;bottom:8px;max-width:calc(100vw - 16px)}.eqac-g{grid-template-columns:1fr}.eqac-ft{flex-wrap:wrap}}
 </style>
-<script src="bellflow.js"></script><script id="eqnp-js">
+<script src="bellflow.js"></script><script src="exits.js"></script><script id="eqnp-js">
 (function(){
 var ME={ini:'AA',name:'Ada Admin',role:'Tenant admin',co:'Truxco AB',steps:'Steps 1–25',email:'ada.admin@truxco.se',since:'30 Oct 2026',dept:'Every department',phone:'',pic:''};
 var MK='eqnpMe';try{var sv=JSON.parse(localStorage.getItem(MK)||'null');if(sv){if(typeof sv.phone==='string')ME.phone=sv.phone;if(typeof sv.pic==='string')ME.pic=sv.pic}}catch(e){}
@@ -601,7 +601,7 @@ var K='eqnpRead';function rs(){var r={};N.forEach(function(n){if(n.rd)r[n.id]=1}
 var R=rs();function save(){try{localStorage.setItem(K,JSON.stringify(R))}catch(e){}}
 /* the 25-step flow (bellflow.js) on top of the standing notifications */
 var N0=N,FS=null;function isR(n){return !!(R[n.id]||n.rd)}
-function flowSync(){var s='';try{s=localStorage.getItem('eqFlow')||''}catch(e){}if(s===FS)return false;FS=s;N=(window.eqFlowNotes?eqFlowNotes():[]).concat(N0);return true}
+function flowSync(){var s='';try{s=(localStorage.getItem('eqFlow')||'')+(localStorage.getItem('eqExi')||'')}catch(e){}if(s===FS)return false;FS=s;N=(window.eqFlowNotes?eqFlowNotes():[]).concat(N0);return true}
 flowSync();
 function unread(){return N.filter(function(n){return !isR(n)}).length}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -690,7 +690,7 @@ document.addEventListener('keydown',function(e){if(!AC)return;
 addEventListener('storage',function(e){if(e.key===K){R=rs();badge()}if(e.key===MK){try{var v=JSON.parse(e.newValue||'null')||{};ME.phone=v.phone||'';ME.pic=v.pic||''}catch(x){}applyPic()}});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 var mq=0;function mo(){if(mq)return;mq=requestAnimationFrame(function(){mq=0;if(flowSync())refresh();if(document.querySelector('[data-soon="Notifications"],[data-soon="Account"]'))init()})}
-addEventListener('storage',function(e){if((e.key==='eqFlow'||e.key===null)&&flowSync())refresh()});
+addEventListener('storage',function(e){if((e.key==='eqFlow'||e.key==='eqExi'||e.key===null)&&flowSync())refresh()});
 function watch(){if(document.body&&window.MutationObserver)new MutationObserver(mo).observe(document.body,{childList:true,subtree:true})}
 if(document.body)watch();else document.addEventListener('DOMContentLoaded',watch);
 })();
@@ -1410,6 +1410,9 @@ const NBW=(()=>{let F;try{F=JSON.parse(localStorage.getItem('eqFlow')||'{}')}cat
    :[9,'Open the Fortnox project','Qamar Ali','Finance','finance.html#fortnox-NOT119']}
  const s=t[0],gr=((J&&J.g4&&J.g4.grade)||(J&&J.g2&&J.g2.grade)||(L.g1&&L.g1.grade)||'').toUpperCase();
  return{due:'',reg:'NOT119',w:t[1],st:s+'/25',ph:s<=11?'Buy':s<=18?'Prepare':'Sell',g:s<14?'G1':s<15?'G2':s<19?'G3':'G4',gr:gr,fl:t[2]+' · '+t[3],fk:'ok',href:t[4],pay:!!(J&&J.sa&&J.sa.truxcoAt&&!J.sa.paidAt)}})();
+/* exits that wait for approval (exits.js). They are outside the 25 steps, so they carry `ex` in place of a step */
+const EXW=eqExits.list().filter(r=>r.k===1).map(r=>{const P=eqApprover('');return{due:'',reg:r.plate,ex:1,w:'Approve the exit: '+{'Scrapped':'scrap this bus','Kept for rental':'keep this bus for rental','Kept for own use':'keep this bus for own use'}[r.ending],st:'',ph:'',g:'',gr:'',fl:P.name+' · Approvals',fk:'ok',href:'approvals.html#gate-'+r.plate}});
+ALL.unshift(...EXW);
 if(NBW)ALL.unshift(NBW);
 /* Sales' decision runs next to G2 and G3, so it is a second open task until the repairs wait for it */
 (()=>{let J;try{J=JSON.parse(localStorage.getItem('eqFlow')||'{}').projects.NOT119}catch(e){return}const V=J&&J.lg&&J.lg.del;if(!NBW||!V||!V.cust||!V.sales||J.g3||J.rep||(V.dec&&V.dec.what!=='hold'))return;
@@ -1427,7 +1430,7 @@ const MOD={buy:'finance.html',prepare:'prep.html',sell:'sales.html'},goTo=x=>x.h
 /* period filter: due date inside the chosen period (from today); no due date or Custom = always shown */
 const TODAY=Date.parse((NOTES[0].p.match(/\d+ \w{3} \d{4}/)||[''])[0]);
 function inPf(x){if(!x.due||S.pf==='custom'||isNaN(TODAY))return true;const e=new Date(TODAY);e.setDate(e.getDate()+(S.pf==='7d'?7:S.pf==='30d'?30:90));return Date.parse(x.due)<=e.getTime()}
-function card(x){return `<div class="mwc${x.up?' mwup':''}" data-go="${goTo(x)}" role="link" tabindex="0">${x.up?'<span class="upf">UP FIRST</span>':''}<div class="mwt"><span class="reg">${x.reg}</span><span class="stp">Step ${stepN(x)}</span>${x.gr?`<span class="gr ${x.gr}">${x.gr}</span>`:''}${x.b?'<span class="tag blk">Blocking</span>':''}<span class="chev" aria-hidden="true">›</span></div><h3>${x.w}</h3>${x.due?`<div class="d"><span>${x.asg?x.asg+' · ':''}Due ${x.due}</span><span class="ok2">${OK}On track</span></div>`:''}${x.fl?`<div class="mw-fl"><span class="mw-flag${x.fk?' ok':''}">${x.fl}</span></div>`:''}</div>`}
+function card(x){return `<div class="mwc${x.up?' mwup':''}" data-go="${goTo(x)}" role="link" tabindex="0">${x.up?'<span class="upf">UP FIRST</span>':''}<div class="mwt"><span class="reg">${x.reg}</span><span class="stp">${x.ex?'Exit':'Step '+stepN(x)}</span>${x.gr?`<span class="gr ${x.gr}">${x.gr}</span>`:''}${x.b?'<span class="tag blk">Blocking</span>':''}<span class="chev" aria-hidden="true">›</span></div><h3>${x.w}</h3>${x.due?`<div class="d"><span>${x.asg?x.asg+' · ':''}Due ${x.due}</span><span class="ok2">${OK}On track</span></div>`:''}${x.fl?`<div class="mw-fl"><span class="mw-flag${x.fk?' ok':''}">${x.fl}</span></div>`:''}</div>`}
 function focus(){
   const q=S.fq.toLowerCase();
   let L=ALL.filter(x=>inPf(x)&&(S.ff==='all'||(S.ff==='blocked')===!!x.b)&&(!q||x.reg.toLowerCase().includes(q))).slice().sort((a,b)=>(!a.b)-(!b.b)||dd(a,b));
@@ -1462,7 +1465,7 @@ function all(){
   const h=(k,l)=>`<span><button type="button" data-sort="${k}">${l} ${SORT}</button></span>`;
   el.className='mw-tb';
   el.innerHTML=`<div class="th">${h('due','DUE')}${h('reg','REG')}${h('w','YOUR TASK')}${h('st','STEP')}${h('tone','STATUS')}<span></span></div>`+
-   L.slice(s0,s1).map(x=>`<div class="trw${x.b?' blkrow':''}" data-go="${goTo(x)}"><span class="mw-due">${x.due||'<i class="mw-na">—</i>'}</span><span><span class="reg">${x.reg}</span></span><span class="w">${x.b?'<span class="tag blk">Blocking</span>':''}<span class="wt" title="${x.w}">${x.w}</span></span><span class="mw-st2"><span class="gt">${x.g}</span><b>${x.st}</b><span class="stph stph-${x.ph.toLowerCase()}"><i></i>${x.ph}</span></span><span>${x.tone?`<span class="tone">${CAL}${x.tone}</span>`:''}</span><span class="oc"><a class="${x.b?'mint':'gh mw-open'}" href="${goTo(x)}">Open</a></span></div>`).join('');
+   L.slice(s0,s1).map(x=>`<div class="trw${x.b?' blkrow':''}" data-go="${goTo(x)}"><span class="mw-due">${x.due||'<i class="mw-na">—</i>'}</span><span><span class="reg">${x.reg}</span></span><span class="w">${x.b?'<span class="tag blk">Blocking</span>':''}<span class="wt" title="${x.w}">${x.w}</span></span><span class="mw-st2">${x.ex?'<b>Exit</b>':`<span class="gt">${x.g}</span><b>${x.st}</b><span class="stph stph-${x.ph.toLowerCase()}"><i></i>${x.ph}</span>`}</span><span>${x.tone?`<span class="tone">${CAL}${x.tone}</span>`:''}</span><span class="oc"><a class="${x.b?'mint':'gh mw-open'}" href="${goTo(x)}">Open</a></span></div>`).join('');
 }
 function seg(sel,v){document.querySelectorAll(sel).forEach(b=>{const on=Object.values(b.dataset)[0]===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
 function render(){focus();notes();all();seg('[data-ff]',S.ff);seg('[data-fv]',S.fv);seg('[data-av]',S.av)}
@@ -1488,9 +1491,9 @@ $('#fphase').addEventListener('change',e=>{S.ph=e.target.value;S.pg=0;all()});
 $('#fsort').addEventListener('change',e=>{S.so=e.target.value;S.sk='';S.pg=0;all()});
 $('#fclr').addEventListener('click',()=>{Object.assign(S,{aq:'',ty:'',own:'',ph:'',so:'blocked',sk:'',sd:1});$('#aq').value='';$('#ftype').value='';$('#fown').value='';$('#fphase').value='';$('#fsort').value='blocked';all()});
 /* ---------- Orbit view: same data as the grid, Overview-style orbit ---------- */
-const KPI=[['today','Today items',ALL.length],['open','Open items',17+(NBW?1:0)],['pay','Awaiting payment',1+(NBW&&NBW.pay?1:0)],['blk','Blocked on parts',1]];
-if(NBW){const bl=ALL.filter(x=>x.b).length,ff={all:'All '+ALL.length,blocked:'Blocked '+bl,others:'Others '+(ALL.length-bl)};document.querySelectorAll('[data-ff]').forEach(b=>{if(ff[b.dataset.ff])b.textContent=ff[b.dataset.ff]})}
-if(NBW)document.querySelectorAll('.mw-kpis .kv b').forEach((b,i)=>{if(b.textContent!==String(KPI[i][2]))b.textContent=KPI[i][2]});
+const KPI=[['today','Today items',ALL.length],['open','Open items',17+(NBW?1:0)+EXW.length],['pay','Awaiting payment',1+(NBW&&NBW.pay?1:0)],['blk','Blocked on parts',1]];
+if(NBW||EXW.length){const bl=ALL.filter(x=>x.b).length,ff={all:'All '+ALL.length,blocked:'Blocked '+bl,others:'Others '+(ALL.length-bl)};document.querySelectorAll('[data-ff]').forEach(b=>{if(ff[b.dataset.ff])b.textContent=ff[b.dataset.ff]})}
+if(NBW||EXW.length)document.querySelectorAll('.mw-kpis .kv b').forEach((b,i)=>{if(b.textContent!==String(KPI[i][2]))b.textContent=KPI[i][2]});
 const OI={q:'M3 4h12v10H3zM3 8h12M7 4v10',focus:'M9 2.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM9 6a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',bell:'M5 13V8.5a4 4 0 0 1 8 0V13l1.5 1.5h-11zM7.5 16h3',list:'M6 4.5h9M6 9h9M6 13.5h9M3 4.5h.01M3 9h.01M3 13.5h.01',fu:'M3.5 4.5h11v10h-11zM3.5 8h11M6.5 2.5v3M11.5 2.5v3'};
 const OCOL={TODAY:'#6FD8EC',INBOX:'#8FE6C3',FOLLOW:'#C3CBCF',QUEUE:'#F2C94C'};
 const O={k:'focus',key:'',sel:'',rev:0,nodes:[]};

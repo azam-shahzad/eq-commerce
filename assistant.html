@@ -339,7 +339,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){var o=docum
 .eqac-ft span{font-size:12px;color:#66737A}.eqac-ft div{display:flex;gap:8px}
 @media (max-width:600px){.eqac{top:8px;right:8px;bottom:8px;max-width:calc(100vw - 16px)}.eqac-g{grid-template-columns:1fr}.eqac-ft{flex-wrap:wrap}}
 </style>
-<script src="bellflow.js"></script><script id="eqnp-js">
+<script src="bellflow.js"></script><script src="exits.js"></script><script id="eqnp-js">
 (function(){
 var ME={ini:'AA',name:'Ada Admin',role:'Tenant admin',co:'Truxco AB',steps:'Steps 1–25',email:'ada.admin@truxco.se',since:'30 Oct 2026',dept:'Every department',phone:'',pic:''};
 var MK='eqnpMe';try{var sv=JSON.parse(localStorage.getItem(MK)||'null');if(sv){if(typeof sv.phone==='string')ME.phone=sv.phone;if(typeof sv.pic==='string')ME.pic=sv.pic}}catch(e){}
@@ -357,7 +357,7 @@ var K='eqnpRead';function rs(){var r={};N.forEach(function(n){if(n.rd)r[n.id]=1}
 var R=rs();function save(){try{localStorage.setItem(K,JSON.stringify(R))}catch(e){}}
 /* the 25-step flow (bellflow.js) on top of the standing notifications */
 var N0=N,FS=null;function isR(n){return !!(R[n.id]||n.rd)}
-function flowSync(){var s='';try{s=localStorage.getItem('eqFlow')||''}catch(e){}if(s===FS)return false;FS=s;N=(window.eqFlowNotes?eqFlowNotes():[]).concat(N0);return true}
+function flowSync(){var s='';try{s=(localStorage.getItem('eqFlow')||'')+(localStorage.getItem('eqExi')||'')}catch(e){}if(s===FS)return false;FS=s;N=(window.eqFlowNotes?eqFlowNotes():[]).concat(N0);return true}
 flowSync();
 function unread(){return N.filter(function(n){return !isR(n)}).length}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -446,7 +446,7 @@ document.addEventListener('keydown',function(e){if(!AC)return;
 addEventListener('storage',function(e){if(e.key===K){R=rs();badge()}if(e.key===MK){try{var v=JSON.parse(e.newValue||'null')||{};ME.phone=v.phone||'';ME.pic=v.pic||''}catch(x){}applyPic()}});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 var mq=0;function mo(){if(mq)return;mq=requestAnimationFrame(function(){mq=0;if(flowSync())refresh();if(document.querySelector('[data-soon="Notifications"],[data-soon="Account"]'))init()})}
-addEventListener('storage',function(e){if((e.key==='eqFlow'||e.key===null)&&flowSync())refresh()});
+addEventListener('storage',function(e){if((e.key==='eqFlow'||e.key==='eqExi'||e.key===null)&&flowSync())refresh()});
 function watch(){if(document.body&&window.MutationObserver)new MutationObserver(mo).observe(document.body,{childList:true,subtree:true})}
 if(document.body)watch();else document.addEventListener('DOMContentLoaded',watch);
 })();
