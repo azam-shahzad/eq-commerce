@@ -1085,8 +1085,8 @@ body.vorb #fnO{display:block;position:absolute;left:528px;right:0;top:-6px;botto
 
   <div id="slMain">
   <section class="fn-tot" aria-label="Totals">
-    <div class="glass fn-t"><small>Capital tied up</small><b>20,3 MSEK<em>booked</em></b><span>incl. VAT</span></div>
-    <div class="glass fn-t"><small>Expected margin</small><b>3,8 MSEK<em>expected</em></b><span>excl. VAT</span></div>
+    <div class="glass fn-t"><small>Capital tied up</small><b>20,4 MSEK<em>booked</em></b><span>excl. VAT</span></div>
+    <div class="glass fn-t"><small>Expected margin</small><b>3,6 MSEK<em>expected</em></b><span>excl. VAT</span></div>
     <div class="glass fn-t"><small>Buses bought, not closed</small><b>17</b></div>
     <div class="glass fn-t"><small>In stock</small><b>16</b></div>
     <div class="glass fn-t"><small>Bought, not received</small><b>1</b></div>
@@ -1360,7 +1360,7 @@ function sorted(sec){var o=S.sort[sec.k]||{k:'reg',d:-1};var L=sec.rows.filter(m
 function hb(sec,k,label,cls){var o=S.sort[sec.k]||{k:'reg',d:-1},on=o.k===k,ic=on?(o.d>0?I.up:I.down):I.sort;return'<button type="button" class="'+(cls||'')+'" data-sls="'+sec.k+':'+k+'"'+(on?' aria-sort="'+(o.d>0?'ascending':'descending')+'"':'')+'>'+(cls==='r'?ic+' '+label:label+' '+ic)+'</button>'}
 function row(b,sec){return'<div class="sl-tr" role="button" tabindex="0" data-slrow="'+b.reg+'" data-slsec="'+sec.k+'" aria-label="Open '+b.reg+'"><span class="reg">'+b.reg+'</span><span class="sl-v">'+esc(b.veh)+'</span><span class="sl-v">'+b.st+'</span>'
  +(b.pu!=null?'<span class="fn-m"><b>'+kr(b.pu)+' SEK</b><small>'+b.src+' · excl. VAT</small></span>':'<span class="sl-d r">—</span>')
- +(b.mg!=null?'<span class="fn-m"><b>'+mgTxt(b)+'</b><small>'+(b.rs?'result':'expected')+'</small></span>':'<span class="sl-d r">—</span>')
+ +(b.mg!=null?'<span class="fn-m"><b>'+mgTxt(b)+'</b><small>'+(b.rs||isClosed(b)?'result':'expected')+'</small></span>':'<span class="sl-d r">—</span>')
  +'<span class="fn-dy">'+(b.days==null?'Not bought yet':b.days+' days in stock')+'</span><span class="sl-go" aria-hidden="true">'+I.arr+'</span></div>'}
 function money(b){if(b.pu==null)return'';if(b.rt)return'<dl class="fn-kv"><div><dt>Purchase</dt><dd>'+kr(b.pu)+' SEK</dd></div><div><dt>Refund</dt><dd>'+(b.rf==null?'—':kr(b.rf)+' SEK')+'</dd></div><div><dt>Result</dt><dd class="b">'+mgTxt(b)+'</dd></div></dl>';var kv=[['Purchase',kr(b.pu)+' SEK'],['Prep',kr(b.prep)+' SEK']];if(b.sale!=null)kv.push(['Sale',kr(b.sale)+' SEK']);kv.push(['Margin',mgTxt(b),1]);
  return'<dl class="fn-kv">'+kv.map(function(k){return'<div><dt>'+k[0]+'</dt><dd'+(k[2]?' class="b"':'')+'>'+k[1]+'</dd></div>'}).join('')+'</dl>'}
@@ -1376,6 +1376,7 @@ function secHtml(sec){var L=sorted(sec),n=L.length,g=S.view[sec.k]==='grid',orb=
   +'<div class="sl-tf"><span>Showing '+(pg*per+1)+'-'+(pg*per+P.length)+' of '+n+'</span>'+(pages>1?'<span class="sl-pg"><button type="button" data-slpg="'+sec.k+':-1" aria-label="Previous page"'+(pg?'':' disabled')+'><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>Page '+(pg+1)+' of '+pages+'<button type="button" data-slpg="'+sec.k+':1" aria-label="Next page"'+(pg<pages-1?'':' disabled')+'>'+I.chev+'</button></span>':'')+'</div></div>'}
  return'<section class="sl-sec" id="sec-'+sec.k+'"><div class="sl-sh"><h2>'+sec.t+'</h2><span class="n">'+sec.rows.length+'</span>'+seg+'</div>'+body+'</section>'}
 function render(){
+ totDraw($('#slMain .fn-tot'));
  if(document.body.classList.contains('vorb')){oPanel();return}
  var T=[['all','All']].concat(SECS.map(function(s){return[s.k,s.t]}));
  $('#slTabs').innerHTML=T.map(function(t){var on=S.tab===t[0];return'<button type="button" class="sl-tab'+(on?' on':'')+'" data-slt="'+t[0]+'" aria-pressed="'+on+'">'+t[1]+'</button>'}).join('');
@@ -1384,7 +1385,18 @@ function render(){
  document.querySelectorAll('[data-slv]').forEach(function(b){var on=b.dataset.slv==='grid'?all:none;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
 }
 /* orbit panel: the same sections, one at a time, beside the orbit */
-function sumSec(){var all=PNL.concat([PVK]),nr=function(b){return/^Purchased/.test(b.st)};
+/* the totals come from the buses below: bought and not closed. NOT119 leaves when it is handed over (step 25) or back at the seller.
+   Capital = purchase, plus prep once the bus is in stock; for NOT119 the repairs and finish that were really booked. PVK742 has no figures yet. */
+function isClosed(b){if(b!==FB||!FB)return false;var J=pjOf(b.reg);return!!(FB.rt&&FB.rt.k==='done')||!!(J&&J.sa&&J.sa.paidAt&&J.hand)}
+function spent(J){return(J&&J.rep&&+J.rep.spent||0)+(J&&J.wash&&+J.wash.spent||0)}
+function ms(n){return(n<0?'−':'')+(Math.abs(n)/1e6).toFixed(1).replace('.',',')}
+function totals(){var s=sumSec(),c=0,m=0,no=[];s.all.forEach(function(b){if(b.pu==null){no.push(b.reg);return}c+=b.pu+(b===FB?spent(pjOf(b.reg)):s.nrec.indexOf(b)>-1?0:b.prep||0);m+=b.mg||0});
+ return{cap:c,mg:m,all:s.all.length,stock:s.stock.length,nrec:s.nrec.length,no:no}}
+/* writes only what changed, so countup.js does not start again */
+function totDraw(box,all){var t=totals(),n=box.querySelectorAll('.fn-t'),v=[ms(t.cap)+' MSEK',ms(t.mg)+' MSEK',t.all,t.stock,t.nrec].map(String);
+ v.forEach(function(x,i){var b=n[i]&&n[i].querySelector('b');if(!b||(!all&&b.dataset.v===x))return;b.dataset.v=x;b.innerHTML=x+(i<2?'<em>'+(i?'expected':'booked')+'</em>':'')});
+ [0,1].forEach(function(i){var e=n[i]&&n[i].querySelector('span'),x='excl. VAT'+(t.no.length?' · '+t.no.join(', ')+' has no figures':'');if(e&&e.textContent!==x)e.textContent=x})}
+function sumSec(){var all=PNL.concat([PVK]).filter(function(b){return!isClosed(b)}),nr=function(b){return/^Purchased/.test(b.st)};
  return{k:'all',t:'All buses',all:all,stock:all.filter(function(b){return!nr(b)}),nrec:all.filter(nr)}}
 function oPanel(){var k=O.k,o=$('#fnO'),sec=SECS.filter(function(s){return s.k===k})[0],sum=k==='cap'||k==='mg';
  o.classList.toggle('rec',k==='rec'||k==='scr');$('#fnOTop').innerHTML='';
@@ -1393,7 +1405,7 @@ function oPanel(){var k=O.k,o=$('#fnO'),sec=SECS.filter(function(s){return s.k==
  var ch,cn,v;
  if(sum){var ss=sumSec();if(k==='mg')S.chip='all';ch=k==='cap'?[['all','All',ss.all.length,'#A9B3B8'],['stock','In stock',ss.stock.length,'#6FD8EC'],['nrec','Not received',ss.nrec.length,'#F2C94C']]:[['all','All',ss.all.length,'#A9B3B8']];
   sec={k:'all',t:'All buses',rows:ss[S.chip]||ss.all};cn=sec.rows.length+(sec.rows.length===1?' bus':' buses');
-  if(k==='cap')$('#fnOTop').innerHTML='<div class="fn-ot">'+$('#slMain .fn-tot').innerHTML+'</div>'}
+  if(k==='cap'){$('#fnOTop').innerHTML='<div class="fn-ot">'+$('#slMain .fn-tot').innerHTML+'</div>';totDraw($('#fnOTop'),1)}}
  else{ch=[['all','All',sec.rows.length,'#A9B3B8']];cn=sec.rows.length+(k==='pnl'?' buses':k==='pro'?' due':' open')}
  v=S.view[sec.k]==='grid';
  $('#fnOR1').innerHTML=ch.map(function(c){var on=(sum?S.chip:'all')===c[0];return'<button type="button" class="fn-chip'+(on?' on':'')+'"'+(sum?' data-fnchip="'+c[0]+'"':'')+' aria-pressed="'+on+'" style="--cc:'+c[3]+'">'+c[1]+' <small>'+c[2]+'</small></button>'}).join('')
@@ -1441,7 +1453,7 @@ function agOf(reg){return FLOW.deals[reg]&&FLOW.deals[reg].agreed||null}
 function paOf(reg){return FLOW.deals[reg]&&FLOW.deals[reg].pa||null}
 function pjOf(reg){return FLOW.projects&&FLOW.projects[reg]||null}
 var FB=null,PA={ask:0};
-(function(){var L=flowLead('NOT119'),A=agOf('NOT119');if(!L||!L.g1||!A)return;var J2=pjOf('NOT119'),X2=J2&&J2.g2,X3=X2&&J2.g3,g=X2?Object.assign({},L.g1,{grade:X2.grade,target:X3?X3.target:X2.target,pb:X3?X3.budget:X2.est}):L.g1,G=['Bronze','Silver','Gold'],up=G.indexOf(g.target)-G.indexOf(g.grade),D3=J2&&J2.deal,er=D3?D3.price:g.er,mg=er-A.price-g.pb;
+(function(){var L=flowLead('NOT119'),A=agOf('NOT119');if(!L||!L.g1||!A)return;var J2=pjOf('NOT119'),X2=J2&&J2.g2,X3=X2&&J2.g3,g=X2?Object.assign({},L.g1,{grade:X2.grade,target:X3?X3.target:X2.target,pb:J2.wash&&J2.rep?spent(J2):X3?X3.budget:X2.est}):L.g1,G=['Bronze','Silver','Gold'],up=G.indexOf(g.target)-G.indexOf(g.grade),D3=J2&&J2.deal,er=D3?D3.price:g.er,mg=er-A.price-g.pb;
  FB=B('NOT119',L.mm||'Volvo 9700 HD',2018,g.grade.toUpperCase(),up>0?g.target.toUpperCase():'',up>1?'UPGRADE TWO BANDS':up>0?'UPGRADE ONE BAND':'HOLD',null,'',A.price,g.pb,D3?D3.price:null,mg,(mg/er*100).toFixed(1).replace('.',','),[0,0,0,0,0],'agreed');FB.seller=L.from||'Nettbuss Sør AS';FB.g1=g;paSt();S.view.pa='list';if(payOf('NOT119')){FB.days=0;FB.pay=[1,1,0,0,0];SECS[3].rows.push(FB);if(D3)saPlace()}else if(invOf('NOT119'))SECS[1].rows.push(FB);else if(fxOf('NOT119'))SECS[0].rows.push(FB)})();
 
 /* ---------- step 24: säljavtal in Scrive, proforma from Fortnox, the buyer pays ---------- */
@@ -1496,7 +1508,7 @@ function rcvOf(reg){var J=pjOf(reg);return J&&J.lg&&J.lg.del&&J.lg.del.cust||nul
 function paSt(){paSt0();rtSt()}
 function paSt0(){var P=paOf(FB.reg);FB.st=pjOf(FB.reg)&&pjOf(FB.reg).g4&&pjOf(FB.reg).lst&&pjOf(FB.reg).lst.pub&&pjOf(FB.reg).inq?(pjOf(FB.reg).deal?(pjOf(FB.reg).sa&&pjOf(FB.reg).sa.paidAt?(pjOf(FB.reg).hand?'Closed · step 25 done':'Paid · step 25'):pjOf(FB.reg).sa&&pjOf(FB.reg).sa.truxcoAt?'Signed, awaiting payment · step 24':pjOf(FB.reg).sa?'Säljavtal out · step 24':'Deal agreed · step 24'):'Buyer offer · step 23'):pjOf(FB.reg)&&pjOf(FB.reg).g4&&pjOf(FB.reg).lst&&pjOf(FB.reg).lst.pub?'Listed · step 22':pjOf(FB.reg)&&pjOf(FB.reg).g4&&pjOf(FB.reg).lst&&pjOf(FB.reg).lst.done?'Listing draft · step 21':pjOf(FB.reg)&&pjOf(FB.reg).g3&&pjOf(FB.reg).g4?'G4 passed · step 20':pjOf(FB.reg)&&pjOf(FB.reg).g3&&pjOf(FB.reg).so?'At G4 · step 19':pjOf(FB.reg)&&pjOf(FB.reg).g2&&pjOf(FB.reg).g3&&pjOf(FB.reg).rep&&pjOf(FB.reg).wash?'In prep · step 18':pjOf(FB.reg)&&pjOf(FB.reg).g2&&pjOf(FB.reg).g3&&pjOf(FB.reg).rep?'In prep · step 17':pjOf(FB.reg)&&pjOf(FB.reg).g2&&pjOf(FB.reg).g3?'In prep · step 16':pjOf(FB.reg)&&pjOf(FB.reg).g2?'In prep · step 15':rcvOf(FB.reg)?'In stock · received step 13':payOf(FB.reg)?'Purchased · seller paid · step 11':invOf(FB.reg)?'Invoice booked · step 10':fxOf(FB.reg)?'Fortnox project open · step 9':pjOf(FB.reg)?'Project opened · step 8':!P?(agOf(FB.reg).fig?'Agreement to send · step 7':'Figures to confirm · step 7'):P.truxcoAt?'Signed · step 7':'Waiting for signature · step 7'}
 var SCR=null;
-function paInject(){if(!FB)return;paSt();var gone=FB.rt&&FB.rt.k==='done'?1:0;var kb=document.querySelectorAll('#slMain .sl-kpis .sl-kpi b');[0,1,2].forEach(function(i){if(kb[i]&&kb[i].textContent!==String(SECS[i].rows.length))kb[i].textContent=SECS[i].rows.length});var FI=fxItems(),fd=document.querySelectorAll('#slMain .fn-rec .r5-k dd'),fv=[16+FI.filter(function(x){return x.fxAt}).length,FI.filter(function(x){return!x.fxAt}).length];var tb=document.querySelectorAll('#slMain .fn-t b'),tv={2:PNL.length+1-gone,3:16+(rcvOf(FB.reg)?1:0)-gone,4:(payOf(FB.reg)&&!rcvOf(FB.reg)?2:1)};for(var t in tv)if(tb[t]&&tb[t].textContent!==String(tv[t]))tb[t].textContent=tv[t];for(var q=0;q<2;q++)if(fd[q]&&fd[q].textContent!==String(fv[q]))fd[q].textContent=fv[q];if(S.tab==='all'&&!fxOf(FB.reg))$('#slSecs').insertAdjacentHTML('afterbegin',secHtml({k:'pa',t:'Purchase agreements (Scrive)',rows:[FB]}));if(S.tab==='all'&&rtBox()){S.view.ref=S.view.ref||'list';$('#slSecs').insertAdjacentHTML('afterbegin',secHtml({k:'ref',t:'Refund from the seller',rows:[FB]}))}
+function paInject(){if(!FB)return;paSt();var kb=document.querySelectorAll('#slMain .sl-kpis .sl-kpi b');[0,1,2].forEach(function(i){if(kb[i]&&kb[i].textContent!==String(SECS[i].rows.length))kb[i].textContent=SECS[i].rows.length});var FI=fxItems(),fd=document.querySelectorAll('#slMain .fn-rec .r5-k dd'),fv=[16+FI.filter(function(x){return x.fxAt}).length,FI.filter(function(x){return!x.fxAt}).length];for(var q=0;q<2;q++)if(fd[q]&&fd[q].textContent!==String(fv[q]))fd[q].textContent=fv[q];if(S.tab==='all'&&!fxOf(FB.reg))$('#slSecs').insertAdjacentHTML('afterbegin',secHtml({k:'pa',t:'Purchase agreements (Scrive)',rows:[FB]}));if(S.tab==='all'&&rtBox()){S.view.ref=S.view.ref||'list';$('#slSecs').insertAdjacentHTML('afterbegin',secHtml({k:'ref',t:'Refund from the seller',rows:[FB]}))}
  var P=paOf(FB.reg),v=[2+(P&&!P.truxcoAt?1:0),16+(P&&P.truxcoAt?1:0),1+(P&&P.sellerAt&&!P.truxcoAt?1:0)],dd=document.querySelectorAll('#slMain .fn-scr .r5-k dd');
  if(SCR&&SCR.join()===v.join())return;SCR=v;for(var i=0;i<3;i++)if(dd[i]&&dd[i].textContent!==String(v[i]))dd[i].textContent=v[i]}
 var CK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -1681,7 +1693,7 @@ var OCOL={QUEUES:'#8FE6C3',FIGURES:'#6FD8EC',SUMMARY:'#6FD8EC'};
 var O={k:'pnl',key:'',sel:'',rev:0,nodes:[],ids:[]};
 function f1(v){return v.toFixed(1)}
 function cnt(rows){return rows.filter(match).length}
-function nodes(){var ns=[{k:'cap',grp:'SUMMARY',tag:'SUMMARY',title:'Summary',mini:'20,3 MSEK',icon:OI.sum,label:'Summary: 20,3 MSEK'},
+function nodes(){var ns=[{k:'cap',grp:'SUMMARY',tag:'SUMMARY',title:'Summary',mini:ms(totals().cap)+' MSEK',icon:OI.sum,label:'Summary: '+ms(totals().cap)+' MSEK'},
  {k:'rec',grp:'SUMMARY',tag:'FORTNOX',title:'Daily reconciliation',mini:'16',icon:OI.rec,label:'Daily reconciliation: 16 matched'},
  {k:'scr',grp:'SUMMARY',tag:'SCRIVE',title:'Contracts',mini:'16',icon:OI.scr,label:'Contracts in Scrive: 16 signed'}].concat(SECS.map(function(s){return{k:s.k,grp:'QUEUES',tag:s.k==='inv'||s.k==='pay'?'QUEUE · BUY SIDE':'QUEUE',title:NT[s.k],mini:String(s.rows.length),icon:OI[s.k],dim:!cnt(s.rows),label:s.t+': '+s.rows.length}}));O.ids=ns.map(function(n){return n.k});return ns}
 function geo(){var v=$('#orbitV'),T=v.offsetTop,zh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--zh'))||innerHeight;
@@ -1723,10 +1735,10 @@ function rs(i,html,tag,cls){tag=tag||'div';return'<'+tag+' class="o-rs '+(cls||'
 function readout(k){var sec=SECS.filter(function(s){return s.k===k})[0];
  if(sec&&k!=='pnl'){var b=sec.rows[0],n=sec.rows.length,lo=function(t){return t.charAt(0).toLowerCase()+t.slice(1)};
   return{tg:{inv:'BUY SIDE',pay:'BUY SIDE',pro:'DUE'}[k],tt:NT[k],vl:n,sb:[{inv:'invoice to book,',pay:'seller to pay,',pro:'proforma due,'}[k],b.reg+' · '+b.veh+',',lo(b.st)],ol:b.pu!=null?kr(b.pu)+' SEK '+b.src:b.days+' days in stock',pct:n/17}}
- if(k==='pnl')return{tg:'IN STOCK',tt:NT.pnl,vl:PNL.length,sb:['buses with a P&L,','capital tied up 20,3 MSEK,','margin 3,8 MSEK expected'],ol:'Fortnox: 16 matched',pct:PNL.length/17};
- var top=PNL.slice().sort(function(a,b){return b.mg-a.mg})[0],ss=sumSec();
- return{cap:{tg:'SUMMARY · BOOKED',tt:'Capital tied up',vl:'20,3',sb:['MSEK booked, incl. VAT,',ss.all.length+' buses bought,','not yet closed'],ol:ss.stock.length+' in stock · '+ss.nrec.length+' not received',pct:1},
-  mg:{tg:'SUMMARY · EXPECTED',tt:'Expected margin',vl:'3,8',sb:['MSEK expected, excl. VAT,','an expected figure','is an estimate'],ol:top.reg+' leads at '+top.pct+' %',pct:3.8/20.3},
+ if(k==='pnl')return{tg:'IN STOCK',tt:NT.pnl,vl:PNL.length,sb:['buses with a P&L,','capital tied up '+ms(totals().cap)+' MSEK,','margin '+ms(totals().mg)+' MSEK expected'],ol:'Fortnox: 16 matched',pct:PNL.length/17};
+ var top=PNL.slice().sort(function(a,b){return b.mg-a.mg})[0],ss=sumSec(),tt=totals();
+ return{cap:{tg:'SUMMARY · BOOKED',tt:'Capital tied up',vl:ms(tt.cap),sb:['MSEK booked, excl. VAT,',ss.all.length+' buses bought,','not yet closed'],ol:ss.stock.length+' in stock · '+ss.nrec.length+' not received',pct:1},
+  mg:{tg:'SUMMARY · EXPECTED',tt:'Expected margin',vl:ms(tt.mg),sb:['MSEK expected, excl. VAT,','an expected figure','is an estimate'],ol:top.reg+' leads at '+top.pct+' %',pct:tt.mg/tt.cap},
   rec:{tg:'FORTNOX',tt:'Reconciliation',vl:16,sb:['matched with Fortnox,','0 awaiting,','0 discrepancies'],ol:'Last run 22 Jul, 08:00',pct:1},
   scr:{tg:'SCRIVE',tt:'Contracts',vl:16,sb:['signed in Scrive,','2 sent for signing,','1 awaiting signature'],ol:'Last update 22 Jul, 08:00',pct:16/17}}[k]}
 function oRow(b,sk,rt){return'<div class="sl-or" data-slrow="'+b.reg+'" data-slsec="'+sk+'" role="button" tabindex="0" aria-label="Open '+b.reg+'"><span class="reg">'+b.reg+'</span><span class="sl-v" style="font-size:14px">'+esc(b.veh)+' <span class="sl-d" data-yr="'+b.yr+'"></span><small style="display:block;font-size:12.5px;color:var(--mut)">'+b.st+' · '+b.days+' days in stock'+(b.pu!=null?' · '+kr(b.pu)+' SEK '+b.src:'')+'</small></span><span class="gs">'+grades(b)+'</span><span class="gs" style="justify-content:flex-end;font:600 13px var(--body);color:var(--hi);white-space:nowrap">'+(rt==='pu'?kr(b.pu)+' SEK':b.mg!=null?mgTxt(b):'<span class="sl-d">—</span>')+'</span></div>'}

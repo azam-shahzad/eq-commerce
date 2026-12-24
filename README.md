@@ -43,6 +43,8 @@ With **View as: Driver**, `mywork.html` shows the driver's jobs, Form 1 (pre-dep
 
 `damage.html#return-NOT119` is the return of a bus to the seller: the seller's answer, the approval, the signed agreement, the settlement and the trip back. Logistics plans the trip at `logistics.html#return-NOT119`; the driver hands the bus over at `mywork.html#driver-NOT119` once the agreement is signed and the money is in. Only then does the return close. The code is in `returnflow.js` and `returnflow.css`. Its approval also shows in `approvals.html`. Finance shows the refund at `finance.html#refund-NOT119`.
 
+The totals on `finance.html` are added up from its own bus rows (`totals()`): purchase plus prep, excl. VAT, for buses that are bought and not closed.
+
 `journey.html` is an old address. It now opens NOT119 in `projects.html`.
 
 ## Colour palette
