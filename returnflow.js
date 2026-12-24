@@ -1,5 +1,6 @@
 /* The return of a bus to the seller, after Sales decided "Send it back to the seller" (salesdecide.js).
-   Kept in eqFlow: projects.NOT119.lg.del.ret = {seller, no[], back[], ok, agr, set}.
+   Kept in eqFlow: projects.NOT119.lg.del.ret = {seller, no[], back[], ok, agr, set, trip, home}.
+   trip = Logistics' plan (logistics.html#return-NOT119), home = the driver's handover to the seller (mywork.html#driver-NOT119).
    Stages (Figma, Damage and exits): Talking to the seller, Waiting for the approver's sign-off, Return under way, closed.
    The stage itself is worked out in bellflow.js: window.eqReturn(project). */
 (function(){
@@ -37,8 +38,9 @@ function html(){var F=read(),J=proj(F),T=window.eqReturn(J),V,R,D,S,p,df;if(!T)r
  +'<div class="rf-st">'+st(1,"Seller's answer",R.seller?['They take the bus back and pay '+kr(R.seller.amt)+' SEK. '+esc(R.seller.at)+' by '+esc(R.seller.by),esc(R.seller.note)]:['Omer Duranni (Sales) talks to '+esc(S.co)+'.'],R.seller,T.k==='talk')
  +st(2,'Approval',R.ok?['Approved '+esc(R.ok.at)+' by '+esc(R.ok.by)].concat(R.ok.note?[esc(R.ok.note)]:[]):[R.seller?'Waiting for Ada Admin.':'Opens when the seller takes the bus back.'],R.ok,T.k==='appr')
  +st(3,'Signed agreement',R.agr?['Signed '+esc(R.agr.date)+' · Scrive '+esc(R.agr.ref)]:[R.ok?'Omer Duranni (Sales) gets it signed in Scrive.':'Opens when the return is approved.'],R.agr,T.k==='way')
- +st(4,'Settlement',R.set?[kr(R.set.amt)+' SEK received '+esc(R.set.date)+' · '+esc(R.set.ref)]:[R.ok?'Qamar Ali (Finance) records the money.':'Opens when the return is approved.'],R.set,T.k==='way')+'</div>'
- +(T.k==='done'?'<div class="sd-bx ok"><b>Return closed '+esc(T.at)+'</b><small>'+REG+' has left the stock and the pipeline.</small></div>':form(F,J,T,R))
+ +st(4,'Settlement',R.set?[kr(R.set.amt)+' SEK received '+esc(R.set.date)+' · '+esc(R.set.ref)]:[R.ok?'Qamar Ali (Finance) records the money.':'Opens when the return is approved.'],R.set,T.k==='way')
+ +st(5,'Bus back at the seller',R.home?['Handed over '+esc(R.home.at)+' by '+esc(R.home.by)+'. Received by '+esc(R.home.who)+'.',esc(R.home.km)+' km, keys: '+esc(R.home.keys)+'.'].concat(R.home.flags.map(esc)):R.trip?[esc(R.trip.drv)+' takes it to '+esc(R.trip.to)+' on '+esc(R.trip.date)+'.',T.go?'The driver can leave.':'The driver leaves when the agreement is signed and the money is in.']:[R.ok?'Javad Asghar (Logistics) plans the trip.':'Opens when the return is approved.'],R.home,T.k==='way')+'</div>'
+ +(T.k==='done'?'<div class="sd-bx ok"><b>Return closed '+esc(T.at)+'</b><small>'+REG+' has left the stock and the pipeline.</small></div>':form(F,J,T,R)+(T.k==='way'&&(!R.trip||T.go)?'<div class="rf-fm"><h4>Bus back at the seller<small>'+(R.trip?esc(R.trip.drv)+' · Driver. The handover is on the driver’s My Work.':'Javad Asghar · Logistics. The plan is made on the Logistics page.')+'</small></h4><div class="rf-ac"><a class="gh" href="'+(R.trip?'mywork.html#driver-':'logistics.html#return-')+REG+'">'+(R.trip?'Open the driver’s job':'Plan the trip back')+'</a></div></div>':''))
  +'</div><div class="df"><button class="gh" type="button" data-close>Close</button><span style="margin-left:auto"></span>'+(T.k==='talk'||T.k==='appr'?'<a class="gh" style="text-decoration:none" href="sales.html#decide-'+REG+'">Open the decision</a>':'')+'<a class="gh" style="text-decoration:none" href="projects.html#'+REG+'">Open the project</a></div>'}
 function open(){W='';var h=html();if(!h)return false;P.open(h);return true}
 function redraw(focus){P.draw(html());var e=$(focus||'#drw [data-close]');e&&e.focus({preventScroll:true})}
@@ -47,13 +49,14 @@ function go(k){var F=read(),J=proj(F),T=window.eqReturn(J),bad=[];
  if(!T||T.k!==need||(k==='agr'&&R.agr)||(k==='set'&&R.set)){redraw();if(window.eqToast)eqToast({type:'warning',title:'Not saved',msg:'This return changed in another tab. Check it and try again.'});return}
  function er(id,on){$('#'+id+'F').classList.toggle('bad',on);if(on)bad.push('#'+id)}
  function v(id){var e=$('#'+id);return e?e.value.trim():''}
+ function nx(){var n=window.eqReturn(J).nx;return'Next: '+low(n)+'.'}
  var at=stamp(),msg;
  if(k==='yes'){er('rfAmt',!num(v('rfAmt')));er('rfNt',!v('rfNt'));if(!bad.length){R.seller={at:at,by:'Omer Duranni',amt:num(v('rfAmt')),note:v('rfNt')};msg=['Sent for approval','Ada Admin approves the return.']}}
  if(k==='no'){er('rfNt',!v('rfNt'));if(!bad.length){(R.no=R.no||[]).push({at:at,by:'Omer Duranni',note:v('rfNt')});msg=['Their answer is saved','Talk to them again or change the decision.']}}
  if(k==='back'){er('rfNt',!v('rfNt'));if(!bad.length){(R.back=R.back||[]).push({at:at,by:'Ada Admin',why:v('rfNt'),was:R.seller});delete R.seller;msg=['Sent back to Sales','Omer Duranni talks to the seller again.']}}
- if(k==='ok'){R.ok={at:at,by:'Ada Admin',note:v('rfNt')};msg=['Return approved','Next: the signed agreement and the settlement.']}
- if(k==='agr'){er('rfAd',!v('rfAd')||v('rfAd')>iso());er('rfAr',!v('rfAr'));if(!bad.length){R.agr={at:at,by:'Omer Duranni',date:dfm(v('rfAd')),ref:v('rfAr')};msg=['Agreement saved',R.set?'The return is closed.':'Next: Finance records the settlement.']}}
- if(k==='set'){er('rfSa',num(v('rfSa'))!==R.seller.amt);er('rfSd',!v('rfSd')||v('rfSd')>iso());er('rfSr',!v('rfSr'));if(!bad.length){R.set={at:at,by:'Qamar Ali',amt:num(v('rfSa')),date:dfm(v('rfSd')),ref:v('rfSr')};msg=['Settlement saved',R.agr?'The return is closed.':'Next: Sales gets the agreement signed.']}}
+ if(k==='ok'){R.ok={at:at,by:'Ada Admin',note:v('rfNt')};msg=['Return approved','Next: the signed agreement, the settlement and the trip back.']}
+ if(k==='agr'){er('rfAd',!v('rfAd')||v('rfAd')>iso());er('rfAr',!v('rfAr'));if(!bad.length){R.agr={at:at,by:'Omer Duranni',date:dfm(v('rfAd')),ref:v('rfAr')};msg=['Agreement saved',nx()]}}
+ if(k==='set'){er('rfSa',num(v('rfSa'))!==R.seller.amt);er('rfSd',!v('rfSd')||v('rfSd')>iso());er('rfSr',!v('rfSr'));if(!bad.length){R.set={at:at,by:'Qamar Ali',amt:num(v('rfSa')),date:dfm(v('rfSd')),ref:v('rfSr')};msg=['Settlement saved',nx()]}}
  if(bad.length){$(bad[0]).focus();return}
  try{localStorage.setItem('eqFlow',JSON.stringify(F))}catch(e){}W='';P.saved();redraw();if(window.eqToast)eqToast({type:'success',title:msg[0]+' · '+REG,msg:msg[1]})}
 document.addEventListener('click',function(e){var t=e.target.closest('[data-rfw],[data-rfgo]');if(!t||!P)return;if(t.dataset.rfgo){go(t.dataset.rfgo);return}W=t.dataset.rfw;redraw('[data-rfw='+W+']')});

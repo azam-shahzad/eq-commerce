@@ -2,6 +2,7 @@
    Shown on mywork.html while View as is Driver.
    NOT119 lives in the shared 25-step flow (localStorage 'eqFlow'): the job opens when Logistics plans the collection
    (step 12); Form 1 is kept in projects.NOT119.lg.f1 and Form 2 in lg.f2 + lg.del, which the depot manager signs for (step 13).
+   When Sales sends the bus back, Logistics plans the trip (lg.del.ret.trip) and the driver hands it over with form 3 (lg.del.ret.home).
    The other jobs are sample rows and are kept in localStorage 'eqDrv'; once Form 2 is in, the bus shows on depot.html. */
 (function(){
 var root=document.querySelector('#app'),wrap=document.querySelector('.wrap'),hd=document.querySelector('.hd');if(!root||!wrap||!hd)return;
@@ -55,8 +56,14 @@ var F={1:{t:'Form 1 · Pre-departure inspection',n:'Form 1',steps:[
  {n:'Noises and smells',cap:'Noises and smells (whole drive)',L:many('o3',['No unusual noise from the engine bay','No unusual noise from the wheels or suspension','No unusual noise from the drivetrain','No burning smell','No exhaust smell inside the cabin','No fuel or diesel smell'])},
  {n:'Warning lights during drive',nomark:1,L:[L('o3','No dashboard warning light came on during the drive',{h:'If one did, choose Attention or Failed and note which light, where (km or time) and if it went off.'})]},
  {n:'Transit damage',L:[L('yn','Any damage during the drive?',{def:1,h2:'If Yes: for each damage add a wide shot, a close-up and a short note of what and where. If No, you are done here.'})]},
+ {n:'Review and hand in',rev:1,L:[]}]},
+3:{t:'Return handover',n:'the handover',steps:[
+ {n:'Handover at the seller',back:1,L:[L('num','Odometer reading, from the dashboard',{q:1,u:'km',odo:3}),L('gps','Handover location (GPS-stamped)',{q:1}),L('text','Received by',{q:1,h:'The name of the person who takes the bus.'}),L('one','Keys handed over',{q:1,o:['None','1','2','3'],c:4}),
+  L('multi','Papers handed over',{q:1,h:'Tick every paper you gave them. Choose None if there were none.',o:['Registration document','Service history','Other','None'],c:2})]},
+ {n:'Vehicle photos',photos:1,L:many('photo',['Front, whole bus in frame','Rear, whole bus in frame','Driver side, full length','Passenger side, full length']).map(function(x){x.g='At the seller';return x})},
+ {n:'Transit damage',L:[L('yn','Any damage during the drive?',{def:1,h2:'If Yes: for each damage add a wide shot, a close-up and a short note of what and where. If No, you are done here.'})]},
  {n:'Review and hand in',rev:1,L:[]}]}};
-[1,2].forEach(function(f){F[f].steps.forEach(function(s,i){s.L.forEach(function(x,j){x.id='s'+(i+1)+'_'+j;x.step=i+1})})});
+[1,2,3].forEach(function(f){F[f].steps.forEach(function(s,i){s.L.forEach(function(x,j){x.id='s'+(i+1)+'_'+j;x.step=i+1})})});
 F[2].top=F[2].steps[2].L[1].id;
 
 /* ---------- jobs ---------- */
@@ -70,10 +77,13 @@ function jobs(){var D=read(DK),FL=read(FK),G=flowLg(FL),out=[];
  DEMO.forEach(function(j){var s=D[j.reg]||{};if(s.f2)return;out.push(Object.assign({},j,{f:j.f===2||s.f1?2:1,km:j.km||(s.f1&&s.f1.km)||0,sub:'VIN '+j.vin,from:j.ad}))});
  if(G&&!G.del){var L0=Object.keys(FL.leads||{}).map(function(k){return FL.leads[k]}).filter(function(l){return l&&l.reg===REG})[0]||{},PA=FL.deals&&FL.deals[REG]&&FL.deals[REG].pa;
   out.splice(Math.min(1,out.length),0,{reg:REG,vin:'YV3S8P1A7EA160903',sub:(L0.mm||'Volvo 9700 HD')+' · Pickup '+G.date,ad:G.from,from:G.from,who:PA&&PA.signer&&PA.signer.name||'Kari Nordmann',ph:L0.ph||'+46 22 33 44 55',f:G.f1?2:1,km:G.f1?int(G.f1.km):0,min:612400,site:G.site,how:G.how,drv:G.drv,flow:1})}
- return out.map(function(j){if(j.f===2){j.where=DEPOT;j.who='';j.ph=DEPOTPH;j.nomap=0}else j.where=j.ad;j.t=j.f===2?'Close the mission: the arrival report (Form 2)':'Collect the bus';j.go=j.f===2?'File the arrival report':'Start the pre-departure inspection';return j})}
+ var J=FL.projects&&FL.projects[REG],T=window.eqReturn&&J?window.eqReturn(J):null,B=T&&T.k==='way'&&G.del.ret;
+ if(B&&B.trip){var L1=Object.keys(FL.leads||{}).map(function(k){return FL.leads[k]}).filter(function(l){return l&&l.reg===REG})[0]||{},P1=FL.deals&&FL.deals[REG]&&FL.deals[REG].pa;
+  out.splice(Math.min(1,out.length),0,{reg:REG,vin:'YV3S8P1A7EA160903',sub:(L1.mm||'Volvo 9700 HD')+' · '+B.trip.date,ad:B.trip.to,from:DEPOT,who:P1&&P1.signer&&P1.signer.name||'Kari Nordmann',ph:L1.ph||'+46 22 33 44 55',f:3,km:int(G.del.km),site:B.trip.note,how:B.trip.how,drv:B.trip.drv,bay:G.del.bay,key:G.del.key,flow:1,lock:!T.go})}
+ return out.map(function(j){if(j.f===3){j.where=j.ad;j.t='Take the bus back to the seller';j.go=j.lock?'Not cleared yet':'Record the handover';return j}if(j.f===2){j.where=DEPOT;j.who='';j.ph=DEPOTPH;j.nomap=0}else j.where=j.ad;j.t=j.f===2?'Close the mission: the arrival report (Form 2)':'Collect the bus';j.go=j.f===2?'File the arrival report':'Start the pre-departure inspection';return j})}
 function job(reg){return jobs().filter(function(j){return j.reg===reg})[0]}
-function loadDraft(j){var G;if(j.flow){G=flowLg(read(FK));return G&&G.df&&G.df[j.f]||{}}var s=read(DK)[j.reg];return s&&s.d&&s.d[j.f]||{}}
-function saveDraft(j,a){if(j.flow){var FL=read(FK),G=flowLg(FL);if(!G||G.del)return false;(G.df=G.df||{})[j.f]=a;return write(FK,FL)}
+function loadDraft(j){var G;if(j.flow){G=flowLg(read(FK));if(j.f===3){var Q=G&&G.del&&G.del.ret;return Q&&Q.df||{}}return G&&G.df&&G.df[j.f]||{}}var s=read(DK)[j.reg];return s&&s.d&&s.d[j.f]||{}}
+function saveDraft(j,a){if(j.flow){var FL=read(FK),G=flowLg(FL);if(j.f===3){var T=G&&window.eqReturn(FL.projects[REG]);if(!T||!T.go)return false;G.del.ret.df=a;return write(FK,FL)}if(!G||G.del)return false;(G.df=G.df||{})[j.f]=a;return write(FK,FL)}
  var D=read(DK),s=D[j.reg]=D[j.reg]||{};(s.d=s.d||{})[j.f]=a;return write(DK,D)}
 
 /* ---------- My Work: list and grid ---------- */
@@ -81,8 +91,8 @@ var V={v:'list',p:0};try{V.v=sessionStorage.getItem('eqDrvView')==='grid'?'grid'
 var box=document.createElement('section');box.id='drvJobs';box.setAttribute('aria-label','Your jobs');wrap.appendChild(box);
 function maps(j){return j.nomap?'':'<a class="dv-map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(j.where)+'">'+I.pin+'Open in Google Maps</a>'}
 function call(j){return'<a class="dv-tel" href="tel:'+j.ph.replace(/[^+\d]/g,'')+'">'+(j.who?esc(j.who)+' · ':'')+'<span>'+esc(j.ph)+'</span></a>'}
-function goBtn(j){return'<button type="button" class="dv-go" data-dvopen="'+j.reg+'">'+j.go+'</button>'}
-function site(j){return j.site&&j.f===1?'<span class="dv-site">'+esc(j.site)+'</span>':''}
+function goBtn(j){return'<button type="button" class="dv-go" data-dvopen="'+j.reg+'"'+(j.lock?' disabled':'')+'>'+j.go+'</button>'}
+function site(j){return j.f===3?'<span class="dv-site">'+'The seller’s address. '+(j.lock?'Wait: the office has not cleared the bus to leave.':'The bus is at the depot: bay '+esc(j.bay)+', key slot '+esc(j.key)+'.')+(j.site?' '+esc(j.site):'')+'</span>':j.site&&j.f===1?'<span class="dv-site">'+esc(j.site)+'</span>':''}
 function draw(){var A=jobs(),n=A.length,per=V.v==='grid'?4:5,pn=Math.max(1,Math.ceil(n/per));if(V.p>=pn)V.p=pn-1;var P=A.slice(V.p*per,V.p*per+per),b;
  var pager='<div class="dv-pg"><span>Showing '+(V.p*per+1)+'-'+(V.p*per+P.length)+' of '+n+'</span><span class="pr"><button type="button" data-dvpg="-1" aria-label="Previous page"'+(V.p?'':' disabled')+'>'+I.l+'</button>Page '+(V.p+1)+' of '+pn+'<button type="button" data-dvpg="1" aria-label="Next page"'+(V.p<pn-1?'':' disabled')+'>'+I.r+'</button></span></div>';
  if(!n)b='<div class="dv-tb"><div class="dv-none"><b>No jobs today</b><span>A job opens here when Logistics plans a collection for you.</span></div></div>';
@@ -108,6 +118,7 @@ function linesOf(i){var s=F[S.f].steps[i-1],out=s.L.slice();
  return out}
 function err(x){var v=A(x.id);if(!v)return'';var n=x.odo?int(v):num(v);
  if(x.odo===1){return S.j.min&&n<S.j.min?'This is lower than the '+km(S.j.min)+' km Bilvision had. Check the reading.':''}
+ if(x.odo===3)return S.j.km&&n<S.j.km?'This is lower than the '+km(S.j.km)+' km when it came to the depot. Check the reading.':'';
  if(x.odo===2)return S.j.km&&n<S.j.km?'This is lower than the '+km(S.j.km)+' km at pickup. Check the reading.':'';
  if(isNaN(n)||n<x.min||n>x.max)return'Enter a number from '+x.min+' to '+x.max+'.';return''}
 function isOpen(x){var v=A(x.id);if(x.fit){var f=A(x.id+'f');if(!f)return true;if(f==='n')return false}
@@ -145,6 +156,8 @@ function body(){var s=F[S.f].steps[S.s-1],l=linesOf(S.s),h='';
  if(s.sum)return summary();
  if(s.rec){return'<div class="dv-bus"><b>'+S.j.reg+'</b><span>VIN '+esc(S.j.vin)+'</span></div>'+row(l[0]).replace('dv-row','dv-row nb')+fld(l[1],opts(l[1]))+fld(l[2],opts(l[2]))+fld(l[3],opts(l[3]))
   +'<div class="dv-2c">'+fld(l[4],'<button type="button" class="dv-loc'+(miss(l[4])?' miss':'')+'" data-gps="'+l[4].id+'">'+I.pin+(A(l[4].id)?'Update location':'Save location')+'</button><small class="a">'+(A(l[4].id)?esc(A(l[4].id)):'Save it when you stand at the bus.')+'</small>')+fld(l[5],numIn(l[5],0,'full')+errTx(l[5]))+'</div>'+fld(l[6],tile(l[6],'big'))}
+ if(s.back){return'<div class="dv-bus"><b>'+S.j.reg+'</b><span>VIN '+esc(S.j.vin)+'</span></div><div class="dv-2c">'+fld(l[0],numIn(l[0],0,'full')+errTx(l[0]))+fld(l[1],'<button type="button" class="dv-loc'+(miss(l[1])?' miss':'')+'" data-gps="'+l[1].id+'">'+I.pin+(A(l[1].id)?'Update location':'Save location')+'</button><small class="a">'+(A(l[1].id)?esc(A(l[1].id)):'Save it when you hand the bus over.')+'</small>')+'</div>'
+  +fld(l[2],'<span class="dv-in full'+(miss(l[2])?' miss':'')+'"><input data-in="'+l[2].id+'" autocomplete="off" aria-label="'+esc(l[2].l)+'" value="'+esc(A(l[2].id)||'')+'"></span>')+fld(l[3],opts(l[3]))+fld(l[4],opts(l[4]))}
  if(s.arr){return cap('Arrival record')+'<div class="dv-ah"><span></span><span class="dv-l">At pickup</span><span class="dv-l">At arrival</span></div>'
   +l.map(function(x,i){return'<div class="dv-ar" data-line="'+x.id+'"><span class="t"><span>'+esc(x.l)+'</span><small>'+esc(x.h)+'</small>'+(x.k==='num'?errTx(x):'')+'</span><span class="p">'+(i===0?(S.j.km?km(S.j.km)+' km':''):i===1?'<span class="dv-ph on still">'+I.ck+'Photo from pickup</span>':'')+'</span>'+(x.k==='photo'?tile(x):x.k==='num'?numIn(x,0,'full'):row(x).match(/<span class="dv-in[\s\S]*?<\/select><\/span>/)[0].replace('dv-in','dv-in full'))+'</div>'}).join('')}
  if(s.photos){var gs=[];l.forEach(function(x){var g=gs.filter(function(y){return y.n===x.g})[0];if(!g)gs.push(g={n:x.g,L:[]});g.L.push(x)});
@@ -163,14 +176,14 @@ function goRow(x){return'<div class="dv-op"><span class="t"><span>'+esc(x.lab||x
 function found(){var q=S.q.toLowerCase(),r=[];F[S.f].steps.forEach(function(s,i){if(!s.rev)linesOf(i+1).forEach(function(x){if(((x.lab||x.l)+' '+s.n).toLowerCase().indexOf(q)>-1)r.push(x)})});
  return cap(r.length+(r.length===1?' line found':' lines found'))+(r.length?'<div>'+r.map(goRow).join('')+'</div>':'<p class="dv-h">No lines match “'+esc(S.q)+'”. Try another word, or clear the search.</p>')}
 function review(){var t=all(),n=t.open.length,N=F[S.f].n;
- return'<div class="dv-sum'+(n?'':' ok')+'"><b>'+(n?n+(n===1?' line':' lines')+' left to fill':N+' is complete')+'</b><small>'+(n>1?'Tap Go to open each one. You can hand in '+N+' when all are filled.':n?'Tap Go to open it. You can hand in '+N+' when it is filled.':'Every line is filled. Check the sections below, then hand in '+N+'.')+'</small></div>'
+ return'<div class="dv-sum'+(n?'':' ok')+'"><b>'+(n?n+(n===1?' line':' lines')+' left to fill':N.charAt(0).toUpperCase()+N.slice(1)+' is complete')+'</b><small>'+(n>1?'Tap Go to open each one. You can hand in '+N+' when all are filled.':n?'Tap Go to open it. You can hand in '+N+' when it is filled.':'Every line is filled. Check the sections below, then hand in '+N+'.')+'</small></div>'
  +(n?'<div class="dv-gp"><span class="dv-l b">Still open</span><div>'+t.open.map(goRow).join('')+'</div></div>':'')
  +'<div class="dv-gp"><span class="dv-l b">By section</span><div>'+F[S.f].steps.map(function(s,i){if(s.rev)return'';var c=tally(i+1),m=c.open.length;return'<div class="dv-sr"><i>'+(i+1)+'</i><span class="t">'+esc(s.n)+'</span><span class="'+(m?'mi':'ok')+'">'+(m?m+' missing':'Complete')+'</span><span class="c">'+(s.sum?'Auto':c.done+'/'+c.n)+'</span><button type="button" data-st="'+(i+1)+'" data-goto="" aria-label="'+(s.sum?'View ':'Edit ')+esc(s.n)+'">'+(s.sum?'View':'Edit')+'</button></div>'}).join('')+'</div></div>'}
 function head(){var st=F[S.f].steps,t=all(),n=t.open.length,nx=st[S.s],s=st[S.s-1];
  return'<div class="dv-sn">Step '+S.s+' of '+st.length+'</div><div class="dv-pr" role="progressbar" aria-label="Lines filled" aria-valuemin="0" aria-valuemax="'+t.n+'" aria-valuenow="'+t.done+'"><i style="width:'+Math.max(.3,t.done/t.n*100)+'%"></i></div><nav class="dv-sp" aria-label="Steps">'+st.map(function(x,i){var k=i+1,cur=k===S.s,o=x.rev?1:tally(k).open.length,v=S.a._v&&S.a._v[k],c=cur?'cur':x.rev?'':!o&&(v||!x.sum)?'ok':o&&v?'mi':'';return'<button type="button" class="'+c+'" data-st="'+k+'" data-goto="" title="'+esc(x.n)+'" aria-label="Step '+k+', '+esc(x.n)+(c==='ok'?', complete':c==='mi'?', '+o+' missing':'')+'"'+(cur?' aria-current="step"':'')+'>'+(c==='ok'?I.ck:k)+'</button>'}).join('')+'</nav>'
  +'<div class="dv-nm"><b>'+esc(s.n)+'</b><span>'+(s.rev?(n?n+(n===1?' line':' lines')+' still open':'Every line is filled'):'Next: '+esc(nx.n))+'</span></div>'}
 function foot(){var st=F[S.f].steps,s=st[S.s-1],n=s.rev?all().open.length:0;
- return'<span class="dv-sv">'+(s.rev?(n?'Fill the '+(n>1?n+' open lines':'open line')+' to hand in':'Ready to hand in'):savedTx())+'</span>'+(S.s>1?'<button type="button" class="dv-bk" data-step="-1">Back</button>':'')+(s.rev?'<button type="button" class="dv-nx" data-hand'+(n?' disabled':'')+'>Hand in '+F[S.f].n+'</button>':'<button type="button" class="dv-nx" data-step="1">Next: '+esc(st[S.s].n)+'</button>')}
+ return'<span class="dv-sv">'+(s.rev?(n?'Fill the '+(n>1?n+' open lines':'open line')+' to hand in':'Ready to hand in'):savedTx())+'</span>'+(S.s>1?'<button type="button" class="dv-bk" data-step="-1">Back</button>':'')+(s.rev?'<button type="button" class="dv-nx" data-hand'+(n?' disabled':'')+'>'+(S.f===3?'Save the handover':'Hand in '+F[S.f].n)+'</button>':'<button type="button" class="dv-nx" data-step="1">Next: '+esc(st[S.s].n)+'</button>')}
 function q(s){return drw.querySelector(s)}
 function sync(){q('.dv-head').innerHTML=head();q('.dv-foot').innerHTML=foot()}
 function paint(top){var b=q('.dv-body'),y=b.scrollTop,f=document.activeElement,k=null;if(f&&b.contains(f))k=['set','mul','ph','gps','in','goto'].map(function(n){return f.dataset[n]!==undefined?'[data-'+n+'="'+f.dataset[n]+'"]'+(f.dataset.v!==undefined?'[data-v="'+f.dataset.v+'"]':''):''}).filter(Boolean)[0];
@@ -178,7 +191,7 @@ function paint(top){var b=q('.dv-body'),y=b.scrollTop,f=document.activeElement,k
 function toStep(k,id){if(k!==S.s)(S.a._v=S.a._v||{})[S.s]=1;S.s=k;S.a._s=k;S.q='';q('#dvQ').value='';save();paint(1);
  if(id){(S.a._v=S.a._v||{})[k]=1;paint(1);var e=b0(id);if(e){e.scrollIntoView({block:'center'});var c=e.querySelector('button:not([disabled]),input:not([disabled]),select,textarea');c&&c.focus({preventScroll:true})}}else q('.dv-body').focus({preventScroll:true})}
 function b0(id){return drw.querySelector('[data-line="'+id+'"]')}
-function open(reg){var j=job(reg);if(!j)return;var f=j.f;S={j:j,f:f,a:loadDraft(j),q:'',last:document.activeElement,reg:reg};S.s=Math.min(S.a._s||1,F[f].steps.length);
+function open(reg){var j=job(reg);if(!j)return;if(j.lock){toast({type:'info',title:'Not cleared to leave yet',msg:'The office tells you when the bus can go back.'});return}var f=j.f;S={j:j,f:f,a:loadDraft(j),q:'',last:document.activeElement,reg:reg};S.s=Math.min(S.a._s||1,F[f].steps.length);
  /* source mode comes from the logistics plan */
  if(f===1){var sm=F[1].steps[0].L[3].id;if(!S.a[sm])S.a[sm]=j.how&&/truck/i.test(j.how)?'Trailered':'Self-driven'}
  drw.innerHTML='<div class="dh"><div style="flex:1;min-width:0"><h3 id="dvT">'+F[f].t+'</h3><p>You own this step</p></div><div class="hb"><button class="ib" type="button" data-close aria-label="Close" title="Close (Esc)">'+I.x+'</button></div></div>'
@@ -218,16 +231,18 @@ function low(s){return/^[A-Z][A-Z]/.test(s)?s:s.charAt(0).toLowerCase()+s.slice(
 function flags(){var a=S.a,o=[];F[S.f].steps.forEach(function(s,i){linesOf(i+1).forEach(function(x){if(x.fit&&a[x.id+'f']!=='y')return;
   if(x.k==='pf'&&a[x.id]==='n'){var n=(a[x.id+'n']||'').trim();o.push('Failed at pickup: '+low(x.sh||x.l)+(n?' ('+n+')':''))}
   if(x.k==='o3'&&a[x.id]&&a[x.id]!=='ok')o.push((a[x.id]==='fa'?'Failed on the drive: ':'Attention: ')+low(x.l)+' ('+a[x.id+'n'].trim()+')');
-  if(x.k==='text'&&a[x.id])o.push((S.f===1?'Defect at pickup: ':'Damage on the drive: ')+a[x.id].trim())})});
+  if(x.k==='text'&&x.dn&&a[x.id])o.push((S.f===1?'Defect at pickup: ':'Damage on the drive: ')+a[x.id].trim())})});
  if(S.f===1&&a.s1_0==='n')o.unshift('The VIN on the plate does not match');return o}
 function hand(){if(all().open.length)return;var j=S.j,f=S.f,a=S.a,ok,fl=flags(),clean={};Object.keys(a).forEach(function(k){if(k!=='_v'&&k!=='_s')clean[k]=a[k]});
  var rec={at:stamp(),by:j.drv||'Driver',flags:fl,a:clean};if(f===1)rec.km=a[F[1].steps[0].L[5].id];
- if(j.flow){var FL=read(FK),G=flowLg(FL);if(!G||G.del){toast({type:'error',title:'This job has changed',msg:'Logistics changed or closed it. Your answers were not handed in.'});close();return}
+ if(f===3){var FB=read(FK),GB=flowLg(FB),TB=GB&&window.eqReturn(FB.projects[REG]),h=F[3].steps[0].L;if(!TB||!TB.go){toast({type:'error',title:'This job has changed',msg:'The office changed or closed it. Your answers were not handed in.'});close();return}
+  var B=GB.del.ret;B.home={at:rec.at,by:rec.by,km:a[h[0].id],loc:a[h[1].id],who:a[h[2].id].trim(),keys:a[h[3].id],papers:a[h[4].id].join(', '),flags:fl,a:clean};delete B.df;ok=write(FK,FB)}
+ else if(j.flow){var FL=read(FK),G=flowLg(FL);if(!G||G.del){toast({type:'error',title:'This job has changed',msg:'Logistics changed or closed it. Your answers were not handed in.'});close();return}
   if(f===1)G.f1=rec;else{var ar=F[2].steps[1].L;G.f2=rec;G.del={date:dstr(new Date()),km:a[ar[0].id],bay:a[ar[2].id],key:a[ar[3].id],def:(G.f1&&G.f1.flags||[]).concat(fl).join('. '),at:rec.at,by:G.drv}}
   if(G.df)delete G.df[f];ok=write(FK,FL)}
  else{var D=read(DK),s=D[j.reg]=D[j.reg]||{};if(f===1)s.f1={at:rec.at,km:int(rec.km),flags:fl,a:clean};else{var r2=F[2].steps[1].L;s.f2={at:rec.at,date:dstr(new Date()),km:a[r2[0].id],bay:a[r2[2].id],key:a[r2[3].id],from:j.from,def:(s.f1&&s.f1.flags||[]).concat(fl).join('. '),a:clean}}if(s.d)delete s.d[f];ok=write(DK,D)}
- if(!ok){toast({type:'error',title:F[f].n+' could not be saved',msg:'This device is out of space. Try again.'});return}
- close();toast({type:'success',title:F[f].n+' handed in · '+j.reg,msg:f===1?'Drive to the depot, then file the arrival report (Form 2).':'Next: the depot manager signs for the bus.'})}
+ if(!ok){toast({type:'error',title:(f===3?'The handover':F[f].n)+' could not be saved',msg:'This device is out of space. Try again.'});return}
+ close();toast({type:'success',title:(f===3?'Handover':F[f].n)+' handed in · '+j.reg,msg:f===3?'The bus is back at the seller. The return is closed.':f===1?'Drive to the depot, then file the arrival report (Form 2).':'Next: the depot manager signs for the bus.'})}
 
 /* ---------- show this view only while View as is Driver ---------- */
 var h1=hd.querySelector('h1'),sub=hd.querySelector('h1+p'),T0=[h1.textContent,sub.textContent];
