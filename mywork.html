@@ -1396,7 +1396,7 @@ const NBW=(()=>{let F;try{F=JSON.parse(localStorage.getItem('eqFlow')||'{}')}cat
    :SO?[19,'Approve the listing gate (G4)','Ada Admin','Approvals','approvals.html']
    :WASH?(ov>0&&!J.ovb?(J.ovr?[18,'Approve the extra prep cost, '+kr(ov)+' SEK over the budget','Ada Admin','Approvals','approvals.html']:[18,'Ask Ada Admin to approve the extra prep cost, '+kr(ov)+' SEK','Saad Ali','Workshop','prep.html#signoff-NOT119']):[18,'Sign off the workshop','Saad Ali','Workshop','prep.html#signoff-NOT119'])
    :REP?[17,'Wash and finish the bus','Farhan Ali','Autowash','prep.html#wash-NOT119']
-   :BACK?[13,BACK.nx,BACK.own,BACK.dep,'damage.html#return-NOT119']
+   :BACK?[13,BACK.nx,BACK.own,BACK.dep,BACK.k==='appr'?'approvals.html#gate-NOT119':'damage.html#return-NOT119']
    :BLK?[16,DW==='hold'?'On hold: decide again, workshop, hold or back to the seller':'Decide after the depot: workshop, hold or back to the seller','Omer Duranni','Sales','sales.html#decide-NOT119']
    :G3?[16,'Do the repairs in the plan','Saad Ali','Workshop','prep.html#repair-NOT119']
    :G2?[15,'Decide on the upgrade (G3)','Ada Admin','Approvals','approvals.html']
