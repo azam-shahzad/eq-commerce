@@ -108,7 +108,7 @@ box.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)
 /* ---------- the form panel ---------- */
 var dim=document.createElement('div');dim.className='dv-dim';var drw=document.createElement('aside');drw.className='drw dvf';drw.setAttribute('role','dialog');drw.setAttribute('aria-modal','true');drw.setAttribute('aria-labelledby','dvT');drw.inert=true;
 var pick=document.createElement('input');pick.type='file';pick.accept='image/*';pick.hidden=true;root.append(dim,drw,pick);
-var S=null;
+var S=null,PX=window.eqPhoto;
 function A(id){return S.a[id]}
 /* lines that open because of an earlier answer: a failed check needs a photo, a defect needs 2 photos and a note */
 function linesOf(i){var s=F[S.f].steps[i-1],out=s.L.slice();
@@ -135,7 +135,9 @@ function miss(x){return visited(x)&&isOpen(x)}
 function req(x){return x.q?'<em aria-hidden="true">*</em>':''}
 function numIn(x,off,cls){var e=err(x);return'<span class="dv-in '+(cls||'')+(off?' off':'')+(e?' bad':miss(x)?' miss':'')+'"><input data-in="'+x.id+'" inputmode="'+(x.odo||x.whole?'numeric':'decimal')+'" autocomplete="off" aria-label="'+esc(x.l)+(x.u?', '+x.u:'')+'" placeholder="'+(x.whole?'':'0')+'" value="'+esc(A(x.id)||'')+'"'+(off?' disabled':'')+(e?' aria-invalid="true"':'')+'>'+(x.u?'<i>'+x.u+'</i>':'')+'</span>'}
 function errTx(x){return'<span class="dv-er" data-er="'+x.id+'" role="alert">'+esc(err(x))+'</span>'}
-function tile(x,cls){var on=!!A(x.id),off=x.fit&&A(x.id+'f')==='n';return'<button type="button" class="dv-ph '+(cls||'')+(on?' on':'')+(off?' off':'')+'" data-ph="'+x.id+'"'+(off?' disabled':'')+' aria-label="'+esc((x.lab||x.l)+(on?', photo added. Change it':', add photo'))+'">'+(on?I.ck+'Photo added':I.cam+'Add photo')+'</button>'}
+function tile(x,cls){var on=!!A(x.id),off=x.fit&&A(x.id+'f')==='n';return'<button type="button" class="dv-ph '+(cls||'')+(on?' on':'')+(PX.id(A(x.id))?' pic':'')+(off?' off':'')+'" data-ph="'+x.id+'"'+(off?' disabled':'')+' aria-label="'+esc((x.lab||x.l)+(on?PX.id(A(x.id))?', photo added. Open it':', photo added. Change it':', add photo'))+'">'+(on?PX.pic(A(x.id),I.ck+'Photo added'):I.cam+'Add photo')+'</button>'}
+/* the photo of the fuel gauge from Form 1 */
+function fuel(){var B=read(FK),G=flowLg(B),D=read(DK)[S.reg],r=S.j.flow?G&&G.f1:D&&D.f1,v=r&&r.a&&r.a[F[1].steps[0].L[6].id],t=I.ck+'Photo from pickup';return PX.id(v)?'<button type="button" class="dv-ph on still pic"'+PX.view(v,'Fuel level at pickup')+' aria-label="Open the photo: fuel level at pickup">'+PX.pic(v,t)+'</button>':'<span class="dv-ph on still">'+t+'</span>'}
 function tileBox(x){return'<div class="dv-t" data-line="'+x.id+'">'+tile(x)+'<span class="c">'+esc(x.l)+'</span>'+(x.fit?'<span class="fq">'+x.fit+'</span>'+yn(x.id+'f',visited(x)&&!A(x.id+'f'),x.l+'. '+x.fit).replace('dv-os','dv-os sm'):'')+'</div>'}
 function row(x){var off=x.fit&&A(x.id+'f')!=='y',v=A(x.id),ctl='',aft='',ms=miss(x);
  if(x.k==='yn')ctl=yn(x.id,ms,x.l);
@@ -159,7 +161,7 @@ function body(){var s=F[S.f].steps[S.s-1],l=linesOf(S.s),h='';
  if(s.back){return'<div class="dv-bus"><b>'+S.j.reg+'</b><span>VIN '+esc(S.j.vin)+'</span></div><div class="dv-2c">'+fld(l[0],numIn(l[0],0,'full')+errTx(l[0]))+fld(l[1],'<button type="button" class="dv-loc'+(miss(l[1])?' miss':'')+'" data-gps="'+l[1].id+'">'+I.pin+(A(l[1].id)?'Update location':'Save location')+'</button><small class="a">'+(A(l[1].id)?esc(A(l[1].id)):'Save it when you hand the bus over.')+'</small>')+'</div>'
   +fld(l[2],'<span class="dv-in full'+(miss(l[2])?' miss':'')+'"><input data-in="'+l[2].id+'" autocomplete="off" aria-label="'+esc(l[2].l)+'" value="'+esc(A(l[2].id)||'')+'"></span>')+fld(l[3],opts(l[3]))+fld(l[4],opts(l[4]))}
  if(s.arr){return cap('Arrival record')+'<div class="dv-ah"><span></span><span class="dv-l">At pickup</span><span class="dv-l">At arrival</span></div>'
-  +l.map(function(x,i){return'<div class="dv-ar" data-line="'+x.id+'"><span class="t"><span>'+esc(x.l)+'</span><small>'+esc(x.h)+'</small>'+(x.k==='num'?errTx(x):'')+'</span><span class="p">'+(i===0?(S.j.km?km(S.j.km)+' km':''):i===1?'<span class="dv-ph on still">'+I.ck+'Photo from pickup</span>':'')+'</span>'+(x.k==='photo'?tile(x):x.k==='num'?numIn(x,0,'full'):row(x).match(/<span class="dv-in[\s\S]*?<\/select><\/span>/)[0].replace('dv-in','dv-in full'))+'</div>'}).join('')}
+  +l.map(function(x,i){return'<div class="dv-ar" data-line="'+x.id+'"><span class="t"><span>'+esc(x.l)+'</span><small>'+esc(x.h)+'</small>'+(x.k==='num'?errTx(x):'')+'</span><span class="p">'+(i===0?(S.j.km?km(S.j.km)+' km':''):i===1?fuel():'')+'</span>'+(x.k==='photo'?tile(x):x.k==='num'?numIn(x,0,'full'):row(x).match(/<span class="dv-in[\s\S]*?<\/select><\/span>/)[0].replace('dv-in','dv-in full'))+'</div>'}).join('')}
  if(s.photos){var gs=[];l.forEach(function(x){var g=gs.filter(function(y){return y.n===x.g})[0];if(!g)gs.push(g={n:x.g,L:[]});g.L.push(x)});
   return gs.map(function(g){return'<section class="dv-pg2">'+cap(g.n,'<button type="button" class="dv-mk m" data-bulk="'+g.n+'">'+I.cam+'Add up to '+g.L.length+' at once</button>')+'<div class="dv-ts">'+g.L.map(tileBox).join('')+'</div></section>'}).join('')}
  if(s.L[0].def){var q=l[0];h=cap(s.n)+row(q);
@@ -204,9 +206,10 @@ document.addEventListener('keydown',function(e){if(!S)return;if(e.key==='Escape'
 function lineBy(id){for(var i=1;i<=F[S.f].steps.length;i++){var r=linesOf(i).filter(function(x){return x.id===id})[0];if(r)return r}}
 var want=null;
 function photo(ids){want=ids;pick.multiple=ids.length>1;pick.value='';pick.click()}
-/* the prototype marks the photo as added and keeps its file name; the picture itself is not stored */
+/* the picture is kept by photos.js; the answer is a reference to it */
 pick.addEventListener('change',function(){if(!S||!want||!pick.files.length)return;var fs=[].filter.call(pick.files,function(f){return/^image\//.test(f.type)});if(!fs.length){toast({type:'error',title:'That file is not a picture',msg:'Choose a JPG, PNG or WebP image.'});return}
- want.slice(0,fs.length).forEach(function(id,i){S.a[id]=fs[i].name||'photo'});if(want.length>1&&fs.length>want.length)toast({type:'info',title:'Only '+want.length+' photos were added',msg:'The rest did not fit in this section.'});save();paint()});
+ var w=want,s=S,m=q('.dv-sv');want=null;if(m)m.textContent=w.length>1&&fs.length>1?'Saving the photos':'Saving the photo';
+ PX.add(fs.slice(0,w.length)).then(function(vs){if(S!==s){toast({type:'warning',title:'The photo was not added',msg:'The form was closed before it was saved. Open the form and add it again.'});return}var k=0;vs.forEach(function(v){if(v)S.a[w[k++]]=v});if(w.length>1&&fs.length>w.length)toast({type:'info',title:'Only '+w.length+' photos were added',msg:'The rest did not fit in this section.'});save();PX.redraw(paint)})});
 drw.addEventListener('click',function(e){var t=e.target.closest('button');if(!t||!S||t.disabled)return;var d=t.dataset,a=S.a;
  if('close'in d){close();return}
  if('goto'in d){toStep(+d.st,d.goto);return}
@@ -214,7 +217,7 @@ drw.addEventListener('click',function(e){var t=e.target.closest('button');if(!t|
  if(d.set){a[d.set]=d.v;save();paint();return}
  if(d.mul){var v=(a[d.mul]||[]).slice(),i=v.indexOf(d.v);if(i>-1)v.splice(i,1);else v=d.v==='None'?['None']:v.filter(function(x){return x!=='None'}).concat(d.v);a[d.mul]=v;save();paint();return}
  if(d.gps){var n=new Date();a[d.gps]='Saved at '+two(n.getHours())+':'+two(n.getMinutes())+', '+S.j.ad;save();paint();return}
- if(d.ph){photo([d.ph]);return}
+ if(d.ph){var pk=PX.id(a[d.ph]),pl=lineBy(d.ph);if(pk)PX.open(pk,pl?pl.lab||pl.l:'Photo',function(){photo([d.ph])});else photo([d.ph]);return}
  if(d.bulk){var B=linesOf(S.s).filter(function(x){return x.g===d.bulk&&!(x.fit&&a[x.id+'f']==='n')}),o=B.filter(function(x){return!a[x.id]});photo((o.length?o:B).map(function(x){return x.id}));return}
  if('mark'in d){linesOf(S.s).forEach(function(x){if(x.k!=='pf'&&x.k!=='o3')return;if(x.fit){if(a[x.id+'f']==='n')return;a[x.id+'f']='y'}a[x.id]=x.k==='pf'?'y':'ok'});save();paint();return}
  if('addd'in d){a._d=(a._d||1)+1;save();paint();var nw=b0('d'+a._d+'w');nw&&nw.scrollIntoView({block:'nearest'});return}
@@ -233,14 +236,19 @@ function flags(){var a=S.a,o=[];F[S.f].steps.forEach(function(s,i){linesOf(i+1).
   if(x.k==='o3'&&a[x.id]&&a[x.id]!=='ok')o.push((a[x.id]==='fa'?'Failed on the drive: ':'Attention: ')+low(x.l)+' ('+a[x.id+'n'].trim()+')');
   if(x.k==='text'&&x.dn&&a[x.id])o.push((S.f===1?'Defect at pickup: ':'Damage on the drive: ')+a[x.id].trim())})});
  if(S.f===1&&a.s1_0==='n')o.unshift('The VIN on the plate does not match');return o}
+/* the photos the others need to see: what failed and what is damaged, for the trip back all of them */
+function pics(){var a=S.a,o=[],by={};F[S.f].steps.forEach(function(s,i){linesOf(i+1).forEach(function(x){if(x.k!=='photo'||!PX.id(a[x.id]))return;
+  if(x.dn){if(!by[x.dn])o.push(by[x.dn]={l:(a['d'+x.dn+'t']||'').trim(),p:[]});by[x.dn].p.push(a[x.id])}
+  else if(x.gr){var n=(a[x.note]||'').trim();o.push({l:x.lab.replace(/,? photo of .*/,'')+(n?': '+n:''),p:[a[x.id]]})}
+  else if(S.f===3)o.push({l:x.lab||x.l,p:[a[x.id]]})})});return o}
 function hand(){if(all().open.length)return;var j=S.j,f=S.f,a=S.a,ok,fl=flags(),clean={};Object.keys(a).forEach(function(k){if(k!=='_v'&&k!=='_s')clean[k]=a[k]});
- var rec={at:stamp(),by:j.drv||'Driver',flags:fl,a:clean};if(f===1)rec.km=a[F[1].steps[0].L[5].id];
+ var pc=pics(),rec={at:stamp(),by:j.drv||'Driver',flags:fl,a:clean,pics:pc};if(f===1)rec.km=a[F[1].steps[0].L[5].id];
  if(f===3){var FB=read(FK),GB=flowLg(FB),TB=GB&&window.eqReturn(FB.projects[REG]),h=F[3].steps[0].L;if(!TB||!TB.go){toast({type:'error',title:'This job has changed',msg:'The office changed or closed it. Your answers were not handed in.'});close();return}
-  var B=GB.del.ret;B.home={at:rec.at,by:rec.by,km:a[h[0].id],loc:a[h[1].id],who:a[h[2].id].trim(),keys:a[h[3].id],papers:a[h[4].id].join(', '),flags:fl,a:clean};delete B.df;ok=write(FK,FB)}
+  var B=GB.del.ret;B.home={at:rec.at,by:rec.by,km:a[h[0].id],loc:a[h[1].id],who:a[h[2].id].trim(),keys:a[h[3].id],papers:a[h[4].id].join(', '),flags:fl,a:clean,pics:pc};delete B.df;ok=write(FK,FB)}
  else if(j.flow){var FL=read(FK),G=flowLg(FL);if(!G||G.del){toast({type:'error',title:'This job has changed',msg:'Logistics changed or closed it. Your answers were not handed in.'});close();return}
   if(f===1)G.f1=rec;else{var ar=F[2].steps[1].L;G.f2=rec;G.del={date:dstr(new Date()),km:a[ar[0].id],bay:a[ar[2].id],key:a[ar[3].id],def:(G.f1&&G.f1.flags||[]).concat(fl).join('. '),at:rec.at,by:G.drv}}
   if(G.df)delete G.df[f];ok=write(FK,FL)}
- else{var D=read(DK),s=D[j.reg]=D[j.reg]||{};if(f===1)s.f1={at:rec.at,km:int(rec.km),flags:fl,a:clean};else{var r2=F[2].steps[1].L;s.f2={at:rec.at,date:dstr(new Date()),km:a[r2[0].id],bay:a[r2[2].id],key:a[r2[3].id],from:j.from,def:(s.f1&&s.f1.flags||[]).concat(fl).join('. '),a:clean}}if(s.d)delete s.d[f];ok=write(DK,D)}
+ else{var D=read(DK),s=D[j.reg]=D[j.reg]||{};if(f===1)s.f1={at:rec.at,km:int(rec.km),flags:fl,a:clean,pics:pc};else{var r2=F[2].steps[1].L;s.f2={at:rec.at,date:dstr(new Date()),km:a[r2[0].id],bay:a[r2[2].id],key:a[r2[3].id],from:j.from,def:(s.f1&&s.f1.flags||[]).concat(fl).join('. '),a:clean,pics:pc}}if(s.d)delete s.d[f];ok=write(DK,D)}
  if(!ok){toast({type:'error',title:(f===3?'The handover':F[f].n)+' could not be saved',msg:'This device is out of space. Try again.'});return}
  close();toast({type:'success',title:(f===3?'Handover':F[f].n)+' handed in · '+j.reg,msg:f===3?'The bus is back at the seller. The return is closed.':f===1?'Drive to the depot, then file the arrival report (Form 2).':'Next: the depot manager signs for the bus.'})}
 

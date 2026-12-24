@@ -35,7 +35,7 @@
 .dqf .dq-m .dv-os{width:100%}.dqf .dq-m .dv-o,.dq-w .dv-o{flex:1;width:auto}
 .dqf .dq-n{grid-template-columns:1fr 140px;min-height:0}.dqf .dq-n .t{grid-column:1/-1}.dqf .dq-n .p{align-self:center}.dqf .dq-n .p:not(:empty)::before{content:"Driver: "}.dqf .dq-n .p:empty{display:block}
 .dv-ar .dv-ph.on.still{min-width:0}
-.dq-sh .dv-ph{width:calc(50% - 6px)}.dq-sh .dv-mk,.dq-fi{height:44px}.dq-rm{width:44px;height:44px}
+.dq-sh .dv-ph{width:calc(50% - 6px)}.dq-sh .dv-mk,.dq-fi{height:44px}.dq-rm{width:44px;height:44px}.dq-fi .eqp-l{min-height:44px}
 .dqf .dq-df .dv-2c{gap:20px}.dqf .dq-sec{flex-wrap:wrap}
 .dqf .dv-foot .dv-bk{flex:none}.dqf .dv-foot .dv-sv{order:-1}.dqf .dv-foot .dv-sv:empty{display:none}
 .dqf .dv-sr{flex-wrap:nowrap}.dqf .dv-sr .t{flex:1 1 auto}

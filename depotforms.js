@@ -64,8 +64,8 @@ var SAMPLE=[{reg:REG,veh:'Volvo 9700 HD',vin:'YV3S8P1A7EA160903',date:'16 Oct 20
 var VEH={G2GG01:['Setra S 415 LE','SAMPLE39051726044'],HMP182:['','SAMPLE68885183319'],GMF404:['','SAMPLE82573520898'],TRX219:['','SAMPLE41720596381']};
 function flowP(FL){return FL.projects&&FL.projects[REG]||null}
 function buses(){var FL=read(FK),P=flowP(FL),G=P&&P.lg,V=G&&G.del,D=read(DK),R=read(RK),out=[];
- if(V)out.push({reg:REG,veh:'Volvo 9700 HD',vin:'YV3S8P1A7EA160903',flow:1,no:P.no,date:V.date,bay:V.bay,key:V.key,km:int(V.km),def:V.def||'',drv:G.drv,from:G.from,a1:G.f1&&G.f1.a,a2:G.f2&&G.f2.a,V:V});
- Object.keys(VEH).forEach(function(r){var s=R[r],f=s&&s.f2;if(f&&f.bay)out.push({reg:r,veh:VEH[r][0],vin:VEH[r][1],date:f.date,bay:f.bay,key:f.key,km:int(f.km),def:f.def||'',drv:'William',from:f.from,a1:s.f1&&s.f1.a||(r==='HMP182'?A1:null),a2:f.a,V:D[r]||{}})});
+ if(V)out.push({reg:REG,veh:'Volvo 9700 HD',vin:'YV3S8P1A7EA160903',flow:1,no:P.no,date:V.date,bay:V.bay,key:V.key,km:int(V.km),def:V.def||'',drv:G.drv,from:G.from,a1:G.f1&&G.f1.a,a2:G.f2&&G.f2.a,f1:G.f1,f2:G.f2,V:V});
+ Object.keys(VEH).forEach(function(r){var s=R[r],f=s&&s.f2;if(f&&f.bay)out.push({reg:r,veh:VEH[r][0],vin:VEH[r][1],date:f.date,bay:f.bay,key:f.key,km:int(f.km),def:f.def||'',drv:'William',from:f.from,a1:s.f1&&s.f1.a||(r==='HMP182'?A1:null),a2:f.a,f1:s.f1,f2:f,V:D[r]||{}})});
  SAMPLE.forEach(function(s){if(s.reg===REG&&P)return;out.push({reg:s.reg,veh:s.veh,vin:s.vin,date:s.date,bay:s.bay,key:s.key,crit:s.crit,km:413050,def:'',drv:'Nils Förare',a1:A1,a2:A2,V:D[s.reg]||{}})});
  return out.map(function(b){var V=b.V,C=V.cust,S=V.sheet,H=V.sales,n=(V.defs||[]).length;
   b.state=C&&C.state||'';b.flag=C?(C.state==='crit'?'crit':'clean'):b.def||b.crit?'crit':'clean';
@@ -81,7 +81,7 @@ function upd(b,fn){if(b.flow){var FL=read(FK),P=flowP(FL),V=P&&P.lg&&P.lg.del;if
 /* ---------- the panel ---------- */
 var dim=document.createElement('div');dim.className='dv-dim';var drw=document.createElement('aside');drw.className='drw dvf dqf';drw.setAttribute('role','dialog');drw.setAttribute('aria-modal','true');drw.setAttribute('aria-labelledby','dvT');drw.inert=true;
 var pick=document.createElement('input');pick.type='file';pick.hidden=true;root.append(dim,drw,pick);
-var S=null,want=null;
+var S=null,want=null,PX=window.eqPhoto;
 function A(id){return S.a[id]}
 function form(){return F[S.f]}
 function said(x){if(!x.d)return;var a=x.d[0]===1?S.b.a1:S.b.a2;return a?a[x.d[1]]:undefined}
@@ -116,8 +116,8 @@ function yn(id,m,lab){return'<span class="dv-os'+(m?' miss':'')+'" role="group" 
 function gate(x){return x.fit?'<span class="fr"><small>'+x.fit+'</small>'+yn(x.id+'f',miss(x)&&!A(x.id+'f'),x.l+'. '+x.fit)+'</span>':''}
 function numIn(x,o,cls){var e=o?'':err(x);return'<span class="dv-in '+(cls||'')+(o?' off':'')+(e?' bad':miss(x)&&!A(x.id)&&!o?' miss':'')+'"><input data-in="'+x.id+'" inputmode="'+(x.k==='odo'||x.whole?'numeric':'decimal')+'" autocomplete="off" aria-label="'+esc(x.l)+', '+x.u+'" placeholder="0" value="'+esc(o?'':A(x.id)||'')+'"'+(o?' disabled':'')+(e?' aria-invalid="true"':'')+'><i>'+x.u+'</i></span>'}
 function errTx(x){return'<span class="dv-er" data-er="'+x.id+'" role="alert">'+esc(off(x)?'':err(x))+'</span>'}
-function tile(id,on,lab,m){return'<button type="button" class="dv-ph'+(on?' on':'')+(m?'':' q')+'" data-ph="'+id+'" aria-label="'+esc(lab+(on?', photo added. Change it':', add photo'))+'">'+(on?I.ck+'Photo added':I.cam+'Add photo')+'</button>'}
-function still(x,t){return said(x)?'<span class="dv-ph on still">'+I.ck+t+'</span>':'<span class="dv-ph still no">No photo</span>'}
+function tile(id,on,lab,m){var k=PX.id(on);return'<button type="button" class="dv-ph'+(on?' on':'')+(k?' pic':'')+(m?'':' q')+'" data-ph="'+id+'" aria-label="'+esc(lab+(on?k?', photo added. Open it':', photo added. Change it':', add photo'))+'">'+(on?PX.pic(on,I.ck+'Photo added'):I.cam+'Add photo')+'</button>'}
+function still(x,t){var v=said(x);return PX.id(v)?'<button type="button" class="dv-ph on still pic"'+PX.view(v,t+': '+x.l)+' aria-label="Open the photo. '+esc(t+': '+x.l)+'">'+PX.pic(v,I.ck+t)+'</button>':v?'<span class="dv-ph on still">'+I.ck+t+'</span>':'<span class="dv-ph still no">No photo</span>'}
 function note(x){var n=noteOf(x);return n?'<div class="dv-warn"><label for="'+x.id+'n">'+n+'</label><input id="'+x.id+'n" data-in="'+x.id+'n" autocomplete="off" value="'+esc(A(x.id+'n')||'')+'"></div>':''}
 /* the driver's answer for the same part, as a hint under the line */
 function told(x){if(x.k!=='c'||!x.d)return'';var v=said(x);if(!v)return'';var good=v==='y'||v==='ok',f=' in Form '+x.d[0]+'.';return good?'<small>The driver marked it OK'+f+'</small>':'<small class="dq-am">The driver marked it '+(v==='at'?'Attention':v==='n'?'Fail':'Failed')+f+'</small>'}
@@ -134,7 +134,7 @@ function row(x){var o=off(x),v=A(x.id),c='';
  else if(x.k==='yn')c=yn(x.id,miss(x)&&!v,x.l);
  else c=grp(x,opt(x.id,'ok','OK','','',o)+opt(x.id,'at','Needs a look','att','',o)+opt(x.id,'st','Stop','bad','',o),o);
  return'<div class="dv-row'+(x.fit?' fit':'')+(x.k==='num'?' n':'')+'" data-line="'+x.id+'"><span class="t"><span>'+esc(x.l)+'</span>'+hint(x)+gate(x)+(x.k==='num'?errTx(x):'')+'</span>'+c+'</div>'+note(x)}
-function shots(id,v,l,m){v=v||[];return'<div class="dq-sh">'+v.map(function(n,i){return'<span class="dv-ph on still">'+I.ck+'Photo added<button type="button" class="dq-rm" data-rmph="'+id+'" data-i="'+i+'" aria-label="Remove photo '+(i+1)+', '+esc(l)+'">'+I.x+'</button></span>'}).join('')+'<button type="button" class="dv-mk'+(m&&!v.length?' miss':'')+'" data-phs="'+id+'" aria-label="Add photos, '+esc(l)+'">Add photos</button></div>'}
+function shots(id,v,l,m){v=v||[];return'<div class="dq-sh">'+v.map(function(n,i){var k=PX.id(n);return'<span class="dv-ph on still'+(k?' pic':'')+'">'+(k?'<button type="button" class="eqp-v"'+PX.view(n,l+', photo '+(i+1))+' aria-label="Open photo '+(i+1)+', '+esc(l)+'">'+PX.pic(n,I.ck+'Photo added')+'</button>':I.ck+'Photo added')+'<button type="button" class="dq-rm" data-rmph="'+id+'" data-i="'+i+'" aria-label="Remove photo '+(i+1)+', '+esc(l)+'">'+I.x+'</button></span>'}).join('')+'<button type="button" class="dv-mk'+(m&&!v.length?' miss':'')+'" data-phs="'+id+'" aria-label="Add photos, '+esc(l)+'">Add photos</button></div>'}
 function cap(t,b){return'<div class="dv-cap"><span class="dv-l">'+esc(t)+'</span>'+(b||'')+'</div>'}
 /* one round-dot choice, used for the arrival state, the driver question and the tick boxes */
 function dot(id,v,lab,multi){var on=multi?(A(id)||[]).indexOf(v)>-1:v===true?!!A(id):A(id)===v,k=multi?'mul':v===true?'tog':'set';return'<button type="button" class="dv-ch dq-d'+(on?' on':'')+'" role="'+(k==='set'?'radio':'checkbox')+'" aria-checked="'+on+'" data-'+k+'="'+id+'" data-v="'+esc(v)+'"><i></i>'+esc(lab)+'</button>'}
@@ -145,7 +145,7 @@ function arrival(){var l=step(4).L,fs=A('files')||[];return cap('Arrival state')
  +fld(l[0].l,1,'Clean means what arrived is what the driver collected. Pick Critical for structural, fire or major mechanical damage, a VIN that does not match, or a bus the seller misdescribed.','<div class="dq-rs'+(miss(l[0])&&!A(l[0].id)?' miss':'')+'" role="radiogroup" aria-label="'+esc(l[0].l)+'">'+ST.map(function(s){return dot(l[0].id,s[0],s[1])}).join('')+'</div>'+errTx(l[0]),'',l[0].id)
  +fld(l[1].l,1,'',numIn(l[1],0,'full')+errTx(l[1]),'<span id="dqOdo">'+odoTx()+'</span>',l[1].id)
  +fld('Anything the next reader needs',0,'',area('memo','Anything the next reader needs','Optional. One or two sentences.'))
- +fld('Attachments',0,'','<div class="dq-sh">'+fs.map(function(n,i){return'<span class="dq-fi">'+esc(n)+'<button type="button" class="dq-rm" data-rmph="files" data-i="'+i+'" aria-label="Remove '+esc(n)+'">'+I.x+'</button></span>'}).join('')+'<button type="button" class="dv-bk" data-file="files">Add attachment</button></div>','Optional. A photo, an email or a PDF. '+(fs.length?pl(fs.length,'file')+' attached.':'No file attached yet.'))}
+ +fld('Attachments',0,'','<div class="dq-sh">'+fs.map(function(n,i){var t=PX.name(n);return'<span class="dq-fi">'+(PX.id(n)?'<button type="button" class="eqp-l"'+PX.view(n,t)+'>'+esc(t)+'</button>':esc(t))+'<button type="button" class="dq-rm" data-rmph="files" data-i="'+i+'" aria-label="Remove '+esc(t)+'">'+I.x+'</button></span>'}).join('')+'<button type="button" class="dv-bk" data-file="files">Add attachment</button></div>','Optional. A photo, an email or a PDF. '+(fs.length?pl(fs.length,'file')+' attached.':'No file attached yet.'))}
 function body(){if(S.f==='df')return defect();if(S.f==='ho')return hand();if(S.q)return found();var s=step(S.s),l=s.L,h='';if(s.rev)return review();if(s.st)return arrival();
  var mk=l.filter(function(x){return(x.k==='c'&&!x.fit&&!x.sf)||x.k==='m'}),w=S.f==='cu'?'Matches':'OK',btn=s.bulk?'<button type="button" class="dv-mk" data-bulk>Add up to 8 photos at once</button>':mk.length?'<button type="button" class="dv-mk" data-mark>Mark all '+mk.length+' as '+w+'</button>':'';
  if(S.f==='cu'&&S.s===1&&S.b.def)h+='<div class="dv-warn"><b>The driver noted something</b><br>'+esc(S.b.def)+'</div>';
@@ -207,13 +207,15 @@ function close(how){if(!S)return;var cb=S.cb;S=null;document.body.classList.remo
 dim.addEventListener('click',function(){close()});
 document.addEventListener('keydown',function(e){if(!S)return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();if(S.q){S.q='';q('#dvQ').value='';paint(1)}else close();return}
  if(e.key==='Tab'){var a=[].filter.call(drw.querySelectorAll('button,input,select,textarea'),function(x){return!x.disabled&&x.offsetParent}),z=a[a.length-1];if(e.shiftKey&&(document.activeElement===a[0]||document.activeElement===q('.dv-body')&&document.activeElement===a[0])){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a[0].focus()}}},true);
-/* the prototype keeps the file name; the picture itself is not stored */
+/* the picture is kept by photos.js; the answer is a reference to it. Of an attachment that is not a picture only the name is kept. */
 function ask(ids,list,any){want={ids:ids,list:list};pick.accept=any?'image/*,.pdf,.eml,.msg':'image/*';pick.multiple=!!list||ids.length>1;pick.value='';pick.click()}
 pick.addEventListener('change',function(){if(!S||!want||!pick.files.length)return;var w=want,fs=[].slice.call(pick.files);want=null;if(w.list!=='files')fs=fs.filter(function(f){return/^image\//.test(f.type)});
  if(!fs.length){toast({type:'error',title:'That file is not a picture',msg:'Choose a JPG, PNG or WebP image.'});return}
- if(w.list)S.a[w.list]=(S.a[w.list]||[]).concat(fs.map(function(f){return f.name||'photo'}));
- else{w.ids.slice(0,fs.length).forEach(function(id,i){S.a[id]=fs[i].name||'photo'});if(w.ids.length>1&&fs.length>w.ids.length)toast({type:'info',title:'Only '+w.ids.length+' photos were added',msg:'The rest did not fit in this section.'})}
- save();paint()});
+ var s=S,im=fs.filter(function(f){return/^image\//.test(f.type)}),rest=fs.filter(function(f){return im.indexOf(f)<0}).map(function(f){return f.name||'file'}),m=q('.dv-sv');if(!w.list)im=im.slice(0,w.ids.length);if(m&&im.length)m.textContent=im.length>1?'Saving the photos':'Saving the photo';
+ PX.add(im).then(function(vs){if(S!==s){toast({type:'warning',title:'The photo was not added',msg:'The form was closed before it was saved. Open the form and add it again.'});return}vs=vs.filter(Boolean);
+ if(w.list)S.a[w.list]=(S.a[w.list]||[]).concat(vs,rest);
+ else{vs.forEach(function(v,i){S.a[w.ids[i]]=v});if(w.ids.length>1&&fs.length>w.ids.length)toast({type:'info',title:'Only '+w.ids.length+' photos were added',msg:'The rest did not fit in this section.'})}
+ save();PX.redraw(paint)})});
 drw.addEventListener('click',function(e){var t=e.target.closest('button');if(!t||!S||t.disabled)return;var d=t.dataset,a=S.a;
  if('shut'in d){close();return}
  if('back'in d){close('back');return}
@@ -223,7 +225,7 @@ drw.addEventListener('click',function(e){var t=e.target.closest('button');if(!t|
  if(d.set){a[d.set]=d.v;save();paint();return}
  if(d.tog){a[d.tog]=!a[d.tog];save();paint();return}
  if(d.mul){var v=(a[d.mul]||[]).slice(),i=v.indexOf(d.v);i>-1?v.splice(i,1):v.push(d.v);a[d.mul]=v;save();paint();return}
- if(d.ph){ask([d.ph]);return}
+ if(d.ph){var pk=PX.id(a[d.ph]),pl=lineBy(d.ph)||lineBy(d.ph.slice(0,-1));if(pk)PX.open(pk,pl?pl.l:'Photo',function(){ask([d.ph])});else ask([d.ph]);return}
  if(d.phs){ask(null,d.phs);return}
  if(d.file){ask(null,d.file,1);return}
  if(d.rmph){a[d.rmph].splice(+d.i,1);save();paint();return}
@@ -247,12 +249,14 @@ function nt(x){return(S.a[x.id+'n']||'').trim()}
 function low(s){return/^[A-Z][A-Z]/.test(s)?s:s.charAt(0).toLowerCase()+s.slice(1)}
 function signFor(){if(all().open.length)return;var a=S.a,st=a.cu4_0,b=S.b,dm=damage().map(function(x){return x.l.split(/[,(]/)[0].trim()+': '+nt(x)}),
  no=F.cu.steps[2].L.map(function(x,i){return a[x.id]==='n'?['Not where it was supposed to be','The plates do not match','The VIN does not match','The keys were not there'][i]+' ('+nt(x)+')':''}).filter(Boolean);
- commit(function(V){V.cust={at:stamp(),by:'Depot manager',state:st,km:a.cu4_1,dmg:dm,checks:no,note:(a.memo||'').trim(),files:a.files||[],a:clean(a)}},b.reg+' signed for · in stock at '+b.bay,st==='crit'?'Sales and Logistics are told. Next: the depot sheet.':'Next: the depot sheet.')}
+ var pc=damage().map(function(x){return{l:x.l.split(/[,(]/)[0].trim()+': '+nt(x),p:[a[x.id+'p']]}}),fp=(a.files||[]).filter(PX.id);if(fp.length)pc.push({l:'Attachments',p:fp});
+ commit(function(V){V.cust={at:stamp(),by:'Depot manager',state:st,km:a.cu4_1,dmg:dm,checks:no,note:(a.memo||'').trim(),files:(a.files||[]).map(PX.name),pics:pc,a:clean(a)}},b.reg+' signed for · in stock at '+b.bay,st==='crit'?'Sales and Logistics are told. Next: the depot sheet.':'Next: the depot sheet.')}
 function handIn(){var t=all();if(t.open.length)return;var a=S.a,fl=[];F.ds.steps.forEach(function(s){s.L.forEach(function(x){if(off(x))return;var v=a[x.id],h=x.l.split(/[:(]/)[0].trim();
   if(x.k==='c'&&v!=='ok')fl.push((v==='st'?'Stop: ':'Needs a look: ')+low(h)+' ('+nt(x)+')');
   if(x.k==='one'&&v!==x.o[0]&&x.id!=='ds5_1')fl.push(h.replace(/,.*$| on the depot.*$/,'')+': '+low(v)+(nt(x)?' ('+nt(x)+')':''));
   if(x.k==='num'&&x.gate)fl.push(x.where?'Play or clearance: '+v+' mm ('+nt(x)+')':'Bearing play: '+v+' mm')})});
- commit(function(V){V.sheet={at:stamp(),by:'Depot manager',n:t.n,flags:fl,a:clean(a)}},'Depot sheet handed in · '+S.b.reg,'Next: hand the bus over to Sales.')}
+ var pc=[];F.ds.steps.forEach(function(s){s.L.forEach(function(x){var v=a[x.id];if((x.k==='phs'||(x.k==='b3'&&a[x.id+'f']==='y'))&&v&&v.length)pc.push({l:x.l.split(/[:,]/)[0]+(nt(x)?': '+nt(x):''),p:v})})});
+ commit(function(V){V.sheet={at:stamp(),by:'Depot manager',n:t.n,flags:fl,pics:pc,a:clean(a)}},'Depot sheet handed in · '+S.b.reg,'Next: hand the bus over to Sales.')}
 function addDefect(){var B=dfBad();if(B.length){S.try=1;paint();focusLine(B[0]);return}var a=S.a;
  commit(function(V){(V.defs=V.defs||[]).push({at:stamp(),by:'Depot manager',where:a.wh.trim(),kind:a.kd,bad:a.bd,see:(a.see||'').trim(),ph:a.ph,ask:a.ask||'',hid:!!a.hid})},'Defect added to the register · '+S.b.reg,'The register stays open until you hand the bus over.')}
 function toSales(){var a=S.a;if(!S.b.V.sheet)return;var fl=S.b.flow;commit(function(V,FL){V.sales={at:stamp(),by:'Depot manager',miss:a.ms||[],mech:!!a.mech,note:(a.memo||'').trim()};/* the handover opens step 14, the workshop check (G2) */if(FL&&FL.reg===REG&&!(FL.step>14))FL.step=14},S.b.reg+' handed over to Sales',fl?'Sales decides what happens next. The workshop can record G2 (step 14).':'Sales decides what happens next.')}
