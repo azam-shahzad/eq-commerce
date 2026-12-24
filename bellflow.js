@@ -1,6 +1,11 @@
 /* Bell notifications for the 25-step flow.
    Reads the shared bus state (localStorage 'eqFlow') and returns one notification per finished step,
    newest first. Nothing extra is stored: undo or send-back a step and its notification goes too. */
+/* Administration, Depot and returns (admin.html#depot): when Sales must have decided about a bus from the depot.
+   Kept in localStorage 'eqSet': {g2:'sales'} = before the workshop's G2, anything else = before the preparation (the default). */
+window.eqG2First=function(){try{return(JSON.parse(localStorage.getItem('eqSet')||'{}')||{}).g2==='sales'}catch(e){return false}};
+/* true while G2 of this project waits for Sales; a G2 that is recorded stays */
+window.eqG2Wait=function(J){var V=J&&J.lg&&J.lg.del,D=V&&V.dec;return!!(V&&V.sales&&!J.g2&&(!D||D.what==='hold')&&window.eqG2First())};
 (function(){
 var M={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
 var MINT='#8FE6C3',CYAN='#6FD8EC',GOLD='#F2C94C',OR='#F0834E',CORAL='#F27459';
@@ -40,7 +45,7 @@ function group(F,L){
  if(V){add('del',13,'Driver',V.at,V.def?'dmg':'doc',V.def?CORAL:CYAN,reg+' arrived at the depot',V.def?'The driver noted something. Next: sign for the bus.':'Next: the depot manager signs for it.','depot.html#custody-'+reg);
   if(V.cust){var CR=V.cust.state==='crit';add('cus',13,'Depot',V.cust.at,CR?'dmg':'ok',CR?CORAL:MINT,CR?reg+' arrived critical':reg+' signed for at the depot',CR?'Sales and Logistics: open the bus on the Depot Manager page.':'Next: the depot sheet.','depot.html#custody-'+reg)}
   if(V.sheet)add('dsh',13,'Depot',V.sheet.at,V.sheet.flags.length?'dmg':'doc',V.sheet.flags.length?CORAL:CYAN,'Depot sheet handed in on '+reg,V.sheet.flags.length?V.sheet.flags.length+' flagged. Next: the handover to Sales.':'Nothing flagged. Next: the handover to Sales.','depot.html#custody-'+reg);
-  if(V.sales)add('hos',13,'Depot',V.sales.at,V.sales.mech?'dmg':'ok',V.sales.mech?CORAL:MINT,reg+' handed over to Sales',(V.sales.miss.length?'Still missing: '+V.sales.miss.join(', ').toLowerCase()+'. ':'')+'Next: Sales decides workshop, hold or back to the seller. The workshop can record G2.','sales.html#decide-'+reg);
+  if(V.sales)add('hos',13,'Depot',V.sales.at,V.sales.mech?'dmg':'ok',V.sales.mech?CORAL:MINT,reg+' handed over to Sales',(V.sales.miss.length?'Still missing: '+V.sales.miss.join(', ').toLowerCase()+'. ':'')+'Next: Sales decides workshop, hold or back to the seller.'+(window.eqG2Wait(J)?' G2 waits for the decision.':window.eqG2First()?'':' The workshop can record G2.'),'sales.html#decide-'+reg);
   var RT=V.ret,rh='damage.html#return-'+reg;if(RT){(RT.no||[]).forEach(function(x,i){add('rno'+i,13,'Sales',x.at,'dmg',CORAL,'The seller refuses '+reg,x.note,rh)});(RT.back||[]).forEach(function(x,i){add('rbk'+i,13,'Approvals',x.at,'dmg',CORAL,'Return of '+reg+' sent back to Sales',x.why,rh)});
    if(RT.seller)add('rse',13,'Sales',RT.seller.at,'gate',GOLD,'Return of '+reg+' waits for approval','The seller pays back '+kr(RT.seller.amt)+'.',rh);if(RT.ok)add('rok',13,'Approvals',RT.ok.at,'ok',MINT,'Return of '+reg+' approved','Next: the signed agreement, the settlement and the trip back.',rh);
    var RQ=window.eqReturn(J),RN=RQ&&RQ.k==='done'?'The return is closed.':RQ&&RQ.nx?'Next: '+RQ.nx.charAt(0).toLowerCase()+RQ.nx.slice(1)+'.':'';
