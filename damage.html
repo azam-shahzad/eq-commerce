@@ -886,24 +886,29 @@ document.addEventListener('keydown',e=>{if(!drawerOpen)return;
     if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
 
 /* data (Figma v5 · Damage and exits) */
+/* the limits from Administration, Depot and returns (window.eqSet in bellflow.js) */
+let LIM=eqSet();
+/* an open return: a reminder from day 14, it escalates from the day set there (Economy, the approver from day 60), 0 = never */
+const toldR=d=>LIM.ret&&d>=LIM.ret?(d>=60?['Approver told','red']:['Economy told','gold']):d>=14?['Reminder sent','']:null;
+const flg=x=>LIM.pat>0&&(x.find||0)>=LIM.pat;
 const RET=[
- {plate:'ABC123',ref:'2026-0001',seller:'Berglund Buss AB',sid:'berglund',days:65,told:['Approver told','red'],state:"Return under way",sk:'Return under way',sc:'',wait:['Sales','Finance'],need:['Signed agreement','Settlement'],where:'At the depot (step 13)',reason:'Condition misrepresented'},
- {plate:'DEF456',ref:'2026-0002',seller:'Nordbuss AB',days:35,told:['Economy told','gold'],state:"Waiting for the approver's sign-off",sk:'Waiting for approval',sc:'gold',wait:['Matin Amini'],need:['Approval'],where:'Before the depot (steps 8 to 12)',reason:'The seller withdrew'},
- {plate:'GHI789',ref:'2026-0003',seller:'',days:5,told:null,state:'Talking to the seller',sk:'Talking to the seller',sc:'',wait:['Sales'],need:["Seller's answer"],where:'During prep (steps 16 and 17)',reason:'Documents missing'}];
+ {plate:'ABC123',ref:'2026-0001',seller:'Berglund Buss AB',sid:'berglund',days:65,state:"Return under way",sk:'Return under way',sc:'',wait:['Sales','Finance'],need:['Signed agreement','Settlement'],where:'At the depot (step 13)',reason:'Condition misrepresented'},
+ {plate:'DEF456',ref:'2026-0002',seller:'Nordbuss AB',days:35,state:"Waiting for the approver's sign-off",sk:'Waiting for approval',sc:'gold',wait:['Matin Amini'],need:['Approval'],where:'Before the depot (steps 8 to 12)',reason:'The seller withdrew'},
+ {plate:'GHI789',ref:'2026-0003',seller:'',days:5,state:'Talking to the seller',sk:'Talking to the seller',sc:'',wait:['Sales'],need:["Seller's answer"],where:'During prep (steps 16 and 17)',reason:'Documents missing'}];
 /* NOT119, when Sales sends it back after the depot handover (eqFlow; the stage comes from eqReturn in bellflow.js) */
 let RCL=0;/* 1 when the return of NOT119 is closed */
 function nbRet(){const at=RET.findIndex(r=>r.plate==='NOT119');if(at>-1)RET.splice(at,1);RCL=0;let J,F;try{F=JSON.parse(localStorage.getItem('eqFlow')||'{}');J=F.projects.NOT119}catch(e){return}
  const T=window.eqReturn(J);if(!T)return;if(T.k==='done'){RCL=1;return}const D=J.lg.del.dec,d=Math.max(0,Math.floor((Date.now()-(D.on||Date.now()))/864e5));
- RET.unshift({plate:'NOT119',ref:'2026-0006',seller:(J.pa||((F.deals||{}).NOT119||{}).pa||{}).seller||'',days:d,told:d>=60?['Approver told','red']:d>=30?['Economy told','gold']:d>=14?['Reminder sent','']:null,state:T.state,sk:T.sk,sc:T.sc,wait:T.wait,need:T.need,where:'At the depot (step 13)',reason:D.reason,rec:1})}
+ RET.unshift({plate:'NOT119',ref:'2026-0006',seller:(J.pa||((F.deals||{}).NOT119||{}).pa||{}).seller||'',days:d,state:T.state,sk:T.sk,sc:T.sc,wait:T.wait,need:T.need,where:'At the depot (step 13)',reason:D.reason,rec:1})}
 nbRet();
 const EXI=[
  {plate:'JKL012',ref:'2026-0004',ending:'Scrapped',days:19,told:['Reminder sent',''],state:'Waiting for Sales',need:["Sales' confirmation"],wait:['Sales']},
  {plate:'MNO345',ref:'2026-0005',ending:'Kept for own use',days:49,told:['Economy told','gold'],state:'Approved, under way',need:["Finance's part"],wait:['Finance']}];
 const EXI_CLOSED=1;
 const PAT=[
- {id:'berglund',name:'Berglund Buss AB',flag:1,find:4,crit:1,buses:2,ret:2,sev:[['c',1],['m',1],['n',2]],cap:'Critical 1, Moderate 1, Minor 2'},
- {id:'unnamed',name:'Unnamed',flag:0,find:1,crit:0,buses:1,ret:0,sev:[['n',1]],cap:'Minor 1'}];
-const SELLERS={berglund:{name:'Berglund Buss AB',flag:1,sub:'4 findings on 2 buses bought from this seller',sev:[['c',1],['m',1],['n',2]],cap:'Critical 1, Moderate 1, Minor 2',
+ {id:'berglund',name:'Berglund Buss AB',find:4,crit:1,buses:2,ret:2,sev:[['c',1],['m',1],['n',2]],cap:'Critical 1, Moderate 1, Minor 2'},
+ {id:'unnamed',name:'Unnamed',find:1,crit:0,buses:1,ret:0,sev:[['n',1]],cap:'Minor 1'}];
+const SELLERS={berglund:{name:'Berglund Buss AB',find:4,sub:'4 findings on 2 buses bought from this seller',sev:[['c',1],['m',1],['n',2]],cap:'Critical 1, Moderate 1, Minor 2',
   cols:[['Severity',[['Minor',2],['Moderate',1],['Critical',1]]],['Kind',[['Cosmetic',3],['Structural',1]]],['Found by',[['Depot',4]]]],
   buses:[['ABC123','Findings 3, critical 1'],['STU901','Findings 1, critical 0']],
   finds:[{plate:'ABC123',date:'10 Oct 2026',sev:'Critical',what:'Critical · Structural · Rear axle',by:'Depot'}]}};
@@ -930,7 +935,8 @@ const expB=()=>'<button type="button" class="dx-exp" data-exp>'+DL_IC+'<span cla
 const showSeg=()=>seg('show','Show',[['open','Open ('+EXI.length+')'],['closed','Closed ('+EXI_CLOSED+')']]);
 const grpSeg=()=>seg('group','Group by',[['driver','Driver'],['route','Transport route'],['seller','Seller']]);
 const LEG='<span class="dx-leg" aria-label="Severity colours"><span><i class="c"></i>Critical</span><span><i class="j"></i>Major</span><span><i class="m"></i>Moderate</span><span><i class="n"></i>Minor</span></span>';
-function info(){return '<div class="dx-info"><p>Findings from 2026-07-22 to today. 1 of 2 flagged at 3 findings or more. <button type="button" class="dx-lk" data-thr>Change the threshold</button></p>'+LEG+'</div>'}
+const thr=()=>LIM.pat+' finding'+(LIM.pat===1?'':'s')+' or more';
+function info(){return '<div class="dx-info"><p>Findings from 2026-07-22 to today. '+(LIM.pat?PAT.filter(flg).length+' of '+PAT.length+' flagged at '+thr()+'.':'Nothing is flagged: no threshold is set.')+' <a class="dx-lk" href="admin.html#depot-threshold">'+(LIM.pat?'Change the threshold':'Set a threshold')+'</a></p>'+LEG+'</div>'}
 function sevBar(sev,tot){return '<span class="dx-bar6" aria-hidden="true">'+sev.map(s=>'<i class="'+s[0]+'" style="width:'+(s[1]/tot*100)+'%"></i>').join('')+'</span>'}
 const HEAD={returns:['BUS','SELLER','OPEN FOR','STATE','WAITING ON','STILL NEEDED','WHERE IT STARTED','REASON','OPEN'],exits:['BUS','ENDING','OPEN FOR','STATE','STILL NEEDED','WAITING ON','OPEN'],damage:['SELLER','FINDINGS','CRITICAL','BUSES','RETURNS','SEVERITY','DETAILS','OPEN']};
 const th=()=>'<div class="dx-th">'+HEAD[S.tab].map(h=>'<span>'+h+'</span>').join('')+'</div>';
@@ -945,9 +951,9 @@ function body(){const orb=S.page==='orbit';
     :panel('<div class="dx-tbar">'+showSeg()+sel('ending','Ending','Any')+sel('wait2','Waiting on','Anyone')+expB()+'</div>');
   return orb?'<div class="dx-orow l">'+grpSeg()+'</div>'+panel(info()):panel('<div class="dx-tbar nb">'+grpSeg()+expB()+'</div>'+info())}
 
-function rowRet(r,i){return '<div class="dx-tr" style="--i:'+i+'" data-row="ret:'+r.plate+'">'+bus(r)+'<span class="dx-t">'+(r.seller?esc(r.seller):'-')+'</span><span class="dx-of"><span>'+r.days+' days</span>'+(r.told?pill(r.told[0],r.told[1]):'')+'</span><span>'+pill(r.state,r.sc)+'</span>'+pills(r.wait)+pills(r.need)+'<span class="dx-t">'+esc(r.where)+'</span><span class="dx-t">'+esc(r.reason)+'</span>'+openB('ret:'+r.plate,r.plate)+'</div>'}
+function rowRet(r,i){return '<div class="dx-tr" style="--i:'+i+'" data-row="ret:'+r.plate+'">'+bus(r)+'<span class="dx-t">'+(r.seller?esc(r.seller):'-')+'</span><span class="dx-of"><span>'+r.days+' days</span>'+(toldR(r.days)?pill(...toldR(r.days)):'')+'</span><span>'+pill(r.state,r.sc)+'</span>'+pills(r.wait)+pills(r.need)+'<span class="dx-t">'+esc(r.where)+'</span><span class="dx-t">'+esc(r.reason)+'</span>'+openB('ret:'+r.plate,r.plate)+'</div>'}
 function rowExi(r,i){return '<div class="dx-tr" style="--i:'+i+'" data-row="exi:'+r.plate+'">'+bus(r)+'<span class="dx-t">'+esc(r.ending)+'</span><span class="dx-of"><span>'+r.days+' days</span>'+pill(r.told[0],r.told[1])+'</span><span>'+pill(r.state)+'</span>'+pills(r.need)+pills(r.wait)+openB('exi:'+r.plate,r.plate)+'</div>'}
-function rowPat(r,i){return '<div class="dx-tr" style="--i:'+i+'" data-row="pat:'+r.id+'"><span class="dx-sl"><b>'+esc(r.name)+'</b>'+(r.flag?pill('Flagged','red'):'')+'</span><span class="dx-t">'+r.find+'</span><span class="dx-t'+(r.crit?' dx-cr':'')+'">'+r.crit+'</span><span class="dx-t">'+r.buses+'</span><span class="dx-t">'+r.ret+'</span><span class="dx-sv">'+sevBar(r.sev,r.find)+'<small>'+r.cap+'</small></span><span><button type="button" class="dx-det" data-open="pat:'+r.id+'">'+LIST_IC+'Details</button></span>'+openB('pat:'+r.id,r.name)+'</div>'}
+function rowPat(r,i){return '<div class="dx-tr" style="--i:'+i+'" data-row="pat:'+r.id+'"><span class="dx-sl"><b>'+esc(r.name)+'</b>'+(flg(r)?pill('Flagged','red'):'')+'</span><span class="dx-t">'+r.find+'</span><span class="dx-t'+(r.crit?' dx-cr':'')+'">'+r.crit+'</span><span class="dx-t">'+r.buses+'</span><span class="dx-t">'+r.ret+'</span><span class="dx-sv">'+sevBar(r.sev,r.find)+'<small>'+r.cap+'</small></span><span><button type="button" class="dx-det" data-open="pat:'+r.id+'">'+LIST_IC+'Details</button></span>'+openB('pat:'+r.id,r.name)+'</div>'}
 function emptyH(){if(S.tab==='exits'&&S.show==='closed')return '<div class="dx-empty"><b>'+EXI_CLOSED+' closed exit</b>Closed exits are not in this prototype yet.<br><button class="gh" type="button" data-seg="show" data-val="open">Show the open ones</button></div>';
   return '<div class="dx-empty"><b>Nothing matches</b>No bus fits this search or filter.<br><button class="gh" type="button" data-reset>Clear the filters</button></div>'}
 function rows(){const v=vis(),tot=S.tab==='returns'?RET.length:S.tab==='exits'?(S.show==='closed'?EXI_CLOSED:EXI.length):PAT.length;
@@ -964,14 +970,14 @@ function render(){
 function csv(){const v=vis(),q=s=>'"'+String(s==null?'':s).replace(/"/g,'""')+'"';let L;
   if(S.tab==='returns')L=[['Bus','Reference','Seller','Open for (days)','State','Waiting on','Still needed','Where it started','Reason']].concat(v.map(r=>[r.plate,r.ref,r.seller||'-',r.days,r.state,r.wait.join('; '),r.need.join('; '),r.where,r.reason]));
   else if(S.tab==='exits')L=[['Bus','Reference','Ending','Open for (days)','State','Still needed','Waiting on']].concat(v.map(r=>[r.plate,r.ref,r.ending,r.days,r.state,r.need.join('; '),r.wait.join('; ')]));
-  else L=[['Seller','Flagged','Findings','Critical','Buses','Returns','Severity']].concat(v.map(r=>[r.name,r.flag?'Yes':'No',r.find,r.crit,r.buses,r.ret,r.cap]));
+  else L=[['Seller','Flagged','Findings','Critical','Buses','Returns','Severity']].concat(v.map(r=>[r.name,flg(r)?'Yes':'No',r.find,r.crit,r.buses,r.ret,r.cap]));
   const fn='damage-and-exits-'+S.tab+'.csv';
   try{const b=new Blob([L.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
     eqToast({type:'success',title:'CSV exported',msg:v.length+' row'+(v.length===1?'':'s')+' saved as '+fn+'.'})}catch(e){eqToast({type:'error',title:'The export did not work here',msg:'Try again in another browser.'})}}
 
 /* details drawer (Figma 04 · Berglund Buss AB details) */
 function openSeller(id){const x=SELLERS[id];if(!x)return;
-  const h='<div class="dx-dh"><div style="min-width:0"><h3 id="dTitle">'+esc(x.name)+(x.flag?pill('Flagged','red'):'')+'</h3><p>'+esc(x.sub)+'</p></div><button class="dx-x" type="button" data-close aria-label="Close" title="Close (Esc)">'+CLOSE_IC+'</button></div>'+
+  const h='<div class="dx-dh"><div style="min-width:0"><h3 id="dTitle">'+esc(x.name)+(flg(x)?pill('Flagged','red'):'')+'</h3><p>'+esc(x.sub)+'</p></div><button class="dx-x" type="button" data-close aria-label="Close" title="Close (Esc)">'+CLOSE_IC+'</button></div>'+
   '<div class="db dx-db"><section><h4 class="dx-h4">Breakdown</h4><div class="dx-box">'+sevBar(x.sev,x.sev.reduce((a,s)=>a+s[1],0))+'<small class="dx-cap">'+x.cap+'</small><div class="dx-cols">'+x.cols.map(c=>'<div><small>'+c[0]+'</small>'+c[1].map(r=>'<p><span>'+r[0]+'</span><span>'+r[1]+'</span></p>').join('')+'</div>').join('')+'</div></div></section>'+
   '<section><h4 class="dx-h4">'+x.buses.length+' buses</h4><div class="dx-box dx-ls">'+x.buses.map(b=>'<div><b>'+b[0]+'</b><small>'+b[1]+'</small></div>').join('')+'</div></section>'+
   '<section><h4 class="dx-h4">'+x.finds.length+' finding'+(x.finds.length===1?'':'s')+'</h4>'+x.finds.map(f=>'<div class="dx-box dx-fd"><div class="dx-fh"><b>'+f.plate+'</b><small>'+f.date+'</small>'+pill(f.sev,'red')+'</div><p>'+esc(f.what)+'</p><small>Found by: '+esc(f.by)+'</small></div>').join('')+'</section></div>';
@@ -990,7 +996,6 @@ document.addEventListener('click',e=>{const t=e.target;
     if(k==='group'&&v!=='seller'){toast('Grouping by '+(v==='driver'?'driver':'transport route')+' is not in this prototype yet','i');return}
     S[k]=v;render();const f=$('[data-seg="'+k+'"][data-val="'+v+'"]');f&&f.focus({preventScroll:true});return}
   if(t.closest('[data-exp]')){csv();return}
-  if(t.closest('[data-thr]')){toast('Changing the threshold is not in this prototype yet','i');return}
   if(t.closest('[data-reset]')){S.q=S.state=S.reason=S.wait=S.ending=S.wait2='';$('#q').value='';render();return}
   const pf=t.closest('[data-apf]');if(pf){$$('[data-apf]').forEach(x=>x.setAttribute('aria-pressed',String(x===pf)));return}});
 document.addEventListener('change',e=>{const s=e.target.closest('[data-f]');if(!s)return;const k=s.dataset.f;S[k]=s.value;const b=$('[data-sv="'+k+'"]');b&&(b.textContent=s.value||s.options[0].text);rows()});
@@ -1010,7 +1015,7 @@ function oRead(k){if(k==='returns'){const w=RET.filter(r=>r.sk==='Waiting for ap
   if(k==='exits'){const o=EXI.slice().sort((a,b)=>b.days-a.days)[0];
     return{tg:'EXITS',tt:'Scrapped and kept',vl:EXI.length,sb:['open, '+EXI_CLOSED+' closed,','JKL012 scrapped,','MNO345 kept for own use'],ol:'Oldest: '+o.plate+' · '+o.days+' days',oc:'gold',pct:1}}
   const f=PAT.reduce((a,p)=>a+p.find,0),b=PAT.reduce((a,p)=>a+p.buses,0);
-  return{tg:'DAMAGE',tt:'Damage patterns',vl:f,sb:['findings on '+b+' buses,','1 of '+PAT.length+' sellers flagged','at 3 findings or more'],ol:'From 2026-07-22 to today',oc:'on2',pct:.83}}
+  return{tg:'DAMAGE',tt:'Damage patterns',vl:f,sb:['findings on '+b+' buses,'].concat(LIM.pat?[PAT.filter(flg).length+' of '+PAT.length+' sellers flagged','at '+thr()]:['nothing is flagged,','no threshold is set']),ol:'From 2026-07-22 to today',oc:'on2',pct:.83}}
 function oGeo(){const v=$('#orbitV'),T=v.offsetTop,zh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--zh'))||innerHeight;
   const H=Math.max(640,Math.floor(zh-T-24));v.style.height=H+'px';return{T,H,cx:-150,cy:528}}
 function oBuild(ns,G){
@@ -1083,6 +1088,7 @@ function route(){const h=decodeURIComponent(location.hash.slice(1));
   hideDrawer();render()}
 eqReturnUI.init({open:showDrawer,draw:h=>{$('#drw').innerHTML=h},x:'<button class="dx-x" type="button" data-close aria-label="Close" title="Close (Esc)">'+CLOSE_IC+'</button>',saved(){nbRet();TABS[0][2]=RET.length;render()}});
 addEventListener('hashchange',route);route();
+addEventListener('storage',e=>{if(e.key==='eqSet'||e.key===null){LIM=eqSet();render()}});
 
 })();
 </script>
@@ -1289,7 +1295,7 @@ body:not(.vorb) #hExp{display:none}
 /* damage patterns info line + legend */
 .dx-info{display:flex;align-items:center;gap:16px;padding:20px 22px 18px 21px}
 .dx-info p{margin:0;font-size:14px;line-height:20px;color:#A9B3B8}
-.dx-lk{margin-left:4px;font:600 14px var(--body);color:var(--mint)}.dx-lk:hover{text-decoration:underline;text-underline-offset:3px}
+.dx-lk{margin-left:4px;text-decoration:none;font:600 14px var(--body);color:var(--mint)}.dx-lk:hover{text-decoration:underline;text-underline-offset:3px}
 .dx-leg{margin-left:auto;display:flex;gap:20px;font-size:12px;color:#A9B3B8;white-space:nowrap}
 .dx-leg span{display:inline-flex;align-items:center;gap:6px}
 .dx-leg i{width:6px;height:6px;border-radius:50%}

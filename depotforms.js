@@ -247,18 +247,20 @@ function commit(fn,title,msg){var b=S.b,f=S.f,gone=false,ok=upd(b,function(V,FL)
  close('done');toast({type:'success',title:title,msg:msg})}
 function nt(x){return(S.a[x.id+'n']||'').trim()}
 function low(s){return/^[A-Z][A-Z]/.test(s)?s:s.charAt(0).toLowerCase()+s.slice(1)}
+/* the escalation users set in Administration: told at once about a critical arrival or defect */
+function told(){return window.eqSet().esc.map(function(x){return x.name})}
 function signFor(){if(all().open.length)return;var a=S.a,st=a.cu4_0,b=S.b,dm=damage().map(function(x){return x.l.split(/[,(]/)[0].trim()+': '+nt(x)}),
  no=F.cu.steps[2].L.map(function(x,i){return a[x.id]==='n'?['Not where it was supposed to be','The plates do not match','The VIN does not match','The keys were not there'][i]+' ('+nt(x)+')':''}).filter(Boolean);
  var pc=damage().map(function(x){return{l:x.l.split(/[,(]/)[0].trim()+': '+nt(x),p:[a[x.id+'p']]}}),fp=(a.files||[]).filter(PX.id);if(fp.length)pc.push({l:'Attachments',p:fp});
- commit(function(V){V.cust={at:stamp(),by:'Depot manager',state:st,km:a.cu4_1,dmg:dm,checks:no,note:(a.memo||'').trim(),files:(a.files||[]).map(PX.name),pics:pc,a:clean(a)}},b.reg+' signed for · in stock at '+b.bay,st==='crit'?'Sales and Logistics are told. Next: the depot sheet.':'Next: the depot sheet.')}
+ var tl=st==='crit'?told():[];commit(function(V){V.cust={at:stamp(),by:'Depot manager',state:st,esc:tl,km:a.cu4_1,dmg:dm,checks:no,note:(a.memo||'').trim(),files:(a.files||[]).map(PX.name),pics:pc,a:clean(a)}},b.reg+' signed for · in stock at '+b.bay,st==='crit'?['Sales','Logistics'].concat(tl).join(', ').replace(/, ([^,]*)$/,' and $1')+' are told. Next: the depot sheet.':'Next: the depot sheet.')}
 function handIn(){var t=all();if(t.open.length)return;var a=S.a,fl=[];F.ds.steps.forEach(function(s){s.L.forEach(function(x){if(off(x))return;var v=a[x.id],h=x.l.split(/[:(]/)[0].trim();
   if(x.k==='c'&&v!=='ok')fl.push((v==='st'?'Stop: ':'Needs a look: ')+low(h)+' ('+nt(x)+')');
   if(x.k==='one'&&v!==x.o[0]&&x.id!=='ds5_1')fl.push(h.replace(/,.*$| on the depot.*$/,'')+': '+low(v)+(nt(x)?' ('+nt(x)+')':''));
   if(x.k==='num'&&x.gate)fl.push(x.where?'Play or clearance: '+v+' mm ('+nt(x)+')':'Bearing play: '+v+' mm')})});
  var pc=[];F.ds.steps.forEach(function(s){s.L.forEach(function(x){var v=a[x.id];if((x.k==='phs'||(x.k==='b3'&&a[x.id+'f']==='y'))&&v&&v.length)pc.push({l:x.l.split(/[:,]/)[0]+(nt(x)?': '+nt(x):''),p:v})})});
  commit(function(V){V.sheet={at:stamp(),by:'Depot manager',n:t.n,flags:fl,pics:pc,a:clean(a)}},'Depot sheet handed in · '+S.b.reg,'Next: hand the bus over to Sales.')}
-function addDefect(){var B=dfBad();if(B.length){S.try=1;paint();focusLine(B[0]);return}var a=S.a;
- commit(function(V){(V.defs=V.defs||[]).push({at:stamp(),by:'Depot manager',where:a.wh.trim(),kind:a.kd,bad:a.bd,see:(a.see||'').trim(),ph:a.ph,ask:a.ask||'',hid:!!a.hid})},'Defect added to the register · '+S.b.reg,'The register stays open until you hand the bus over.')}
+function addDefect(){var B=dfBad();if(B.length){S.try=1;paint();focusLine(B[0]);return}var a=S.a,tl=a.bd==='Critical'?told():[];
+ commit(function(V){(V.defs=V.defs||[]).push({esc:tl,at:stamp(),by:'Depot manager',where:a.wh.trim(),kind:a.kd,bad:a.bd,see:(a.see||'').trim(),ph:a.ph,ask:a.ask||'',hid:!!a.hid})},'Defect added to the register · '+S.b.reg,(tl.length?'Told at once: '+tl.join(', ')+'. ':'')+'The register stays open until you hand the bus over.')}
 function toSales(){var a=S.a;if(!S.b.V.sheet)return;var fl=S.b.flow;commit(function(V,FL){V.sales={at:stamp(),by:'Depot manager',miss:a.ms||[],mech:!!a.mech,note:(a.memo||'').trim()};/* the handover opens step 14, the workshop check (G2) */if(FL&&FL.reg===REG&&!(FL.step>14))FL.step=14},S.b.reg+' handed over to Sales',fl?'Sales decides what happens next. '+(window.eqG2First()?'G2 (step 14) waits for the decision.':'The workshop can record G2 (step 14).'):'Sales decides what happens next.')}
 function removeDefect(reg,i){var b=bus(reg);if(!b||b.V.sales)return;return upd(b,function(V){V.defs.splice(i,1)})}
 

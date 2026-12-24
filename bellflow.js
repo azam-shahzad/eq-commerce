@@ -1,9 +1,15 @@
 /* Bell notifications for the 25-step flow.
    Reads the shared bus state (localStorage 'eqFlow') and returns one notification per finished step,
    newest first. Nothing extra is stored: undo or send-back a step and its notification goes too. */
-/* Administration, Depot and returns (admin.html#depot): when Sales must have decided about a bus from the depot.
-   Kept in localStorage 'eqSet': {g2:'sales'} = before the workshop's G2, anything else = before the preparation (the default). */
-window.eqG2First=function(){try{return(JSON.parse(localStorage.getItem('eqSet')||'{}')||{}).g2==='sales'}catch(e){return false}};
+/* Administration, Depot and returns (admin.html#depot). Kept in localStorage 'eqSet':
+   g2  'sales' = Sales decides before the workshop's G2, anything else = before the preparation (the default)
+   esc [{id, name, role}] = who is told at once about a critical depot issue, on top of Sales and Logistics
+   ret days before an open return escalates (30 until it is changed), 0 = never
+   pat findings that flag a seller on the damage pattern report (3 until it is changed), 0 = nothing is flagged */
+window.eqSet=function(){var s;try{s=JSON.parse(localStorage.getItem('eqSet')||'{}')||{}}catch(e){s={}}
+ function n(v,d){return v===undefined||v===null?d:Math.max(0,Math.floor(+v)||0)}
+ return{g2:s.g2==='sales'?'sales':'prep',esc:Array.isArray(s.esc)?s.esc.filter(function(x){return x&&x.name}):[],ret:n(s.ret,30),pat:n(s.pat,3),at:s.at||'',by:s.by||''}};
+window.eqG2First=function(){return window.eqSet().g2==='sales'};
 /* true while G2 of this project waits for Sales; a G2 that is recorded stays */
 window.eqG2Wait=function(J){var V=J&&J.lg&&J.lg.del,D=V&&V.dec;return!!(V&&V.sales&&!J.g2&&(!D||D.what==='hold')&&window.eqG2First())};
 (function(){
@@ -43,7 +49,8 @@ function group(F,L){
  if(C)add('col',12,'Logistics',C.at,'doc',CYAN,'Collection of '+reg+' planned',C.drv+' picks it up on '+C.date+'.','logistics.html#collect-'+reg);
  if(C&&C.f1)add('f1',13,'Driver',C.f1.at,C.f1.flags&&C.f1.flags.length?'dmg':'doc',C.f1.flags&&C.f1.flags.length?CORAL:CYAN,'Form 1 handed in on '+reg,'The bus is on its way. Next: the arrival report (Form 2).','logistics.html#collect-'+reg);
  if(V){add('del',13,'Driver',V.at,V.def?'dmg':'doc',V.def?CORAL:CYAN,reg+' arrived at the depot',V.def?'The driver noted something. Next: sign for the bus.':'Next: the depot manager signs for it.','depot.html#custody-'+reg);
-  if(V.cust){var CR=V.cust.state==='crit';add('cus',13,'Depot',V.cust.at,CR?'dmg':'ok',CR?CORAL:MINT,CR?reg+' arrived critical':reg+' signed for at the depot',CR?'Sales and Logistics: open the bus on the Depot Manager page.':'Next: the depot sheet.','depot.html#custody-'+reg)}
+  if(V.cust){var CR=V.cust.state==='crit';add('cus',13,'Depot',V.cust.at,CR?'dmg':'ok',CR?CORAL:MINT,CR?reg+' arrived critical':reg+' signed for at the depot',CR?(V.cust.esc&&V.cust.esc.length?'Also told: '+V.cust.esc.join(', ')+'. ':'')+'Sales and Logistics: open the bus on the Depot Manager page.':'Next: the depot sheet.','depot.html#custody-'+reg)}
+  (V.defs||[]).forEach(function(x,i){if(x.esc&&x.esc.length)add('dfc'+i,13,'Depot',x.at,'dmg',CORAL,'Critical defect on '+reg,x.where+'. Told at once: '+x.esc.join(', ')+'.','depot.html#custody-'+reg)});
   if(V.sheet)add('dsh',13,'Depot',V.sheet.at,V.sheet.flags.length?'dmg':'doc',V.sheet.flags.length?CORAL:CYAN,'Depot sheet handed in on '+reg,V.sheet.flags.length?V.sheet.flags.length+' flagged. Next: the handover to Sales.':'Nothing flagged. Next: the handover to Sales.','depot.html#custody-'+reg);
   if(V.sales)add('hos',13,'Depot',V.sales.at,V.sales.mech?'dmg':'ok',V.sales.mech?CORAL:MINT,reg+' handed over to Sales',(V.sales.miss.length?'Still missing: '+V.sales.miss.join(', ').toLowerCase()+'. ':'')+'Next: Sales decides workshop, hold or back to the seller.'+(window.eqG2Wait(J)?' G2 waits for the decision.':window.eqG2First()?'':' The workshop can record G2.'),'sales.html#decide-'+reg);
   var RT=V.ret,rh='damage.html#return-'+reg;if(RT){(RT.no||[]).forEach(function(x,i){add('rno'+i,13,'Sales',x.at,'dmg',CORAL,'The seller refuses '+reg,x.note,rh)});(RT.back||[]).forEach(function(x,i){add('rbk'+i,13,'Approvals',x.at,'dmg',CORAL,'Return of '+reg+' sent back to Sales',x.why,rh)});
