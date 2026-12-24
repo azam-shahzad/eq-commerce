@@ -503,7 +503,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){var o=docum
 .eqac-ft span{font-size:12px;color:#66737A}.eqac-ft div{display:flex;gap:8px}
 @media (max-width:600px){.eqac{top:8px;right:8px;bottom:8px;max-width:calc(100vw - 16px)}.eqac-g{grid-template-columns:1fr}.eqac-ft{flex-wrap:wrap}}
 </style>
-<script src="bellflow.js"></script><script id="eqnp-js">
+<script src="bellflow.js"></script><script src="exits.js"></script><script id="eqnp-js">
 (function(){
 var ME={ini:'AA',name:'Ada Admin',role:'Tenant admin',co:'Truxco AB',steps:'Steps 1–25',email:'ada.admin@truxco.se',since:'30 Oct 2026',dept:'Every department',phone:'',pic:''};
 var MK='eqnpMe';try{var sv=JSON.parse(localStorage.getItem(MK)||'null');if(sv){if(typeof sv.phone==='string')ME.phone=sv.phone;if(typeof sv.pic==='string')ME.pic=sv.pic}}catch(e){}
@@ -830,9 +830,10 @@ const RTV=()=>JP.lg.del.ret||{},RTL=()=>{const b=RTV().back;return b&&b[b.length
 const RTS=()=>{if(!BCK())return'';const R=RTV();return R.seller?(R.ok?'ok':'wait'):RTL()?'no':''};
 const rtRead=()=>{try{const F=JSON.parse(localStorage.getItem('eqFlow')||'{}'),T=window.eqReturn(F.projects.NOT119);return{F,k:T?T.k:'',R:T&&F.projects.NOT119.lg.del.ret||{}}}catch(e){return{k:'',R:{}}}};
 const rtBy=()=>eqApprover(JP.lg.del.dec.by||'Omer Duranni');
+const itBy=x=>x.ex?eqApprover(''):rtBy();
 const rtFresh=()=>rtRead().k==='appr',rtUndoable=()=>{const X=rtRead(),R=X.R;return X.k==='way'?!R.agr&&!R.set&&!R.trip:X.k==='talk'&&!!(R.back&&R.back.length)};
 const rtSave=(X)=>{JP.lg.del.ret=FLOW.projects.NOT119.lg.del.ret=X.R;try{localStorage.setItem('eqFlow',JSON.stringify(X.F))}catch(e){}window.apStageSync&&window.apStageSync()};
-const rtStale=()=>{eqToast({type:'warning',title:'Not saved',msg:'This return has changed since you opened the page. Loading the latest.'});setTimeout(()=>location.reload(),1800)};
+const rtStale=()=>{eqToast({type:'warning',title:'Not saved',msg:'This request has changed since you opened the page. Loading the latest.'});setTimeout(()=>location.reload(),1800)};
 const hx=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function rtItem(){const D=JP.lg.del.dec,A=RTV().seller||(RTL()||{}).was||{},pd=JP.pay&&+JP.pay.amt||0,df=pd?pd-A.amt:0,co=(JP.pa||((FLOW.deals||{}).NOT119||{}).pa||{}).seller||'the seller';
  return{id:'NOT119',g:2,rt:1,co,df,gate:'Return to the seller',title:'Return to the seller',full:'Return to '+hx(co),who:'Omer Duranni',ini:'OD',age:'today',ageH:0,agoT:A.at||'today',flow:1,over:0,safe:false,cta:'Approve',kind:'approve',pn:'The seller pays back '+kSep(A.amt)+' SEK',
@@ -843,7 +844,17 @@ function flowInject(){if(BCK()){const k=RTS();if(k==='wait'){S.pending.unshift(r
  if(G4S()){if(JP.g4){S.cleared.unshift({id:'NOT119',g:4,item:flowItem(),outcome:'approved',back:false,at:JP.g4.at.split(', ')[1]||JP.g4.at});return}if(!JP.so){S.cleared.unshift({id:'NOT119',g:4,item:flowItem(),outcome:'sent back',back:true,at:JP.sob.at.split(', ')[1]||JP.sob.at});return}S.pending.unshift(flowItem());S.sel='NOT119';return}
  if(JP.g3){if(!S.cleared.some(c=>c.id==='NOT119'))S.cleared.unshift({id:'NOT119',g:3,item:flowItem(),outcome:JP.g3.dec,back:false,at:JP.g3.at.split(', ')[1]||JP.g3.at});return}
  if(!S.pending.some(p=>p.id==='NOT119')&&!S.cleared.some(c=>c.id==='NOT119')){S.pending.unshift(flowItem());S.sel='NOT119'}}
-function flowRec(id,o,k,note){if(id!=='NOT119'||!JP)return;
+/* an exit that Sales has confirmed (exits.js): the same approver, also asked here. A decision stays in the list until the exit is closed. */
+const exOne=id=>eqExits.list().find(r=>r.plate===id),exOut=r=>r.k===1?'':r.k===0&&(r.x.back||[]).length?'no':(r.k===2||r.k===3)&&r.x.ok.at?'ok':null,EXS=()=>eqExits.list().filter(r=>exOut(r)!==null);
+const exDay=t=>{const d=new Date(t);return d.getDate()+' '+MN[d.getMonth()]+', '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')},exAsk=r=>r.k?r.x.s.at:r.x.back[r.x.back.length-1].was.at;
+function exItem(r){const t=eqExits.text[r.ending];return{id:r.plate,g:2,ex:1,rt:1,gate:'Exit',title:'Exit · '+r.ending,full:'Exit '+r.ref+' · '+r.ending,who:'Omer Duranni',ini:'OD',age:'today',ageH:0,agoT:exDay(exAsk(r)),over:0,safe:false,cta:'Approve',kind:'approve',pn:r.ending,
+  checks:[['ok','Sales confirmed that the bus is not sold','Omer Duranni, '+exDay(exAsk(r))],['ok','Ending: '+r.ending,t[0]+' '+t[3]+' is the last step.'],['ok','Open for '+r.days+' days','']]}}
+function exInject(){EXS().forEach(r=>{const o=exOut(r),it=exItem(r);if(!o){S.pending.unshift(it);return}const w=o==='ok'?r.x.ok:r.x.back[r.x.back.length-1];S.cleared.unshift({id:r.plate,g:2,item:it,outcome:o==='ok'?'approved':'sent back',back:o==='no',at:exDay(w.at).split(', ')[1]})})}
+window.apExit={rows:()=>EXS().map(r=>{const o=exOut(r),a=exAsk(r),z=o==='ok'?r.x.ok.at:o==='no'?r.x.back[r.x.back.length-1].at:Date.now();
+  return{reg:r.plate,ex:1,out0:o,t:(r.ending==='Scrapped'?'Scrap this bus.':r.ending==='Kept for rental'?'Keep this bus for rental.':'Keep this bus for own use.')+' Sales confirmed that it is not sold. Approve the exit.',sub:'Exit · '+r.ending,by:'Omer Duranni',ini:'OD',on:a,h:Math.max(0,Math.floor((z-a)/36e5)),tag:'exit',routine:false,out:'A bus leaving the sales flow. Decide it on its own.'}}),
+ out:id=>{const r=exOne(id);return r&&exOut(r)},open(id,no){if(S.pending.some(p=>p.id===id))openDrawer(no?'back':'approve',id)}};
+const isEx=id=>!!eqExits.get(id);
+function flowRec(id,o,k,note){if(isEx(id)){eqExits.act(id,k==='back'?'back':'ok',note||'',1);window.apStageSync&&window.apStageSync();return}if(id!=='NOT119'||!JP)return;
  if(BCK()){const X=rtRead(),R=X.R;if(X.k!=='appr')return;if(k==='back'){(R.back=R.back||[]).push({at:stamp(),by:rtBy().name,why:note,was:R.seller});delete R.seller}else R.ok={at:stamp(),by:rtBy().name,note:note||''};rtSave(X);return}
  if(!JP.g2||!G1)return;
  if(JP.g3&&JP.so){if(k==='back'){JP.sob={why:note,at:stamp(),by:'Ada Admin',was:JP.so};delete JP.so;if(FLOW.reg==='NOT119')FLOW.step=18}else{JP.g4={dec:'Approved',grade:JP.g3.target,so:JP.so,at:stamp(),by:'Ada Admin'};if(FLOW.reg==='NOT119')FLOW.step=20}saveFlow();window.apStageSync&&window.apStageSync();return}
@@ -851,11 +862,11 @@ function flowRec(id,o,k,note){if(id!=='NOT119'||!JP)return;
  if(k==='back'){JP.g2back={why:note,at:stamp(),by:'Ada Admin',was:X};delete JP.g2;if(FLOW.reg==='NOT119')FLOW.step=14;saveFlow();window.apStageSync&&window.apStageSync();return}
  const keep=/^kept|rejected/i.test(o);JP.g3={dec:o.charAt(0).toUpperCase()+o.slice(1),target:keep?X.grade:X.target,budget:keep?G1.pb:X.est,note:note||'',at:stamp(),by:'Ada Admin'};
  if(FLOW.reg==='NOT119')FLOW.step=16;saveFlow();window.apStageSync&&window.apStageSync();}
-function flowUndo(id){if(id!=='NOT119'||!JP)return;
+function flowUndo(id){if(isEx(id)){eqExits.undo(id);window.apStageSync&&window.apStageSync();return}if(id!=='NOT119'||!JP)return;
  if(BCK()){if(!rtUndoable())return;const X=rtRead(),R=X.R;if(R.ok)delete R.ok;else R.seller=R.back.pop().was;rtSave(X);return}
  if(JP.g4){delete JP.g4;if(FLOW.reg==='NOT119')FLOW.step=19;saveFlow();window.apStageSync&&window.apStageSync();return}
  if(JP.sob&&!JP.so&&JP.g3){JP.so=JP.sob.was;delete JP.sob;if(FLOW.reg==='NOT119')FLOW.step=19;saveFlow();window.apStageSync&&window.apStageSync();return}if(JP.ovb&&!JP.so){delete JP.ovb;saveFlow();window.apStageSync&&window.apStageSync();return}if(JP.ovn&&!JP.ovr&&!JP.so&&JP.wash){JP.ovr=JP.ovn.was;delete JP.ovn;saveFlow();window.apStageSync&&window.apStageSync();return}if(JP.g2back&&!JP.g2){JP.g2=JP.g2back.was;delete JP.g2back}delete JP.g3;if(FLOW.reg==='NOT119')FLOW.step=15;saveFlow();window.apStageSync&&window.apStageSync();}
-flowInject();
+exInject();flowInject();
 /* hours between two stamps such as "23 Dec, 14:05" (no year is stored, so a date ahead of today is last year's); no end = until now */
 const apT=t=>{const m=/^(\d+) (\w{3}), (\d\d):(\d\d)$/.exec(t||'');if(!m||MN.indexOf(m[2])<0)return 0;const y=new Date().getFullYear(),f=y=>new Date(y,MN.indexOf(m[2]),+m[1],+m[3],+m[4]).getTime(),d=f(y);return d>Date.now()+864e5?f(y-1):d};
 const apH=(a,b)=>{const x=apT(a),z=b?apT(b):Date.now();return x&&z?Math.max(0,Math.floor((z-x)/36e5)):0};
@@ -1046,7 +1057,7 @@ document.addEventListener('click',e=>{
   if(t.hasAttribute('data-pass')||t.id==='passTop'){openDrawer('pass');return}
   if(t.dataset.undo!==undefined){if(rtLate(S.cleared[+t.dataset.undo].id)){rtStale();return}const c=S.cleared.splice(+t.dataset.undo,1)[0];flowUndo(c.id);S.pending.push(c.item);S.pending.sort((a,b)=>b.ageH-a.ageH);S.sel=c.id;render();eqToast({type:'info',title:`${c.id} is back in your queue`,msg:'Nothing was recorded.'});return}
   if(t.id==='clr'||t.hasAttribute('data-clr')){S.filter='all';S.gate='';S.q='';$('#q').value='';$('#gateSel').value='';render();return}
-  if(t.id==='rst'||t.hasAttribute('data-rst')){S={pending:SEED.map(x=>({...x})),cleared:[],sel:'RKM340',filter:'all',view:S.view,q:'',gate:'',ok:'all'};flowInject();render();return}
+  if(t.id==='rst'||t.hasAttribute('data-rst')){S={pending:SEED.map(x=>({...x})),cleared:[],sel:'RKM340',filter:'all',view:S.view,q:'',gate:'',ok:'all'};exInject();flowInject();render();return}
   if(t.id==='aiBtn'){location.href='assistant.html';return}
   if(t.dataset.id){S.sel=t.dataset.id;render()}
 });
@@ -1062,7 +1073,7 @@ function openDrawer(kind,id){
   const head=(tag,title,sub)=>`<div class="dh">${tag?`<span class="gtag">${tag}</span>`:''}<div><h3 id="dTitle">${title}</h3><p>${sub}</p></div><button class="ib" data-close aria-label="Close">✕</button></div>`;
   const foot=(note,btn)=>`<div class="df"><span>${note}</span><button class="gh" data-close>Cancel</button>${btn}</div>`;
   if(kind==='pass'){h=head('',`Review ${safe.length} safe gate${safe.length>1?'s':''}`,'Nothing is approved until you confirm below.')+`<div class="db"><div class="sec">WILL PASS · ${safe.length}</div>${safe.map(p=>`<div class="it"><span class="okc">✓</span><div><b><span class="reg" style="margin-right:8px">${p.id}</span>G${p.g} · ${p.title}</b><small>${p.pn||p.checks.filter(c=>c[0]==='ok').map(c=>c[1]).join(', ')}</small></div></div>`).join('')}
-    ${out.length?`<div class="sec">LEFT OUT · ${out.length}</div>${out.map(p=>`<div class="it out"><span class="okc">✕</span><div><b><span class="reg" style="margin-right:8px">${p.id}</span>G${p.g} · ${p.title}</b><small>${p.rt?'Excluded: a return is decided on its own':`Excluded: ${kSep(p.over)} SEK is over the prep budget`}</small></div></div>`).join('')}`:''}</div>`+foot('Recorded as Ada Admin, second approver',`<button class="go" data-confirm="pass">✓ Pass ${safe.length} gate${safe.length>1?'s':''}</button>`)}
+    ${out.length?`<div class="sec">LEFT OUT · ${out.length}</div>${out.map(p=>`<div class="it out"><span class="okc">✕</span><div><b><span class="reg" style="margin-right:8px">${p.id}</span>G${p.g} · ${p.title}</b><small>${p.rt?`Excluded: ${p.ex?'an exit':'a return'} is decided on its own`:`Excluded: ${kSep(p.over)} SEK is over the prep budget`}</small></div></div>`).join('')}`:''}</div>`+foot('Recorded as Ada Admin, second approver',`<button class="go" data-confirm="pass">✓ Pass ${safe.length} gate${safe.length>1?'s':''}</button>`)}
   if(kind==='g2'){h=head('G2','Record the workshop verdict',`<span class="reg" style="font-size:11px;padding:2px 6px">${x.id}</span> · step 14 · Workshop owns this · Sales cannot overrule it`)+`<div class="db"><div class="warn"><span style="color:var(--gold)">!</span><div><b>No driver test-drive report yet</b>A soft input, not a blocker.</div></div>
     <div class="sec">YOUR VERDICT</div><div class="fg"><div class="f"><label for="v1">Verdict<em>required</em></label><select id="v1"><option>Confirm</option><option>Correct</option><option>Reject</option></select></div><div class="f"><label for="v2">Corrected grade</label><select id="v2"><option>Silver · unchanged</option><option>Gold</option><option>Bronze</option></select></div></div>
     <div class="sec">THE BUDGET</div><div class="fg"><div class="f"><label for="v3">Proposed prep budget (SEK)</label><input id="v3" value="30 000" inputmode="numeric"></div><div class="f"><label for="v4">Hours</label><input id="v4" value="14" inputmode="numeric"></div></div>
@@ -1073,7 +1084,7 @@ function openDrawer(kind,id){
     <label class="opt"><input type="radio" name="dec" value="Kept at ${x.fr}"><div><b>Keep it ${x.fr}</b><small>Stay inside the budget and sell as ${x.fr}.</small></div></label>
     <label class="opt"><input type="radio" name="dec" value="Upgrade rejected"><div><b>Reject the request</b><small>${x.who} gets your reason and can raise it again.</small></div></label></div>
     <div class="f"><label for="dn">Note to ${x.who}</label><textarea id="dn" placeholder="Optional"></textarea></div></div>`+foot('Recorded against G3, with your name and the time.',`<button class="cta" data-confirm="decide" data-id2="${x.id}">Record decision →</button>`)}
-  if(kind==='approve'&&x.rt){h=head('','Approve the return of NOT119',`${x.full} · asked by ${x.who} · ${x.agoT}`)+`<div class="db"><div class="sec">WHAT YOU APPROVE</div>${x.checks.map(c=>`<div class="it${c[0]==='x'?' out':''}"><span class="okc">${c[0]==='x'?'!':'✓'}</span><div style="min-width:0;overflow-wrap:anywhere"><b>${c[1]}</b>${c[2]?`<small>${c[2]}</small>`:''}</div></div>`).join('')}<div class="f"><label for="dn">Note to ${x.who}</label><textarea id="dn" placeholder="Optional"></textarea></div><p style="font-size:12px;color:var(--mut);margin:0">Next: Sales gets the agreement signed, Finance records the settlement and Logistics plans the trip back. <a href="damage.html#return-NOT119" style="color:var(--mint)">Open the return</a></p></div>`+foot('Recorded as '+rtBy().name+', '+rtBy().as,`<button class="cta" data-confirm="approve" data-id2="${x.id}">Approve →</button>`)}
+  if(kind==='approve'&&x.rt){h=head('',x.ex?'Approve the exit of '+x.id:'Approve the return of NOT119',`${x.full} · asked by ${x.who} · ${x.agoT}`)+`<div class="db"><div class="sec">WHAT YOU APPROVE</div>${x.checks.map(c=>`<div class="it${c[0]==='x'?' out':''}"><span class="okc">${c[0]==='x'?'!':'✓'}</span><div style="min-width:0;overflow-wrap:anywhere"><b>${c[1]}</b>${c[2]?`<small>${c[2]}</small>`:''}</div></div>`).join('')}<div class="f"><label for="dn">Note to ${x.who}</label><textarea id="dn" placeholder="Optional"></textarea></div><p style="font-size:12px;color:var(--mut);margin:0">${x.ex?'Next: Finance does its part, then Logistics closes the exit.':'Next: Sales gets the agreement signed, Finance records the settlement and Logistics plans the trip back.'} <a href="damage.html#${x.ex?'exit-'+x.id:'return-NOT119'}" style="color:var(--mint)">Open the ${x.ex?'exit':'return'}</a></p></div>`+foot('Recorded as '+itBy(x).name+', '+itBy(x).as,`<button class="cta" data-confirm="approve" data-id2="${x.id}">Approve →</button>`)}
   else if(kind==='approve'){h=head(`G${x.g}`,`Approve ${x.id}`,`${x.full} · raised by ${x.who} · ${x.agoT||x.age+' ago'}`)+`<div class="db"><div class="sec">CHECKS</div>${x.checks.map(c=>`<div class="it"><span class="okc">✓</span><div><b>${c[1]}</b>${c[2]?`<small>${c[2]}</small>`:''}</div></div>`).join('')}<p style="font-size:13px;color:var(--mut);margin:6px 0 0">${x.ov?'The workshop sign-off opens as soon as you approve.':'All checks are met. The bus moves past G'+x.g+' as soon as you approve.'}</p></div>`+foot('Recorded as Ada Admin, second approver',`<button class="cta" data-confirm="approve" data-id2="${x.id}">Approve →</button>`)}
   if(kind==='back'){h=head(x.rt?'':`G${x.g}`,`Send ${x.id} back`,`Returns the ${x.rt?'request':'gate'} to ${x.who} with your reason.`)+`<div class="db"><div class="f" id="fB"><label for="br">Reason<em>required</em></label><textarea id="br" placeholder="What needs to change before you can sign?"></textarea><div class="err">Add a reason so ${x.who} knows what to fix.</div></div></div>`+foot('They are notified straight away.',`<button class="cta" data-confirm="back" data-id2="${x.id}">Send back →</button>`)}
   DH=kind==='pass'?'pass':kind==='g2'?'g2-'+id:kind==='back'?'':'gate-'+id;setHash();
@@ -1087,10 +1098,10 @@ $('#drw').addEventListener('click',e=>{
   if(k==='g2'){const f=$('#fM');if(!$('#v5').value.trim()){f.classList.add('bad');$('#v5').focus();$('#v5').oninput=()=>f.classList.remove('bad');eqToast({type:'error',title:'Can’t record the verdict yet',msg:'The field marked in red is required.',action:{label:'Go to the field',fn:()=>$('#v5').focus()}});return}}
   if(k==='back'){const f=$('#fB');if(!$('#br').value.trim()){f.classList.add('bad');$('#br').focus();$('#br').oninput=()=>f.classList.remove('bad');eqToast({type:'error',title:'Can’t send it back yet',msg:'Add a reason so they know what to fix.',action:{label:'Go to the field',fn:()=>$('#br').focus()}});return}}
   const ids=k==='pass'?S.pending.filter(p=>p.safe).map(p=>p.id):[b.dataset.id2];
-  if(ids.some(i=>(S.pending.find(p=>p.id===i)||{}).rt)&&!rtFresh()){closeDrawer();rtStale();return}
+  const rq=ids.map(i=>S.pending.find(p=>p.id===i)||{}).find(p=>p.rt);if(rq&&!(rq.ex?eqExits.get(rq.id).k===1:rtFresh())){closeDrawer();rtStale();return}
   const note=((document.querySelector('#dn')||{}).value||'').trim(),breason=(document.querySelector('#br')||{}).value||'';
   const outcome=k==='pass'?'passed':k==='g2'?'G2 recorded':k==='decide'?document.querySelector('input[name=dec]:checked').value:k==='back'?'sent back':'approved';
-  const as=ids.some(i=>(S.pending.find(p=>p.id===i)||{}).rt)?rtBy().name:'Ada Admin';
+  const as=rq?itBy(rq).name:'Ada Admin';
   eqSaving(b,700,()=>{
   closeDrawer();
   ids.forEach(id=>{const el=document.querySelector(`.rw[data-id="${id}"]`);el&&el.classList.add('leaving');const on=document.querySelector(`.o-node[data-onode="gate:${id}"]`);on&&on.classList.add('gone')});
@@ -1101,7 +1112,7 @@ $('#drw').addEventListener('click',e=>{
   });
 });
 function toast(t,type){eqToast({type:type||'info',title:t})}
-const rtLate=id=>{const c=S.cleared.find(c=>c.id===id);return!!(c&&c.item.rt)&&!rtUndoable()};
+const rtLate=id=>{const c=S.cleared.find(c=>c.id===id);return!!(c&&c.item.rt)&&!(c.item.ex?eqExits.undoable(id):rtUndoable())};
 function undoIds(ids){if(ids.some(rtLate)){rtStale();return}let n=0;ids.forEach(id=>{const i=S.cleared.findIndex(c=>c.id===id);if(i<0)return;const c=S.cleared.splice(i,1)[0];flowUndo(id);S.pending.push(c.item);n++});if(!n)return;S.pending.sort((a,b)=>b.ageH-a.ageH);render();eqToast({type:'info',title:n>1?`${n} gates are back in your queue`:`${ids[0]} is back in your queue`,msg:'Nothing was recorded.'})}
 if(location.hash.length>1)applyHash();else render();
 })();
@@ -1393,11 +1404,12 @@ var ROWS=[
  {reg:'GBX330',t:'This offer earns less than the minimum for the bus’s grade. A second person must approve it.',sub:'Offer below the margin band',by:'Mikael Sales',ini:'MS',h:2,tag:'below minimum price',out:'Price is below this grade’s minimum. Decide it on its own.'},
  {reg:'TRP512',t:'Pay the parts supplier. Someone other than the requester must approve the payment.',amt:'185 000 SEK',sub:'Payment release',by:'Eva Finance',ini:'EF',h:1,tag:'second approver',out:'Payment of 185 000 SEK. Decide it on its own.'}
 ];
-var FI=window.apFlow&&window.apFlow.info();if(FI)ROWS.unshift(FI.row);
+var FI=window.apFlow&&window.apFlow.info();if(FI)ROWS.unshift(FI.row);if(window.apExit)ROWS=ROWS.concat(apExit.rows());
 ROWS.forEach(function(r,i){r.i=i});
 var S={view:'list',q:'',sort:'h',dir:-1,done:{}};
 if(FI&&FI.out)S.done[0]=FI.out;
-window.apStageSync=function(){var r=ROWS.filter(function(x){return x.flow})[0];if(!r)return;var f=window.apFlow.info();if(f&&f.out)S.done[r.i]=f.out;else delete S.done[r.i];render();window.apOrbit&&window.apOrbit()};
+function exDone(){ROWS.forEach(function(r){if(!r.ex)return;var o=window.apExit.out(r.reg);if(o)S.done[r.i]=o;else delete S.done[r.i]})}exDone();
+window.apStageSync=function(){var r=ROWS.filter(function(x){return x.flow})[0],f=r&&window.apFlow.info();if(r){if(f&&f.out)S.done[r.i]=f.out;else delete S.done[r.i]}exDone();render();window.apOrbit&&window.apOrbit()};
 /* period = when the request was raised (period.js); NOT119 brings its own time, the others count back from the hours waiting */
 var PER=eqPeriod({set:function(){render();window.apOrbit&&window.apOrbit()}});
 function inPf(r){return PER.inP(r.on||Date.now()-r.h*36e5)}
@@ -1445,6 +1457,7 @@ function render(){
   var on=outN();$('#apShow').hidden=S.view==='grid'&&!!a.length&&!on;$('#apShow').textContent=a.length?'Showing 1-'+a.length+' of '+a.length:'Showing 0 of '+ROWS.length;if(on)$('#apShow').textContent+=' · '+on+' waiting outside this period';
 }
 function act(i,ok){
+  if(ROWS[i].ex){window.apExit.open(ROWS[i].reg,!ok);return}
   if(ROWS[i].flow&&window.apFlow){window.apFlow.open(!ok);return}
   var r=ROWS[i];S.done[i]=ok?'ok':'no';render();window.apOrbit&&window.apOrbit();
   if(window.eqToast)eqToast({type:ok?'success':'info',title:(ok?'Approved · ':'Declined · ')+r.reg,msg:'Recorded against you, by name, with the time.'});

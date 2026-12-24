@@ -595,7 +595,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){var o=docum
 .eqac-ft span{font-size:12px;color:#66737A}.eqac-ft div{display:flex;gap:8px}
 @media (max-width:600px){.eqac{top:8px;right:8px;bottom:8px;max-width:calc(100vw - 16px)}.eqac-g{grid-template-columns:1fr}.eqac-ft{flex-wrap:wrap}}
 </style>
-<script src="bellflow.js"></script><script id="eqnp-js">
+<script src="bellflow.js"></script><script src="exits.js"></script><script id="eqnp-js">
 (function(){
 var ME={ini:'AA',name:'Ada Admin',role:'Tenant admin',co:'Truxco AB',steps:'Steps 1–25',email:'ada.admin@truxco.se',since:'30 Oct 2026',dept:'Every department',phone:'',pic:''};
 var MK='eqnpMe';try{var sv=JSON.parse(localStorage.getItem(MK)||'null');if(sv){if(typeof sv.phone==='string')ME.phone=sv.phone;if(typeof sv.pic==='string')ME.pic=sv.pic}}catch(e){}
@@ -903,25 +903,11 @@ function nbRet(){const at=RET.findIndex(r=>r.plate==='NOT119');if(at>-1)RET.spli
  const T=window.eqReturn(J);if(!T)return;if(T.k==='done'){RCL=1;return}const D=J.lg.del.dec,d=Math.max(0,Math.floor((Date.now()-(D.on||Date.now()))/864e5));
  RET.unshift({plate:'NOT119',ref:'2026-0006',seller:(J.pa||((F.deals||{}).NOT119||{}).pa||{}).seller||'',days:d,state:T.state,sk:T.sk,sc:T.sc,wait:T.wait,need:T.need,where:'At the depot (step 13)',reason:D.reason,rec:1})}
 nbRet();
-/* the exits: sample rows, plus what was saved here in 'eqExi' {plate: {o, s, ok, back[], fin, end}}.
-   o = the day it was opened, s = Sales' confirmation, ok = the approval, back = sent back to Sales, fin = Finance's part,
-   end = the bus has left; each {at (ms), by, ...}. A sample step without `at` has no day on record. */
-const agoD=n=>Date.now()-n*864e5;
-const EXB=[
- {plate:'JKL012',ref:'2026-0004',ending:'Scrapped',x:{o:agoD(19)}},
- {plate:'MNO345',ref:'2026-0005',ending:'Kept for own use',x:{o:agoD(49),s:{},ok:{by:'Matin Amini'}}},
- {plate:'VWX234',ref:'2026-0007',ending:'Kept for rental',x:{o:agoD(41),s:{at:agoD(38)},ok:{at:agoD(33),by:'Matin Amini'},fin:{at:agoD(20)},end:{at:agoD(12)}}}];
-/* per ending: what Finance does, its button, what it did, and the last step */
-const EXT={'Scrapped':['Finance writes the bus off.','Write the bus off','Finance wrote the bus off.','Bus scrapped'],
- 'Kept for rental':['Finance moves the bus from the stock to the rental fleet.','Move the bus to the rental fleet','Finance moved the bus from the stock to the rental fleet.','Bus taken into the rental fleet'],
- 'Kept for own use':['Finance moves the bus from the stock to own use.','Move the bus to own use','Finance moved the bus from the stock to own use.','Bus taken into own use']};
-const exAll=()=>{try{return JSON.parse(localStorage.getItem('eqExi')||'{}')||{}}catch(e){return{}}};
-const exK=x=>!x.s?0:!x.ok?1:!x.fin?2:!x.end?3:4;
-const EXI=[],EXC=[];
-function exRe(){const A=exAll();EXI.length=EXC.length=0;EXB.forEach(b=>{const x=Object.assign({},b.x,A[b.plate]),k=exK(x),days=Math.max(0,Math.round(((k>3?x.end.at:Date.now())-x.o)/864e5));
-  (k>3?EXC:EXI).push(Object.assign({plate:b.plate,ref:b.ref,ending:b.ending,x,k,days},[
+/* the exits: the data, the stages and every write are in exits.js */
+const EXT=eqExits.text,EXI=[],EXC=[];
+function exRe(){EXI.length=EXC.length=0;eqExits.list().forEach(r=>(r.k>3?EXC:EXI).push(Object.assign(r,[
    {state:'Waiting for Sales',need:["Sales' confirmation"],wait:['Sales']},{state:'Waiting for approval',sc:'gold',need:['Approval'],wait:[eqApprover('').name]},
-   {state:'Approved, under way',need:["Finance's part"],wait:['Finance']},{state:'Approved, under way',need:[EXT[b.ending][3]],wait:['Logistics']},{state:'Closed',sc:'mint',need:[],wait:[]}][k]))})}
+   {state:'Approved, under way',need:["Finance's part"],wait:['Finance']},{state:'Approved, under way',need:[EXT[r.ending][3]],wait:['Logistics']},{state:'Closed',sc:'mint',need:[],wait:[]}][r.k])))}
 exRe();
 /* the period of the damage patterns (header filter, period.js). The sample dates move with today */
 const PER=eqPeriod({set(){patRe();render()}}),{ago,dTx,inP}=PER,perTx=PER.tx;
@@ -1063,15 +1049,12 @@ function exForm(r){const t=EXT[r.ending],P=eqApprover(''),b=(k,l,c)=>'<button ty
    ()=>w('Approve the exit',P.name+' · '+P.role+'. '+P.why,nt('Note to Sales','Needed when you send it back.'),b('back','Send back to Sales','gh')+b('ok','Approve the exit')),
    ()=>w("Finance's part",'Qamar Ali · Finance. '+t[0],exF('exRf','Fortnox voucher<em>*</em>','<input id="exRf" autocomplete="off">','Enter the voucher number from Fortnox.'),b('fin',t[1])),
    ()=>w(t[3],'Javad Asghar · Logistics. The exit closes when you save this.',nt('Note','Optional.'),b('end','Close the exit')),()=>''][r.k]()}
-function exSave(b){const p=b.dataset.exp1,k=b.dataset.ex,A=exAll(),B=EXB.find(x=>x.plate===p),was=A[p]?JSON.stringify(A[p]):'',x=Object.assign({},B.x,A[p]),v=id=>{const e=$('#'+id);return e?e.value.trim():''},at=Date.now(),P=eqApprover('').name;
-  if(exK(x)!==+b.dataset.exk){exRe();route();eqToast({type:'warning',title:'Not saved',msg:'This exit changed in another tab. Check it and try again.'});return}
-  const bad=k==='fin'&&!v('exRf')?'exRf':k==='back'&&!v('exNt')?'exNt':'';if(bad){$('#'+bad+'F').classList.add('bad');$('#'+bad).focus();return}
-  if(k==='s')x.s={at,by:'Omer Duranni'};if(k==='ok')x.ok={at,by:P,note:v('exNt')};if(k==='back'){x.back=(x.back||[]).concat({at,by:P,why:v('exNt')});delete x.s}
-  if(k==='fin')x.fin={at,by:'Qamar Ali',ref:v('exRf')};if(k==='end')x.end={at,by:'Javad Asghar',note:v('exNt')};
-  const put=o=>{try{localStorage.setItem('eqExi',JSON.stringify(o));return true}catch(e){eqToast({type:'error',title:'Not saved',msg:'This device is out of space.'});return false}},now1=JSON.stringify(x);
-  A[p]=x;if(!put(A))return;exRe();route();
+function exSave(b){const p=b.dataset.exp1,k=b.dataset.ex,v=id=>{const e=$('#'+id);return e?e.value.trim():''},P=eqApprover('').name,from=+b.dataset.exk;
+  const bad=eqExits.get(p).k!==from?'':k==='fin'&&!v('exRf')?'exRf':k==='back'&&!v('exNt')?'exNt':'';if(bad){$('#'+bad+'F').classList.add('bad');$('#'+bad).focus();return}
+  const un=eqExits.act(p,k,v(k==='fin'?'exRf':'exNt'),from);if(!un)return;exRe();route();
+  if(un==='stale'){eqToast({type:'warning',title:'Not saved',msg:'This exit changed in another tab. Check it and try again.'});return}
   const m={s:['Confirmed, not sold','Next: '+P+' approves the exit.'],ok:['Exit approved','Next: Qamar Ali (Finance).'],back:['Sent back to Sales','Omer Duranni checks it again.'],fin:["Finance's part is done",'Next: Javad Asghar (Logistics) closes the exit.'],end:['Exit closed','It is in the list Closed now.']}[k];
-  eqToast({type:'success',title:m[0]+' · '+p,msg:m[1],action:{label:'Undo',fn(){const A=exAll();if(JSON.stringify(A[p])!==now1){eqToast({type:'warning',title:'Not undone',msg:'This exit has changed since.'});return}if(was)A[p]=JSON.parse(was);else delete A[p];if(put(A)){exRe();S.tab==='exits'&&DH?route():render()}}}})}
+  eqToast({type:'success',title:m[0]+' · '+p,msg:m[1],action:{label:'Undo',fn(){if(!un()){eqToast({type:'warning',title:'Not undone',msg:'This exit has changed since.'});return}exRe();S.tab==='exits'&&DH?route():render()}}})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(b)exSave(b)});
 document.addEventListener('input',e=>{const i=e.target.id;if(i==='exNt'||i==='exRf')$('#'+i+'F').classList.remove('bad')});
 function openRow(k){const [t,id]=k.split(':');
