@@ -1,6 +1,6 @@
 # eQ Business
 
-HTML prototype of the eQ Business app (Truxco AB). Every page has a Grid view and an Orbit view.
+HTML prototype of the eQ Business app (Truxco AB). Every page has a Classic view (`#grid`) and an Orbit view.
 
 **Live:** https://azam-shahzad.github.io/eq-commerce/
 
