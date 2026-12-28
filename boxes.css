@@ -1,0 +1,6 @@
+/* Text boxes (plates, states, tags, grades) on every page: one height and one margin around the text.
+   26px high, 10px left and right. Colours, borders and type stay with each page. Round counters are not text boxes. */
+:is(span,a):is(.reg,.dx-p,.ds-p,.kd,.sp,.ap-pl,.gt,.live,.h-pill,.ld-ver,.lv-st,.lv-ty,.lt-chip,.lt-st,.lg-cl,.gr:not(.none),.mw-flag,.ok2,.tone,.pl-st,.sl-g,.pr-bl,.pr-ok,.pr-pp,.sl-st,.st,.chp,.fgt,.gp,.kc,.rg,.sc),span.tag.blk{
+ box-sizing:border-box;min-height:26px;height:auto;padding:4px 10px!important;line-height:16px!important}
+/* A box under a line of text always stands 8px below it. */
+.sl-tr .pr-row{margin-top:8px}
