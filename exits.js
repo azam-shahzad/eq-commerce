@@ -1,7 +1,7 @@
 /* The exits: buses that are scrapped or kept (damage.html#grid-exits, and their approval in approvals.html).
    Sample rows, plus what was saved in localStorage 'eqExi' {plate: {o, s, ok, back[], fin, end, stop, re[]}}.
    o = the day it was opened, s = Sales' confirmation, ok = the approval, back = sent back to Sales, fin = Finance's part,
-   end = the bus has left, stop = Sales stopped the exit because the bus is sold, to stop.buyer (sales.html lists it under Sold),
+   end = the bus has left, stop = Sales stopped the exit because the bus is sold, to stop.buyer for stop.price SEK (sales.html lists it under Sold),
    re = the earlier rounds of an exit that was stopped and started again {at, by, why, o, s, ok, back, stop}; each {at (ms), by, ...}. A sample step without `at` has no day on record.
    Stages (x.k): 0 waits for Sales, 1 for the approver, 2 for Finance, 3 for Logistics, 4 closed, 5 stopped. */
 (function(){
@@ -26,16 +26,16 @@ window.eqExits={
  /* the exits that somebody worked on here (the bell shows only these) */
  saved:function(){var A=all();return this.list().filter(function(r){return A[r.plate]})},
  get:function(p){return this.list().filter(function(r){return r.plate===p})[0]},
- /* one step: k = s, ok, back, fin, end, stop or re; v = the note or the voucher; buyer goes with stop; from = the stage the person saw.
+ /* one step: k = s, ok, back, fin, end, stop or re; v = the note or the voucher; buyer and price (SEK) go with stop; from = the stage the person saw.
     Every write starts from what is stored now. Returns 'stale', '' (not saved) or an undo function */
- act:function(p,k,v,from,buyer){var A=all(),r=this.get(p),x=r.x,was=A[p]?JSON.stringify(A[p]):'',at=Date.now(),P=window.eqApprover('').name,now;
+ act:function(p,k,v,from,buyer,price){var A=all(),r=this.get(p),x=r.x,was=A[p]?JSON.stringify(A[p]):'',at=Date.now(),P=window.eqApprover('').name,now;
   if(r.k!==from||(k==='stop'?!this.stoppable(from):from!=={s:0,ok:1,back:1,fin:2,end:3,re:5}[k]))return'stale';
   if(k==='s')x.s={at:at,by:'Omer Duranni'};
   if(k==='ok')x.ok={at:at,by:P,note:v};
   if(k==='back'){x.back=(x.back||[]).concat({at:at,by:P,why:v,was:x.s});x.s=null}
   if(k==='fin')x.fin={at:at,by:'Qamar Ali',ref:v};
   if(k==='end')x.end={at:at,by:'Javad Asghar',note:v};
-  if(k==='stop')x.stop={at:at,by:'Omer Duranni',why:v,buyer:buyer};
+  if(k==='stop')x.stop={at:at,by:'Omer Duranni',why:v,buyer:buyer,price:price};
   /* started again: a new round from the first step, because the answers may have changed. null and not delete: a sample step must not come back */
   if(k==='re'){x.re=(x.re||[]).concat({at:at,by:'Omer Duranni',why:v,o:x.o,s:x.s,ok:x.ok,back:x.back,stop:x.stop});x.o=at;x.s=x.ok=x.stop=null;x.back=[]}
   now=JSON.stringify(x);A[p]=x;if(!put(A))return'';

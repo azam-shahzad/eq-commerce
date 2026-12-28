@@ -1223,7 +1223,7 @@ var LEADS=[{t:'Scania / Setra intercity, retail-ready Gold candidate',s:'Blocket
 /* sold buses: Sales stopped their exit on Damage and exits (exits.js). Not in DEALS, because those are the buses we buy */
 STL.sold=['ok','Sold'];
 var SOLD=[];
-function soldSync(){SOLD.length=0;eqExits.sold().forEach(function(r){var d=new Date(r.x.stop.at);SOLD.push({reg:r.plate,list:'',veh:'',yr:'',g:'',t:'',play:'',days:null,st:'Sold '+d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear(),tags:[],cp:r.x.stop.buyer||'',agreed:null,walk:null,stage:'sold',ex:r})})}
+function soldSync(){SOLD.length=0;eqExits.sold().forEach(function(r){var d=new Date(r.x.stop.at);SOLD.push({reg:r.plate,list:'',veh:'',yr:'',g:'',t:'',play:'',days:null,st:'Sold '+d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear(),tags:[],cp:r.x.stop.buyer||'',agreed:r.x.stop.price||null,walk:null,stage:'sold',ex:r})})}
 var SECS=[{k:'deals',t:'Deals',rows:DEALS},{k:'sold',t:'Sold',rows:SOLD},{k:'g1',t:'G1 backlog: grade call due',rows:G1},{k:'live',t:'Listings live',rows:LIVE},{k:'pipe',t:'Pipeline',rows:PIPE}];
 var S={tab:'all',q:'',view:{deals:'list',sold:'list',g1:'list',live:'list',pipe:'list'},sort:{},page:{pipe:0},cur:null};
 var I={arr:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
@@ -1273,7 +1273,7 @@ function find(reg,sk){var sec=SECS.filter(function(s){return s.k===sk})[0],all=(
 var XB='<button class="ib" type="button" data-close aria-label="Close" title="Close (Esc)">'+I.x+'</button>';
 function soldPanel(b){var r=b.ex,Z=r.x.stop,kv=function(L){return'<dl class="sl-kv">'+L.map(function(k){return'<div><dt>'+k[0]+'</dt><dd>'+k[1]+'</dd></div>'}).join('')+'</dl>'};
  dOpen('<div class="dh"><div style="flex:1"><div class="sl-ph"><span class="reg">'+b.reg+'</span>'+stPill(b)+'</div><p class="sl-sub" id="dTitle">Sold</p></div><div class="hb">'+XB+'</div></div>'
- +'<div class="db"><div class="sl-cap">The sale</div>'+kv([['Buyer',b.cp?esc(b.cp):'—'],['Sold',b.st.slice(5)],['Recorded by',esc(Z.by)]])+'<div class="sl-wa"><i style="background:#8FE6C3"></i><div><b>What happened</b><small>'+esc(Z.why)+'</small></div></div>'
+ +'<div class="db"><div class="sl-cap">The sale</div>'+kv([['Buyer',b.cp?esc(b.cp):'—'],['Price',b.agreed!=null?kr(b.agreed)+' SEK':'—'],['Sold',b.st.slice(5)],['Recorded by',esc(Z.by)]])+'<div class="sl-wa"><i style="background:#8FE6C3"></i><div><b>What happened</b><small>'+esc(Z.why)+'</small></div></div>'
  +'<div class="sl-cap">The exit</div>'+kv([['Exit',r.ref],['Planned ending',esc(r.ending)],['Status','Stopped']])+'</div>'
  +'<div class="df" style="justify-content:flex-end"><a class="mint" href="damage.html#exit-'+b.reg+'">Open the exit <span aria-hidden="true">→</span></a></div>')}
 function rowPanel(reg,sk){var b=find(reg,sk);if(!b)return;if(b.stage==='sold'){soldPanel(b);return}if(sk==='deals'&&canNeg(b)){negOpen(reg);return}var sec=SECS.filter(function(s){return s.k===sk})[0]||SECS[2];
