@@ -183,7 +183,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){var o=docum
 .eqac-ft span{font-size:12px;font-family:Inter,sans-serif;font-weight:500;color:#66737A}.eqac-ft div{display:flex;gap:8px}
 @media (max-width:600px){.eqac{top:8px;right:8px;bottom:8px;max-width:calc(100vw - 16px)}.eqac-g{grid-template-columns:1fr}.eqac-ft{flex-wrap:wrap}}
 </style>
-<script src="bellflow.js"></script><script src="exits.js"></script><script id="eqnp-js">
+<script src="bellflow.js"></script><script src="exits.js"></script><link rel="stylesheet" href="period.css"><script src="period.js"></script><script id="eqnp-js">
 (function(){
 var ME={ini:'AA',name:'Ada Admin',role:'Tenant admin',co:'Truxco AB',steps:'Steps 1–25',email:'ada.admin@truxco.se',since:'30 Oct 2026',dept:'Every department',phone:'',pic:''};
 var MK='eqnpMe';try{var sv=JSON.parse(localStorage.getItem(MK)||'null');if(sv){if(typeof sv.phone==='string')ME.phone=sv.phone;if(typeof sv.pic==='string')ME.pic=sv.pic}}catch(e){}
@@ -1098,19 +1098,22 @@ function bind(root){
 var MON=[['Aug',"'25"],['Sep',''],['Oct',''],['Nov',''],['Dec',''],['Jan',"'26"],['Feb',''],['Mar',''],['Apr',''],['May',''],['Jun',''],['Jul','']];
 function pfYr(i){return 2022+Math.floor(i/12)}
 function mY(i){return MAB[i%12]+' '+pfYr(i)}
-var PFD=[['7d','Last 7 days'],['30d','Last 30 days'],['12w','Last 90 days'],['custom','Custom']];
-var PF={hdr:{r:'12w',a:50,b:54},flow:{r:'12w',a:50,b:54},money:{r:'12w',a:50,b:54}},PFO=null;
+var PFD=[['7d','7 days'],['30d','30 days'],['custom','Custom']];
+// this dashboard is a snapshot of 22 Jul 2026; the popover and its choices {m,a,b} are eqPick in period.js
+var PNOW=eqPick.dn(2026,6,22),PCF={now:PNOW};
+var PF={hdr:{r:'30d'},flow:{r:'30d'},money:{r:'30d'}},PFO=null;
+function pfTx(p,full){return eqPick.label(p,PCF,full)}
+// first and last day of a filter, as day numbers
+function pfDays(k){var p=PF[k];return p.r==='custom'?eqPick.range(p,PCF):[PNOW-(p.r==='7d'?6:29),PNOW]}
+function pfMi(n){return eqPick.of('m',n)-2022*12}
+// month figures without a date of their own are spread over the days of the month: item j of n; the last one is on the last day (today in July)
+function pfDay(i,j,n){var y=pfYr(i),l=Math.min(eqPick.dn(y,i%12+1,0),PNOW),f=eqPick.dn(y,i%12,1);return f-1+Math.ceil((j+1)/n*(l-f+1))}
 var CAL='<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" '+SV+'><rect x="2.5" y="3.5" width="11" height="10" rx="2"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg>';
-function pfBtns(k){var p=PF[k];return PFD.map(function(d){var on=p.r===d[0],cu=d[0]==='custom';return '<button type="button" data-pfr="'+d[0]+'" aria-pressed="'+on+'"'+(cu?' aria-haspopup="dialog" aria-expanded="false"':'')+'>'+(cu?CAL:'')+(cu&&on?pfMo([p.a,p.b]):d[1])+'</button>'}).join('')}
-function pfInner(k){var p=PF[k];return '<div class="pf ovh-gl" role="group" aria-label="Period">'+pfBtns(k)+'</div>'+pfPop({a:p.a,b:p.b},1)}
+function pfBtns(k){var p=PF[k];return PFD.map(function(d){var on=p.r===d[0],cu=d[0]==='custom';return '<button type="button" data-pfr="'+d[0]+'" aria-pressed="'+on+'"'+(cu?' aria-haspopup="dialog" aria-expanded="false"':'')+'>'+(cu?CAL:'')+(cu&&on?pfTx(p)+'\u200b':d[1])+'</button>'}).join('')}
+function pfInner(k){var p=PF[k];return '<div class="pf ovh-gl" role="group" aria-label="Period">'+pfBtns(k)+'</div>'+pfPop(pfO(p),1)}
 function pfHTML(k){return '<div class="pfw" data-pfk="'+k+'">'+pfInner(k)+'</div>'}
-function pfPop(d,hid){var n=d.b-d.a+1,y=d.y!=null?d.y:pfYr(d.b);return '<div class="pfp" role="dialog" aria-label="Custom period"'+(hid?' hidden':'')+'>'+
- '<div class="pfp-h"><div><b>Custom period</b><small>Pick a start and an end month</small></div><button type="button" class="pfp-x" data-pfx aria-label="Close"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" '+SV+'><path d="M3.5 3.5l7 7M10.5 3.5l-7 7"/></svg></button></div>'+
- '<div class="pfp-r"><button type="button" class="pfp-x pfp-y" data-pfy="-1" aria-label="Previous year, '+(y-1)+'"'+(y<=2022?' disabled':'')+'><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" '+SV+'><path d="M8.5 3.5L5 7l3.5 3.5"/></svg></button><span>JAN '+y+'</span><i></i><span>DEC '+y+'</span><button type="button" class="pfp-x pfp-y" data-pfy="1" aria-label="Next year, '+(y+1)+'"'+(y>=2026?' disabled':'')+'><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" '+SV+'><path d="M5.5 3.5L9 7l-3.5 3.5"/></svg></button></div>'+
- '<div class="pfp-m">'+MAB.map(function(m,k){var i=(y-2022)*12+k,e=i===d.a||i===d.b,c=e?'sel':i>d.a&&i<d.b?'in':'',x=i>54;return '<button type="button"'+(c?' class="'+c+'"':'')+' data-pfm="'+i+'" aria-pressed="'+e+'" aria-label="'+mY(i)+(x?', no data yet':'')+'"'+(x?' disabled':'')+'>'+m+(k?'':"<sup>'"+String(y).slice(2)+'</sup>')+'</button>'}).join('')+'</div>'+
- '<div class="pfp-ft"><div><small>FROM</small><b>'+mY(d.a)+'</b></div><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" '+SV+'><path d="M3 9h12M11 5l4 4-4 4"/></svg><div><small>TO</small><b>'+mY(d.b)+'</b></div></div>'+
- '<div class="pfp-p"><button type="button" data-pfs="51,53">Apr – Jun</button><button type="button" data-pfs="48,54">Year to date</button></div>'+
- '<div class="pfp-a"><button type="button" class="pfp-c" data-pfx>Cancel</button><button type="button" class="pfp-ok" data-pfok>Apply · '+n+(n===1?' month':' months')+'<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" '+SV+'><path d="M3.5 8.5l3 3 6-7"/></svg></button></div></div>'}
+function pfO(p){return eqPick.open(p.r==='custom'?p:null,PCF)}
+function pfPop(d,hid){return '<div class="pfp" role="dialog" aria-label="Custom period"'+(hid?' hidden':'')+'>'+eqPick.html(d,PCF)+'</div>'}
 // pagefx.js stages every node added after a click (blur-in), so the filter and popover are patched in place, never re-created
 function pfEl(h){var t=document.createElement('div');t.innerHTML=h;return t.firstChild}
 function pfMorph(o,n){var i,a,oc=o.childNodes,nc=n.childNodes,same=oc.length===nc.length;
@@ -1121,18 +1124,16 @@ function pfMorph(o,n){var i,a,oc=o.childNodes,nc=n.childNodes,same=oc.length===n
  for(i=0;i<nc.length;i++){if(nc[i].nodeType===3){if(oc[i].nodeValue!==nc[i].nodeValue)oc[i].nodeValue=nc[i].nodeValue}else if(nc[i].nodeType===1)pfMorph(oc[i],nc[i])}}
 function pfSync(k){document.querySelectorAll('.pfw[data-pfk="'+k+'"]>.pf').forEach(function(g){pfMorph(g,pfEl(pfInner(k)))})}
 function pfClose(back){var w=document.querySelector('.pfw.open');if(!w)return;var p=w.querySelector('.pfp'),c=w.querySelector('[data-pfr="custom"]');if(p)p.hidden=true;w.classList.remove('open');PFO=null;if(c){c.setAttribute('aria-expanded','false');if(back)c.focus({preventScroll:true})}}
-function pfOpen(w,k){pfClose();var p=PF[k];PFO={k:k,a:p.a,b:p.b,st:0,y:pfYr(p.b)};var q=w.querySelector('.pfp');if(q)pfMorph(q,pfEl(pfPop(PFO)));else w.insertAdjacentHTML('beforeend',pfPop(PFO));w.classList.add('open');var c=w.querySelector('[data-pfr="custom"]');if(c)c.setAttribute('aria-expanded','true');var f=w.querySelector('.pfp [data-pfm="'+PFO.a+'"]');if(f)f.focus({preventScroll:true})}
+function pfOpen(w,k){pfClose();PFO=pfO(PF[k]);var q=w.querySelector('.pfp');if(q)pfMorph(q,pfEl(pfPop(PFO)));else w.insertAdjacentHTML('beforeend',pfPop(PFO));w.classList.add('open');var c=w.querySelector('[data-pfr="custom"]');if(c)c.setAttribute('aria-expanded','true');var f=w.querySelector('.pfp [data-pft="'+PFO.m+'"]');if(f)f.focus({preventScroll:true})}
 function pfDraw(fs){var w=document.querySelector('.pfw.open'),p=w&&w.querySelector('.pfp');if(!p)return;pfMorph(p,pfEl(pfPop(PFO)));var f=w.querySelector(fs);if(f)f.focus({preventScroll:true})}
 document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;var w=t.closest('.pfw'),x;
  if(!w){if(document.querySelector('.pfw.open'))pfClose();return}
  var k=w.getAttribute('data-pfk');
  if(x=t.closest('[data-pfr]')){var r=x.getAttribute('data-pfr');if(r==='custom'){if(w.classList.contains('open'))pfClose(true);else pfOpen(w,k)}else{pfClose();if(PF[k].r!==r){PF[k].r=r;pfSync(k);pfData(k)}}return}
  if(!PFO)return;
- if(x=t.closest('[data-pfy]')){var dy=+x.getAttribute('data-pfy');PFO.y=Math.max(2022,Math.min(2026,PFO.y+dy));pfDraw(PFO.y>2022&&PFO.y<2026?'[data-pfy="'+dy+'"]':'[data-pfy="'+(-dy)+'"]');return}
- if(x=t.closest('[data-pfm]')){var i=+x.getAttribute('data-pfm');if(PFO.st===0){PFO.a=PFO.b=i;PFO.st=1}else{if(i<PFO.a){PFO.b=PFO.a;PFO.a=i}else PFO.b=i;PFO.st=0}pfDraw('[data-pfm="'+i+'"]');return}
- if(x=t.closest('[data-pfs]')){var v=x.getAttribute('data-pfs').split(',');PFO.a=+v[0];PFO.b=+v[1];PFO.st=0;PFO.y=pfYr(PFO.b);pfDraw('[data-pfs="'+v.join(',')+'"]');return}
- if(t.closest('[data-pfx]')){pfClose(true);return}
- if(t.closest('[data-pfok]')){PF[k]={r:'custom',a:PFO.a,b:PFO.b};pfClose();pfSync(k);pfData(k);var c=w.querySelector('[data-pfr="custom"]');if(c)c.focus({preventScroll:true});return}});
+ x=eqPick.click(t,PFO,PCF);if(x==='close')pfClose(true);
+ else if(x==='apply'){PF[k]={r:'custom',m:PFO.m,a:PFO.a,b:PFO.b};pfClose();pfSync(k);pfData(k);var c=w.querySelector('[data-pfr="custom"]');if(c)c.focus({preventScroll:true})}
+ else if(x)pfDraw(x)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.querySelector('.pfw.open')){e.preventDefault();pfClose(true)}});
 // Period data, prototype: one value per month, Aug 2025 (0) to Jul 2026 (11). Feb to Jul match the Figma figures.
 // The header filter drives Capital & margin; Bus flow and Money flow follow their own filter.
@@ -1157,17 +1158,20 @@ function pfSek(v){return v>=1e6?pf1(v/1e6)+' MSEK':pfKr(v)}
 // Capital & margin reads per week, per month or per year with the header filter (custom ranges per month)
 function capU(){var r=PF.hdr.r;return r==='12w'||r==='7d'?['week',1]:r==='1y'?['year',52]:['month',52/12]}
 function pfAvg(a,x,y){var s=0,n=0;for(var i=x;i<=y;i++)if(a[i]!=null){s+=a[i];n++}return n?s/n:null}
-function pfRng(k){var p=PF[k];return p.r==='12w'?[52,54]:p.r==='30d'||p.r==='7d'?[54,54]:p.r==='1y'?[43,54]:[p.a,p.b]}
-function pfMo(r){var y0=pfYr(r[0]),y1=pfYr(r[1]),q=function(i){return MAB[i%12]+(y0===y1&&y1===2026?'':" '"+String(pfYr(i)).slice(2))};return r[0]===r[1]?q(r[0]):y0===y1&&y1===2026?MAB[r[0]%12]+' – '+MAB[r[1]%12]:y0===y1?MAB[r[0]%12]+' – '+q(r[1]):q(r[0])+' – '+q(r[1])}
-function pfMoY(r){return r[0]===r[1]?mY(r[0]):pfYr(r[0])===pfYr(r[1])?MAB[r[0]%12]+' – '+mY(r[1]):mY(r[0])+' – '+mY(r[1])}
+function pfRng(k){var p=PF[k];return p.r==='12w'?[52,54]:p.r==='30d'||p.r==='7d'?[54,54]:p.r==='1y'?[43,54]:[Math.max(0,pfMi(pfDays(k)[0])),pfMi(pfDays(k)[1])]}
 // Capital & margin. 12 weeks keeps the Figma figures (7-week sparklines).
 function capV(base){var p=PF.hdr,r=pfRng('hdr'),s;
- if(p.r==='12w')return {mpw:base?118072:MG12.mpw,eva:MG12.eva,cap:MVA([13.65,14.89,15.92,16.94,18.18,19.62,CAP0],MV.cap),pipe:MVA([17.1,18.67,19.95,21.24,22.79,24.59,25.9],MV.pipe),span:'over 7 weeks',now:1,tag:'LIVE',lab:''};
- s=function(a){var o=a.slice(r[0]?r[0]-1:0,r[1]+1);if(o.length<2)o.unshift(o[0]);return o};
- return {mpw:pfAvg(base&&PD.mpw0||PD.mpw,r[0],r[1]),eva:pfAvg(PD.eva,r[0],r[1]),cap:s(PD.cap),pipe:s(PD.pipe),now:r[1]===54,
-  span:p.r==='7d'?'over 7 days':p.r==='30d'?'over 30 days':p.r==='1y'?'over 12 months':r[0]===r[1]?'in '+mY(r[0]):'from '+mY(r[0])+' to '+mY(r[1]),
+ var wc=MVA([13.65,14.89,15.92,16.94,18.18,19.62,CAP0],MV.cap),wp=MVA([17.1,18.67,19.95,21.24,22.79,24.59,25.9],MV.pipe),wn=p.r==='7d'?-2:p.r==='30d'?-5:0;/* week by week */
+ if(p.r==='12w')return {mpw:base?118072:MG12.mpw,eva:MG12.eva,cap:wc,pipe:wp,span:'over 7 weeks',now:1,tag:'LIVE',lab:''};
+ if(p.m==='d'&&p.r==='custom'){var dd=pfDays('hdr'),nn=Math.min(8,Math.max(2,dd[1]-dd[0]+1)),at=function(a,n){var i=pfMi(n),f=eqPick.dn(pfYr(i),i%12,1),l=Math.min(eqPick.dn(pfYr(i),i%12+1,0),PNOW),v0=i?a[i-1]:a[i];return v0+(a[i]-v0)*(n-f+1)/(l-f+1)};
+  s=function(a){var o=[],j;for(j=0;j<nn;j++)o.push(at(a,Math.round(dd[0]+(dd[1]-dd[0])*j/(nn-1))));return o}}
+ else s=function(a){var o=a.slice(r[0]?r[0]-1:0,r[1]+1);if(o.length<2)o.unshift(o[0]);return o};
+ return {mpw:pfAvg(base&&PD.mpw0||PD.mpw,r[0],r[1]),eva:pfAvg(PD.eva,r[0],r[1]),cap:wn?wc.slice(wn):s(PD.cap),pipe:wn?wp.slice(wn):s(PD.pipe),now:pfDays('hdr')[1]===PNOW,
+  span:p.r==='7d'?'over 7 days':p.r==='30d'?'over 30 days':p.r==='1y'?'over 12 months':pfWhen(p),
   tag:'',
-  lab:p.r==='7d'?'last 7 days':p.r==='30d'?'last 30 days':p.r==='1y'?'last 12 months':pfMoY(r)}}
+  lab:p.r==='7d'?'last 7 days':p.r==='30d'?'last 30 days':p.r==='1y'?'last 12 months':pfTx(p,1)}}
+// "on 7 Jul 2026", "from 7 Jul 2026 to 22 Jul 2026", "in Oct – Dec 2025"
+function pfWhen(p){var q=function(n){return pfTx({m:'d',a:n,b:n},1)};return p.m!=='d'?'in '+pfTx(p,1):p.a===p.b?'on '+q(p.a):'from '+q(p.a)+' to '+q(p.b)}
 function nsvIn(){var v=capV().mpw,u=capU();return '<span class="num">'+(v==null?'—':pfSek(v*u[1]))+'</span><small>per '+u[0]+', avg</small>'}
 function lpsIn(){var v=capV(true).mpw,f=v==null?0:v/118072,u=capU(),
  R=[['Hold',56356,'#6FD8EC',10],['Upgrade one band',189491,'#5EE6A0',6],['Upgrade two bands',245000,'#5EE6A0',1]].map(function(r){return [r[0],Math.round(r[1]*f),r[2],r[3]]}),
@@ -1186,22 +1190,33 @@ function t3In(i){var v=capV();
 function c1tTx(i){if(i<2)return ['Money spent on buses we bought but have not sold yet (excl. VAT)','What we expect to get when all these buses are sold'+(XM.sum&&capV().now?', incl. '+pfKr(XM.sum).replace(/ /g,'\u00a0')+' for '+(XM.on.length>1?XM.on.length+' buses':XM.on[0])+' from a stopped exit':'')][i];var e=capV().eva;if(e==null)return 'Profit compared with the Sales estimate made at purchase (G1). Final only when sold.';return 'Profit is '+(Math.round(e*10)===0?'on par with':Math.round(e*10)<0?'behind':'beating')+' the Sales estimate made at purchase (G1). Final only when sold.'}
 function c1tIn(){return [['Capital tied up'],['Pipeline value'],['Expected vs actual margin']].map(function(t,i){t[1]=c1tTx(i);return '<section class="card in nst3" style="animation-delay:'+(i===2?'.2':.1+i*.05)+'s"><span class="eb">'+t[0]+'</span><div class="tr3">'+t3In(i)+'</div><p>'+t[1]+'</p></section>'}).join('')}
 // Bus flow: stage counts are live, gate pass rates count the buses that reached each gate in the period
-function ppIn(){var r=pfRng('flow'),G=function(g){var a=0,b=0;for(var i=r[0];i<=r[1];i++){a+=g[i][0];b+=g[i][1]}return [a,b]};
+function ppIn(){var r=pfRng('flow'),dd=pfDays('flow'),G=function(g){var a=0,b=0,i,j,n;for(i=r[0];i<=r[1];i++)for(j=0;j<g[i][1];j++){n=pfDay(i,j,g[i][1]);if(n>=dd[0]&&n<=dd[1]){b++;if(j<g[i][0])a++}}return [a,b]};
  return [['Lead',KV.ph[0],'Open',G(PD.lead),'#6FD8EC'],['Buy',KV.ph[1],'G1',G(PD.g1),'#F0834E'],['Prepare',KV.ph[2],'G2',G(PD.g2),'#F2C94C'],['Sell',KV.ph[3],'G4',G(PD.g4),'#5EE6A0']].map(function(x,i){var g=x[3];
   return (i?'<span class="ar" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l5 5-5 5"/></svg></span>':'')+
   '<div class="sp" style="--d:'+x[4]+'"><div class="t"><i></i>'+x[0]+'</div><span class="num">'+x[1]+'</span><div class="gt"><span class="g">'+x[2]+'</span><span class="r"><i style="width:'+(g[1]?g[0]/g[1]*100:0).toFixed(0)+'%"></i></span><b>'+g[0]+'/'+g[1]+'</b></div></div>'}).join('')}
 // Money flow
 // In the Orbit view Money flow has no filter of its own: it follows the header filter.
 function mfK(){var x=document.getElementById('ovx');return x&&x.classList.contains('orbx')?'hdr':'money'}
+// a range of days: a bar a day up to 14 days, a bar a week up to 12 weeks. A week's money is on its Monday (this week's on today),
+// a month before May 2026 has it on its 15th
+function mfAt(a,w,n){var m0=eqPick.dn(2026,4,4),k=(n-m0)/7,d=eqPick.dt(n);if(n>=m0)return n===PNOW?w[11]:k%1||k>=11?0:w[k]||0;return d.getUTCDate()===15?a[pfMi(n)]||0:0}
+function mfDays(o,dd,p){var N=dd[1]-dd[0]+1,wk=N>14,lk=null,n,d,c;
+ for(n=dd[0];n<=dd[1];n++){d=eqPick.dt(n);c=wk?Math.floor((n-4)/7):n;if(c!==lk){lk=c;var th=eqPick.dt(c*7+7),wn=Math.floor((c*7+7-eqPick.dn(th.getUTCFullYear(),0,1))/7)+1;
+   o.lab.push(wk?'W'+wn:String(d.getUTCDate()));o.full.push(wk?'week '+wn:pfTx({m:'d',a:n,b:n},1));o.pur.push(0);o.sal.push(0)}
+  o.pur[o.pur.length-1]+=mfAt(PD.pur,PD.wpur,n);o.sal[o.sal.length-1]+=mfAt(PD.sal,PD.wsal,n)}
+ o.unit=wk?'week':'day';o.sub=pfTx(p,1);o.net='Net, '+eqPick.count(p);o.tag=pfTx(p).toUpperCase();o.span=pfTx(p)}
+// a month's money, or the part of it in a range of days
+function mfMon(a,w,i,p){if(p.m!=='d')return a[i];var s=0,n,y=pfYr(i);for(n=Math.max(p.a,eqPick.dn(y,i%12,1));n<=Math.min(p.b,eqPick.dn(y,i%12+1,0));n++)s+=mfAt(a,w,n);return s}
 function mfV(){var p=PF[mfK()],r=pfRng(mfK()),o={pur:[],sal:[],lab:[],full:[]},i,n;
  if(p.r==='12w'){for(i=0;i<12;i++){o.lab.push('W'+(19+i));o.full.push('week '+(19+i))}o.pur=PD.wpur;o.sal=PD.wsal;o.unit='week';o.sub='Trailing 90 days';o.net='Net, 90 days';o.tag='90 DAYS';o.span='90 days'}
  else if(p.r==='7d'){o.lab=['W30'];o.full=['week 30'];o.pur=PD.wpur.slice(11);o.sal=PD.wsal.slice(11);o.unit='week';o.sub='Trailing 7 days';o.net='Net, 7 days';o.tag='7 DAYS';o.span='7 days'}
  else if(p.r==='30d'){for(i=8;i<12;i++){o.lab.push('W'+(19+i));o.full.push('week '+(19+i))}o.pur=PD.wpur.slice(8);o.sal=PD.wsal.slice(8);o.unit='week';o.sub='Trailing 30 days';o.net='Net, 30 days';o.tag='30 DAYS';o.span='30 days'}
+ else if(p.m==='d'&&pfDays(mfK())[1]-pfDays(mfK())[0]<84)mfDays(o,pfDays(mfK()),p);
  else{n=r[1]-r[0]+1;var gq=n>36?12:n>12?3:1,lk=null;
-  for(i=r[0];i<=r[1];i++){var ky=Math.floor(i/gq),qn='Q'+(Math.floor(i%12/3)+1);if(ky!==lk){lk=ky;o.lab.push(gq===1?MON[i][0]:gq===3?qn+" '"+String(pfYr(i)).slice(2):String(pfYr(i)));o.full.push(gq===1?MONF[i]:gq===3?qn+' '+pfYr(i):String(pfYr(i)));o.pur.push(0);o.sal.push(0)}o.pur[o.pur.length-1]+=PD.pur[i];o.sal[o.sal.length-1]+=PD.sal[i]}
+  for(i=r[0];i<=r[1];i++){var ky=Math.floor(i/gq),qn='Q'+(Math.floor(i%12/3)+1);if(ky!==lk){lk=ky;o.lab.push(gq===1?MON[i][0]:gq===3?qn+" '"+String(pfYr(i)).slice(2):String(pfYr(i)));o.full.push(gq===1?MONF[i]:gq===3?qn+' '+pfYr(i):String(pfYr(i)));o.pur.push(0);o.sal.push(0)}o.pur[o.pur.length-1]+=mfMon(PD.pur,PD.wpur,i,p);o.sal[o.sal.length-1]+=mfMon(PD.sal,PD.wsal,i,p)}
   o.unit=gq===1?'month':gq===3?'quarter':'year';
   if(p.r==='1y'){o.sub='Trailing 12 months';o.net='Net, 12 mo';o.tag='12 MONTHS';o.span='12 months'}
-  else{o.sub=pfMoY(r);o.net='Net, '+n+' mo';o.tag=pfMo(r).toUpperCase();o.span=pfMo(r)}}
+  else{o.sub=pfTx(p,1);o.net='Net, '+(p.m==='m'?n+' mo':p.m==='y'?pfTx(p):p.b-p.a+1+' days');o.tag=pfTx(p).toUpperCase();o.span=pfTx(p)}}
  o.P=o.pur.reduce(function(a,b){return a+b},0);o.S=o.sal.reduce(function(a,b){return a+b},0);o.N=o.S-o.P;return o}
 function mfSub(){var v=mfV();return 'Money paid for buses vs money from sales, '+(v.sub.indexOf('Trailing')===0?'last '+v.span:v.sub)+' (excl. VAT)'}
 // Last 6 months keeps the Figma bar heights
@@ -1214,10 +1229,10 @@ function mfIn(){var o=mfV(),N=o.lab.length,R=function(v){return Math.round(v*10)
   '</div><div class="mx"'+(N===6?'':' style="--n:'+N+'"')+'>'+o.lab.map(function(l){return '<span>'+l+'</span>'}).join('')+'</div></div>'+
   '<div class="tot"><div><span class="lb"><i style="--d:#6FD8EC"></i>Purchases</span><span class="num">'+pf1(o.P)+' MSEK</span></div><div><span class="lb"><i style="--d:#5EE6A0"></i>Sales</span><span class="num">'+pf1(o.S)+' MSEK</span></div><div class="net"><span class="eb">'+o.net+'</span><span class="num'+(R(o.N)>0?' pos':'')+'">'+(R(o.N)<0?'−':R(o.N)>0?'+':'')+pf1(Math.abs(o.N))+' MSEK</span></div></div>'}
 // Orbit readouts and ring values read window.__pfv; a filter change re-renders the cards (staged, counted up) and the Orbit
-function pfVals(){var c=capV(),m=mfV(),u=capU(),v=c.mpw==null?null:c.mpw*u[1],iv=invV(),cv=cashV();window.__pfv={pipe:KV.pipe,key:[PF.hdr.r,PF.hdr.a,PF.hdr.b,PF.money.r,PF.money.a,PF.money.b,mfK()].join('.'),
+function pfVals(){var c=capV(),m=mfV(),u=capU(),v=c.mpw==null?null:c.mpw*u[1],iv=invV(),cv=cashV();window.__pfv={pipe:KV.pipe,key:[PF.hdr.r,PF.hdr.m,PF.hdr.a,PF.hdr.b,PF.money.r,PF.money.m,PF.money.a,PF.money.b,mfK()].join('.'),
  live:iv.live,ptag:pfTag(),pin:pfIn(),inv:{dep:iv.dep,avg:iv.avg,N:iv.N,sold:iv.ph[3],buy:iv.ph[0],g:iv.g},cash:{c:cv.c,paid:cv.paid},fleet:{N:iv.N,st:iv.st},
  mpw:c.mpw,mpwU:v,mpwBig:v!=null&&v>=1e6,unit:u[0],capTag:c.tag,
- mpwSub:PF.hdr.r==='12w'?'':v==null?'no closed margin in '+c.lab:(v>=1e6?'MSEK':'thousand SEK')+' per '+u[0]+', avg ('+pfSp(v).replace(/ /g,'\u202f')+'\u00a0SEK) · '+c.lab,
+ mpwSub:PF.hdr.r==='12w'?'':v==null?'no closed margin '+pfIn():(v>=1e6?'MSEK':'thousand SEK')+' per '+u[0]+', avg ('+pfSp(v).replace(/ /g,'\u202f')+'\u00a0SEK) · '+c.lab,
  net:m.N,pur:m.P,sal:m.S,mTag:m.tag,mSpan:m.span}}
 function pfData(k){var q=function(s,f){document.querySelectorAll(s).forEach(f)};
  if(k==='hdr'){var u=capU()[0];invRender();q('#ovs-cap .pfu',function(e){e.textContent=u});q('#ovs-cap .nsv',function(e){e.innerHTML=nsvIn()});q('#ovs-cap .lps',function(e){e.innerHTML=lpsIn()});q('#ovs-cap .c1t',function(c){c.querySelectorAll('.tr3').forEach(function(e,i){e.innerHTML=t3In(i)});c.querySelectorAll('.nst3>p').forEach(function(e,i){e.textContent=c1tTx(i)})})}
@@ -1309,10 +1324,12 @@ function flAll(){if(flAll.c)return flAll.c;var G={},M={};BFG_B.forEach(function(
  var R=FLEET.concat(Object.keys(BFG_X).filter(function(k){return BFG_X[k].ph!=='Lead'}).map(function(k){return Object.assign({reg:k,g:G[k]},BFG_X[k])}),
   FLS.map(function(x){return {reg:x[0],v:x[1],ph:'Sell',g:x[2],st:'25/25',s:'Sold',d:x[3],loc:'',own:'',nx:'',mine:0}}));
  R.forEach(function(x){var m=M[x.reg];x.b=m[1];x.x=m[2];x.p=m[3];x.pl=m[4];x.pd=m[5]==null?-1:m[5]});return flAll.c=R}
-function pfFleet(){var r=pfRng('hdr');return flAll().filter(function(x){return x.b<=r[1]&&(x.x<0||x.x>=r[0])})}
+// the day a bus was bought, sold or paid, in the order of FLM within the month
+function flDay(x,f){var L=flAll().filter(function(y){return y[f]===x[f]});return pfDay(x[f],L.indexOf(x),L.length)}
+function pfFleet(){var dd=pfDays('hdr');return flAll().filter(function(x){return flDay(x,'b')<=dd[1]&&(x.x<0||flDay(x,'x')>=dd[0])})}
 // "in the last 12 months", "in Sep – Nov 2025"; node tags as Money flow's
-function pfIn(){var p=PF.hdr.r;return p==='7d'?'in the last 7 days':p==='30d'?'in the last 30 days':p==='1y'?'in the last 12 months':'in '+pfMoY(pfRng('hdr'))}
-function pfTag(){var p=PF.hdr.r;return p==='12w'?'LIVE':p==='7d'?'7 DAYS':p==='30d'?'30 DAYS':p==='1y'?'12 MONTHS':pfMo(pfRng('hdr')).toUpperCase()}
+function pfIn(){var p=PF.hdr.r;return p==='7d'?'in the last 7 days':p==='30d'?'in the last 30 days':p==='1y'?'in the last 12 months':pfWhen(PF.hdr)}
+function pfTag(){var p=PF.hdr.r;return p==='12w'?'LIVE':p==='7d'?'7 DAYS':p==='30d'?'30 DAYS':p==='1y'?'12 MONTHS':pfTx(PF.hdr).toUpperCase()}
 function invV(){var L=pfFleet(),n=function(f){return L.filter(f).length},sm=function(a){return a.reduce(function(s,x){return s+x.p},0)},
  D=L.filter(function(x){return x.ph!=='Buy'}),B=[[0,30],[30,91],[91,1e4]].map(function(b){var a=D.filter(function(x){return x.d>=b[0]&&x.d<b[1]});return [a.length,sm(a)]});
  return {L:L,N:L.length,live:PF.hdr.r==='12w',
@@ -1321,7 +1338,7 @@ function invV(){var L=pfFleet(),n=function(f){return L.filter(f).length},sm=func
   pl:[0,1,2].map(function(k){return n(function(x){return x.pl===k})}),up:n(function(x){return x.pl>0&&x.s!=='Sold'}),
   vel:B,dep:D.length,avg:D.length?Math.floor(D.reduce(function(s,x){return s+x.d},0)/D.length):0,
   st:[n(function(x){return x.s==='Listed'}),n(function(x){return x.s==='In prep'}),n(function(x){return x.s==='Buying'}),n(function(x){return x.s==='Sold'})]}}
-function cashV(){var r=pfRng('hdr'),c=CGM[r[1]];return {c:c,live:PF.hdr.r==='12w',paid:flAll().filter(function(x){return x.pd>=r[0]&&x.pd<=r[1]}).length}}
+function cashV(){var r=pfRng('hdr'),dd=pfDays('hdr'),c=CGM[r[1]];return {c:c,live:PF.hdr.r==='12w',paid:flAll().filter(function(x){if(x.pd<0)return false;var n=flDay(x,'pd');return n>=dd[0]&&n<=dd[1]}).length}}
 function invRow(N){return function(g,i){return '<div class="gr2"><span class="gp'+(g[3]?' gpu':'')+(g[0]==='Ungraded'?' gpo':'')+'" style="--d:'+g[2]+'">'+(g[3]?'↑ ':'')+g[0]+'</span><span class="tr"><i style="width:'+(N?g[1]/N*100:0).toFixed(1)+'%;background:'+g[2]+';animation-delay:'+(i*.1)+'s"></i></span><b>'+g[1]+'</b></div>'}}
 function invIn(){var v=invV(),N=v.N,gr=invRow(N),
  P=[['Buy',v.ph[0]],['Prepare',v.ph[1]],['Sell',v.ph[2]]].concat(v.ph[3]?[['Sold',v.ph[3]]]:[]),
@@ -1592,39 +1609,7 @@ document.addEventListener('click',function(e){if(e.target.closest&&e.target.clos
 #stage .pf>button:hover{color:#F1F5F7}
 #stage .pf>button[aria-pressed="true"]{background:rgba(241,245,247,.12);color:#F1F5F7}
 #stage .pf>button:focus-visible,#stage .pfp button:focus-visible{outline:2px solid #8FE6C3;outline-offset:1px}
-#stage .pfp{position:absolute;top:calc(100% + 8px);right:0;z-index:80;width:364px;box-sizing:border-box;padding:22px 22px 24px;border-radius:16px;display:flex;flex-direction:column;gap:22px;text-align:left;color:#F1F5F7;font:500 14px Inter,sans-serif;background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.03) 45%,rgba(255,255,255,.01)),rgba(20,27,31,.95);border:1px solid rgba(255,255,255,.16);border-top-color:rgba(255,255,255,.3);box-shadow:var(--gl-in);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);animation:pfp-in .18s ease-out both}
 @keyframes pfp-in{from{opacity:0;transform:translateY(-4px)}}
-#stage .pfp[hidden]{display:none}
-#stage .pfp button{font-family:Inter,sans-serif;cursor:pointer}
-#stage .pfp-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-#stage .pfp-h b{display:block;font:700 18px/1.2 Manrope,Inter,sans-serif;color:#F1F5F7}
-#stage .pfp-h small{display:block;margin-top:4px;font:500 12px Inter,sans-serif;color:#A9B3B8}
-#stage .pfp-x{display:grid;place-items:center;width:30px;height:30px;flex:none;padding:0;border-radius:8px;border:1px solid rgba(241,245,247,.12);background:rgba(241,245,247,.04);color:#A9B3B8}
-#stage .pfp-x:hover{color:#F1F5F7}
-#stage .pfp-y:disabled,#stage .pfp-m button:disabled{opacity:.35;cursor:default}
-#stage .pfp-y:disabled:hover{color:#A9B3B8}
-#stage .pfp-m button:disabled:hover{border-color:rgba(255,255,255,.10)}
-#stage .pfp-r{display:flex;align-items:center;gap:12px;font:500 11px Inter,sans-serif;letter-spacing:.1em;color:#8F9A9F}
-#stage .pfp-r i{flex:1;height:1px;background:rgba(241,245,247,.12)}
-#stage .pfp-m{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 11px}
-#stage .pfp-m button{height:40px;padding:0;border-radius:10px;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.03);color:#C9D6DC;font-size:14px;font-weight:500;transition:background-color .15s ease,border-color .15s ease}
-#stage .pfp-m button:hover{border-color:rgba(143,230,195,.45)}
-#stage .pfp-m sup{margin-left:2px;font-size:11px;line-height:0;color:#8F9A9F}
-#stage .pfp-m .in{background:rgba(94,230,160,.13);border-color:rgba(94,230,160,.22);color:#E6F6F0;font-weight:600}
-#stage .pfp-m .sel{background:#8FE6C3;border-color:#8FE6C3;color:#06231B;font-weight:700;box-shadow:0 0 14px rgba(143,230,195,.35)}
-#stage .pfp-m .sel sup{color:#06231B}
-#stage .pfp-ft{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px;border-radius:12px;background:rgba(10,18,22,.45);border:1px solid rgba(255,255,255,.10)}
-#stage .pfp-ft small{display:block;font:500 11px Inter,sans-serif;letter-spacing:.1em;color:#8F9A9F}
-#stage .pfp-ft b{display:block;margin-top:4px;font:700 18px Manrope,Inter,sans-serif;color:#F1F5F7;white-space:nowrap}
-#stage .pfp-ft>div:last-child{text-align:right}
-#stage .pfp-ft svg{flex:none;color:#5EE6A0}
-#stage .pfp-p{display:flex;gap:10px}
-#stage .pfp-p button{flex:1;height:36px;padding:0 6px;border-radius:10px;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.03);color:#C9D6DC;font-size:12px;font-weight:500;white-space:nowrap}
-#stage .pfp-p button:hover{color:#F1F5F7;border-color:rgba(143,230,195,.45)}
-#stage .pfp-a{display:flex;gap:12px}
-#stage .pfp-c{width:80px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#F1F5F7;font-size:14px;font-weight:500}
-#stage .pfp-ok{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;border:0;border-radius:10px;background:#8FE6C3;color:#06231B;font-size:14px;font-weight:700}
-#stage .pfp-ok:hover{background:#B8F2DA}
 #ovx .card:has(.pfw.open){z-index:40}
 #ovx .csh .pfw{margin-left:auto}
 #ovx .csh>.smr{margin-left:auto}
