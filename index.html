@@ -1384,13 +1384,17 @@ function bfgCol(m,d){if(m==='days')return d.ph==='Buy'?'#66737A':d.d>90?'#F27459
 function bfgStock(b,d){return b[5]==='src'?'lead, '+d.s.toLowerCase()+', not bought yet':d.ph==='Buy'?'buying, not at depot yet':d.ph+', '+d.d+' days in stock'}
 function bfgInfo(b){for(var i=0;i<FLEET.length;i++)if(FLEET[i].reg===b[6])return FLEET[i];return BFG_X[b[6]]||{v:'',ph:'',st:'',d:0,own:'',loc:'',nx:'',mine:0}}
 function bfgGrade(b){return b[5]==='src'?'LEAD':(BFG_GN[b[4]]||'').toUpperCase()+(b[5]&&b[5]!=='src'?' → '+BFG_GN[b[5]].toUpperCase():'')}
-function flowGraph(){
- var HB=BFG_HB,B=BFG_B,
+// W = width of the drawing. Orbit keeps the Figma 820. The Grid page has a wider card: the same buses with more room between them,
+// and there the wheel scrolls the page (Ctrl + wheel zooms)
+var BFG_WIDE=1180;
+function bfgAt(L,i,W){return W===820?L:L.map(function(a){a=a.slice();a[i]=Math.round(a[i]*W/82)/10;return a})}
+function flowGraph(W){W=W||820;
+ var HB=bfgAt(BFG_HB,0,W),B=bfgAt(BFG_B,1,W),
  C=function(x,y,r,a){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'"'+(a||'')+'/>'},
- s='<svg viewBox="0 0 820 344" role="group" aria-label="Flow graph: 4 leads, 1 bus in Buy, 11 in Prepare, 5 in Sell. Drag a bus, scroll to zoom." font-family="Inter,sans-serif"><defs><pattern id="bfgd" width="16" height="16" patternUnits="userSpaceOnUse">'+C(1,1,.8,' fill="#F1F5F7" fill-opacity=".05"')+'</pattern>'+
+ s='<svg viewBox="0 0 '+W+' 344" role="group" aria-label="Flow graph: 4 leads, 1 bus in Buy, 11 in Prepare, 5 in Sell. Drag a bus, '+(W===820?'':'Ctrl and ')+'scroll to zoom." font-family="Inter,sans-serif"><defs><pattern id="bfgd" width="16" height="16" patternUnits="userSpaceOnUse">'+C(1,1,.8,' fill="#F1F5F7" fill-opacity=".05"')+'</pattern>'+
  HB.map(function(h,i){return '<radialGradient id="bfgg'+i+'"><stop offset="0" stop-color="'+h[3]+'" stop-opacity=".35"/><stop offset="1" stop-color="'+h[3]+'" stop-opacity="0"/></radialGradient>'}).join('')+
  [0,1,2].map(function(i){return '<linearGradient id="bfgl'+i+'" x1="0" x2="1"><stop offset="0" stop-color="'+HB[i][3]+'"/><stop offset="1" stop-color="'+HB[i+1][3]+'"/></linearGradient><marker id="bfga'+i+'" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="'+HB[i+1][3]+'"/></marker>'}).join('')+'</defs>'+
- '<rect class="bfg-bg" width="820" height="344" fill="url(#bfgd)"/><g class="bfg-vp">'+
+ '<rect class="bfg-bg" width="'+W+'" height="344" fill="url(#bfgd)"/><g class="bfg-vp">'+
  B.map(function(b,i){var h=HB[b[0]],on=b[6]===BFG_SEL;return '<line class="sp'+(on?' ssp':'')+'" data-i="'+i+'" x1="'+h[0]+'" y1="'+h[1]+'" x2="'+b[1]+'" y2="'+b[2]+'" stroke="'+h[3]+'" stroke-opacity=".28" stroke-width="1"'+(b[5]==='src'?' stroke-dasharray="3 3"':'')+'/>'}).join('')+
  '<g class="ba">'+BFG_AO.map(function(o,i){var A=HB[i],Z=HB[i+1],sx=A[0]+o[0],sy=A[1],ex=Z[0]+o[2],ey=Z[1],qx=(sx+ex)/2,qy=(sy+ey)/2-26,P=function(k){var m=1-k;return [Math.round((m*m*sx+2*k*m*qx+k*k*ex)*10)/10,Math.round((m*m*sy+2*k*m*qy+k*k*ey)*10)/10]};
   return '<g class="ar" data-a="'+i+'"><path d="M'+sx+','+sy+' Q'+qx+','+qy+' '+ex+','+ey+'" fill="none" stroke="url(#bfgl'+i+')" stroke-width="2.2" marker-end="url(#bfga'+i+')"/>'+[.3,.55,.8].map(function(k){var q=P(k);return C(q[0],q[1],2.2,' fill="#F1F5F7" fill-opacity=".75"')}).join('')+'</g>'}).join('')+'</g>'+
@@ -1405,7 +1409,7 @@ function flowGraph(){
   return '<g class="bn'+(b[6]===BFG_SEL?' sel':'')+'" data-i="'+i+'" transform="translate('+b[1]+','+b[2]+')" tabindex="0" role="button" aria-label="'+b[6]+', '+bfgGrade(b).toLowerCase()+', '+bfgStock(b,d)+'"><g class="bi">'+o+'</g>'+
    '<text class="bl" x="0" y="'+(r+(g&&g!=='src'?16.5:13)).toFixed(1)+'" text-anchor="middle" font-size="11" font-weight="500" fill="#DCE4E8" fill-opacity="'+(b[7]?.95:.5)+'">'+b[6]+'</text></g>'}).join('')+'</g></svg>',
  Z=function(k,l,p){return '<button type="button" data-bfz="'+k+'" aria-label="'+l+'" title="'+l+'"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" '+SV+'><path d="'+p+'"/></svg></button>'};
- return '<section class="card in bfg" style="animation-delay:.12s" aria-label="Flow graph"><div class="bfg-h"><div><h3>Flow graph</h3><p>17 buses + 4 leads · Lead → Buy → Prepare → Sell</p></div><div class="bfg-c">'+
+ return '<section class="card in bfg'+(W===820?'':' wide')+'" data-w="'+W+'" style="animation-delay:.12s" aria-label="Flow graph"><div class="bfg-h"><div><h3>Flow graph</h3><p>17 buses + 4 leads · Lead → Buy → Prepare → Sell</p></div><div class="bfg-c">'+
   '<div class="bfg-cw"><button type="button" class="bfg-chip" data-bfc aria-haspopup="menu" aria-expanded="false">Colour <b>Grade</b><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" '+SV+'><path d="M3 4.5l3 3 3-3"/></svg></button>'+
   '<div class="bfg-cm" role="menu" aria-label="Colour buses by" hidden>'+BFG_CM.map(function(m,i){return '<button type="button" role="menuitemradio" tabindex="-1" data-cm="'+m[0]+'" aria-checked="'+!i+'"><span><b>'+m[1]+'</b><small>'+m[2]+'</small></span><svg class="ck" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" '+SV+'><path d="M3.5 8.5l3 3 6-7"/></svg></button>'}).join('')+'</div></div>'+
   '<div class="bfg-seg" role="group" aria-label="Show on graph"><button type="button" data-bfg="nolab" aria-pressed="true">Labels</button><button type="button" data-bfg="noarr" aria-pressed="true">Arrows</button></div>'+
@@ -1417,7 +1421,7 @@ function bfgInit(root){
  var card=root&&root.querySelector('.bfg');if(!card||card.__bfg)return;card.__bfg=1;
  var svg=card.querySelector('.bfg-g>svg'),vp=svg.querySelector('.bfg-vp'),wrap=card.querySelector('.bfg-g'),tip=card.querySelector('.bfg-tip'),
   play=card.querySelector('[data-bfz="tl"]'),fsb=card.querySelector('[data-bfz="fs"]'),
-  RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,HB=BFG_HB,B=BFG_B,
+  RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,VW=+card.dataset.w,HB=bfgAt(BFG_HB,0,VW),B=bfgAt(BFG_B,1,VW),
   hubs=HB.map(function(h,i){var e=svg.querySelector('.hb[data-h="'+i+'"]');return {k:'h',i:i,x:h[0],y:h[1],hx:h[0],hy:h[1],r:h[2],el:e,num:e.querySelector('.hn')}}),
   bus=B.map(function(b,i){return {k:'b',i:i,h:b[0],x:b[1],y:b[2],hx:b[1],hy:b[2],r:b[3],el:svg.querySelector('.bn[data-i="'+i+'"]'),sp:svg.querySelector('.sp[data-i="'+i+'"]')}}),
   arr=BFG_AO.map(function(o,i){var g=svg.querySelector('.ar[data-a="'+i+'"]');return {a:hubs[i],b:hubs[i+1],s:[o[0],o[1]],e:[o[2],o[3]],el:g,p:g.querySelector('path'),d:[].slice.call(g.querySelectorAll('circle'))}}),
@@ -1456,7 +1460,7 @@ function bfgInit(root){
  // layout px (not screen px), so the card's entrance transform does not shift the tooltip; offsets match Figma for TRP512
  function place(){if(!sel||tl){tip.hidden=true;return}tip.hidden=false;
   var W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
-  var s=Math.min(W/820,H/344),px=(W-820*s)/2+s*(view.k*sel.x+view.x),py=(H-344*s)/2+s*(view.k*sel.y+view.y),rs=sel.r*view.k*s,
+  var s=Math.min(W/VW,H/344),px=(W-VW*s)/2+s*(view.k*sel.x+view.x),py=(H-344*s)/2+s*(view.k*sel.y+view.y),rs=sel.r*view.k*s,
    tw=tip.offsetWidth,th=tip.offsetHeight,ww=wrap.clientWidth,wh=wrap.clientHeight,L=px-rs-30.4-tw;if(L<4)L=px+rs+30.4;
   tip.style.left=f1(cl(L,4,ww-tw-4))+'px';tip.style.top=f1(cl(py-th*.671,3,Math.max(3,wh-th-4)))+'px'}
  function select(n){if(sel){sel.el.classList.remove('sel');sel.sp.classList.remove('ssp')}sel=n&&n.k==='b'?n:null;
@@ -1490,7 +1494,7 @@ function bfgInit(root){
   if(e.type==='pointercancel')hl(null)}
  svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
  svg.addEventListener('pointerleave',function(){if(!drag)hl(null)});
- svg.addEventListener('wheel',function(e){e.preventDefault();var p=rootPt(e.clientX,e.clientY),dy=e.deltaMode?e.deltaY*16:e.deltaY;zoomBy(Math.exp(-cl(dy,-120,120)*.0025),p.x,p.y)},{passive:false});
+ svg.addEventListener('wheel',function(e){if(VW!==820&&!e.ctrlKey&&!e.metaKey&&document.fullscreenElement!==card)return;e.preventDefault();var p=rootPt(e.clientX,e.clientY),dy=e.deltaMode?e.deltaY*16:e.deltaY;zoomBy(Math.exp(-cl(dy,-120,120)*.0025),p.x,p.y)},{passive:false});
  svg.addEventListener('dblclick',function(e){if(!nodeOf(e.target))goTo(1,0,0)});
  svg.addEventListener('focusin',function(e){var n=nodeOf(e.target);if(n)hl(n)});
  svg.addEventListener('focusout',function(){if(!drag)hl(null)});
@@ -1526,7 +1530,7 @@ function bfgInit(root){
  document.addEventListener('pointerdown',function od(e){if(!card.isConnected){document.removeEventListener('pointerdown',od);return}if(!menu.hidden&&!chip.parentNode.contains(e.target))cmOpen(false)});
  card.addEventListener('click',function(e){var x=e.target.closest&&e.target.closest('[data-bfz]');if(!x)return;var z=x.getAttribute('data-bfz');
   if(z==='tl'){tlPlay();return}
-  if(z==='in'||z==='out'){zoomBy(z==='in'?1.3:1/1.3,410,172,1);return}
+  if(z==='in'||z==='out'){zoomBy(z==='in'?1.3:1/1.3,VW/2,172,1);return}
   if(z==='fs'){if(document.fullscreenElement===card){document.exitFullscreen();return}
    var r=card.requestFullscreen&&card.requestFullscreen();if(!r){soonFs();return}if(r.catch)r.catch(soonFs)}});
  function soonFs(){window.eqToast&&eqToast({type:'info',title:'Full screen is not available here'})}
@@ -1562,7 +1566,7 @@ function fleetCompact(){var r=pfFleet().slice().sort(function(a,b){return b.d-a.
 /* Orbit Cash gates: Show more in the panel header; the header re-renders, so re-add it when missing */
 function orbLk(k,el){var hr=el.closest('section');hr=hr&&hr.firstElementChild;if(!hr||k!=='cash'||hr.querySelector('.orbh'))return;var sp=document.createElement('span');sp.className='orbh';sp.style.cssText='margin-left:auto;display:flex;align-items:center';sp.innerHTML=SMRF;hr.appendChild(sp)}
 window.__orbFill=function(){var w=document.querySelector('[data-orbk]'),el=document.getElementById('orbSec');if(!w||!el)return;var k=w.getAttribute('data-orbk');orbLk(k,el);if(el.dataset.f===k)return;el.dataset.f=k;var t=document.createElement('div');t.innerHTML=k==='fleet'?fleetCompact():cats();var sec=t.querySelector('#ovs-'+(k==='fleetfull'?'fleet':k));if(!sec)return;var h=sec.querySelector('.csh'),rt=k==='fleetfull'&&sec.querySelector('.rph .rtl');if(h&&rt){h.appendChild(rt);sec.classList.add('orb-fh')}else if(h)h.remove();if(k==='flow')sec.insertAdjacentHTML('beforeend',flowGraph());var x=document.createElement('div');x.id='ovx';x.className='orbx';x.dataset.f='1';var c=(k==='money'||k==='cash')?document.createElement('div'):null;if(c){c.className='cmg orb1';c.appendChild(sec);x.appendChild(c)}else x.appendChild(sec);el.innerHTML='';el.appendChild(x);bind(x);if(k==='fleetfull')panel();if(k==='flow')bfgInit(el)};
-window.__ovxFill=function(){document.querySelectorAll('.pfw[data-pfk]').forEach(function(w){if(!w.firstChild)w.innerHTML=pfInner(w.getAttribute('data-pfk'))});if(window.__orbFill)window.__orbFill();var r=document.getElementById('ovx');if(!r||r.dataset.f)return;r.dataset.f='1';r.innerHTML=cats();bind(r);var fs=r.querySelector('#ovs-fleet'),fh=fs&&fs.querySelector('.csh'),frt=fs&&fs.querySelector('.rph .rtl');if(fh&&frt){fh.appendChild(frt);fs.classList.add('grd-fh')}panel()};
+window.__ovxFill=function(){document.querySelectorAll('.pfw[data-pfk]').forEach(function(w){if(!w.firstChild)w.innerHTML=pfInner(w.getAttribute('data-pfk'))});if(window.__orbFill)window.__orbFill();var r=document.getElementById('ovx');if(!r||r.dataset.f)return;r.dataset.f='1';r.innerHTML=cats();r.querySelector('#ovs-flow').insertAdjacentHTML('beforeend',flowGraph(BFG_WIDE));bind(r);bfgInit(r);var fs=r.querySelector('#ovs-fleet'),fh=fs&&fs.querySelector('.csh'),frt=fs&&fs.querySelector('.rph .rtl');if(fh&&frt){fh.appendChild(frt);fs.classList.add('grd-fh')}panel()};
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.ovx-multi'))soon('Multi dashboard')});
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.orb-next'))soon('Fleet page 2')});
 })();
@@ -1670,6 +1674,7 @@ document.addEventListener('click',function(e){if(e.target.closest&&e.target.clos
 #ovx .bfg-z button:hover,#ovx .bfg-chip:hover{color:#F1F5F7}
 /* Flow graph: Obsidian-style interaction */
 #ovx .bfg-g>svg{touch-action:none;-webkit-user-select:none;user-select:none}
+#ovx .bfg.wide:not(:fullscreen) .bfg-g>svg{touch-action:pan-y}
 #ovx .bfg .bn,#ovx .bfg .hb{cursor:grab;outline:none}
 #ovx .bfg.drag,#ovx .bfg.drag *{cursor:grabbing!important}
 #ovx .bfg .hg{pointer-events:none}
