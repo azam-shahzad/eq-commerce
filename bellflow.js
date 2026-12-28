@@ -122,3 +122,24 @@ window.eqReturn=function(J){
  if(!N.length)return w(R.trip.drv,'Driver',(/ /.test(R.trip.drv)?R.trip.drv.replace(/(\S)\S*\s*/g,'$1'):R.trip.drv.slice(0,2)).toUpperCase(),'Hand the bus over to the seller','mywork.html#driver-NOT119',['Driver'],['Handover']);
  var W=[].concat(A?['Sales']:[],M?['Finance']:[],T?['Logistics']:[]),Q=[].concat(A?['Signed agreement']:[],M?['Settlement']:[],T?['Trip back']:[]);
  return A?w(S,O,'OD','Get the return agreement signed','damage.html#return-NOT119',W,Q):M?w('Qamar Ali','Finance','QA','Record the settlement of the return','damage.html#return-NOT119',W,Q):w('Javad Asghar','Logistics','JA','Plan the trip back to the seller','logistics.html#return-NOT119',W,Q)};
+/* The Dashboard icon in the menu shows the view you are in: the same two icons as the view buttons.
+   A page without view buttons (a detail page, the assistant) keeps the view you came from. */
+(function(){
+var K='eqNavView',H=document.documentElement,svg=function(x){return'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round">'+x+'</svg>')+'")'},
+ dot=function(x,y){return'<circle cx="'+x+'" cy="'+y+'" r="1.3" fill="#000" stroke="none"/>'},
+ G=svg('<rect x="2.4" y="2.8" width="13.2" height="5" rx="1.3"/><rect x="2.4" y="10.4" width="13.2" height="5" rx="1.3"/>'),
+ O=svg('<circle cx="4.5" cy="9" r="2.6"/><path d="M7.1 9H13.6M6.8 7.8C9 6.6 10.6 4.9 12.6 4.1M6.8 10.2C9 11.4 10.6 13.1 12.6 13.9"/>'+dot(14.6,9)+dot(13.8,3.7)+dot(13.8,14.3)),
+ A='.eqtb a[href^="index.html"] .eqtb-mi',s=document.createElement('style');
+s.textContent=A+'{background:currentColor;-webkit-mask:var(--eqvi) center/100% 100% no-repeat;mask:var(--eqvi) center/100% 100% no-repeat;--eqvi:'+G+'}'+A+'>*{display:none}html[data-eqview="orbit"] '+A+'{--eqvi:'+O+'}';
+(document.head||H).appendChild(s);
+function seen(e){return!!e&&e.getClientRects().length>0}
+function view(){var b=document.body;if(!b)return'';if(b.classList.contains('vorb'))return'orbit';
+ if([].some.call(document.querySelectorAll('[data-iv]'),seen))return'grid';
+ var c=document.querySelector('[aria-current="page"][title="Orbit view"],[aria-current="page"][title="Classic view"]');
+ return c?(c.title==='Orbit view'?'orbit':'grid'):''}
+function set(){var v=view();try{if(v)sessionStorage.setItem(K,v);else v=sessionStorage.getItem(K)}catch(e){}v=v||'grid';if(H.dataset.eqview!==v)H.dataset.eqview=v}
+function soon(){set();setTimeout(set,60);setTimeout(set,600)}
+['click','keyup','focusin'].forEach(function(t){document.addEventListener(t,soon,true)});
+window.addEventListener('hashchange',soon);window.addEventListener('pageshow',soon);window.addEventListener('load',soon);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',soon);else soon();
+})();
