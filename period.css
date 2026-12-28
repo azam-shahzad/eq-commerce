@@ -33,7 +33,9 @@
 .pfw .pfp-m button:hover{border-color:rgba(143,230,195,.45)}
 .pfw .pfp-l{display:block;margin:0 0 8px;font:500 11px Inter,sans-serif;letter-spacing:.1em;color:#8F9A9F}
 .pfw .pfp-m+.pfp-l{margin-top:16px}
-.pfw .pfp-yr{grid-template-columns:repeat(auto-fit,minmax(54px,1fr));gap:8px}
+.pfw .pfp-n span{display:flex;gap:6px}
+.pfw .pfp-yr{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.pfw .pfp-yr button{height:36px}
 .pfw .pfp-m .in{background:rgba(94,230,160,.13);border-color:rgba(94,230,160,.22);color:#E6F6F0;font-weight:600}
 .pfw .pfp-m .sel{background:#8FE6C3;border-color:#8FE6C3;color:#06231B;font-weight:700;box-shadow:0 0 14px rgba(143,230,195,.35)}
 .pfw .pfp-ft{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px;border-radius:12px;background:rgba(10,18,22,.45);border:1px solid rgba(255,255,255,.10)}

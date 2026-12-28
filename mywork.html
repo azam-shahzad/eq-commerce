@@ -1429,7 +1429,7 @@ const stepN=x=>parseInt(x.st)||0;
 const MOD={buy:'finance.html',prepare:'prep.html',sell:'sales.html'},goTo=x=>x.href||MOD[x.ph.toLowerCase()]||'';
 /* period filter: due date inside the chosen period (from today); Custom = due between two dates (period.js); no due date = always shown */
 const TODAY=Date.parse((NOTES[0].p.match(/\d+ \w{3} \d{4}/)||[''])[0]);
-const PCF=(n=>({now:n,y0:eqPick.of('y',n)-1,max:eqPick.dn(eqPick.of('y',n)+1,11,31),q:[0,1].map(k=>[eqPick.of('m',n)+k,eqPick.of('m',n)+k])}))(eqPick.dayOf(new Date(isNaN(TODAY)?Date.now():TODAY)));
+const PCF=(n=>({now:n,max:eqPick.dn(eqPick.of('y',n)+1,11,31),q:[0,1].map(k=>[eqPick.of('m',n)+k,eqPick.of('m',n)+k])}))(eqPick.dayOf(new Date(isNaN(TODAY)?Date.now():TODAY)));
 const PPOP=eqPop(document.querySelector('.mw-pf'),document.querySelector('[data-mpf="custom"]'),PCF,()=>S.pf==='custom'?S.pc:null,c=>{S.pc=c;pfSet('custom')});
 function pfSet(v){S.pf=v;document.querySelectorAll('[data-mpf]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.mpf===v)));PPOP.tx(v==='custom'?eqPick.label(S.pc,PCF):'Custom');S.fp=0;S.pg=0;cntKpi();focus();all();orbN();orbit()}
 function inPf(x){if(!x.due||isNaN(TODAY))return true;const d=eqPick.dayOf(new Date(x.due));if(S.pf==='custom'){const r=eqPick.range(S.pc,PCF);return d>=r[0]&&d<=r[1]}return d<=PCF.now+(S.pf==='7d'?7:30)}
