@@ -1183,7 +1183,7 @@ function t3In(i){var v=capV();
   y=function(x){return hi>lo?H-4-(x-lo)/(hi-lo)*(H-12):H/2},val=pf1(d[L-1])+' MSEK',
   pts=d.map(function(x,k){return (k?'L':'M')+(2+k/(L-1)*(W-8)).toFixed(1)+','+y(x).toFixed(1)}).join(' ');
  return '<span class="num">'+val+'</span><svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="'+t[0]+' '+v.span+(v.now?', now ':', at the end ')+val+'"><path d="'+pts+'" fill="none" stroke="'+t[1]+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="'+(W-6)+'" cy="'+(+y(d[L-1]).toFixed(1))+'" r="3.5" fill="'+t[1]+'"/></svg>'}
-function c1tTx(i){if(i<2)return ['Money spent on buses we bought but have not sold yet (excl. VAT)','What we expect to get when all these buses are sold'][i];var e=capV().eva;if(e==null)return 'Profit compared with the Sales estimate made at purchase (G1). Final only when sold.';return 'Profit is '+(Math.round(e*10)===0?'on par with':Math.round(e*10)<0?'behind':'beating')+' the Sales estimate made at purchase (G1). Final only when sold.'}
+function c1tTx(i){if(i<2)return ['Money spent on buses we bought but have not sold yet (excl. VAT)','What we expect to get when all these buses are sold'+(XM.sum&&capV().now?', incl. '+pfKr(XM.sum).replace(/ /g,'\u00a0')+' for '+(XM.on.length>1?XM.on.length+' buses':XM.on[0])+' from a stopped exit':'')][i];var e=capV().eva;if(e==null)return 'Profit compared with the Sales estimate made at purchase (G1). Final only when sold.';return 'Profit is '+(Math.round(e*10)===0?'on par with':Math.round(e*10)<0?'behind':'beating')+' the Sales estimate made at purchase (G1). Final only when sold.'}
 function c1tIn(){return [['Capital tied up'],['Pipeline value'],['Expected vs actual margin']].map(function(t,i){t[1]=c1tTx(i);return '<section class="card in nst3" style="animation-delay:'+(i===2?'.2':.1+i*.05)+'s"><span class="eb">'+t[0]+'</span><div class="tr3">'+t3In(i)+'</div><p>'+t[1]+'</p></section>'}).join('')}
 // Bus flow: stage counts are live, gate pass rates count the buses that reached each gate in the period
 function ppIn(){var r=pfRng('flow'),G=function(g){var a=0,b=0;for(var i=r[0];i<=r[1];i++){a+=g[i][0];b+=g[i][1]}return [a,b]};
@@ -1299,6 +1299,8 @@ if(NB){if(NB.g1){PD.g1[NM]=[PD.g1[NM][0]+1,PD.g1[NM][1]+1];PD.lead[NM]=[PD.lead[
  if(NB.row){FLEET.push(NB.row);FLM.push(NB.flm);CGM[NM]=[CGM[NM][0]+(NB.prof?1:0),CGM[NM][1]+(NB.pay?1:0),CGM[NM][2]]}}
 var MG=NB&&NB.mg,MGN=FLM.filter(function(x){return x[0]!=='NOT119'&&x[2]>=52}).length||1,MG12=MG?{mpw:118072+MG.p/13,eva:(3.1*MGN+MG.d)/(MGN+1)}:{mpw:118072,eva:3.1},
  MV=NB&&NB.mv||{cap:0,pipe:0,pur:0,sal:0},MVA=function(a,v){return a.slice(0,-1).concat([a[a.length-1]+v])};
+// buses sold out of a stopped exit (exits.js): their price joins the pipeline value. Their purchase price is not on record, so capital and margin stay
+var XM=eqExits.money();if(XM.sum){MV=Object.assign({},MV,{pipe:MV.pipe+XM.sum/1e6});PD.pipe[NM]+=XM.sum/1e6}
 window.__eqCap={cap:Math.round((CAP0+MV.cap)*10)/10,pipe:Math.round((25.9+MV.pipe)*10)/10,cap0:Math.round(CAP0*10)/10,pipe0:25.9};
 var KV=(function(){var r=NB&&NB.row,live=r&&!NB.sold,st=16+(live&&NB.rcv?1:0);
  return{st:st,pipe:17+(live?1:0),buy:1+(live&&!NB.rcv?1:0),avg:live&&NB.rcv?Math.floor((24*16+r.d)/17):24,

@@ -42,6 +42,8 @@ window.eqExits={
   return function(){var A=all();if(JSON.stringify(A[p])!==now)return false;if(was)A[p]=JSON.parse(was);else delete A[p];return put(A)}},
  /* the buses that are sold: their exit is stopped */
  sold:function(){return this.list().filter(function(r){return r.k===5})},
+ /* what their buyers pay: the sum in SEK, the plates in it, and the plates sold before the form asked for a price */
+ money:function(){var o={sum:0,on:[],no:[]};this.sold().forEach(function(r){var p=r.x.stop.price;if(p){o.sum+=p;o.on.push(r.plate)}else o.no.push(r.plate)});return o},
  /* Sales can stop an exit until Finance has done its part */
  stoppable:function(k){return k<3},
  /* the approver's decision can be taken back until the next step is saved */

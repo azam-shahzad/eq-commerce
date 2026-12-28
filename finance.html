@@ -972,6 +972,10 @@ body.vorb #fnO{display:block;position:absolute;left:528px;right:0;top:-6px;botto
 .fn-rg b.m{color:#8FE6C3}
 .sl-kpis{margin-top:16px}
 .sl-sh .n{margin-left:auto}.sl-sh .n+.seg{margin-left:0}
+/* sold buses: five columns, and the sum in the footer */
+.fn-sold .sl-th,.fn-sold .sl-tr,body.vorb .fn-sold .sl-th,body.vorb .fn-sold .sl-tr{grid-template-columns:96px minmax(0,1.4fr) minmax(0,1fr) 190px 30px!important;gap:14px!important}.fn-sold .fn-sum{margin-right:44px}
+.fn-sold a.sl-tr{text-decoration:none;color:inherit}.fn-sum b{margin-left:6px;font:600 14.5px var(--body);color:var(--hi);font-variant-numeric:tabular-nums}
+body.vorb .fn-sold .sl-sh{display:flex!important}body.vorb .fn-sold{border-top:0!important}
 .fn-m{display:flex;flex-direction:column;align-items:flex-end;text-align:right;line-height:1.25}
 .fn-m b{font:600 14.5px var(--body);color:var(--hi);font-variant-numeric:tabular-nums;white-space:nowrap}
 .fn-m small{font-size:11.5px;color:var(--mut);white-space:nowrap}
@@ -1375,12 +1379,18 @@ function secHtml(sec){var L=sorted(sec),n=L.length,g=S.view[sec.k]==='grid',orb=
  else{var P=L.slice(pg*per,pg*per+per);body='<div class="glass sl-tw"><div class="sl-th">'+hb(sec,'reg','Reg')+hb(sec,'veh','Vehicle')+hb(sec,'st','Status')+hb(sec,'pu','Purchase','r')+hb(sec,'mg','Margin','r')+hb(sec,'dy','Days','r')+'<span></span></div>'+P.map(function(b){return row(b,sec)}).join('')
   +'<div class="sl-tf"><span>Showing '+(pg*per+1)+'-'+(pg*per+P.length)+' of '+n+'</span>'+(pages>1?'<span class="sl-pg"><button type="button" data-slpg="'+sec.k+':-1" aria-label="Previous page"'+(pg?'':' disabled')+'><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>Page '+(pg+1)+' of '+pages+'<button type="button" data-slpg="'+sec.k+':1" aria-label="Next page"'+(pg<pages-1?'':' disabled')+'>'+I.chev+'</button></span>':'')+'</div></div>'}
  return'<section class="sl-sec" id="sec-'+sec.k+'"><div class="sl-sh"><h2>'+sec.t+'</h2><span class="n">'+sec.rows.length+'</span>'+seg+'</div>'+body+'</section>'}
+/* buses sold out of a stopped exit (exits.js), with the money their buyers pay. Not in the totals above: these buses have no purchase price on record */
+function soldHtml(){var A=eqExits.sold(),L=A.filter(function(r){return match({reg:r.plate,veh:r.x.stop.buyer||''})}),M=eqExits.money();if(!A.length)return'';
+ return'<section class="sl-sec fn-sold" id="sec-sold"><div class="sl-sh"><h2>Sold, money from the buyer</h2><span class="n">'+A.length+'</span></div><div class="glass sl-tw">'
+  +(L.length?'<div class="sl-th"><span>Reg</span><span>Buyer</span><span>Sold</span><span class="r">Price</span><span></span></div>'+L.map(function(r){var Z=r.x.stop,d=new Date(Z.at);return'<a class="sl-tr" href="damage.html#exit-'+r.plate+'" aria-label="Open the exit of '+r.plate+'"><span class="reg">'+r.plate+'</span>'+(Z.buyer?'<span class="sl-v">'+esc(Z.buyer)+'</span>':'<span class="sl-d">—</span>')+'<span class="sl-v">'+d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear()+'</span>'+(Z.price?'<span class="fn-m"><b>'+kr(Z.price)+' SEK</b><small>Sales · stopped exit</small></span>':'<span class="sl-d r">—</span>')+'<span class="sl-go" aria-hidden="true">'+I.arr+'</span></a>'}).join('')
+   +'<div class="sl-tf"><span>Showing 1-'+L.length+' of '+A.length+(M.no.length?' · '+M.no.join(', ')+(M.no.length>1?' have':' has')+' no price':'')+'</span><span class="fn-sum">Total <b>'+kr(M.sum)+' SEK</b></span></div>'
+   :'<div class="sl-empty">No buses match “'+esc(S.q)+'”.</div>')+'</div></section>'}
 function render(){
  totDraw($('#slMain .fn-tot'));
  if(document.body.classList.contains('vorb')){oPanel();return}
  var T=[['all','All']].concat(SECS.map(function(s){return[s.k,s.t]}));
  $('#slTabs').innerHTML=T.map(function(t){var on=S.tab===t[0];return'<button type="button" class="sl-tab'+(on?' on':'')+'" data-slt="'+t[0]+'" aria-pressed="'+on+'">'+t[1]+'</button>'}).join('');
- $('#slSecs').innerHTML=SECS.filter(function(s){return S.tab==='all'||S.tab===s.k}).map(secHtml).join('');paInject();
+ $('#slSecs').innerHTML=SECS.filter(function(s){return S.tab==='all'||S.tab===s.k}).map(secHtml).join('');if(S.tab==='all'||S.tab==='pay'){var sp=$('#sec-pay');sp&&sp.insertAdjacentHTML('afterend',soldHtml())}paInject();
  var all=SECS.every(function(x){return S.view[x.k]==='grid'}),none=SECS.every(function(x){return S.view[x.k]==='list'});
  document.querySelectorAll('[data-slv]').forEach(function(b){var on=b.dataset.slv==='grid'?all:none;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
 }
@@ -1410,7 +1420,7 @@ function oPanel(){var k=O.k,o=$('#fnO'),sec=SECS.filter(function(s){return s.k==
  v=S.view[sec.k]==='grid';
  $('#fnOR1').innerHTML=ch.map(function(c){var on=(sum?S.chip:'all')===c[0];return'<button type="button" class="fn-chip'+(on?' on':'')+'"'+(sum?' data-fnchip="'+c[0]+'"':'')+' aria-pressed="'+on+'" style="--cc:'+c[3]+'">'+c[1]+' <small>'+c[2]+'</small></button>'}).join('')
   +'<div class="seg" role="group" aria-label="Layout"><button type="button" data-slsv="'+sec.k+':list" class="'+(v?'':'on')+'" aria-pressed="'+!v+'">'+I.list+'List</button><button type="button" data-slsv="'+sec.k+':grid" class="'+(v?'on':'')+'" aria-pressed="'+v+'">'+I.grid+'Grid</button></div>';
- $('#fnOCnt').textContent=cn;$('#slSecs').innerHTML=secHtml(sec)}
+ $('#fnOCnt').textContent=cn;$('#slSecs').innerHTML=secHtml(sec)+(k==='pay'?soldHtml():'')}
 /* ---------- panels ---------- */
 var D={open:false,last:null};
 function dOpen(html){if(!D.open)D.last=document.activeElement;var d=$('#drw');d.classList.remove('wide');d.innerHTML=html;$('#app').classList.add('open');D.open=true;setTimeout(function(){var f=d.querySelector('.db select,.db input,.db textarea')||d.querySelector('.df .mint,[data-close]');f&&f.focus({preventScroll:true})},60)}
@@ -1665,6 +1675,7 @@ document.addEventListener('input',function(e){var t=e.target,o;if(t.id==='paEm'&
 function setPage(v){document.body.classList.toggle('vorb',v==='orbit');var fo=$('#fnO'),pn=$('.sl-panel'),sr=$('.sl-srch');if(v==='orbit'){if(pn.parentNode!==fo){$('#fnOR2').appendChild(sr);fo.appendChild(pn)}}else if(pn.parentNode===fo){$('#slMain .sl-own').parentNode.insertBefore(pn,$('#slMain .sl-own'));$('.sl-bar').appendChild(sr)}document.querySelectorAll('.ivt [data-iv]').forEach(function(b){var on=b.dataset.iv===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
 function applyHash(){var h=decodeURIComponent(location.hash.slice(1));if(h==='orbit'||h.indexOf('orbit-')===0){setPage('orbit');nodes();var k=h.slice(6);if(k&&(O.ids.indexOf(k)>-1||k==='mg'))O.k=k}else setPage('grid');render();orbit();var m=/^(agreement|fortnox|salj|refund)-([a-z0-9]+)$/i.exec(h);if(m&&!document.body.classList.contains('vorb')){if(m[1].toLowerCase()==='refund')refOpen(m[2].toUpperCase());else if(m[1].toLowerCase()==='salj')saOpen(m[2].toUpperCase());else if(m[1].toLowerCase()==='fortnox')fxOpen(m[2].toUpperCase());else paOpen(m[2].toUpperCase())}}
 addEventListener('hashchange',applyHash);
+addEventListener('storage',function(e){if(e.key==='eqExi'||e.key===null)render()});
 document.addEventListener('click',function(e){var t=e.target.closest('button,a,[data-slrow],[data-fnon]');if(!t)return;var ds=t.dataset;
  if(t.hasAttribute('data-close')||t.id==='dim'){dClose();return}
  if(ds.iv){var h=ds.iv==='orbit'?'orbit':'grid';if(location.hash.slice(1)===h)applyHash();else location.hash=h;return}
