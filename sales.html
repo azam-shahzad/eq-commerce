@@ -1057,6 +1057,9 @@ body.vorb .tcol{flex-direction:column;align-items:flex-end!important}
 #newBtn.mint{height:40px;box-sizing:border-box;padding:0 14px;border-radius:12px;font-size:14px;gap:8px}
 /* Orbit: filter rows on the Approvals grid - rows at 209 and 269, 40px tall */
 body.vorb #slMain{top:0}
+/* orbit: the panel is narrower than the grid page, so all seven columns fit in it */
+@media (max-width:1700px){body.vorb .sl-th,body.vorb .sl-tr{grid-template-columns:84px minmax(0,1.3fr) minmax(0,1fr) 104px 118px 112px 20px;gap:10px}}
+body.vorb #sec-sold .sl-sh{display:flex!important}body.vorb #sec-sold .seg{display:none}
 body.vorb .sl-chip,body.vorb #slSeg,body.vorb .sl-srch{height:40px}
 body.vorb .sl-bar{gap:9.34px 10px}
 body.vorb .sl-bar::after{margin-top:0}
@@ -1217,8 +1220,12 @@ function Dl(reg,veh,cp,agreed,walk,stage){return{reg:reg,list:veh,veh:veh,yr:'',
 var DEALS=[Dl('NOT119','Volvo 9700 HD','Nettbuss Sør AS',1200000,1230000,'agreed'),Dl('MLN887','Scania Interlink HD','Skånetrafiken Partner',null,null,'neg'),Dl('TRN067','MAN Lion’s Coach','Vy Buss AB',980000,1010000,'agreed'),Dl('LDK715','Setra S 515 HD','Bergkvarabuss',null,1150000,'sent')];
 G1[0].cp='Skånetrafiken Partner';G1[0].stage='neg';
 var LEADS=[{t:'Scania / Setra intercity, retail-ready Gold candidate',s:'Blocket',id:'retail'},{t:'Low-floor city bus for a regional operator',s:'Dealer network',id:'network'},{t:'EURO 6 coach, 50+ seats, < 500k km',s:'Dealer network',id:'euro6'}];
-var SECS=[{k:'deals',t:'Deals',rows:DEALS},{k:'g1',t:'G1 backlog: grade call due',rows:G1},{k:'live',t:'Listings live',rows:LIVE},{k:'pipe',t:'Pipeline',rows:PIPE}];
-var S={tab:'all',q:'',view:{deals:'list',g1:'list',live:'list',pipe:'list'},sort:{},page:{pipe:0},cur:null};
+/* sold buses: Sales stopped their exit on Damage and exits (exits.js). Not in DEALS, because those are the buses we buy */
+STL.sold=['ok','Sold'];
+var SOLD=[];
+function soldSync(){SOLD.length=0;eqExits.sold().forEach(function(r){var d=new Date(r.x.stop.at);SOLD.push({reg:r.plate,list:'',veh:'',yr:'',g:'',t:'',play:'',days:null,st:'Sold '+d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear(),tags:[],cp:r.x.stop.buyer||'',agreed:null,walk:null,stage:'sold',ex:r})})}
+var SECS=[{k:'deals',t:'Deals',rows:DEALS},{k:'sold',t:'Sold',rows:SOLD},{k:'g1',t:'G1 backlog: grade call due',rows:G1},{k:'live',t:'Listings live',rows:LIVE},{k:'pipe',t:'Pipeline',rows:PIPE}];
+var S={tab:'all',q:'',view:{deals:'list',sold:'list',g1:'list',live:'list',pipe:'list'},sort:{},page:{pipe:0},cur:null};
 var I={arr:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
  chev:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
  sort:'<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/></svg>',
@@ -1237,10 +1244,10 @@ function play(b){return b.play?'<span class="sl-pl'+(b.play==='HOLD'?'':' up')+'
 function tags(b){return b.tags.map(function(t){return'<span class="sl-tg '+t+'">'+{live:'Live',g4:'G4 verified',due:'G1 due'}[t]+'</span>'}).join('')}
 function sorted(sec){if(sec.parts)return sec.parts.reduce(function(a,p){return a.concat(sorted({k:sec.k,rows:p}))},[]);var o=S.sort[sec.k]||{k:'reg',d:-1};var L=sec.rows.filter(match).slice();L.sort(function(a,b){var va=o.k==='veh'?a.list:a.reg,vb=o.k==='veh'?b.list:b.reg;return(va<vb?-1:va>vb?1:0)*o.d});return L}
 function hb(sec,k,label,cls){var o=S.sort[sec.k]||{k:'reg',d:-1},on=o.k===k;return'<button type="button" class="'+(cls||'')+'" data-sls="'+sec.k+':'+k+'"'+(on?' aria-sort="'+(o.d>0?'ascending':'descending')+'"':'')+'>'+label+' '+(on?(o.d>0?I.up:I.down):I.sort)+'</button>'}
-function row(b,sec){return'<div class="sl-tr" role="button" tabindex="0" data-slrow="'+b.reg+'" data-slsec="'+(sec.k==='mine'?(G1.indexOf(b)>-1?'g1':'pipe'):sec.k)+'" aria-label="Open '+b.reg+'"><span class="reg">'+b.reg+'</span><span class="sl-v">'+esc(b.list)+'</span>'+(b.cp?'<span class="sl-v">'+esc(b.cp)+'</span>':DASH)+(b.agreed!=null?'<span class="sl-v" style="text-align:right;font-variant-numeric:tabular-nums">'+kr(b.agreed)+' SEK</span>':'<span class="sl-d r">—</span>')+(b.walk!=null?'<span class="sl-v" style="text-align:right;color:var(--mut);font-variant-numeric:tabular-nums">'+kr(b.walk)+' SEK</span>':'<span class="sl-d r">—</span>')+(b.stage?'<span>'+stPill(b)+'</span>':DASH)+'<span class="sl-go" aria-hidden="true">'+I.arr+'</span></div>'}
+function row(b,sec){return'<div class="sl-tr" role="button" tabindex="0" data-slrow="'+b.reg+'" data-slsec="'+(sec.k==='mine'?(G1.indexOf(b)>-1?'g1':'pipe'):sec.k)+'" aria-label="Open '+b.reg+'"><span class="reg">'+b.reg+'</span>'+(b.list?'<span class="sl-v">'+esc(b.list)+'</span>':DASH)+(b.cp?'<span class="sl-v">'+esc(b.cp)+'</span>':DASH)+(b.agreed!=null?'<span class="sl-v" style="text-align:right;font-variant-numeric:tabular-nums">'+kr(b.agreed)+' SEK</span>':'<span class="sl-d r">—</span>')+(b.walk!=null?'<span class="sl-v" style="text-align:right;color:var(--mut);font-variant-numeric:tabular-nums">'+kr(b.walk)+' SEK</span>':'<span class="sl-d r">—</span>')+(b.stage?'<span>'+stPill(b)+'</span>':DASH)+'<span class="sl-go" aria-hidden="true">'+I.arr+'</span></div>'}
 function card(b,sec){return'<div class="glass sl-cd" role="button" tabindex="0" data-slrow="'+b.reg+'" data-slsec="'+sec.k+'" aria-label="Open '+b.reg+'"><span class="chev">'+I.chev+'</span><div class="top"><span class="reg">'+b.reg+'</span>'+grades(b)+stPill(b)+(b.play==='HOLD'?play(b):'')+(b.days!=null&&b.play==='HOLD'?'<span class="sl-days">'+b.days+' days in stock</span>':'')+'</div>'
  +(b.play&&b.play!=='HOLD'?'<div class="top">'+play(b)+'<span class="sl-days">'+b.days+' days in stock</span></div>':'')
- +'<div class="stg">'+b.st+'</div><div class="veh">'+esc(b.veh)+'<span data-yr="'+b.yr+'"></span></div>'+(b.cp?'<dl class="sl-kv sl-kv3"><div><dt>Counterparty</dt><dd>'+esc(b.cp)+'</dd></div><div><dt>Agreed</dt><dd>'+(b.agreed!=null?kr(b.agreed)+' SEK':'—')+'</dd></div><div><dt>Walk-away</dt><dd>'+(b.walk!=null?kr(b.walk)+' SEK':'—')+'</dd></div></dl>':'')+(b.tags.length?'<div class="tags">'+tags(b)+'</div>':'')+'</div>'}
+ +'<div class="stg">'+b.st+'</div>'+(b.veh?'<div class="veh">'+esc(b.veh)+'<span data-yr="'+b.yr+'"></span></div>':'')+(b.cp?'<dl class="sl-kv sl-kv3"><div><dt>Counterparty</dt><dd>'+esc(b.cp)+'</dd></div><div><dt>Agreed</dt><dd>'+(b.agreed!=null?kr(b.agreed)+' SEK':'—')+'</dd></div><div><dt>Walk-away</dt><dd>'+(b.walk!=null?kr(b.walk)+' SEK':'—')+'</dd></div></dl>':'')+(b.tags.length?'<div class="tags">'+tags(b)+'</div>':'')+'</div>'}
 function secHtml(sec){var L=sorted(sec),n=L.length,g=S.view[sec.k]==='grid',pg=sec.k==='pipe'||sec.k==='mine'?S.page.pipe:0,per=document.body.classList.contains('vorb')?7:10,pages=Math.max(1,Math.ceil(n/per));if(pg>=pages)pg=S.page.pipe=0;
  var seg='<div class="seg" role="group" aria-label="'+sec.t+' layout"><button type="button" data-slsv="'+sec.k+':list" class="'+(g?'':'on')+'" aria-pressed="'+!g+'">'+I.list+'List</button><button type="button" data-slsv="'+sec.k+':grid" class="'+(g?'on':'')+'" aria-pressed="'+g+'">'+I.grid+'Grid</button></div>';
  var body;
@@ -1249,10 +1256,10 @@ function secHtml(sec){var L=sorted(sec),n=L.length,g=S.view[sec.k]==='grid',pg=s
  else{var P=L.slice(pg*per,pg*per+per);body='<div class="glass sl-tw"><div class="sl-th">'+hb(sec,'reg','Reg')+hb(sec,'veh','Vehicle')+'<span>Counterparty '+I.sort+'</span><span class="r">'+I.sort+' Agreed</span><span class="r">'+I.sort+' Walk-away</span><span>Stage '+I.sort+'</span><span></span></div>'+P.map(function(b){return row(b,sec)}).join('')
   +'<div class="sl-tf"><span>Showing '+(pg*per+1)+'-'+(pg*per+P.length)+' of '+n+'</span>'+(pages>1?'<span class="sl-pg"><button type="button" data-slpg="-1" aria-label="Previous page"'+(pg?'':' disabled')+'><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>Page '+(pg+1)+' of '+pages+'<button type="button" data-slpg="1" aria-label="Next page"'+(pg<pages-1?'':' disabled')+'>'+I.chev+'</button></span>':'')+'</div></div>'}
  return'<section class="sl-sec" id="sec-'+sec.k+'"><div class="sl-sh"><h2>'+sec.t+'</h2>'+seg+'</div>'+body+'</section>'}
-function render(){if(document.body.classList.contains('vorb')){oRender();return}
+function render(){soldSync();if(document.body.classList.contains('vorb')){oRender();return}
  var T=[['all','All'],['deals','Deals'],['g1','G1 backlog: grade call due'],['live','Listings live'],['pipe','Pipeline'],['leads','Leads']];
  $('#slTabs').innerHTML=T.map(function(t){var on=S.tab===t[0];return'<button type="button" class="sl-tab'+(on?' on':'')+'" data-slt="'+t[0]+'" aria-pressed="'+on+'">'+t[1]+'</button>'}).join('');
- $('#slSecs').innerHTML=(S.tab==='all'||S.tab==='deals'?eqDecide.section():'')+SECS.filter(function(s){return S.tab==='all'||S.tab===s.k}).map(secHtml).join('');
+ $('#slSecs').innerHTML=(S.tab==='all'||S.tab==='deals'?eqDecide.section():'')+SECS.filter(function(s){return s.k==='sold'?SOLD.length&&(S.tab==='all'||S.tab==='deals'):S.tab==='all'||S.tab===s.k}).map(secHtml).join('');
  $('#slLeads').hidden=!(S.tab==='all'||S.tab==='leads');
  $('#slLd').innerHTML=LEADS.map(function(l){return'<a class="glass sl-ld" href="leads.html#grid" data-slld="'+l.id+'"><div><b>'+esc(l.t)+'</b><small>'+l.s+'</small></div><span class="sl-st">New</span></a>'}).join('');
  var all=SECS.every(function(x){return S.view[x.k]==='grid'}),none=SECS.every(function(x){return S.view[x.k]==='list'});
@@ -1264,7 +1271,12 @@ function dOpen(html){if(!D.open)D.last=document.activeElement;var d=$('#drw');d.
 function dClose(){if(!D.open)return;$('#app').classList.remove('open');D.open=false;D.last&&D.last.focus&&D.last.focus()}
 function find(reg,sk){var sec=SECS.filter(function(s){return s.k===sk})[0],all=(sec?sec.rows:[]).concat(G1,PIPE,DEALS);return all.filter(function(b){return b.reg===reg})[0]}
 var XB='<button class="ib" type="button" data-close aria-label="Close" title="Close (Esc)">'+I.x+'</button>';
-function rowPanel(reg,sk){var b=find(reg,sk);if(!b)return;if(sk==='deals'&&canNeg(b)){negOpen(reg);return}var sec=SECS.filter(function(s){return s.k===sk})[0]||SECS[2];
+function soldPanel(b){var r=b.ex,Z=r.x.stop,kv=function(L){return'<dl class="sl-kv">'+L.map(function(k){return'<div><dt>'+k[0]+'</dt><dd>'+k[1]+'</dd></div>'}).join('')+'</dl>'};
+ dOpen('<div class="dh"><div style="flex:1"><div class="sl-ph"><span class="reg">'+b.reg+'</span>'+stPill(b)+'</div><p class="sl-sub" id="dTitle">Sold</p></div><div class="hb">'+XB+'</div></div>'
+ +'<div class="db"><div class="sl-cap">The sale</div>'+kv([['Buyer',b.cp?esc(b.cp):'—'],['Sold',b.st.slice(5)],['Recorded by',esc(Z.by)]])+'<div class="sl-wa"><i style="background:#8FE6C3"></i><div><b>What happened</b><small>'+esc(Z.why)+'</small></div></div>'
+ +'<div class="sl-cap">The exit</div>'+kv([['Exit',r.ref],['Planned ending',esc(r.ending)],['Status','Stopped']])+'</div>'
+ +'<div class="df" style="justify-content:flex-end"><a class="mint" href="damage.html#exit-'+b.reg+'">Open the exit <span aria-hidden="true">→</span></a></div>')}
+function rowPanel(reg,sk){var b=find(reg,sk);if(!b)return;if(b.stage==='sold'){soldPanel(b);return}if(sk==='deals'&&canNeg(b)){negOpen(reg);return}var sec=SECS.filter(function(s){return s.k===sk})[0]||SECS[2];
  var kv=[['Vehicle',esc(b.veh)+(b.yr?' '+b.yr:'')],['Status',b.st]];if(b.days!=null)kv.push(['Days',b.days+' days in stock']);
  dOpen('<div class="dh"><div style="flex:1"><div class="sl-ph"><span class="reg">'+b.reg+'</span>'+grades(b)+play(b)+'</div><p class="sl-sub" id="dTitle">'+sec.t.replace(': grade call due','')+'</p></div><div class="hb">'+XB+'</div></div>'
  +'<div class="db"><div class="sl-cap">The bus</div><dl class="sl-kv">'+kv.map(function(k){return'<div><dt>'+k[0]+'</dt><dd>'+k[1]+'</dd></div>'}).join('')+'</dl>'+(b.tags.length?'<div class="sl-cd" style="padding:0;cursor:default;border:0;background:none"><div class="tags">'+tags(b)+'</div></div>':'')
@@ -1368,6 +1380,7 @@ eqDecide.init({open:dOpen,close:dClose,x:XB,saved:function(F){FLOW.projects=F.pr
 function setPage(v){document.body.classList.toggle('vorb',v==='orbit');var ov=$('#orbitV'),sm=$('#slMain');if(v==='orbit'){if(sm.parentNode!==ov)ov.appendChild(sm)}else if(sm.parentNode===ov)ov.parentNode.insertBefore(sm,ov.nextSibling);document.querySelectorAll('.ivt [data-iv]').forEach(function(b){var on=b.dataset.iv===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
 function applyHash(){var h=decodeURIComponent(location.hash.slice(1));if(h==='orbit'||h.indexOf('orbit-')===0){setPage('orbit');nodes();var k=h.slice(6);if(k&&(O.ids.indexOf(k)>-1||k==='acc'))O.k=k}else setPage('grid');render();orbit();if(/^decide-NOT119$/i.test(h)&&!eqDecide.open())rowPanel('NOT119','deals');var m=/^offer-([a-z0-9]+)$/i.exec(h);if(m){var rg=m[1].toUpperCase(),dd=DEALS.filter(function(b){return b.reg===rg})[0];if(canNeg(dd))negOpen(rg);else if(dd)rowPanel(rg,'deals')}}
 addEventListener('hashchange',applyHash);
+addEventListener('storage',function(e){if(e.key==='eqExi'||e.key===null)render()});
 document.addEventListener('click',function(e){var t=e.target.closest('button,a,[data-slrow],[data-slon]');if(!t)return;var ds=t.dataset;
  if(t.hasAttribute('data-close')||t.id==='dim'){dClose();return}
  if(ds.iv){var h=ds.iv==='orbit'?'orbit':'grid';if(location.hash.slice(1)===h)applyHash();else location.hash=h;return}
@@ -1461,7 +1474,7 @@ function oRender(){var k=O.k,f=S.f||'all',g=S.view[k]==='grid',C=[['all','All',0
   else{var base=SECS.filter(function(x){return x.k===k})[0];C[0][2]=base.rows.length;['agreed','neg','sent'].forEach(function(st){var n=base.rows.filter(function(b){return b.stage===st}).length;if(n)C.push([st,STL[st][1],n,{agreed:'#8FE6C3',neg:'#F2C94C',sent:'#A9B3B8'}[st]])});
    sec={k:k,t:base.t,rows:base.rows.filter(function(b){return f==='all'||b.stage===f})}}
   var n=sec.rows.filter(match).length;cnt=n+' '+{deals:'deals',g1:'due',live:'live',pipe:'buses',mine:'buses'}[k];
-  $('#slSecs').innerHTML=secHtml(sec)}
+  $('#slSecs').innerHTML=secHtml(sec)+(k==='deals'&&f==='all'&&SOLD.length?secHtml({k:'sold',t:'Sold',rows:SOLD}):'')}
  $('#slChips').innerHTML=C.map(function(c){var on=f===c[0];return'<button type="button" class="sl-chip'+(on?' on':'')+'" data-slf="'+esc(c[0])+'" aria-pressed="'+on+'" style="--cc:'+c[3]+'">'+esc(c[1])+' <small>'+c[2]+'</small></button>'}).join('');
  $('#slSeg').innerHTML='<button type="button" data-slsv="'+k+':list" class="'+(g?'':'on')+'" aria-pressed="'+!g+'">'+I.list+'List</button><button type="button" data-slsv="'+k+':grid" class="'+(g?'on':'')+'" aria-pressed="'+g+'">'+I.grid+'Grid</button>';
  $('#slCnt').textContent=cnt}
