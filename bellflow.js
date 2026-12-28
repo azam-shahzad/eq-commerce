@@ -137,7 +137,9 @@ function view(){var b=document.body;if(!b)return'';if(b.classList.contains('vorb
  if([].some.call(document.querySelectorAll('[data-iv]'),seen))return'grid';
  var c=document.querySelector('[aria-current="page"][title="Orbit view"],[aria-current="page"][title="Classic view"]');
  return c?(c.title==='Orbit view'?'orbit':'grid'):''}
-function set(){var v=view();try{if(v)sessionStorage.setItem(K,v);else v=sessionStorage.getItem(K)}catch(e){}v=v||'grid';if(H.dataset.eqview!==v)H.dataset.eqview=v}
+function set(){var v=view();try{if(v)sessionStorage.setItem(K,v);else v=sessionStorage.getItem(K)}catch(e){}v=v||'grid';if(H.dataset.eqview!==v)H.dataset.eqview=v;
+ /* and the link opens the Dashboard in that view */
+ [].forEach.call(document.querySelectorAll('.eqtb a[href^="index.html"]'),function(l){var h='index.html#'+v;if(l.querySelector('.eqtb-mi')&&l.getAttribute('href')!==h)l.setAttribute('href',h)})}
 function soon(){set();setTimeout(set,60);setTimeout(set,600)}
 ['click','keyup','focusin'].forEach(function(t){document.addEventListener(t,soon,true)});
 window.addEventListener('hashchange',soon);window.addEventListener('pageshow',soon);window.addEventListener('load',soon);
