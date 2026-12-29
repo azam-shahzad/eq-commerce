@@ -835,11 +835,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="tcol"><div class="upd"><span><i></i>Updated 14:48<script>(function(p){var d=new Date(),t='Updated '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);[].forEach.call(p.childNodes,function(n){if(n.nodeType===3&&/Updated/.test(n.data))n.data=t})})(document.currentScript.parentNode)</script></span><div class="ivt" role="group" aria-label="View"><span data-iv="orbit" role="button" tabindex="0" title="Orbit view" aria-label="Orbit view"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="4.5" cy="9" r="2.6"></circle><path d="M7.1 9H13.6M6.8 7.8C9 6.6 10.6 4.9 12.6 4.1M6.8 10.2C9 11.4 10.6 13.1 12.6 13.9"></path><circle cx="14.6" cy="9" r="1.3" fill="currentColor" stroke="none"></circle><circle cx="13.8" cy="3.7" r="1.3" fill="currentColor" stroke="none"></circle><circle cx="13.8" cy="14.3" r="1.3" fill="currentColor" stroke="none"></circle></svg></span><span data-iv="grid" role="button" tabindex="0" title="Classic view" aria-label="Classic view" class="on"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.4" y="2.8" width="13.2" height="5" rx="1.3"/><rect x="2.4" y="10.4" width="13.2" height="5" rx="1.3"/></svg></span></div></div><div class="glass mw-pf" role="group" aria-label="Period"><button type="button" data-mpf="7d" aria-pressed="false">7 days</button><button type="button" data-mpf="30d" aria-pressed="true">30 days</button><button type="button" data-mpf="custom" aria-pressed="false"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Custom</button></div></div>
   </section>
   <section id="orbitV" aria-label="Orbit view"><div class="o-stage" id="oStage"></div><div class="glass o-card" id="oCard" aria-live="polite"></div><div id="mwOP"><button type="button" class="mwo-more" id="mwoMore">Show more<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6h7M6.5 3l3 3-3 3"/></svg></button></div></section>
-  <section class="mw-kpis mw-k4" aria-label="Your queue in numbers">
+  <section class="mw-kpis mw-k5" aria-label="Your queue in numbers">
     <div class="glass kp"><div class="kl">TODAY ITEMS</div><div class="kv"><b>19</b></div></div>
-    <div class="glass kp"><div class="kl">OPEN ITEMS</div><div class="kv"><b>17</b></div></div>
-    <div class="glass kp"><div class="kl">AWAITING PAYMENT</div><div class="kv"><b>1</b></div></div>
-    <div class="glass kp"><div class="kl">BLOCKED ON PARTS</div><div class="kv"><b>1</b></div></div>
+    <div class="glass kp"><div class="kl">ASSIGNED TO ME</div><div class="kv"><b>19</b></div></div>
+    <div class="glass kp"><div class="kl">BLOCKED</div><div class="kv"><b>1</b></div></div>
+    <div class="glass kp"><div class="kl">FOLLOW-UPS DUE</div><div class="kv"><b>0</b></div></div>
+    <div class="glass kp"><div class="kl">FOLLOW-UPS OVERDUE</div><div class="kv"><b>0</b></div></div>
   </section>
   <div class="mwB-grid">
     <div class="mw-left">
@@ -866,7 +867,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="ph"><h2>All work</h2></div>
     <div class="mw-tools">
       <label class="mw-srch mw-q"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" id="aq" placeholder="Search your queue" aria-label="Search your queue"></label>
-      <label class="mw-sel"><span class="sr">Type</span><select aria-label="Type" id="ftype"><option value="">Everything</option><option value="blocking">Blocking</option><option value="sched">Scheduled</option></select></label>
+      <label class="mw-sel"><span class="sr">Type</span><select aria-label="Type" id="ftype"><option value="">Everything</option><option value="blocking">Blocking</option><option value="sched">Scheduled</option><option value="late">Overdue</option></select></label>
       <label class="mw-sel"><span class="sr">Status</span><select aria-label="Status" id="fown"><option value="">All</option><option value="blocked">Blocked</option><option value="others">Others</option></select></label>
       <label class="mw-sel"><span class="sr">Phase</span><select aria-label="Phase" id="fphase"><option value="">All phases</option><option value="buy">Buy</option><option value="prepare">Prepare</option><option value="sell">Sell</option></select></label>
       <label class="mw-sel"><span class="sr">Sort</span><select aria-label="Sort" id="fsort"><option value="blocked">Blocked first</option><option value="due">Due first</option><option value="step">By step</option></select></label>
@@ -1340,6 +1341,29 @@ body.vorb #mwOP{scrollbar-width:none}body.vorb #mwOP::-webkit-scrollbar{display:
 /* section title row = Overview (40px row at 206, first box at 262) */
 #mwOP>.mcard:not(.mw-allw)>.ph:first-child{margin-top:26.4px!important;height:40px;min-height:40px;box-sizing:border-box;display:flex;align-items:center;margin-bottom:0!important}
 </style>
+<style id="mywork-owe">
+/* 5 number cards; All work: Due, Reg, What you owe, Step + team, Tone, Open */
+.mw-kpis.mw-k5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.mw-kpis.mw-k5 .kl{white-space:nowrap}
+#mwOP .mw-kpis.mw-k5{gap:10px}
+#mwOP .mw-kpis.mw-k5 .kp{padding:14px 12px!important}
+#mwOP .mw-kpis.mw-k5 .kl{letter-spacing:.04em!important}
+.mw-tb .th{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:none;color:#A9B3B8}
+.mw-tb .th button{gap:6px;text-transform:none}
+.mw-tb .th svg{width:14px;height:14px}
+.mw-tb .th,.mw-tb .trw{grid-template-columns:126px 115px minmax(0,1fr) 190px 140px 128px}
+#mwOP .mw-tb .th,#mwOP .mw-tb .trw{grid-template-columns:96px 92px minmax(0,1fr) 136px 100px 84px}
+.mw-tb .trw .w{display:block}
+.mw-tb .w .wt{margin-right:10px}
+.mw-tb .w .tag.blk{margin:0;vertical-align:middle}
+#mwOP .mw-tb .w .tag.blk{margin:3px 0 1px;padding-top:1px;padding-bottom:1px}
+.mw-st2{gap:6px;font-size:14px}.mw-st2 b{min-width:0}
+.mw-st2 .mw-tm{color:var(--mut)}
+.tone.late{background:rgba(242,116,89,.12);border-color:rgba(242,116,89,.55);color:var(--red)}
+.mw-tb .oc .mw-go{display:flex;align-items:center;justify-content:center;width:100%;height:36px;box-sizing:border-box;border-radius:8px;background:#8FE6C3;color:#0F1518;font:500 14px/1 var(--body);text-decoration:none;transition:background .2s}
+.mw-tb .oc .mw-go:hover,.mw-tb .trw:hover .mw-go{background:#A6EDD1}
+@media(max-width:1100px){.mw-kpis.mw-k5{grid-template-columns:1fr 1fr}.mw-kpis.mw-k5 .kp:last-child{grid-column:1/-1}}
+</style>
 <link rel="stylesheet" href="period.css"><script src="period.js"></script><script id="mywork-staging-js">
 (function(){
 const $=s=>document.querySelector(s);
@@ -1409,14 +1433,14 @@ const NBW=(()=>{let F;try{F=JSON.parse(localStorage.getItem('eqFlow')||'{}')}cat
    :J.fx?[10,'Book the purchase invoice','Qamar Ali','Finance','finance.html']
    :[9,'Open the Fortnox project','Qamar Ali','Finance','finance.html#fortnox-NOT119']}
  const s=t[0],gr=((J&&J.g4&&J.g4.grade)||(J&&J.g2&&J.g2.grade)||(L.g1&&L.g1.grade)||'').toUpperCase();
- return{due:'',reg:'NOT119',w:t[1],st:s+'/25',ph:s<=11?'Buy':s<=18?'Prepare':'Sell',g:s<14?'G1':s<15?'G2':s<19?'G3':'G4',gr:gr,fl:t[2]+' · '+t[3],fk:'ok',href:t[4],pay:!!(J&&J.sa&&J.sa.truxcoAt&&!J.sa.paidAt)}})();
+ return{due:'',reg:'NOT119',w:t[1],st:s+'/25',ph:s<=11?'Buy':s<=18?'Prepare':'Sell',g:s<14?'G1':s<15?'G2':s<19?'G3':'G4',gr:gr,tm:t[3],fl:t[2]+' · '+t[3],fk:'ok',href:t[4],pay:!!(J&&J.sa&&J.sa.truxcoAt&&!J.sa.paidAt)}})();
 /* exits that wait for approval (exits.js). They are outside the 25 steps, so they carry `ex` in place of a step */
-const EXW=eqExits.list().filter(r=>r.k===1).map(r=>{const P=eqApprover('');return{due:'',reg:r.plate,ex:1,w:'Approve the exit: '+{'Scrapped':'scrap this bus','Kept for rental':'keep this bus for rental','Kept for own use':'keep this bus for own use'}[r.ending],st:'',ph:'',g:'',gr:'',fl:P.name+' · Approvals',fk:'ok',href:'approvals.html#gate-'+r.plate}});
+const EXW=eqExits.list().filter(r=>r.k===1).map(r=>{const P=eqApprover('');return{due:'',reg:r.plate,ex:1,tm:'Approvals',w:'Approve the exit: '+{'Scrapped':'scrap this bus','Kept for rental':'keep this bus for rental','Kept for own use':'keep this bus for own use'}[r.ending],st:'',ph:'',g:'',gr:'',fl:P.name+' · Approvals',fk:'ok',href:'approvals.html#gate-'+r.plate}});
 ALL.unshift(...EXW);
 if(NBW)ALL.unshift(NBW);
 /* Sales' decision runs next to G2 and G3, so it is a second open task until the repairs wait for it */
 (()=>{let J;try{J=JSON.parse(localStorage.getItem('eqFlow')||'{}').projects.NOT119}catch(e){return}const V=J&&J.lg&&J.lg.del;if(!NBW||!V||!V.cust||!V.sales||J.g3||J.rep||(V.dec&&V.dec.what!=='hold'))return;
- ALL.splice(1,0,{due:'',reg:'NOT119',w:V.dec?'On hold: decide again, workshop, hold or back to the seller':'Decide after the depot: workshop, hold or back to the seller',st:'13/25',ph:'Prepare',g:'G1',gr:NBW.gr,fl:'Omer Duranni · Sales',fk:'ok',href:'sales.html#decide-NOT119'})})();
+ ALL.splice(1,0,{due:'',reg:'NOT119',w:V.dec?'On hold: decide again, workshop, hold or back to the seller':'Decide after the depot: workshop, hold or back to the seller',st:'13/25',ph:'Prepare',g:'G1',gr:NBW.gr,tm:'Sales',fl:'Omer Duranni · Sales',fk:'ok',href:'sales.html#decide-NOT119'})})();
 let NOTES=[
  {reg:'VBK951',t:'Ready to leave the depot: Yes',p:'Payment confirmed by Finance. This alert carries the flag and nothing else: no amount, no invoice. · 22 Jul 2026, 10:10',h:''},
  {reg:'EKR041',t:'Supplier invoice to book',p:'Köpeavtal signed; the purchase lane opened on the same transaction. · 22 Jul 2026, 09:40',h:'finance.html'},
@@ -1426,6 +1450,9 @@ let NOTES=[
 let S={ff:'all',fv:'list',fq:'',av:'list',aq:'',sk:'',sd:1,unread:NOTES.length,ty:'',pf:'30d',pc:null,own:'',ph:'',so:'blocked',pg:0,fp:0};const PG=10,FPG=4;
 const dd=(a,b)=>(!a.due)-(!b.due)||(a.due&&b.due?Date.parse(a.due)-Date.parse(b.due):0);
 const stepN=x=>parseInt(x.st)||0;
+/* the team that owns the step, same owners as in the shared journey */
+const teamOf=x=>{if(x.tm)return x.tm;const n=stepN(x);return n<7||(n>19&&n!==24)?'Sales':n<12||n===24?'Finance':n===12?'Logistics':n===13?'Depot':n===15||n===19?'Approvals':n===17?'Autowash':'Workshop'};
+const toneOf=x=>x.due&&Date.parse(x.due)<TODAY?'Overdue':x.tone||'';
 const MOD={buy:'finance.html',prepare:'prep.html',sell:'sales.html'},goTo=x=>x.href||MOD[x.ph.toLowerCase()]||'';
 /* period filter: due date inside the chosen period (from today); Custom = due between two dates (period.js); no due date = always shown */
 const TODAY=Date.parse((NOTES[0].p.match(/\d+ \w{3} \d{4}/)||[''])[0]);
@@ -1433,7 +1460,7 @@ const PCF=(n=>({now:n,max:eqPick.dn(eqPick.of('y',n)+1,11,31),q:[0,1].map(k=>[eq
 const PPOP=eqPop(document.querySelector('.mw-pf'),document.querySelector('[data-mpf="custom"]'),PCF,()=>S.pf==='custom'?S.pc:null,c=>{S.pc=c;pfSet('custom')});
 function pfSet(v){S.pf=v;document.querySelectorAll('[data-mpf]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.mpf===v)));PPOP.tx(v==='custom'?eqPick.label(S.pc,PCF):'Custom');S.fp=0;S.pg=0;cntKpi();focus();all();orbN();orbit()}
 function inPf(x){if(!x.due||isNaN(TODAY))return true;const d=eqPick.dayOf(new Date(x.due));if(S.pf==='custom'){const r=eqPick.range(S.pc,PCF);return d>=r[0]&&d<=r[1]}return d<=PCF.now+(S.pf==='7d'?7:30)}
-function card(x){return `<div class="mwc${x.up?' mwup':''}" data-go="${goTo(x)}" role="link" tabindex="0">${x.up?'<span class="upf">UP FIRST</span>':''}<div class="mwt"><span class="reg">${x.reg}</span><span class="stp">${x.ex?'Exit':'Step '+stepN(x)}</span>${x.gr?`<span class="gr ${x.gr}">${x.gr}</span>`:''}${x.b?'<span class="tag blk">Blocking</span>':''}<span class="chev" aria-hidden="true">›</span></div><h3>${x.w}</h3>${x.due?`<div class="d"><span>${x.asg?x.asg+' · ':''}Due ${x.due}</span><span class="ok2">${OK}On track</span></div>`:''}${x.fl?`<div class="mw-fl"><span class="mw-flag${x.fk?' ok':''}">${x.fl}</span></div>`:''}</div>`}
+function card(x){return `<div class="mwc${x.up?' mwup':''}" data-go="${goTo(x)}" role="link" tabindex="0">${x.up?'<span class="upf">UP FIRST</span>':''}<div class="mwt"><span class="reg">${x.reg}</span><span class="stp">${x.ex?'Exit':'Step '+stepN(x)}</span>${x.gr?`<span class="gr ${x.gr}">${x.gr}</span>`:''}${x.b?'<span class="tag blk">Blocking</span>':''}<span class="chev" aria-hidden="true">›</span></div><h3>${x.w}</h3>${x.due?`<div class="d"><span>${x.asg?x.asg+' · ':''}Due ${x.due}</span>${toneOf(x)==='Overdue'?'<span class="tone late">Overdue</span>':`<span class="ok2">${OK}On track</span>`}</div>`:''}${x.fl?`<div class="mw-fl"><span class="mw-flag${x.fk?' ok':''}">${x.fl}</span></div>`:''}</div>`}
 function focus(){
   const q=S.fq.toLowerCase();
   let L=ALL.filter(x=>inPf(x)&&(S.ff==='all'||(S.ff==='blocked')===!!x.b)&&(!q||x.reg.toLowerCase().includes(q))).slice().sort((a,b)=>(!a.b)-(!b.b)||dd(a,b));
@@ -1453,12 +1480,12 @@ function notes(){
 }
 function all(){
   const q=S.aq.toLowerCase();
-  let L=ALL.filter(x=>inPf(x)&&(!q||(x.reg+' '+x.w+' '+x.ph).toLowerCase().includes(q))
-    &&(!S.ty||(S.ty==='blocking'?!!x.b:x.tone==='Scheduled'))
+  let L=ALL.filter(x=>inPf(x)&&(!q||(x.reg+' '+x.w+' '+x.ph+' '+teamOf(x)).toLowerCase().includes(q))
+    &&(!S.ty||(S.ty==='blocking'?!!x.b:toneOf(x)===(S.ty==='late'?'Overdue':'Scheduled')))
     &&(!S.own||(S.own==='blocked')===!!x.b)
     &&(!S.ph||x.ph.toLowerCase()===S.ph));
   if(!S.sk){if(S.so==='blocked')L=L.slice().sort((a,b)=>(!a.b)-(!b.b));else if(S.so==='due')L=L.slice().sort(dd);else if(S.so==='step')L=L.slice().sort((a,b)=>stepN(a)-stepN(b));}
-  else L=L.slice().sort((a,b)=>{const A=a[S.sk],B=b[S.sk];if(S.sk==='due'){if(!A||!B)return (!A)-(!B);return (Date.parse(A)-Date.parse(B))*S.sd}if(S.sk==='st')return (stepN(a)-stepN(b))*S.sd;return String(A||'').localeCompare(String(B||''))*S.sd});
+  else L=L.slice().sort((a,b)=>{const A=S.sk==='tone'?toneOf(a):a[S.sk],B=S.sk==='tone'?toneOf(b):b[S.sk];if(S.sk==='tone'&&(!A||!B))return (!A)-(!B);if(S.sk==='due'){if(!A||!B)return (!A)-(!B);return (Date.parse(A)-Date.parse(B))*S.sd}if(S.sk==='st')return (stepN(a)-stepN(b))*S.sd;return String(A||'').localeCompare(String(B||''))*S.sd});
   const el=$('#all'),tf=document.querySelector('.mw-tf:not(.mw-ftf)'),n=L.length,pn=Math.max(1,Math.ceil(n/PG));if(S.pg>=pn)S.pg=pn-1;
   $('.mw-allw .mw-items').textContent=n+(n===1?' item':' items');tf.hidden=S.av==='grid'||!n;
   const s0=S.pg*PG,s1=Math.min(n,s0+PG);$('#mwShow').textContent='Showing '+(n?s0+1:0)+'-'+s1+' of '+n;$('#mwPage').textContent='Page '+(S.pg+1)+' of '+pn;
@@ -1467,8 +1494,8 @@ function all(){
   if(S.av==='grid'){el.className='mw-grid';el.innerHTML=L.map(card).join('');return}
   const h=(k,l)=>`<span><button type="button" data-sort="${k}">${l} ${SORT}</button></span>`;
   el.className='mw-tb';
-  el.innerHTML=`<div class="th">${h('due','DUE')}${h('reg','REG')}${h('w','YOUR TASK')}${h('st','STEP')}${h('tone','STATUS')}<span></span></div>`+
-   L.slice(s0,s1).map(x=>`<div class="trw${x.b?' blkrow':''}" data-go="${goTo(x)}"><span class="mw-due">${x.due||'<i class="mw-na">—</i>'}</span><span><span class="reg">${x.reg}</span></span><span class="w">${x.b?'<span class="tag blk">Blocking</span>':''}<span class="wt" title="${x.w}">${x.w}</span></span><span class="mw-st2">${x.ex?'<b>Exit</b>':`<span class="gt">${x.g}</span><b>${x.st}</b><span class="stph stph-${x.ph.toLowerCase()}"><i></i>${x.ph}</span>`}</span><span>${x.tone?`<span class="tone">${CAL}${x.tone}</span>`:''}</span><span class="oc"><a class="${x.b?'mint':'gh mw-open'}" href="${goTo(x)}">Open</a></span></div>`).join('');
+  el.innerHTML=`<div class="th">${h('due','Due')}${h('reg','Reg')}${h('w','What you owe')}${h('st','Step')}${h('tone','Tone')}<span></span></div>`+
+   L.slice(s0,s1).map(x=>`<div class="trw${x.b?' blkrow':''}" data-go="${goTo(x)}"><span class="mw-due">${x.due||'<i class="mw-na">—</i>'}</span><span><span class="reg">${x.reg}</span></span><span class="w"><span class="wt" title="${x.w}">${x.w}</span>${x.b?'<span class="tag blk">Blocking</span>':''}</span><span class="mw-st2"><b>${x.ex?'Exit':x.st}</b><span class="mw-tm">${teamOf(x)}</span></span><span>${toneOf(x)?`<span class="tone${toneOf(x)==='Overdue'?' late':''}">${toneOf(x)}</span>`:''}</span><span class="oc"><a class="mw-go" href="${goTo(x)}">Open</a></span></div>`).join('');
 }
 function seg(sel,v){document.querySelectorAll(sel).forEach(b=>{const on=Object.values(b.dataset)[0]===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
 function render(){focus();notes();all();seg('[data-ff]',S.ff);seg('[data-fv]',S.fv);seg('[data-av]',S.av)}
@@ -1494,10 +1521,10 @@ $('#fphase').addEventListener('change',e=>{S.ph=e.target.value;S.pg=0;all()});
 $('#fsort').addEventListener('change',e=>{S.so=e.target.value;S.sk='';S.pg=0;all()});
 $('#fclr').addEventListener('click',()=>{Object.assign(S,{aq:'',ty:'',own:'',ph:'',so:'blocked',sk:'',sd:1});$('#aq').value='';$('#ftype').value='';$('#fown').value='';$('#fphase').value='';$('#fsort').value='blocked';all()});
 /* ---------- Orbit view: same data as the grid, Overview-style orbit ---------- */
-const KPI=[['today','Today items',ALL.filter(inPf).length],['open','Open items',17+(NBW?1:0)+EXW.length],['pay','Awaiting payment',1+(NBW&&NBW.pay?1:0)],['blk','Blocked on parts',1]];
+const KPI=[['today','Today items',ALL.filter(inPf).length],['mine','Assigned to me',ALL.length],['blk','Blocked',ALL.filter(x=>x.b&&inPf(x)).length],['fdue','Follow-ups due',0],['fover','Follow-ups overdue',0]];
 /* the counts follow the period filter, like the lists */
 const stx=(b,t)=>{if(b&&b.textContent!==String(t))b.textContent=t};
-function cntKpi(){const L=ALL.filter(inPf),n=L.length,bl=L.filter(x=>x.b).length,ff={all:'All '+n,blocked:'Blocked '+bl,others:'Others '+(n-bl)};KPI[0][2]=n;document.querySelectorAll('[data-ff]').forEach(b=>stx(b,ff[b.dataset.ff]));document.querySelectorAll('.mw-kpis .kv b').forEach((b,i)=>stx(b,KPI[i][2]))}
+function cntKpi(){const L=ALL.filter(inPf),n=L.length,bl=L.filter(x=>x.b).length,ff={all:'All '+n,blocked:'Blocked '+bl,others:'Others '+(n-bl)};KPI[0][2]=n;KPI[2][2]=bl;document.querySelectorAll('[data-ff]').forEach(b=>stx(b,ff[b.dataset.ff]));document.querySelectorAll('.mw-kpis .kv b').forEach((b,i)=>stx(b,KPI[i][2]))}
 cntKpi();
 const OI={q:'M3 4h12v10H3zM3 8h12M7 4v10',focus:'M9 2.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM9 6a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',bell:'M5 13V8.5a4 4 0 0 1 8 0V13l1.5 1.5h-11zM7.5 16h3',list:'M6 4.5h9M6 9h9M6 13.5h9M3 4.5h.01M3 9h.01M3 13.5h.01',fu:'M3.5 4.5h11v10h-11zM3.5 8h11M6.5 2.5v3M11.5 2.5v3'};
 const OCOL={TODAY:'#6FD8EC',INBOX:'#8FE6C3',FOLLOW:'#C3CBCF',QUEUE:'#F2C94C'};
