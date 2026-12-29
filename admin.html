@@ -376,7 +376,6 @@ body.vorb .strip,body.vorb #low{display:none}
 .o-card .o-rs{animation-delay:var(--d,0s)}
 @media (prefers-reduced-motion:reduce){.o-radar,.o-slow,.o-rev,.o-mid,.o-arc,.o-flow,.o-orb,.o-wave,.o-rip,.o-mote,.o-zap,.o-node,.o-node.on .ch,.o-node.on::before,.o-dot.on,.o-swa *,.o-swb *{animation:none!important}.o-mote,.o-zap,.o-wave{display:none}.o-node:hover{translate:0 0}}
 </style><style id="orbit-page">
-body.vorb .kpis,body.vorb #mcard{display:none}
 .o-node{height:44px}
 .o-card{left:586px}
 .o-ch h2 .o-yr{font:500 14px var(--body);color:var(--faint)}
@@ -836,7 +835,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script src="pagefx.js"></script><script src="countup.js" defer></script><script src="glow.js" defer></script>
 <style id="eq-viewas">.eqtb-r .eqtb-view .eqtb-sel{width:auto;min-width:160px;white-space:nowrap;gap:16px;height:40px;padding:0 12px 0 14px;background:var(--gl-bg)!important;border:1px solid rgba(255,255,255,.16)!important;border-top-color:rgba(255,255,255,.3)!important;box-shadow:var(--gl-in);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}.eqtb-r .eqtb-view .eqtb-sel:hover,.eqtb-r .eqtb-view .eqtb-sel[aria-expanded=true]{border-color:rgba(143,230,195,.45)!important}.eqtb-r .eqtb-view .eqtb-cv{stroke:#DCEBF2}</style>
 <style id="eq-navmenu">.eqtb-nav .eqtb-drop{min-width:248px;padding:8px}.eqtb-nav .eqtb-drop a{justify-content:flex-start;gap:12px;padding:10px 12px;font-weight:600}.eqtb-nav .eqtb-drop a>span{flex:1;min-width:0}.eqtb-mi{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.eqtb-nav .eqtb-drop small:not(:empty){padding:2px 7px;border-radius:6px;background:rgba(241,245,247,.08);color:#F1F5F7;font-size:12px;line-height:16px}.eqtb-nav .eqtb-drop [aria-current=page] small:empty{width:6px;height:6px;border-radius:50%;background:#F0834E;margin-right:4px}</style>
-<link rel="stylesheet" href="salesdecide.css"><style>.dset{padding:14px 10px}body:has(.dset):not(.vorb) #rlPill{display:none}.dset .lg{margin-bottom:8px;font:500 14px/17px Inter,sans-serif;color:#F1F5F7}.dset .ac2{display:flex;justify-content:flex-end;margin-top:20px}.dset .mint{min-height:41px;padding:0 15px;border:1px solid #8FE6C3;border-radius:10px;background:rgba(143,230,195,.2);color:#8FE6C3;font:700 14px/17px Inter,sans-serif;cursor:pointer}.dset .lg.e{display:flex;align-items:center;gap:8px;margin:20px 0 12px}.dset .ds-h{margin:0 0 12px;font:500 12px/15px Inter,sans-serif;color:#A9B3B8}
+<link rel="stylesheet" href="salesdecide.css"><style>.dset{padding:14px 10px}body:has(.dset) #rlPill{display:none}.dset .lg{margin-bottom:8px;font:500 14px/17px Inter,sans-serif;color:#F1F5F7}.dset .ac2{display:flex;justify-content:flex-end;margin-top:20px}.dset .mint{min-height:41px;padding:0 15px;border:1px solid #8FE6C3;border-radius:10px;background:rgba(143,230,195,.2);color:#8FE6C3;font:700 14px/17px Inter,sans-serif;cursor:pointer}.dset .lg.e{display:flex;align-items:center;gap:8px;margin:20px 0 12px}.dset .ds-h{margin:0 0 12px;font:500 12px/15px Inter,sans-serif;color:#A9B3B8}
 .ds-p{display:inline-block;padding:3px 8px;border:1px solid transparent;border-radius:6px;background:#1C262C;font:500 12px/15px Inter,sans-serif;color:#F1F5F7;white-space:nowrap}.ds-p.o{border-color:#4A565C;background:rgba(20,27,31,.5)}.ds-p.g{border-color:rgba(242,201,76,.5);background:rgba(242,201,76,.08);color:#F2C94C}
 .ds-fl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ds-fl input,.ds-fl select{width:100%;height:45px;padding:0 13px;border:1px solid #4A565C;border-radius:8px;background:rgba(15,21,24,.7);font:500 14px/17px Inter,sans-serif;color:#F1F5F7;outline:0}.ds-fl select option{background:#1C262C}.ds-fl input::placeholder{color:#A9B3B8}
 .ds-fl select{appearance:none;-webkit-appearance:none;padding-right:36px;background:rgba(15,21,24,.7) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23F1F5F7' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E") no-repeat right 13px center}
@@ -921,9 +920,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div class="tools"><label class="pill" id="rlPill"><span style="position:absolute;width:1px;height:1px;overflow:hidden">Role</span><select id="rlSel" aria-label="Filter by role"><option value="">All roles</option></select></label><button class="cta" type="button" id="addBtn">+ Invite a member <span aria-hidden="true">→</span></button></div>
     </div>
   </section>
-  <section id="orbitV" aria-label="Orbit view"><div class="o-stage" id="oStage"></div><div class="glass o-card" id="oCard" aria-live="polite"></div></section>
+  <section id="orbitV" aria-label="Orbit view"><div class="o-stage" id="oStage"></div></section>
   <section class="kpis" id="kpis" aria-label="Filter by state"></section>
-  <section class="glass mcard" id="mcard" aria-label="Administration"><div class="ph"><div class="seg" role="tablist" aria-label="Section"><button type="button" role="tab" data-tab="members">Members</button><button type="button" role="tab" data-tab="routing">Routing</button><button type="button" role="tab" data-tab="access">Access</button><button type="button" role="tab" data-tab="depot">Depot and returns</button></div><div class="phr"><div class="seg" role="group" aria-label="Layout" id="lySeg"><button type="button" data-v="list" aria-pressed="false">List</button><button type="button" data-v="grid" aria-pressed="false">Grid</button></div></div></div><div id="main"></div><div class="foot"><span id="showing"></span><span class="lm"><span id="fnote"></span><button class="gh" type="button" id="moreBtn">Load more</button></span></div></section>
+  <section class="glass mcard" id="mcard" aria-label="Administration"><div class="ph"><h2 class="o-h2" id="oH"></h2><div class="seg" role="tablist" aria-label="Section"><button type="button" role="tab" data-tab="members">Members</button><button type="button" role="tab" data-tab="routing">Routing</button><button type="button" role="tab" data-tab="access">Access</button><button type="button" role="tab" data-tab="depot">Depot and returns</button></div><div class="phr"><div class="seg" role="group" aria-label="Layout" id="lySeg"><button type="button" data-v="list" aria-pressed="false">List</button><button type="button" data-v="grid" aria-pressed="false">Grid</button></div></div></div><div id="main"></div><div class="foot"><span id="showing"></span><span class="lm"><span id="fnote"></span><button class="gh" type="button" id="moreBtn">Load more</button></span></div></section>
 </div>
 
 
@@ -981,7 +980,7 @@ const F='Full',N='—';
 const ACC=[['Identity and registry','Plate, VIN, make, year, country',[F,F,F,F,F,F,F]],['Grade, target, play','Silver → Silver · Hold',[F,F,F,N,F,F,N]],['Commercial','Negotiation, agreed price, buyer deal',[F,F,F,N,N,N,N]],['Counterparty, full','Org number, terms, addresses',[F,F,F,N,N,N,N]],['Counterparty, contact','Name and phone only',[F,F,F,'Contact',N,N,'Own']],['Contracts','Scrive purchase and sales agreements',[F,F,F,N,N,N,N]],['Finance internals','Per-vehicle P&L, cost lines, margin',[F,N,F,N,N,N,N]],['Invoice and payment','Booked, paid, Fortnox state',[F,'Read',F,N,N,N,N]],['Prep detail','Repairs, recond, the 38-point checklist',[F,'Summary',N,N,F,F,N]],['Safety and test drive','Blind drivability report, steps 12–13',[F,F,F,F,F,F,'Own']],['Logistics assignment','Driver, transport, transfer, depot',[F,F,F,F,N,N,'Own']],['Grading verdicts','G1, G3, G4 — they carry numbers',[F,F,F,N,N,N,N]],['Obligations and timeline','What is open, who raised it',[F,F,F,F,F,F,N]],['Listing and channels','Opens at step 20, after G4',[F,F,N,N,N,N,N]],['Attachments','Filtered by the same rule as the fields',['4 files','4 files','4 files','2 files','2 files','2 files',N]],['Ready for dispatch','Always present, every role',[F,F,F,F,F,F,F]]];
 const avc=v=>v===F?'<span class="av3 full">Full</span>':v===N?'<span class="av3 none" aria-label="Not sent">–</span>':'<span class="av3 part">'+v+'</span>';
 const colOf=x=>ACOL.findIndex(c=>c[0]===RL(x.role)[3]);
-const S={tab:'members',view:'list',page:'page',ok:'all',st:'all',rl:'',q:''};
+const S={tab:'members',view:'list',page:'page',st:'all',rl:'',q:''};
 $('#rlSel').insertAdjacentHTML('beforeend',ROLES.map(r=>'<option>'+r[0]+'</option>').join(''));
 const qm=x=>!S.q||(x.name+' '+x.role+' '+dept(x)).toLowerCase().includes(S.q);
 const match=x=>(S.st==='all'||x.state.toLowerCase()===S.st)&&(!S.rl||x.role===S.rl)&&qm(x);
@@ -1056,7 +1055,7 @@ document.addEventListener('change',e=>{const t=e.target;if(t.id==='dsR'||t.id===
   if(t.dataset&&t.dataset.dsm){const id=t.dataset.dsm;DR.esc[t.checked?'add':'delete'](id);dsList();const b=$('[data-dsm="'+id+'"]');b&&b.focus()}});
 document.addEventListener('keydown',e=>{const t=e.target,o=t.closest&&t.closest('[data-ds]');if(o&&/^Arrow/.test(e.key)){e.preventDefault();dsPick(o.dataset.ds==='prep'?'sales':'prep')}
   if(e.key==='Enter'&&t.dataset&&t.dataset.dsn){e.preventDefault();dsSave()}});
-addEventListener('storage',e=>{if(e.key==='eqSet'||e.key===null){DS=eqSet();DR=dsNew();XR=xaNew();if(S.tab==='depot'&&S.page!=='orbit')render()}});
+addEventListener('storage',e=>{if(e.key==='eqSet'||e.key===null){DS=eqSet();DR=dsNew();XR=xaNew();if(S.tab==='depot')render()}});
 /* Exit approvers and escalation (Figma, Administration): in the same 'eqSet', with its own Save.
    XR = what is on the screen: apr (people, in order), pick, r, e and a (days, as typed) */
 const xaNew=()=>({apr:DS.apr.slice(),pick:'',r:String(DS.xr),e:String(DS.xe),a:String(DS.xa),bad:0,no:0});let XR=xaNew();
@@ -1124,30 +1123,25 @@ function openInvite(){
 document.addEventListener('click',e=>{const k=e.target.closest('[data-st]');if(k){S.st=k.dataset.st;render();return}
   const t=e.target.closest('[data-tab]');if(t){S.tab=t.dataset.tab;S.page='page';render();return}
   const c=e.target.closest('#main [data-mb]');if(c){location.hash='edit-'+c.dataset.mb;return}
-  if(e.target.closest('#addBtn,[data-oadd]')){location.hash='invite';return}
+  if(e.target.closest('#addBtn')){location.hash='invite';return}
   if(e.target.closest('#moreBtn')){toast('All '+MB.length+' members are already shown','i');return}
   if(e.target.closest('[data-reset]')){S.st='all';S.rl='';S.q='';$('#q').value='';$('#rlSel').value='';render()}});
 $('#rlSel').addEventListener('change',e=>{S.rl=e.target.value;render()});
 $('#q').addEventListener('input',e=>{S.q=e.target.value.trim().toLowerCase();render()});
-// orbit view
-const OI={mb:'M9 9.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3.5 15.5c.6-2.9 2.8-4.5 5.5-4.5s4.9 1.6 5.5 4.5',all:'M2.5 10.5h3.5l1 2h4l1-2h3.5M2.5 10.5L4.5 4h9l2 6.5v4h-13z',ok:'M3.5 9.5l3.5 3.5 7.5-8',inv:'M2.5 4.5h13v9h-13zM2.5 4.5L9 10l6.5-5.5'};
+// orbit view: one node per category (the four Classic tabs); the category's own panel sits beside the orbit
+const OI={members:'M9 9.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3.5 15.5c.6-2.9 2.8-4.5 5.5-4.5s4.9 1.6 5.5 4.5',routing:'M4.5 15.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM13.5 6.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM6.5 13.5h5a2.25 2.25 0 0 0 0-4.5h-5a2.25 2.25 0 0 1 0-4.5h5',access:'M4 8h10v7.5H4zM6 8V5.5a3 3 0 0 1 6 0V8M9 11v1.5',depot:'M2.5 15.5V7L9 3l6.5 4v8.5M5.5 15.5V10h7v5.5M5.5 12.75h7'};
 let DH='';
-const OP={navLabel:'Members',note:'Each member records only the steps their role owns.',
- sums:[{k:'all',tag:'ALL',title:'All members',sub:'Members, roles and what the server lets each of them record.',icon:OI.all,list:()=>MB},
-  {k:'active',tag:'ACTIVE',title:'Active',sub:'Members who can sign in and record their steps.',icon:OI.ok,list:()=>MB.filter(x=>x.state==='Active')},
-  {k:'invited',tag:'INVITED',title:'Invited',sub:'Invites sent, not joined yet.',icon:OI.inv,list:()=>MB.filter(x=>x.state==='Invited')}],
- apply:k=>{S.tab='members';S.rl='';$('#rlSel').value='';S.q='';$('#q').value='';if(k.startsWith('rl:')){const r=oRl(k);S.st='all';if(r){S.rl=r[0];$('#rlSel').value=r[0]}}else if(k.startsWith('mb:')){const x=MB.find(y=>y.id===k.slice(3));S.st='all';if(x){S.q=x.name.toLowerCase();$('#q').value=x.name}}else S.st=k}};
-const OCOL={ROLES:'#6FD8EC',SUMMARY:'#8FE6C3'};
-const rslug=n=>n.toLowerCase().replace(/\s+/g,'-');const oRl=k=>k&&k.startsWith('rl:')?ROLES.find(r=>rslug(r[0])===k.slice(3)):null;const inRole=r=>MB.filter(x=>x.role===r[0]);
+const OCOL={PEOPLE:'#8FE6C3',RULES:'#6FD8EC'};
+const OTABS=['members','routing','access','depot'];
 let OG={key:'',sel:'',rev:0,nodes:[]};
 const f1=v=>v.toFixed(1);
-const oSum=k=>OP.sums.find(s=>s.k===k);
-const oMb=k=>k&&k.startsWith('mb:')?MB.find(x=>x.id===k.slice(3)):null;
-function oKey(){const k=S.ok||'all';if(k.startsWith('mb:'))return oMb(k)?k:'all';if(k.startsWith('rl:'))return oRl(k)?k:'all';return oSum(k)?k:'all'}
-function oPick(k){S.ok=k;render()}
-function oNodes(){const ns=ROLES.map(r=>{const L=inRole(r),inv=L.filter(x=>x.state==='Invited').length;return{k:'rl:'+rslug(r[0]),grp:'ROLES',tag:(r[2]?(r[2]==='1-25'?'ALL 25 STEPS':stSet(r[2]).size+(stSet(r[2]).size===1?' STEP':' STEPS')):'AN ASSIGNMENT')+(inv?' · '+inv+' INVITED':''),title:r[0],mini:String(L.length),icon:OI.mb,dim:!L.some(match),label:r[0]+': '+L.length+' member'+(L.length===1?'':'s')+(inv?', '+inv+' invited':'')}});
-  OP.sums.filter(s=>s.k!=='all').forEach(s=>ns.push({k:s.k,grp:'SUMMARY',tag:'SUMMARY · STATE',title:s.title,mini:String(s.list().length),icon:s.icon,label:s.title+': '+s.list().length}));
-  ns.push({k:'all',grp:'SUMMARY',tag:'SUMMARY · ALL',title:'All members',mini:String(MB.length),icon:OI.all,label:'All members: '+MB.length});return ns}
+const oInv=()=>MB.filter(x=>x.state==='Invited');
+/* node + readout of each category: tg tag, tt title, vl the big number, sb lines, ol the last line */
+function oNodes(){const inv=oInv().length,g=STEPS.filter(s=>s[2]).length;return[
+  {k:'members',grp:'PEOPLE',tag:'PEOPLE',title:'Members',mini:String(MB.length),vl:MB.length,sb:'members, '+MB.filter(x=>x.state==='Active').length+' can sign in',ol:inv?inv+' invited, not joined yet':'Everyone has joined',pct:MB.filter(x=>x.state==='Active').length/MB.length},
+  {k:'routing',grp:'RULES',tag:'STEP OWNERS',title:'Routing',mini:String(STEPS.length),vl:STEPS.length,sb:'steps, each with one owner, and '+g+' gates',ol:'NOT119 is at step 14',pct:14/25},
+  {k:'access',grp:'RULES',tag:'FIELD RIGHTS',title:'Access',mini:String(ACC.length),vl:ACC.length,sb:'field groups, set for '+ACOL.length+' roles',ol:S.rl?'Highlighted: '+S.rl:'Pick a role to highlight it',pct:1},
+  {k:'depot',grp:'RULES',tag:'SETTINGS',title:'Depot and returns',mini:'',vl:DS.ret||'Off',sb:DS.ret?'day'+(DS.ret===1?'':'s')+' until an open return escalates':'open returns never escalate',ol:DS.at?'Saved '+DS.at:'The defaults are on',pct:DS.ret?Math.min(1,DS.ret/60):.06}].map(n=>({...n,icon:OI[n.k],label:n.title+(n.mini?': '+n.mini:'')}))}
 function oGeo(){const v=$('#orbitV'),T=v.offsetTop,zh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--zh'))||innerHeight;
   const H=Math.max(640,Math.floor(zh-T-24));v.style.height=H+'px';return{T,H,cx:-150,cy:528}}
 function oBuild(ns,G){
@@ -1180,75 +1174,44 @@ function oBuild(ns,G){
   <div class="o-orb" style="left:${cx-330}px;top:${cy-330}px"><i class="o-grid"></i><i class="o-radar"></i></div>
   <div class="o-wave" style="left:${cx-330}px;top:${cy-330}px"></div><div class="o-wave w2" style="left:${cx-330}px;top:${cy-330}px"></div><div class="o-rip" id="oRip" style="left:${cx-330}px;top:${cy-330}px"></div>
   <div class="o-read" id="oRead" role="status" aria-live="polite" style="top:${cy-102}px"></div>
-  <nav aria-label="${OP.navLabel}">${OG.nodes.map((n,i)=>`<span class="o-dot" data-od="${i}" style="--gc:${OCOL[n.grp]};left:${Math.round(n.px)}px;top:${Math.round(n.py)}px"></span><button type="button" class="o-node fly" data-onode="${n.k}" aria-label="${esc(n.label)}" style="--gc:${OCOL[n.grp]};left:${Math.round(n.px+9.36)}px;top:${Math.round(n.py-25)}px;animation-delay:${(0.3+i*0.06).toFixed(2)}s"><span class="ch"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${n.icon}"/></svg></span><span class="tx"><span class="tg">${n.tag}</span><span class="tt">${n.title}</span></span><span class="mn">${n.mini}</span></button>`).join('')}</nav>`;
+  <nav aria-label="Categories">${OG.nodes.map((n,i)=>`<span class="o-dot" data-od="${i}" style="--gc:${OCOL[n.grp]};left:${Math.round(n.px)}px;top:${Math.round(n.py)}px"></span><button type="button" class="o-node fly" data-onode="${n.k}" aria-label="${esc(n.label)}" style="--gc:${OCOL[n.grp]};left:${Math.round(n.px+9.36)}px;top:${Math.round(n.py-25)}px;animation-delay:${(0.3+i*0.06).toFixed(2)}s"><span class="ch"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${n.icon}"/></svg></span><span class="tx"><span class="tg">${n.tag}</span><span class="tt">${n.title}</span></span><span class="mn">${n.mini}</span></button>`).join('')}</nav>`;
   st.querySelectorAll('.o-node.fly').forEach(b=>b.addEventListener('animationend',e=>{if(e.target===b)b.classList.remove('fly')}));
-  // right-hand card starts exactly 88px right of the right-most capsule (stage sits at left:-24px, capsule 208px wide)
-  const maxR=Math.max(...OG.nodes.map(n=>Math.round(n.px+9.36)))+208-24;$('#oCard').style.left=(maxR+88)+'px';
   OG.sel='';
 }
-const oRs=(i,html,tag='div',cls='')=>`<${tag} class="o-rs ${cls}" style="--d:${(i*0.05).toFixed(2)}s">${html}</${tag}>`;
-function oTable(L){return `<div class="o-tb mb"><div class="th"><span>MEMBER</span><span>ROLE</span><span>DEPARTMENT</span><span>STEPS OWNED</span><span>STATE</span><span></span></div>${L.map(x=>`<div class="trw" data-pick="${x.id}" role="button" tabindex="0" aria-label="Show ${esc(x.name)}"><span class="own2">${avH(x)}<span class="t">${esc(x.name)}</span></span><span>${kdH(x)}</span><span>${dept(x)}</span><span>${stTxt(x)}</span><span>${stH(x)}</span><span></span></div>`).join('')}</div>`}
-function oMbCard(x){const ci=colOf(x),full=ACC.filter(r=>r[2][ci]==='Full').length,part=ACC.filter(r=>r[2][ci]!=='Full'&&r[2][ci]!=='—').length;
-  const tiles=`<div class="tiles"><div class="tile"><small>Steps owned</small><b>${steps(x)?stSet(steps(x)).size+' of 25':'None'}</b><i style="--g:var(--gm);width:${stSet(steps(x)).size/25*100}%"></i></div><div class="tile"><small>Field groups, full</small><b>${full} of ${ACC.length}</b><i style="--g:var(--gm);width:${full/ACC.length*100}%"></i></div><div class="tile"><small>Partial</small><b>${part}</b><i style="--g:var(--gm);width:${part/ACC.length*100}%;opacity:.6"></i></div></div>`;
-  const o=MB.filter(y=>y!==x&&dept(y)===dept(x));
-  return `<div class="o-ch"><div style="min-width:0">${oRs(0,'MEMBER · '+x.role.toUpperCase(),'div','o-k')}${oRs(1,esc(x.name)+` <span class="o-yr">${dept(x)}</span>`,'h2')}${oRs(2,kdH(x)+stH(x)+stTxt(x),'div','ml')}</div>
-    ${oRs(2,`<small>STEPS OWNED</small><p>${steps(x)?steps(x).replace(/-/g,'–'):'An assignment'}</p>`,'div','o-ins')}</div>
-   <div class="o-sec">${oRs(3,tiles)}</div>
-   <div class="o-sec">${oRs(4,`<div class="sec">THE TWENTY-FIVE</div>${s25o(x)}`)}</div>
-   ${o.length?`<div class="o-sec">${oRs(5,`<div class="sec">ALSO IN ${dept(x)==='—'?'THE TENANT':dept(x).toUpperCase()}</div>${oTable(o)}`)}</div>`:''}
-   ${oRs(6,`<span>${OP.note}</span><button class="gh" type="button" data-onode="rl:${rslug(x.role)}">← All ${x.role}</button><button class="go" type="button" data-oopen="${x.id}">Edit <span aria-hidden="true">→</span></button>`,'div','o-ft')}`}
-function oRlCard(r){const L=inRole(r),ci=ACOL.findIndex(c=>c[0]===r[3]),full=ACC.filter(a=>a[2][ci]==='Full').length,part=ACC.filter(a=>a[2][ci]!=='Full'&&a[2][ci]!=='—').length,st=stSet(r[2]);
-  let bar='';for(let n=1;n<=25;n++)bar+='<i class="'+(st.has(n)?'on':'')+'"></i>';
-  const tiles=`<div class="tiles"><div class="tile"><small>Members</small><b>${L.length}</b><i style="--g:var(--gm);width:${Math.max(6,L.length/MB.length*100)}%"></i></div><div class="tile"><small>Steps owned</small><b>${r[2]?st.size+' of 25':'None'}</b><i style="--g:var(--gm);width:${st.size/25*100}%"></i></div><div class="tile"><small>Field groups, full</small><b>${full} of ${ACC.length}</b><i style="--g:var(--gm);width:${full/ACC.length*100}%"></i></div></div>`;
-  const sees=`<div class="sees">${ACC.map(a=>`<div><span>${a[0]}</span>${avc(a[2][ci])}</div>`).join('')}</div>`;
-  return `<div class="o-ch"><div style="min-width:0">${oRs(0,'ROLE · '+(r[1]==='—'?'WHOLE TENANT':r[1].toUpperCase()),'div','o-k')}${oRs(1,r[0]+` <span class="o-yr">${r[1]==='—'?'every department':r[1]}</span>`,'h2')}${oRs(2,(r[2]?'Owns steps '+r[2].replace(/-/g,'–'):'No steps · works from an assignment')+(part?' · '+part+' partial field group'+(part===1?'':'s'):''),'p','ps')}</div>
-    ${oRs(2,`<small>MEMBERS</small><p>${L.length?L.map(x=>esc(x.name)).join(', '):'Nobody yet'}</p>`,'div','o-ins')}</div>
-   <div class="o-sec">${oRs(3,tiles)}</div>
-   <div class="o-sec">${oRs(4,`<div class="sec">THE TWENTY-FIVE</div><div class="s25o" aria-hidden="true">${bar}</div>`)}</div>
-   <div class="o-sec">${oRs(5,`<div class="sec">PEOPLE IN THIS ROLE · ${L.length}</div>${L.length?oTable(L):'<div class="empty"><b>Nobody has this role</b><p>Invite someone and pick '+r[0]+'.</p></div>'}`)}</div>
-   <div class="o-sec">${oRs(5,`<div class="sec">WHAT THE SERVER SENDS ${r[0].toUpperCase()}</div>${sees}`)}</div>
-   ${oRs(6,`<span>${OP.note}</span><button class="gh" type="button" data-oadd>+ Invite a member</button><button class="go" type="button" data-ogo="list" data-ok="rl:${rslug(r[0])}">Show in list <span aria-hidden="true">→</span></button>`,'div','o-ft')}`}
-function oSumCard(k){const s=oSum(k),all=s.list(),L=all.filter(match),hid=all.length-L.length;
-  const rows=L.length?oTable(L):`<div class="empty"><b>No members match</b><p>Your search or filter hides them.</p><button class="gh" type="button" data-reset>Clear the filters</button></div>`;
-  return `<div class="o-ch"><div style="min-width:0">${oRs(0,'SUMMARY · '+s.tag,'div','o-k')}${oRs(1,s.title,'h2')}${oRs(2,s.sub+(k!=='all'?'<button type="button" class="fl" data-onode="all">Show all</button>':''),'p','ps')}</div>
-    ${oRs(2,`<small>SHOWING</small><p>${L.length} of ${all.length}${hid?` · ${hid} filtered out`:''}</p>`,'div','o-ins')}</div>
-   <div class="o-sec">${oRs(3,rows)}</div>
-   ${oRs(6,`<span>${OP.note}</span><button class="gh" type="button" data-oadd>+ Invite a member</button><button class="go" type="button" data-ogo="list" data-ok="${k}">Show in list <span aria-hidden="true">→</span></button>`,'div','o-ft')}`}
 function renderOrbit(){
   const ns=oNodes(),G=oGeo(),key=ns.map(n=>n.k).join()+'|'+G.T+'|'+G.H;
   if(key!==OG.key){oBuild(ns,G);OG.key=key}
-  OG.nodes.forEach((n,i)=>{const m=ns[i],b=document.querySelector(`.o-node[data-onode="${m.k}"]`);b.querySelector('.mn').textContent=m.mini;b.classList.toggle('dim',!!m.dim);document.querySelector(`[data-od="${i}"]`).classList.toggle('dim',!!m.dim);b.setAttribute('aria-label',m.label)});
-  const k=oKey(),x=oMb(k),rl=oRl(k),nk=x?'rl:'+rslug(x.role):k,i=Math.max(0,OG.nodes.findIndex(n=>n.k===nk)),n=OG.nodes[i];
+  OG.nodes.forEach((n,i)=>{const m=ns[i],b=document.querySelector(`.o-node[data-onode="${m.k}"]`);b.querySelector('.mn').textContent=m.mini;b.setAttribute('aria-label',m.label)});
+  const k=S.tab,i=Math.max(0,OG.nodes.findIndex(n=>n.k===k)),n=OG.nodes[i],rd=ns[i];
   OG.nodes.forEach((m,j)=>{const on=j===i,b=document.querySelector(`.o-node[data-onode="${m.k}"]`);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);document.querySelector(`[data-od="${j}"]`).classList.toggle('on',on);document.querySelector(`[data-oc="${j}"]`).style.strokeOpacity=on?0:.2});
   $('#oFlow').setAttribute('d',n.fwd);document.querySelectorAll('.o-mote').forEach(m=>m.style.offsetPath=`path('${n.fwd}')`);
-  const rd=x?{tg:'MEMBER · '+x.role.toUpperCase(),tt:x.name,vl:steps(x)?stSet(steps(x)).size:'—',sb:steps(x)?'of 25 steps owned':'works from an assignment',pct:stSet(steps(x)).size/25}:rl?{tg:'ROLE · '+(rl[1]==='—'?'WHOLE TENANT':rl[1].toUpperCase()),tt:rl[0],vl:inRole(rl).length,sb:'member'+(inRole(rl).length===1?'':'s')+' · '+(rl[2]?stSet(rl[2]).size+' of 25 steps':'an assignment'),pct:rl[2]?stSet(rl[2]).size/25:.06}:(s=>{const L=s.list();return{tg:'SUMMARY · '+s.tag,tt:s.title,vl:L.length,sb:'of '+MB.length+' members',pct:MB.length?L.length/MB.length:0}})(oSum(k));
   const changed=OG.sel!==k,sw=changed?(OG.rev++%2?'o-swb':'o-swa'):($('#oRead').className.match(/o-sw[ab]/)||['o-swa'])[0];
-  $('#oRead').className='o-read '+sw;$('#oRead').innerHTML=`<div class="o-rs tg">${rd.tg}</div><div class="o-rs tt" style="animation-delay:.05s">${esc(rd.tt)}</div><div class="vl">${rd.vl}</div><div class="o-rs sb" style="animation-delay:.1s">${esc(rd.sb)}</div>`;
+  $('#oRead').className='o-read '+sw;$('#oRead').innerHTML=`<div class="o-rs tg">${rd.tag}</div><div class="o-rs tt" style="animation-delay:.05s">${esc(rd.title)}</div><div class="vl">${rd.vl}</div><div class="o-rs sb" style="animation-delay:.1s">${esc(rd.sb)}</div><div class="o-rs ol" style="animation-delay:.15s">${esc(rd.ol)}</div>`;
   requestAnimationFrame(()=>{const g=$('#oGauge');g&&(g.style.strokeDasharray=`${f1(Math.max(.06,Math.min(1,rd.pct))*621.3)} 1000`)});
   if(changed&&OG.sel){const z=$('#oZap');z.style.offsetPath=`path('${n.rev}')`;z.className='o-zap '+(OG.rev%2?'za':'zb');$('#oRip').className='o-rip '+(OG.rev%2?'ra':'rb')}
-  const c=$('#oCard');c.className='glass o-card '+sw;c.setAttribute('aria-label',rd.tt);
-  c.innerHTML=x?oMbCard(x):rl?oRlCard(rl):oSumCard(k);if(changed)c.scrollTop=0;
+  if(changed){const c=$('#mcard');c.scrollTop=0;c.classList.remove('o-in');void c.offsetWidth;c.classList.add('o-in')}
   OG.sel=k}
 addEventListener('resize',()=>{if(S.page==='orbit')renderOrbit()});
-function oGo(k,view){if(view==='orbit'){S.page='orbit';S.ok=k;location.hash=k.startsWith('mb:')?'orbit-'+k.slice(3):k.startsWith('rl:')?'orbit-role-'+k.slice(3):'orbit';return}OP.apply(k);S.page='page';S.view=view;DH='';location.hash=view;render();scrollTo(0,0)}
 function syncToggles(){
   $$('#lySeg [data-v]').forEach(b=>{const on=b.dataset.v===S.view;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
   $$('.ivt [data-iv]').forEach(b=>{const on=b.dataset.iv===(S.page==='orbit'?'orbit':'grid');b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
-  document.body.classList.toggle('vorb',S.page==='orbit')}
-function baseHash(){if(S.page==='orbit'){const k=oKey();return k==='all'?'orbit':'orbit-'+(k.startsWith('mb:')?k.slice(3):k.startsWith('rl:')?'role-'+k.slice(3):k)}return S.tab==='members'?S.view:S.tab}
+  /* Orbit: the Classic panel itself (title, cards, table, List/Grid) moves beside the orbit */
+  const orb=S.page==='orbit',mc=$('#mcard'),kp=$('#kpis'),ov=$('#orbitV'),n=oNodes().find(x=>x.k===S.tab);document.body.classList.toggle('vorb',orb);
+  $('#oH').innerHTML=orb?n.title+(n.mini?'<span class="o-ct">'+n.mini+'\u200b</span>':''):'';
+  if(orb){if(mc.parentNode!==ov){ov.appendChild(mc);mc.querySelector('.ph').after(kp)}}
+  else if(mc.parentNode===ov){ov.after(kp);kp.after(mc);mc.classList.remove('o-in');OG.sel=''}}
+function baseHash(){if(S.page==='orbit')return S.tab==='members'?'orbit':'orbit-'+S.tab;return S.tab==='members'?S.view:S.tab}
 function setHash(){const h=DH||baseHash();if(decodeURIComponent(location.hash.slice(1))!==h)history.replaceState(null,'','#'+h)}
 function readOrbitHash(h){if(h!=='orbit'&&!h.startsWith('orbit-'))return false;S.page='orbit';const r=h.slice(6).toLowerCase();
-  S.ok=!r?'all':oSum(r)?r:r.startsWith('role-')&&oRl('rl:'+r.slice(5))?'rl:'+r.slice(5):MB.some(x=>x.id===r)?'mb:'+r:'all';return true}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-onode],[data-pick],[data-v],[data-ogo],[data-iv],[data-oopen]');if(!t)return;
-  if(t.dataset.onode){oPick(t.dataset.onode);return}
-  if(t.dataset.pick){oPick('mb:'+t.dataset.pick);return}
-  if(t.dataset.oopen){location.hash='edit-'+t.dataset.oopen;return}
+  S.tab=OTABS.includes(r)?r:'members';
+  /* links from before the categories: #orbit-active, #orbit-invited, #orbit-role-sales open Members with that filter */
+  if(r==='active'||r==='invited')S.st=r;if(r.startsWith('role-')){const x=ROLES.find(y=>y[0].toLowerCase().replace(/\s+/g,'-')===r.slice(5));if(x){S.rl=x[0];$('#rlSel').value=x[0]}}return true}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-onode],[data-v],[data-iv]');if(!t)return;
+  if(t.dataset.onode){S.tab=t.dataset.onode;render();return}
   if(t.dataset.v){S.view=t.dataset.v;render();return}
-  if(t.dataset.ogo){oGo(t.dataset.ok,t.dataset.ogo);return}
   if(t.dataset.iv){S.page=t.dataset.iv==='orbit'?'orbit':'page';render()}});
 document.addEventListener('keydown',e=>{const t=e.target;if(!(e.key==='Enter'||e.key===' '))return;
-  if(t.matches&&t.matches('.ivt [data-iv]')){e.preventDefault();S.page=t.dataset.iv==='orbit'?'orbit':'page';render();return}
-  if(t.matches&&t.matches('.o-card [data-pick]')){e.preventDefault();oPick('mb:'+t.dataset.pick)}});
+  if(t.matches&&t.matches('.ivt [data-iv]')){e.preventDefault();S.page=t.dataset.iv==='orbit'?'orbit':'page';render()}});
 function route(){const h=decodeURIComponent(location.hash.slice(1));
   if(h==='invite'){DH=h;render();openInvite();return}
   if(h.startsWith('edit-')&&MB.some(x=>x.id===h.slice(5))){DH=h;render();openEdit(h.slice(5));return}
@@ -1396,9 +1359,34 @@ body{min-height:var(--zh,100vh)}
 body.vorb #mcard.mcard{position:absolute!important;left:528px;right:0;top:0;bottom:0;width:auto!important;margin:0!important;padding:0 0 24px!important;overflow:auto;scrollbar-width:none!important}
 body.vorb #mcard::-webkit-scrollbar{display:none}
 body.vorb #mcard .ph{margin:0 0 18.65px}
-/* Orbit card: same column as every Orbit (left 528, right edge, top = row 209), r16 glass */
-body.vorb #oCard.o-card{left:528px!important;right:0!important;top:0!important;bottom:0!important;width:auto!important;border-radius:16px}
-body.vorb #oCard{scrollbar-width:none!important}body.vorb #oCard::-webkit-scrollbar{display:none}
+/* the last frame is not kept: a kept opacity frame switches the glass blur off */
+#mcard.o-in{animation:ob-rise-a .7s cubic-bezier(.16,1,.3,1) backwards}
+.o-h2{display:none}
+body.vorb #mcard .ph{align-items:center}
+body.vorb #mcard .ph>.seg{display:none}
+body.vorb #mcard .o-h2{display:flex;align-items:center;gap:10px;margin:0;font:500 16px/20px Inter,sans-serif;color:#F1F5F7}
+.o-ct{min-width:20px;padding:2px 6px;box-sizing:border-box;border:1px solid var(--line2);border-radius:999px;font:500 11px/14px Inter,sans-serif;color:#A9B3B8;text-align:center}
+body.vorb #mcard #kpis{margin:0 0 20px!important}
+body.vorb #kpis .kv{flex-wrap:wrap}
+/* tables: header strip edge to edge, rows 18 from the edge */
+body.vorb #mcard #main.panel{padding:0;overflow:hidden}
+body.vorb #main .th{height:48px;padding:0 18px;background:rgba(28,38,44,.6);border-bottom:1px solid var(--line2);border-radius:0}
+body.vorb #main .trw{padding:0 18px;border-radius:0}
+body.vorb #main .trw:last-child{border-bottom:0}
+body.vorb #main.mb .th,body.vorb #main.mb .trw{grid-template-columns:minmax(150px,1.4fr) 112px 104px minmax(120px,1fr) 84px 64px}
+body.vorb #main .rtk{margin:0;min-height:48px;box-sizing:border-box;align-items:center;padding:8px 18px;background:rgba(28,38,44,.6);border-bottom:1px solid var(--line2);color:#A9B3B8}
+body.vorb #main .rstp{padding:0 18px;border-radius:0}
+body.vorb #main .acw{border-radius:0}
+body.vorb #main .ac{min-width:760px}
+body.vorb #main .ac th,body.vorb #main .ac td{padding:12px 6px}
+body.vorb #main .ac tr>:first-child{padding-left:18px;min-width:170px}body.vorb #main .ac tr>:last-child{padding-right:18px}
+body.vorb #main .ac thead th{background:rgba(28,38,44,.6)}
+body.vorb #main .acn{margin:0;padding:14px 18px;border-top:1px solid var(--line2)}
+body.vorb #main .empty2{padding:32px 18px}
+body.vorb #main .dset{padding:20px 18px}
+body.vorb #main .ds-fl{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr)}
+body.vorb #main .ac thead th:nth-child(2) small{white-space:nowrap}
+body.vorb #main.hcards{grid-template-columns:repeat(2,minmax(0,1fr))}
 /* no glass inside glass */
 .glass .gh,.glass .mint,.glass .cta,.glass .st,.drw .gh,.drw .mint,.drw .cta,.drw .glass{-webkit-backdrop-filter:none;backdrop-filter:none}
 </style>
