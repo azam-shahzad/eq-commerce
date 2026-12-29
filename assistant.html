@@ -380,7 +380,7 @@ function bellHtml(){var u=unread(),nw=N.filter(function(n){return !isR(n)}),ol=N
 function avStyle(){return ME.pic?' ph" style="background-image:url('+ME.pic+')':''}
 function curCo(){var l=document.querySelector('[data-eqco-label]');return l?l.textContent.trim():ME.co}
 function acctHtml(){return '<button type="button" class="eqnp-me" data-eqac-open aria-label="'+ME.name+', edit your account"><span class="eqnp-av'+avStyle()+'" aria-hidden="true">'+ME.ini+'</span><span><b id="eqnpT">'+ME.name+'</b><small>'+curCo()+' · '+ME.steps+'</small><span class="eqnp-rl">'+ME.role+'</span></span><span class="eqnp-ed">Edit</span></button>'+
- '<div class="eqnp-mn"><button type="button" data-eqac-open>Your account<small>Picture, contact</small></button><a href="mywork.html">My Work<small>17 open</small></a><a href="decisions.html">My decisions<small>Decision Log</small></a><a href="admin.html">Administration<small>Members and roles</small></a></div>'+
+ '<div class="eqnp-mn"><button type="button" data-eqac-open>Your account<small>Picture, contact</small></button><a href="mywork.html">My Work<small>19 open</small></a><a href="decisions.html">My decisions<small>Decision Log</small></a><a href="admin.html">Administration<small>Members and roles</small></a></div>'+
  '<div class="eqnp-mn"><button type="button" class="out" data-eqnp-out>Sign out</button></div>'}
 function openP(b){var kind=b.dataset.eqnp;if(open&&open.btn===b){close(true);return}close(false);
  document.querySelectorAll('.eqtb-drop').forEach(function(d){d.hidden=true;var x=d.parentNode.querySelector('[data-eqmenu]');x&&x.setAttribute('aria-expanded','false')});
